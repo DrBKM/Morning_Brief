@@ -28,6 +28,9 @@ const MAIL_TO = '';                  // empty = your own Gmail address; or e.g. 
 const MAIL_NAME = 'Morning Brief';   // sender name shown in the inbox
 const MAIL_FROM = '';                // optional: a "Send mail as" address of your own domain (e.g. 'brief@expertphysics.in'),
                                      // added first in Gmail ▸ Settings ▸ Accounts ▸ Send mail as. Empty = your Gmail address.
+// Shared YouTube doc (a new tab is added every week). It must be shared (Viewer is enough) with THIS Google account.
+const VIDEO_DOC = 'https://docs.google.com/document/d/1FzKi8Yv-kOjYPuhvvHD5gFcOB2tzD9hODCuFyrYLM-0/edit';
+const VIDEO_TAB = 'Videos';          // the links you tick go here, with your note (created automatically)
 const SOCIAL_TAB = 'Social_Posts'; // LinkedIn / Facebook drafts you liked (created automatically)
 const SUGAR_TAB = 'Diabetes';        // blood-sugar log (created automatically)
 const HABITS = [['W', 'Writing 200 words on my day (30 min)'], ['R', 'Reading a research article (1 hr)'],
@@ -76,6 +79,7 @@ function doGet(e) {
     try { out.diet = readDiet_(); } catch (err) { out.dietError = String(err.message || err); }
     try { out.projects = readProjects_(); } catch (err) { out.projectError = String(err); }
     try { out.pis = readPis_(); } catch (err) { out.piError = String(err); }
+    try { out.videos = readVideos_(); } catch (err) { out.videoError = String(err.message || err); }
     try { out.posts = readPosts_(30); } catch (err) { out.postError = String(err); }
     try { out.ritual = readRitual_(10); } catch (err) { out.ritualError = String(err.message || err); }
     return json_(out);
@@ -102,6 +106,7 @@ function doPost(e) {
     if (b.action === 'ritual') return json_(writeRitual_(b));
     if (b.action === 'post') return json_(savePost_(b));
     if (b.action === 'diet') return json_(saveDiet_(b));
+    if (b.action === 'video') return json_(saveVideo_(b));
     return json_({ ok: false, error: 'unknown action' });
   } catch (err) {
     return json_({ ok: false, error: String(err.message || err) });
@@ -409,6 +414,85 @@ function sugarSheet_() {
   sh.setColumnWidth(8, 150);
   return sh;
 }
+/* ---------------- shared YouTube links ---------------- */
+function ytId_(u) {
+  const m = String(u).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|live\/|embed\/))([\w-]{11})/);
+  return m ? m[1] : (String(u).match(/youtube\.com\/playlist\?list=([\w-]+)/) ? 'list' : '');
+}
+function docLinks_(el, out) {
+  const T = DocumentApp.ElementType, type = el.getType();
+  if (type === T.TEXT) {
+    const t = el.asText(), s = t.getText(), idx = t.getTextAttributeIndices();
+    idx.forEach((st, k) => { const u = t.getLinkUrl(st); if (u) out.push({ url: u, label: s.slice(st, k + 1 < idx.length ? idx[k + 1] : s.length).trim() }); });
+    (s.match(/https?:\/\/[^\s)>\]]+/g) || []).forEach(u => out.push({ url: u, label: '' }));
+    return;
+  }
+  if (T.RICH_LINK && type === T.RICH_LINK) { const r = el.asRichLink(); out.push({ url: r.getUrl(), label: r.getTitle() || '' }); return; }
+  if (el.getNumChildren) for (let i = 0; i < el.getNumChildren(); i++) docLinks_(el.getChild(i), out);
+}
+function ytTitle_(url, id) {
+  const P = props_(), key = 'yt_' + id, have = P.getProperty(key);
+  if (have) return have;
+  try {
+    const r = UrlFetchApp.fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent(url), { muteHttpExceptions: true });
+    if (r.getResponseCode() === 200) {
+      const j = JSON.parse(r.getContentText()), t = (j.title || '') + (j.author_name ? ' · ' + j.author_name : '');
+      if (t) { P.setProperty(key, t.slice(0, 300)); return t; }
+    }
+  } catch (err) {}
+  return '';
+}
+function readVideos_() {
+  if (!VIDEO_DOC) return { tabs: [], saved: [] };
+  const doc = DocumentApp.openById((VIDEO_DOC.match(/[-\w]{25,}/) || [VIDEO_DOC])[0]);
+  const all = [], walk = tabs => tabs.forEach(t => { all.push(t); walk(t.getChildTabs()); });
+  walk(doc.getTabs());
+  const saved = readSavedVideos_(), byUrl = {};
+  saved.forEach(s => { byUrl[s.key] = s; });
+  const tabs = all.map((t, i) => {
+    const raw = []; docLinks_(t.asDocumentTab().getBody(), raw);
+    const seen = {}, links = [];
+    raw.forEach(x => {
+      const id = ytId_(x.url); if (!id) return;
+      const key = id === 'list' ? x.url : id; if (seen[key]) return; seen[key] = 1;
+      const s = byUrl[key];
+      links.push({ url: x.url, id: id === 'list' ? '' : id, key: key, label: x.label,
+                   title: id === 'list' ? (x.label || 'YouTube playlist') : (ytTitle_(x.url, id) || x.label || 'YouTube video'),
+                   saved: !!s, note: s ? s.note : '' });
+    });
+    return { title: t.getTitle(), order: i, url: 'https://docs.google.com/document/d/' + doc.getId() + '/edit?tab=' + t.getId(), links: links };
+  }).filter(t => t.links.length).reverse();             // newest tab (added last) first
+  return { doc: doc.getName(), tabs: tabs, saved: saved };
+}
+function videoSheet_() {
+  const ss = ss_();
+  let sh = ss.getSheetByName(VIDEO_TAB);
+  if (sh) return sh;
+  sh = ss.insertSheet(VIDEO_TAB);
+  sh.getRange(1, 1, 1, 7).setValues([['Saved on', 'Doc tab (week)', 'Title', 'Link', 'My note', 'Watched?', 'Key']])
+    .setFontWeight('bold').setBackground('#e8eefc');
+  sh.setFrozenRows(1); sh.setColumnWidth(2, 160); sh.setColumnWidth(3, 340); sh.setColumnWidth(4, 260); sh.setColumnWidth(5, 340);
+  sh.getRange('F2:F2000').insertCheckboxes(); sh.hideColumns(7);
+  return sh;
+}
+function readSavedVideos_() {
+  const sh = videoSheet_(), last = sh.getLastRow();
+  if (last < 2) return [];
+  return sh.getRange(2, 1, last - 1, 7).getDisplayValues().filter(r => r[3])
+    .map((r, i) => ({ row: i + 2, saved: r[0], tab: r[1], title: r[2], url: r[3], note: r[4], watched: r[5] === 'TRUE', key: r[6] || r[3] }));
+}
+function saveVideo_(b) {   // b: {key, url, title, tab, note, on}
+  const sh = videoSheet_(), rows = readSavedVideos_(), hit = rows.find(r => r.key === b.key);
+  if (!b.on) { if (hit) sh.deleteRow(hit.row); return { ok: true, removed: !!hit }; }
+  if (hit) { sh.getRange(hit.row, 5).setValue(String(b.note || '')); return { ok: true, updated: true }; }
+  const now = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyy-MM-dd HH:mm');
+  sh.insertRowAfter(1);
+  sh.getRange(2, 1, 1, 7).setValues([[now, String(b.tab || ''), String(b.title || ''), String(b.url || ''), String(b.note || ''), false, String(b.key || '')]]);
+  sh.getRange(2, 6).insertCheckboxes();
+  return { ok: true, saved: now };
+}
+function testVideos() { const v = readVideos_(); Logger.log(v.doc + ': ' + v.tabs.length + ' tabs with links; newest: ' + JSON.stringify(v.tabs[0] || {}).slice(0, 1500)); }
+
 /* ---------------- diet chart (your table in the Diabetes tab) ----------------
  * Found by the weekday names (Sunday ... Saturday) in one column; the header row above them holds the meals
  * (Early-Morning, Morning, Lunch, ...) and then the "Date" columns. Each Date column is one week (Sunday to
