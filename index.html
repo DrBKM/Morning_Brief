@@ -526,7 +526,7 @@
   </section>
 
   <section class="card span6" id="sec-research">
-    <h2>12 · Research Radar <span class="tag live">last 7 days</span></h2>
+    <h2>12 · Research Radar <span class="tag live" id="tagResearch">last 7 days</span></h2>
     <p class="sub">Nanomagnetism · Magnonics · Spintronics · AI · Quantum computing, from leading journals and arXiv.</p>
     <ul class="feed" id="paperList"><li class="empty">Appears after the next morning run.</li></ul>
   </section>
@@ -746,6 +746,12 @@ async function loadBriefing(){
     const genTime = new Date(b.generated_at);
     const istTime = genTime.toLocaleString('en-IN', {timeZone:'Asia/Kolkata', hour:'2-digit', minute:'2-digit'});
     const tagHtml = `auto · ${istTime} IST`;
+    if(Array.isArray(b.kept) && b.kept.length){   // sections that kept the last good result this morning
+      let k=document.getElementById('keptNote');
+      if(!k){ k=document.createElement('div'); k.id='keptNote'; k.style.cssText='margin:8px 16px;padding:6px 10px;border:1px solid #6b5a1e;border-radius:6px;font-size:13px;color:#e8c766;background:rgba(232,199,102,.08)';
+        const m=document.querySelector('main')||document.body; m.insertBefore(k,m.firstChild); }
+      k.textContent='Nothing new this morning for: '+b.kept.join(', ')+'. Showing the last results until new ones come.';
+    }
     for(const id of ['tagGlobal','tagRates']){
       const el = document.getElementById(id);
       el.textContent = tagHtml; el.className = 'tag live';
@@ -816,6 +822,8 @@ function renderPublic(b){
     'No open posts in the list yet.');
   fill('paperList', b.research, p=>`<li><span class="pill amb">${esc(p.topic)}</span>${link(p.link, p.title)}
     <div class="m">${esc(p.source)}</div><div class="w">${esc(p.why)}</div></li>`, 'No new papers matched this week.');
+  const rd=b.research_date||'';
+  if(b.research_fresh===false && rd && (b.research||[]).length){ const t=document.getElementById('tagResearch'); t.textContent='kept from '+rd.slice(8,10)+'/'+rd.slice(5,7)+' · no new papers'; t.className='tag manual'; }
   fill('eventList', b.events, e=>`<li>${link(e.url, e.name)}<div class="m">${esc(e.when)}${e.where?' · '+esc(e.where):''}</div>
     <div class="w">${esc(e.why)}</div></li>`, 'No events found for the coming week.');
   if(b.local_area) document.getElementById('tagArea').textContent = b.local_area;

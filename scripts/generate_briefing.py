@@ -852,6 +852,18 @@ def fetch_derivatives():
 
 
 # ---------------------------------------------------------------- main
+KEPT = []          # sections that kept the last good result this run (shown on the page)
+
+
+def keep(name, new, old):
+    """Return new if it has content; otherwise keep the previous run's result until new results come."""
+    empty = new is None or new == [] or new == {} or new == ""
+    if empty and old not in (None, [], {}, ""):
+        KEPT.append(name); log(f"[info] {name}: nothing new this run, keeping the last result")
+        return old
+    return new
+
+
 def step(name, fn, *a, default=None):
     try:
         return fn(*a)
@@ -878,26 +890,38 @@ def main():
         except Exception as ex:
             log(f"[warn] could not open the previous private section: {ex}")
     market_keys = ("global_events", "central_banks", "policy_sentiment", "stocks_to_watch", "regime_hint")
-    out["indices"] = fetch_indices()
-    out["derivs"] = fetch_derivatives()
+    idx, pidx = fetch_indices(), prev.get("indices") or {}
+    out["indices"] = {k: keep(f"index {k}", v, pidx.get(k)) for k, v in idx.items()}
+    der, pder = fetch_derivatives(), prev.get("derivs") or {}
+    out["derivs"] = {k: keep(f"derivatives {k}", v, pder.get(k)) for k, v in der.items()}
     log(f"[info] indices: {out['indices']}")
 
     headlines = fetch_headlines()
     log(f"[info] {len(headlines)} market headlines")
-    out["headlines"] = headlines[:20]
+    out["headlines"] = keep("headlines", headlines[:20], prev.get("headlines"))
     if WEEKEND and prev.get("global_events"):
         log("[info] weekend: market summary reused from the last weekday (saves a Claude call)")
         out.update({k: prev.get(k) for k in market_keys})
     else:
-      out.update(step("market summary", market_summary, headlines, default={
-        "global_events": "Auto-summary unavailable this run — check sources manually.",
-        "central_banks": "Auto-summary unavailable this run — check sources manually.",
-        "policy_sentiment": "Auto-summary unavailable this run — check sources manually.",
-        "stocks_to_watch": [], "regime_hint": "range"}))
+        ms = step("market summary", market_summary, headlines, default=None) if headlines else None
+        if not (ms and ms.get("global_events")):
+            ms = keep("market summary", None, {k: prev.get(k) for k in market_keys} if prev.get("global_events") and not str(prev.get("global_events")).startswith("Auto-summary unavailable") else None)
+        out.update(ms or {
+            "global_events": "Auto-summary unavailable this run — check sources manually.",
+            "central_banks": "Auto-summary unavailable this run — check sources manually.",
+            "policy_sentiment": "Auto-summary unavailable this run — check sources manually.",
+            "stocks_to_watch": [], "regime_hint": "range"})
 
     cands = fetch_research()
     log(f"[info] {len(cands)} research candidates")
     out["research"] = step("research", research_pick, cands, default=[]) or []
+    if out["research"]:
+        out["research_date"], out["research_fresh"] = NOW.strftime("%Y-%m-%d"), True
+    else:   # nothing new this run: keep the last papers on the page until new ones arrive
+        out["research"] = prev.get("research", [])
+        out["research_date"], out["research_fresh"] = prev.get("research_date", ""), False
+        if out["research"]: KEPT.append("research papers")
+        log(f"[info] research: no new papers, keeping {len(out['research'])} from {out['research_date'] or 'earlier'}")
 
     if NOW.weekday() in JOB_DAYS or not prev.get("jobs"):
         je = step("jobs/events", jobs_and_events, default={}) or {}
@@ -906,12 +930,16 @@ def main():
         je = {}
     out["jobs"] = merge_jobs(je.get("jobs"), prev.get("jobs", []))
     log(f"[info] jobs: {len(je.get('jobs') or [])} new, {len(out['jobs'])} on the page")
-    out["events"] = je.get("events") or prev.get("events", [])
+    out["events"] = keep("events", je.get("events"), prev.get("events"))
     out["jobs_checked"] = prev.get("jobs_checked", "") if not je else NOW.strftime("%Y-%m-%d")
 
     p = fetch_private()
+    if not p and prev.get("private"):             # Apps Script unreachable: keep the last private section as is
+        KEPT.append("private sections"); out["private"] = prev["private"]
+        log("[info] private: Apps Script gave nothing, keeping the last private section")
     if p:
         digest = step("tasks/emails", private_digest, p, default=None) or {"tasks": [], "emails": []}
+        digest["emails"] = keep("emails", digest.get("emails"), prev_priv.get("emails"))
         if p.get("watch", {}).get("error"):
             log(f"[warn] watchlist: {p['watch']['error']}")
         if WEEKEND and prev_priv.get("watch"):
@@ -920,16 +948,19 @@ def main():
         else:
             stocks = step("watchlist", watchlist_update, p.get("watch"), default=[]) or []
             log(f"[info] watchlist: {len(stocks)} stocks updated")
-            step("fundamentals", fundamentals_update, stocks)
-            write_watch_back(stocks)
+            if stocks:
+                step("fundamentals", fundamentals_update, stocks)
+                write_watch_back(stocks)
+            stocks = keep("watchlist", stocks, prev_priv.get("watch"))
         digest["watch"] = stocks
-        digest["pis"] = p.get("pis") or {}          # PI_Grants + Gov_Funds tabs, filled in by you
+        digest["pis"] = keep("PI grants", p.get("pis"), prev_priv.get("pis"))   # PI_Grants + Gov_Funds tabs
         digest["journal"] = {"url": GAS_URL, "key": p.get("journalKey", "")}
         if PASSPHRASE:
             out["private"] = encrypt(digest, PASSPHRASE)
         else:
             log("[warn] BRIEF_PASSPHRASE not set: private sections NOT published (the page is public)")
 
+    out["kept"] = KEPT
     os.makedirs("data", exist_ok=True)
     with open("data/briefing.json", "w") as f:
         json.dump(out, f, indent=1, ensure_ascii=False)
