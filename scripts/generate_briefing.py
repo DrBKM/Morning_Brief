@@ -18,7 +18,7 @@ Optional repository variables (same page, "Variables" tab):
   BRIEF_MODEL         model for summaries      (default claude-haiku-5-5, the cheapest)
   BRIEF_SEARCH_MODEL  model for web search     (default claude-haiku-5-5)
   BRIEF_PAGE_URL      address of the page, used in the e-mail (e.g. https://drbkm.github.io/Morning_Brief/)
-  BRIEF_MAIL          "off" stops the new-jobs e-mail (default on; needs GAS_URL + GAS_TOKEN)
+  BRIEF_MAIL          "on" e-mails you new job finds (default off; needs GAS_URL + GAS_TOKEN)
 """
 import base64
 import json
@@ -42,7 +42,7 @@ GAS_URL = os.environ.get("GAS_URL", "").strip()
 GAS_TOKEN = os.environ.get("GAS_TOKEN", "").strip()
 PASSPHRASE = os.environ.get("BRIEF_PASSPHRASE", "")
 PAGE_URL = os.environ.get("BRIEF_PAGE_URL") or "https://drbkm.github.io/Morning_Brief/"
-MAIL_ON = (os.environ.get("BRIEF_MAIL") or "on").lower() != "off"
+MAIL_ON = (os.environ.get("BRIEF_MAIL") or "off").lower() == "on"   # e-mail of new jobs: off unless BRIEF_MAIL=on
 MAX_SEARCHES = 6          # each web search costs $0.01; this caps the daily search bill
 UA = {"User-Agent": "Mozilla/5.0 (Morning_Brief bot)"}
 
@@ -223,6 +223,51 @@ Headlines:
   "regime_hint": "range" | "trend-up" | "trend-down" | "volatile"}}"""
     text, _ = claude(prompt, MODEL, 2000)
     return parse_json(text)
+
+
+POST_ME = ("Dr. Bipul Kumar Mahato, experimental physicist (Ph.D., S. N. Bose National Centre, Kolkata; postdocs at "
+           "UC Santa Cruz, NUS and NIE-NTU Singapore) working on spintronics, nanomagnetism, magnonics and 2-D magnets, "
+           "and building skills in AI and quantum computing; he also teaches physics in Purulia, West Bengal")
+
+
+def social_posts(papers, headlines):
+    """Daily drafts: one LinkedIn post on his field, one Facebook post on a local or global problem and a solution."""
+    pblock = "\n".join(f"[{i}] ({p.get('topic')}) {p.get('title')} :: {p.get('source')} :: {p.get('why')}"
+                       for i, p in enumerate(papers or [])) or "(no papers this week)"
+    hblock = "\n".join(f"- {h.get('title', '')}" for h in (headlines or [])[:20] if isinstance(h, dict)) or "(no headlines)"
+    local = NOW.toordinal() % 2 == 0          # alternate: local problem one day, global the next
+    prompt = f"""Today is {TODAY}. Write two social-media drafts for {POST_ME}.
+
+1) LINKEDIN post (professional, first person, 120-200 words) on spintronics, magnonics, nanomagnetism, AI,
+quantum computing / qubits or new technologies. Base it on ONE paper from this week's list (say which number),
+explain the finding in plain words, why it matters for technology (memory, computing, energy, sensors),
+and add a short personal researcher's view and a question to invite comments. Credit the journal; do not
+invent numbers or claims that the summary does not give. If the list is empty, write on a broader idea in
+the field without citing results. End with 4-6 hashtags.
+
+2) FACEBOOK post (warm, simple English, 100-170 words) on a {"LOCAL problem in Purulia / West Bengal (for example water scarcity, jobs for youth, school and science education, health, farming, roads, forests, migration)" if local else "GLOBAL problem suggested by these headlines (climate, energy, health, inequality, technology, education, etc.)"}:
+state the problem, why it matters to ordinary people, and 2-3 practical solutions people or local bodies
+can act on, ending with an encouraging line. No statistics unless they appear in the headlines; no party
+politics; no blaming of individuals. End with 3-5 hashtags.
+
+This week's papers:
+{pblock}
+
+Today's headlines:
+{hblock}
+
+{JSON_ONLY} Schema:
+{{"linkedin": {{"paper": <paper number or null>, "topic": "short topic", "text": "the full post with hashtags"}},
+  "facebook": {{"scope": "{"Local" if local else "Global"}", "topic": "short problem title", "text": "the full post with hashtags"}}}}"""
+    text, _ = claude(prompt, MODEL, 1600)
+    d = parse_json(text)
+    li, fb = d.get("linkedin") or {}, d.get("facebook") or {}
+    i = li.get("paper")
+    if isinstance(i, int) and 0 <= i < len(papers or []):
+        li["source"], li["link"] = papers[i].get("source", ""), papers[i].get("link", "")
+    for x in (li, fb):
+        x["date"] = NOW.strftime("%Y-%m-%d")
+    return {"linkedin": li if li.get("text") else None, "facebook": fb if fb.get("text") else None}
 
 
 def research_pick(cands):
@@ -997,6 +1042,10 @@ def main():
         out["research_date"], out["research_fresh"] = prev.get("research_date", ""), False
         if out["research"]: KEPT.append("research papers")
         log(f"[info] research: no new papers, keeping {len(out['research'])} from {out['research_date'] or 'earlier'}")
+
+    sp = step("social posts", social_posts, out["research"], out.get("headlines"), default={}) or {}
+    pp = prev.get("posts") or {}
+    out["posts"] = {k: keep(f"{k} post", sp.get(k), pp.get(k)) for k in ("linkedin", "facebook")}
 
     if NOW.weekday() in JOB_DAYS or not prev.get("jobs"):
         je = step("jobs/events", jobs_and_events, default={}) or {}

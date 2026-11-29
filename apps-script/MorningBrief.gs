@@ -28,6 +28,7 @@ const MAIL_TO = '';                  // empty = your own Gmail address; or e.g. 
 const MAIL_NAME = 'Morning Brief';   // sender name shown in the inbox
 const MAIL_FROM = '';                // optional: a "Send mail as" address of your own domain (e.g. 'brief@expertphysics.in'),
                                      // added first in Gmail ▸ Settings ▸ Accounts ▸ Send mail as. Empty = your Gmail address.
+const SOCIAL_TAB = 'Social_Posts'; // LinkedIn / Facebook drafts you liked (created automatically)
 const SUGAR_TAB = 'Diabetes';        // blood-sugar log (created automatically)
 const HABITS = [['W', 'Writing 200 words on my day (30 min)'], ['R', 'Reading a research article (1 hr)'],
   ['Y', 'Revising Physics (1 hr)'], ['T', 'Trading plan and execution (1 hr)'], ['I', 'Instruments revision (15 min)'],
@@ -72,8 +73,10 @@ function doGet(e) {
     const out = { ok: true, journal: readJournal_(80) };
     try { out.habits = readHabits_(400); } catch (err) { out.habitError = String(err); }
     try { out.sugar = readSugar_(400); } catch (err) { out.sugarError = String(err); }
+    try { out.diet = readDiet_(); } catch (err) { out.dietError = String(err.message || err); }
     try { out.projects = readProjects_(); } catch (err) { out.projectError = String(err); }
     try { out.pis = readPis_(); } catch (err) { out.piError = String(err); }
+    try { out.posts = readPosts_(30); } catch (err) { out.postError = String(err); }
     try { out.ritual = readRitual_(10); } catch (err) { out.ritualError = String(err.message || err); }
     return json_(out);
   }
@@ -97,6 +100,8 @@ function doPost(e) {
     if (b.action === 'sugar') return json_(addSugar_(b));
     if (b.action === 'project') return json_(updateProject_(b));
     if (b.action === 'ritual') return json_(writeRitual_(b));
+    if (b.action === 'post') return json_(savePost_(b));
+    if (b.action === 'diet') return json_(saveDiet_(b));
     return json_({ ok: false, error: 'unknown action' });
   } catch (err) {
     return json_({ ok: false, error: String(err.message || err) });
@@ -348,6 +353,36 @@ function saveHabit_(b) {
 
 /* ---------------- diabetes log ---------------- */
 // Columns: Date | Time | Type | Reading (mg/dL) | Note.  Averages for any date range on the right.
+/* ---------------- social-media drafts ---------------- */
+function socialSheet_() {
+  const ss = ss_();
+  let sh = ss.getSheetByName(SOCIAL_TAB);
+  if (sh) return sh;
+  sh = ss.insertSheet(SOCIAL_TAB);
+  sh.getRange(1, 1, 1, 7).setValues([['Saved on', 'Draft date', 'Platform', 'Topic', 'Source', 'Post text', 'Posted?']])
+    .setFontWeight('bold').setBackground('#e8eefc');
+  sh.setFrozenRows(1); sh.setColumnWidth(4, 200); sh.setColumnWidth(5, 220); sh.setColumnWidth(6, 520);
+  sh.getRange('F2:F2000').setWrap(true).setVerticalAlignment('top');
+  sh.getRange('G2:G2000').insertCheckboxes();
+  return sh;
+}
+function savePost_(b) {
+  const text = String(b.text || '').trim();
+  if (!text) return { ok: false, error: 'empty post' };
+  const sh = socialSheet_(), now = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyy-MM-dd HH:mm');
+  sh.insertRowAfter(1);   // newest on top
+  sh.getRange(2, 1, 1, 6).setValues([[now, String(b.date || ''), String(b.platform || ''), String(b.topic || ''),
+    String(b.source || ''), text]]);
+  sh.getRange(2, 7).insertCheckboxes();
+  return { ok: true, saved: now };
+}
+function readPosts_(n) {
+  const sh = socialSheet_(), last = sh.getLastRow();
+  if (last < 2) return [];
+  return sh.getRange(2, 1, Math.min(n, last - 1), 7).getDisplayValues().filter(r => r[5])
+    .map(r => ({ saved: r[0], date: r[1], platform: r[2], topic: r[3], source: r[4], text: r[5], posted: r[6] === 'TRUE' }));
+}
+
 function sugarSheet_() {
   const ss = ss_();
   let sh = ss.getSheetByName(SUGAR_TAB);
@@ -374,6 +409,76 @@ function sugarSheet_() {
   sh.setColumnWidth(8, 150);
   return sh;
 }
+/* ---------------- diet chart (your table in the Diabetes tab) ----------------
+ * Found by the weekday names (Sunday ... Saturday) in one column; the header row above them holds the meals
+ * (Early-Morning, Morning, Lunch, ...) and then the "Date" columns. Each Date column is one week (Sunday to
+ * Saturday): its header becomes "Date: 29 Nov – 05 Dec 2026" and the weekday cells hold what you ate other than
+ * the plan. When every Date column is used, a new one is added on the right with the same format. */
+const DAYS_ = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+function dietTable_() {
+  const sh = sugarSheet_(), v = sh.getDataRange().getDisplayValues();
+  let r0 = -1, c0 = -1;
+  for (let r = 0; r < v.length && r0 < 0; r++)
+    for (let c = 0; c < v[r].length; c++) if (String(v[r][c]).trim().toLowerCase() === 'sunday') { r0 = r; c0 = c; break; }
+  if (r0 < 0) throw new Error('diet chart not found (no "Sunday" cell in the ' + SUGAR_TAB + ' tab)');
+  let h = r0 - 1;
+  while (h >= 0 && !String(v[h][c0 + 1] || '').trim()) h--;
+  if (h < 0) throw new Error('diet chart header row not found');
+  const rows = {};
+  for (let r = r0; r < Math.min(v.length, r0 + 12); r++) {
+    const d = DAYS_.find(x => String(v[r][c0]).trim().toLowerCase().startsWith(x.toLowerCase().slice(0, 3)));
+    if (d && rows[d] === undefined) rows[d] = r;
+  }
+  const meals = [], dates = [];
+  for (let c = c0 + 1; c < v[h].length; c++) {
+    const t = String(v[h][c]).trim();
+    if (/^date/i.test(t)) dates.push(c);
+    else if (t && !dates.length) meals.push(c);
+    else if (!t && dates.length) break;
+  }
+  return { sh: sh, v: v, h: h, c0: c0, rows: rows, meals: meals, dates: dates };
+}
+function weekLabel_(d) {
+  const s = new Date(d.getFullYear(), d.getMonth(), d.getDate() - d.getDay()), e = new Date(s.getTime() + 6 * 864e5);
+  const f = (x, p) => Utilities.formatDate(x, 'Asia/Kolkata', p);
+  return 'Date: ' + f(s, 'dd MMM') + ' – ' + f(e, 'dd MMM yyyy');
+}
+function parseDay_(s) {
+  const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return m ? new Date(+m[1], +m[2] - 1, +m[3]) : new Date();
+}
+function dietColFor_(t, d, create) {
+  const lab = weekLabel_(d);
+  for (const c of t.dates) if (String(t.v[t.h][c]).trim() === lab) return c;
+  if (!create) return -1;
+  for (const c of t.dates)                                     // first unused "Date" column
+    if (String(t.v[t.h][c]).trim().toLowerCase() === 'date') { t.sh.getRange(t.h + 1, c + 1).setValue(lab); return c; }
+  const last = t.dates.length ? t.dates[t.dates.length - 1] : t.meals[t.meals.length - 1];   // all used: add one
+  t.sh.insertColumnAfter(last + 1);
+  const n = last + 1, top = t.h + 1, h = Math.max.apply(null, Object.values(t.rows)) - t.h + 1;
+  t.sh.getRange(top, last + 1, h, 1).copyTo(t.sh.getRange(top, n + 1, h, 1), SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
+  t.sh.setColumnWidth(n + 1, t.sh.getColumnWidth(last + 1));
+  t.sh.getRange(top, n + 1).setValue(lab);
+  return n;
+}
+function readDiet_() {
+  const t = dietTable_(), today = new Date(), day = DAYS_[today.getDay()];
+  const plan = {};
+  Object.keys(t.rows).forEach(d => { plan[d] = t.meals.map(c => String(t.v[t.rows[d]][c] || '')); });
+  const col = dietColFor_(t, today, false), week = {};
+  if (col >= 0) Object.keys(t.rows).forEach(d => { const x = String(t.v[t.rows[d]][col] || '').trim(); if (x) week[d] = x; });
+  return { meals: t.meals.map(c => String(t.v[t.h][c]).trim()), plan: plan, today: day, week: week,
+           weekLabel: weekLabel_(today), columns: t.dates.length };
+}
+function saveDiet_(b) {
+  const t = dietTable_(), d = parseDay_(b.date), day = DAYS_[d.getDay()];
+  if (t.rows[day] === undefined) return { ok: false, error: day + ' row not found in the diet chart' };
+  const col = dietColFor_(t, d, true);
+  const text = String(b.text || '').trim();
+  t.sh.getRange(t.rows[day] + 1, col + 1).setValue(text).setWrap(true).setVerticalAlignment('top');
+  return { ok: true, day: day, week: weekLabel_(d), column: t.sh.getRange(1, col + 1).getA1Notation().replace(/\d+/, '') };
+}
+
 function readSugar_(n) {
   const sh = sugarSheet_(), last = sh.getLastRow();
   if (last < 2) return [];

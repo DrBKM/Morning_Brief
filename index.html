@@ -255,6 +255,18 @@
   .jform input,.jform select,.jform textarea{background:var(--bg); border:1px solid var(--border); color:var(--ink); padding:7px 9px; border-radius:4px; font-size:13px; font-family:inherit;}
   .jform textarea{grid-column:1/-1; min-height:76px;}
   .jform .btnsm{justify-self:start;}
+  .posts{display:grid; grid-template-columns:1fr 1fr; gap:16px;} @media(max-width:820px){.posts{grid-template-columns:1fr;}}
+  .post h4{margin:0 0 4px; font-size:15px;} .post h4 .pill{margin-right:6px;} .post .m{font-size:12px; color:var(--muted); margin-bottom:6px;}
+  .post textarea{min-height:260px; font-size:14px; line-height:1.5;}
+  .pbar{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:8px;} .pbar a{color:var(--amber); font-size:13px;}
+  .pbar .btnsm.ghost{background:transparent; color:var(--amber); border:1px solid var(--amber);}
+  .diet{border:1px solid var(--border); border-radius:6px; padding:12px; margin:4px 0 14px; background:var(--panel2);}
+  .diet h4{margin:0 0 8px; font-size:15px;} .diet h4 small{color:var(--muted); font-weight:400; margin-left:8px;}
+  .diet-row{display:grid; grid-template-columns:170px 1fr 1fr; gap:10px; align-items:start; padding:7px 0; border-top:1px solid var(--border);}
+  .diet-row b{font-size:13px;} .diet-row .pl{font-size:13.5px; color:var(--ink); line-height:1.45;}
+  .diet-row input{background:var(--bg); border:1px solid var(--border); color:var(--ink); padding:6px 8px; border-radius:4px; font-size:13px; width:100%;}
+  @media(max-width:760px){.diet-row{grid-template-columns:1fr;}}
+  .diet-week{margin-top:8px; font-size:13px; color:var(--muted);} .diet-week div{margin:3px 0; white-space:pre-wrap;}
   .wr-head{display:flex; justify-content:space-between; align-items:baseline; margin:4px 0 8px;} .wr-head b{font-size:16px; color:var(--amber);} .wr-head a{color:var(--amber); font-size:13px;}
   #wrText{width:100%; min-height:170px; background:var(--bg); border:1px solid var(--border); color:var(--ink); border-radius:5px; padding:12px; font:inherit; font-size:15.5px; line-height:1.6; resize:vertical;}
   .wr-bar{display:flex; align-items:center; gap:12px; margin:8px 0 10px;} .wr-bar .pj-bar{flex:1;} .wr-bar span{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--muted); white-space:nowrap;}
@@ -329,7 +341,7 @@
     <div class="hero-sub"><span id="heroDate"></span> · market opens 9:15 AM IST</div>
     <nav class="hero-chips">
       <a href="#sec-markets">Sensex &amp; Nifty</a><a href="#sec-oc">Option chain</a><a href="#sec-fii">FII / DII</a><a href="#sec-watch">Watchlist</a><a href="#sec-journal">Trade decisions</a>
-      <a href="#sec-jobs">Physics jobs</a><a href="#sec-gov">Govt jobs</a><a href="#sec-research">Research</a><a href="#sec-pi">PI grants</a><a href="#sec-write">Writing</a><a href="#sec-proj">Projects</a><a href="#sec-mail">Emails</a>
+      <a href="#sec-jobs">Physics jobs</a><a href="#sec-posts">Post drafts</a><a href="#sec-gov">Govt jobs</a><a href="#sec-research">Research</a><a href="#sec-pi">PI grants</a><a href="#sec-write">Writing</a><a href="#sec-proj">Projects</a><a href="#sec-mail">Emails</a>
     </nav>
     <nav class="hero-chips quick" aria-label="Quick links">
       <span>Tools</span>
@@ -517,7 +529,7 @@
     </div>
   </section>
 
-  <div class="band span12" id="grp-science" style="background-image:url(assets/band-science.svg)"><h3>Science &amp; career</h3><p>Physics jobs and the week's research in your fields</p></div>
+  <div class="band span12" id="grp-science" style="background-image:url(assets/band-science.svg)"><h3>Science &amp; career</h3><p>Physics and government jobs, the week's research in your fields, and LinkedIn / Facebook post drafts</p></div>
   <section class="card span6" id="sec-jobs">
     <h2>11 · Jobs — Faculty, Postdoc &amp; Industry <span class="tag live" id="tagJobs">India ₹1 L+ · abroad ₹5 L+ /month</span></h2>
     <p class="sub">Nanomagnetism, magnonics, spintronics, AI/ML and quantum computing: faculty (incl. private institutes), postdocs and company R&amp;D, found by Claude's web search (Mon, Wed, Fri) and kept for 30 days or until the last date passes. Always check the official advert before applying.</p>
@@ -529,6 +541,28 @@
     <h2>12 · Research Radar <span class="tag live" id="tagResearch">last 7 days</span></h2>
     <p class="sub">Nanomagnetism · Magnonics · Spintronics · AI · Quantum computing, from leading journals and arXiv.</p>
     <ul class="feed" id="paperList"><li class="empty">Appears after the next morning run.</li></ul>
+  </section>
+
+  <section class="card span12" id="sec-posts">
+    <h2>12A · Post Drafts — LinkedIn &amp; Facebook <span class="tag live" id="tagPosts">new each morning</span></h2>
+    <p class="sub">A fresh LinkedIn post on your field (from this week's Research Radar) and a Facebook post on a local or global problem with solutions (local and global on alternate days). Edit here, press <b>Copy</b>, then paste in LinkedIn / Facebook. Press <b>♥ Save to sheet</b> (after Unlock) to keep a draft you like in the <b>Social_Posts</b> tab.</p>
+    <div class="posts">
+      <div class="post">
+        <h4><span class="pill" style="background:#0a66c2;color:#fff;border-color:#0a66c2">LinkedIn</span><span id="liTopic">—</span></h4>
+        <div class="m" id="liSrc"></div>
+        <textarea id="liText" placeholder="Appears after the next morning run."></textarea>
+        <div class="pbar"><button class="btnsm" onclick="copyPost('li')">Copy</button><button class="btnsm ghost" onclick="savePost('li')">♥ Save to sheet</button>
+          <a href="#" onclick="openPost('li');return false;">Copy &amp; open LinkedIn ↗</a><span class="sub" id="liMsg"></span></div>
+      </div>
+      <div class="post">
+        <h4><span class="pill" style="background:#1877f2;color:#fff;border-color:#1877f2">Facebook</span><span id="fbTopic">—</span></h4>
+        <div class="m" id="fbSrc"></div>
+        <textarea id="fbText" placeholder="Appears after the next morning run."></textarea>
+        <div class="pbar"><button class="btnsm" onclick="copyPost('fb')">Copy</button><button class="btnsm ghost" onclick="savePost('fb')">♥ Save to sheet</button>
+          <a href="#" onclick="openPost('fb');return false;">Copy &amp; open Facebook ↗</a><span class="sub" id="fbMsg"></span></div>
+      </div>
+    </div>
+    <div class="wr-list" id="postList"><p class="empty">Your saved posts show here after Unlock.</p></div>
   </section>
 
   <section class="card span12" id="sec-gov">
@@ -620,6 +654,14 @@
   <section class="card span12" id="sec-sugar">
     <h2>19 · Diabetes Log <span class="tag manual">private · saved to Google Sheet</span></h2>
     <p class="sub">Add a reading here or type it straight into the <b>Diabetes</b> tab. Averages are worked out for you, here and in the sheet.</p>
+    <div class="diet" id="dietBox">
+      <h4>Diet plan for <span id="dtDay">today</span><small id="dtWeek"></small></h4>
+      <div id="dtRows"><p class="empty">Unlock with your passphrase (bar at the top).</p></div>
+      <div class="pbar"><input type="date" id="dtDate" onchange="drawDiet()" style="max-width:160px">
+        <button class="btnsm" id="dtSave" onclick="saveDiet()">Save day's diet</button><span class="sub" id="dtMsg"></span></div>
+      <p class="sub" style="margin:6px 0 0">Leave a box empty if you ate as planned. Write only what was different or less (e.g. "2 ruti instead of 3", "skipped fruit", "1 sweet extra"). It goes into this week's <b>Date</b> column of your diet chart; a new Date column is added when they run out.</p>
+      <div class="diet-week" id="dtWeekList"></div>
+    </div>
     <div class="jform sugar">
       <input type="date" id="sgDate"><input type="time" id="sgTime">
       <select id="sgType"><option>Fasting</option><option>Post-meal (2 hr)</option><option>Pre-meal</option><option>Bedtime</option><option>Random</option></select>
@@ -828,6 +870,7 @@ function renderPublic(b){
     <div class="m">${esc(j.institution)}${j.location?' · '+esc(j.location):''}</div>
     <div class="w"><span class="pill go">${esc(j.pay||'see advert')}</span><span class="pill hot">last date: ${esc(j.deadline||'see advert')}</span>${j.seen?`<span class="pill">found ${esc(j.seen.slice(8,10)+'/'+j.seen.slice(5,7))}</span>`:''}</div></li>`,
     'No open posts in the list yet.');
+  showPosts(b.posts||{});
   fill('govList', b.gov_jobs, j=>`<li data-scope="${esc(j.scope||'Central')}"><span class="pill ${j.scope==='West Bengal'?'go':j.scope==='Other state'?'amb':''}">${esc(j.scope==='Other state'?(j.state||'Other state'):(j.scope||'Central'))}</span>${link(j.url, j.post||'Post')}
     <div class="m">${esc(j.organisation||j.institution||'')}${j.qualification?' · '+esc(j.qualification):''}</div>
     <div class="w"><span class="pill go">${esc(j.pay||'see advert')}</span><span class="pill">age: ${esc(j.age||'see advert')}</span><span class="pill hot">last date: ${esc(j.deadline||'see advert')}</span>${j.seen?`<span class="pill">found ${esc(j.seen.slice(8,10)+'/'+j.seen.slice(5,7))}</span>`:''}</div></li>`,
@@ -947,9 +990,11 @@ async function loadJournal(){
     JROWS=d.journal||[]; drawJournal();
     HROWS=d.habits||[]; loadHabDay(); drawHabits();
     SROWS=d.sugar||[]; drawSugar();
+    DIET=d.diet||null; DIETERR=d.dietError||''; drawDiet();
     PROWS=d.projects||[]; fillProjects(); drawProjects();
     if(d.pis){ PIS=d.pis; drawPis(); drawGov(); }
     drawRitual(d.ritual, d.ritualError);
+    drawSavedPosts(d.posts, d.postError);
   }catch(e){ tb.innerHTML='<tr><td colspan="6" class="empty">Could not reach the Google Sheet ('+esc(e.message)+').</td></tr>'; }
 }
 function drawJournal(){
@@ -1210,6 +1255,90 @@ async function saveRitual(){
     await loadJournal();
   }catch(e){ msg.textContent='Not saved: '+e.message+' (your text is kept here)'; }
   b.disabled=false;
+}
+
+// ---------- diet chart (Diabetes tab) ----------
+let DIET=null, DIETERR='';
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const istToday=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
+function weekStart(s){ const d=new Date(s+'T00:00:00'); d.setDate(d.getDate()-d.getDay()); return d.toDateString(); }
+function drawDiet(){
+  const box=document.getElementById('dtRows'), di=document.getElementById('dtDate');
+  if(!di.value) di.value=istToday();
+  if(!DIET){ box.innerHTML='<p class="empty">'+(DIETERR?'Diet chart: '+esc(DIETERR):'Unlock with your passphrase (bar at the top).')+'</p>'; return; }
+  const day=DAYS[new Date(di.value+'T00:00:00').getDay()], plan=(DIET.plan||{})[day]||[];
+  const sameWeek=weekStart(di.value)===weekStart(istToday());
+  const saved=sameWeek?((DIET.week||{})[day]||''):'', got={};
+  saved.split('\n').forEach(l=>{ const m=l.match(/^([^:]+):\s*(.*)$/); if(m) got[m[1].trim()]=m[2]; });
+  document.getElementById('dtDay').textContent=day+(di.value===istToday()?' (today)':'');
+  document.getElementById('dtWeek').textContent=sameWeek?(DIET.weekLabel||''):'';
+  box.innerHTML=DIET.meals.map((m,i)=>`<div class="diet-row"><b>${esc(m)}</b><div class="pl">${esc(plan[i]||'—')}</div>
+    <input data-meal="${esc(m)}" placeholder="Ate as planned" value="${esc(got[m.replace(/\s*\(.*\)\s*$/,'')]||'')}" maxlength="200"></div>`).join('');
+  const wk=Object.entries(DIET.week||{});
+  document.getElementById('dtWeekList').innerHTML=wk.length?'<b>This week so far</b>'+DAYS.filter(d=>DIET.week[d]).map(d=>`<div><b>${d}:</b> ${esc(DIET.week[d])}</div>`).join(''):'';
+}
+async function saveDiet(){
+  const m=document.getElementById('dtMsg'), b=document.getElementById('dtSave');
+  if(!JR.url){ m.textContent='Unlock first.'; return; }
+  if(!DIET){ m.textContent='Diet chart not loaded.'; return; }
+  const lines=[...document.querySelectorAll('#dtRows input[data-meal]')].filter(x=>x.value.trim()).map(x=>x.dataset.meal.replace(/\s*\(.*\)\s*$/,'')+': '+x.value.trim());
+  // keep the meal names short in the sheet ("Lunch" instead of "Lunch (1:00-2:00 PM)"), but match them back on load
+  const text=lines.length?lines.join('\n'):'As planned ✓';
+  b.disabled=true; m.textContent='Saving…';
+  try{
+    const r=await jcall({action:'diet',date:document.getElementById('dtDate').value,text:text});
+    if(!r.ok) throw new Error(r.error);
+    m.textContent=`Saved ✓ · ${r.day}, column ${r.column}`; await loadJournal();
+  }catch(e){ m.textContent='Not saved: '+e.message; }
+  b.disabled=false;
+}
+
+// ---------- LinkedIn / Facebook drafts ----------
+let POSTS={};
+const PKEY=w=>'postEdit_'+w+'_'+((POSTS[w==='li'?'linkedin':'facebook']||{}).date||'');
+function showPosts(p){
+  POSTS=p;
+  [['li','linkedin'],['fb','facebook']].forEach(([w,k])=>{
+    const d=p[k]; if(!d||!d.text) return;
+    document.getElementById(w+'Topic').textContent=d.topic||'';
+    const dd=(d.date||'').slice(8,10)+'/'+(d.date||'').slice(5,7);
+    document.getElementById(w+'Src').innerHTML=(k==='linkedin'
+      ? (d.link?`Based on: <a href="${esc(d.link)}" target="_blank" rel="noopener">${esc(d.source||'paper')}</a>`:'General post on the field')
+      : esc((d.scope||'')+' problem'))+` · drafted ${dd}`;
+    let t=d.text; try{ const e=localStorage.getItem(PKEY(w)); if(e) t=e; }catch(e){}
+    const ta=document.getElementById(w+'Text'); ta.value=t;
+    ta.oninput=()=>{ try{ localStorage.setItem(PKEY(w), ta.value); }catch(e){} };
+  });
+}
+async function copyPost(w){
+  const t=document.getElementById(w+'Text').value, m=document.getElementById(w+'Msg');
+  try{ await navigator.clipboard.writeText(t); m.textContent='Copied ✓'; }
+  catch(e){ const ta=document.getElementById(w+'Text'); ta.select(); document.execCommand('copy'); m.textContent='Copied ✓'; }
+  setTimeout(()=>{ if(m.textContent==='Copied ✓') m.textContent=''; },2500);
+}
+async function openPost(w){
+  await copyPost(w);
+  const t=document.getElementById(w+'Text').value;
+  window.open(w==='li'?'https://www.linkedin.com/feed/?shareActive=true&text='+encodeURIComponent(t):'https://www.facebook.com/','_blank','noopener');
+}
+async function savePost(w){
+  const m=document.getElementById(w+'Msg'), t=document.getElementById(w+'Text').value.trim();
+  if(!JR.url){ m.textContent='Unlock first.'; return; }
+  if(!t){ m.textContent='Nothing to save.'; return; }
+  const d=POSTS[w==='li'?'linkedin':'facebook']||{};
+  m.textContent='Saving…';
+  try{
+    const r=await jcall({action:'post',platform:w==='li'?'LinkedIn':'Facebook',topic:d.topic||'',date:d.date||'',
+      source:d.link||d.scope||'',text:t});
+    if(!r.ok) throw new Error(r.error);
+    m.textContent='Saved to sheet ✓'; await loadJournal();
+  }catch(e){ m.textContent='Not saved: '+e.message; }
+}
+function drawSavedPosts(rows, err){
+  const L=document.getElementById('postList');
+  if(err){ L.innerHTML='<p class="empty">Saved posts: '+esc(err)+'</p>'; return; }
+  if(!rows||!rows.length){ L.innerHTML='<p class="empty">No saved posts yet. Press ♥ Save to sheet on a draft you like.</p>'; return; }
+  L.innerHTML='<b>Saved posts</b>'+rows.slice(0,15).map(r=>`<details><summary>${esc(r.platform)} · ${esc(r.topic||'post')}<small>${esc(r.saved)}${r.posted?' · posted ✓':''}</small></summary><div class="wr-t">${esc(r.text)}</div></details>`).join('');
 }
 
 // ---------- projects & small tasks ----------
