@@ -200,7 +200,7 @@ def parse_json(text):
     t = text.strip()
     a, b = t.find("{"), t.rfind("}")
     if a < 0 or b < 0:
-        raise ValueError("no JSON object in reply")
+        raise ValueError("no JSON object in reply" + (" (reply was cut off: raise max_tokens)" if a >= 0 else ""))
     return json.loads(t[a:b + 1])
 
 
@@ -221,7 +221,7 @@ Headlines:
   "policy_sentiment": "1-2 sentences on Indian policy/regulatory news, or 'No major policy news overnight.'",
   "stocks_to_watch": ["Company — one short reason", "... at most 6, only names in the headlines"],
   "regime_hint": "range" | "trend-up" | "trend-down" | "volatile"}}"""
-    text, _ = claude(prompt, MODEL, 2000)
+    text, _ = claude(prompt, MODEL, 4000)
     return parse_json(text)
 
 
@@ -259,7 +259,7 @@ Today's headlines:
 {JSON_ONLY} Schema:
 {{"linkedin": {{"paper": <paper number or null>, "topic": "short topic", "text": "the full post with hashtags"}},
   "facebook": {{"scope": "{"Local" if local else "Global"}", "topic": "short problem title", "text": "the full post with hashtags"}}}}"""
-    text, _ = claude(prompt, MODEL, 1600)
+    text, _ = claude(prompt, MODEL, 4000)
     d = parse_json(text)
     li, fb = d.get("linkedin") or {}, d.get("facebook") or {}
     i = li.get("paper")
@@ -285,7 +285,7 @@ preprints; include at most 3 arXiv preprints. Cover all five topics if candidate
 {JSON_ONLY} Schema:
 {{"papers": [{{"i": <candidate number>, "topic": "Nanomagnetism" | "Magnonics" | "Spintronics" |
   "Artificial intelligence" | "Quantum computing", "why": "one sentence: the finding and why it matters"}}]}}"""
-    text, _ = claude(prompt, MODEL, 1500)
+    text, _ = claude(prompt, MODEL, 4000)
     out = []
     for p in parse_json(text).get("papers", []):
         i = p.get("i")
@@ -461,7 +461,7 @@ and automated notices unless they contain a deadline.
 
 {JSON_ONLY} Schema:
 {{"emails": [{{"i": <email number>, "why": "one line", "action": "reply" | "read" | "note deadline" | "none"}}]}}"""
-    text, _ = claude(prompt, MODEL, 1800)
+    text, _ = claude(prompt, MODEL, 3500)
     d = parse_json(text)
     mails = []
     for e in d.get("emails", []):
