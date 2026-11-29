@@ -329,7 +329,7 @@
     <div class="hero-sub"><span id="heroDate"></span> · market opens 9:15 AM IST</div>
     <nav class="hero-chips">
       <a href="#sec-markets">Sensex &amp; Nifty</a><a href="#sec-oc">Option chain</a><a href="#sec-fii">FII / DII</a><a href="#sec-watch">Watchlist</a><a href="#sec-journal">Trade decisions</a>
-      <a href="#sec-jobs">Physics jobs</a><a href="#sec-research">Research</a><a href="#sec-pi">PI grants</a><a href="#sec-write">Writing</a><a href="#sec-proj">Projects</a><a href="#sec-mail">Emails</a>
+      <a href="#sec-jobs">Physics jobs</a><a href="#sec-gov">Govt jobs</a><a href="#sec-research">Research</a><a href="#sec-pi">PI grants</a><a href="#sec-write">Writing</a><a href="#sec-proj">Projects</a><a href="#sec-mail">Emails</a>
     </nav>
     <nav class="hero-chips quick" aria-label="Quick links">
       <span>Tools</span>
@@ -529,6 +529,14 @@
     <h2>12 · Research Radar <span class="tag live" id="tagResearch">last 7 days</span></h2>
     <p class="sub">Nanomagnetism · Magnonics · Spintronics · AI · Quantum computing, from leading journals and arXiv.</p>
     <ul class="feed" id="paperList"><li class="empty">Appears after the next morning run.</li></ul>
+  </section>
+
+  <section class="card span12" id="sec-gov">
+    <h2>11A · Government Jobs — India <span class="tag live" id="tagGov">age 40+ · ₹50K+ /month</span></h2>
+    <p class="sub">Open government posts a physics Ph.D. over 40 can apply for: West Bengal first (WBPSC, WB College Service Commission, WBSSC), then central (UPSC, CUREC/Samarth, NCS, india.gov.in, DRDO, ISRO, CSIR, PSUs) and other states, found by Claude's web search (Mon, Wed, Fri). New finds are e-mailed to you. Always check the official notice before applying.</p>
+    <div class="jobfilter" id="govFilter"><button class="on" data-f="">All</button><button data-f="West Bengal">West Bengal</button><button data-f="Central">Central</button><button data-f="Other state">Other states</button></div>
+    <ul class="feed" id="govList"><li class="empty">Appears after the next morning run.</li></ul>
+    <p class="sub" style="margin-top:8px">Official sites: <a href="https://psc.wb.gov.in/index.jsp" target="_blank" rel="noopener">WBPSC</a> · <a href="https://wbcsc.org.in/wbcsc/NoticeBoard.aspx" target="_blank" rel="noopener">WBCSC</a> · <a href="https://www.westbengalssc.com/otr/recruitment/" target="_blank" rel="noopener">WBSSC</a> · <a href="https://www.upsc.gov.in/advertisements/" target="_blank" rel="noopener">UPSC</a> · <a href="https://curec.samarth.ac.in/index.php/search/site/search" target="_blank" rel="noopener">CUREC</a> · <a href="https://ncs.gov.in/home-profile" target="_blank" rel="noopener">NCS</a> · <a href="https://www.india.gov.in/category/jobs" target="_blank" rel="noopener">india.gov.in</a> · <a href="https://www.jpsc.gov.in/" target="_blank" rel="noopener">JPSC</a> · <a href="https://www.opsc.gov.in/" target="_blank" rel="noopener">OPSC</a> · <a href="https://www.freejobalert.com/" target="_blank" rel="noopener">FreeJobAlert</a> · <a href="https://linkingsky.com/" target="_blank" rel="noopener">LinkingSky</a></p>
   </section>
 
   <section class="card span12" id="sec-pi">
@@ -820,6 +828,10 @@ function renderPublic(b){
     <div class="m">${esc(j.institution)}${j.location?' · '+esc(j.location):''}</div>
     <div class="w"><span class="pill go">${esc(j.pay||'see advert')}</span><span class="pill hot">last date: ${esc(j.deadline||'see advert')}</span>${j.seen?`<span class="pill">found ${esc(j.seen.slice(8,10)+'/'+j.seen.slice(5,7))}</span>`:''}</div></li>`,
     'No open posts in the list yet.');
+  fill('govList', b.gov_jobs, j=>`<li data-scope="${esc(j.scope||'Central')}"><span class="pill ${j.scope==='West Bengal'?'go':j.scope==='Other state'?'amb':''}">${esc(j.scope==='Other state'?(j.state||'Other state'):(j.scope||'Central'))}</span>${link(j.url, j.post||'Post')}
+    <div class="m">${esc(j.organisation||j.institution||'')}${j.qualification?' · '+esc(j.qualification):''}</div>
+    <div class="w"><span class="pill go">${esc(j.pay||'see advert')}</span><span class="pill">age: ${esc(j.age||'see advert')}</span><span class="pill hot">last date: ${esc(j.deadline||'see advert')}</span>${j.seen?`<span class="pill">found ${esc(j.seen.slice(8,10)+'/'+j.seen.slice(5,7))}</span>`:''}</div></li>`,
+    'No open government posts in the list yet.');
   fill('paperList', b.research, p=>`<li><span class="pill amb">${esc(p.topic)}</span>${link(p.link, p.title)}
     <div class="m">${esc(p.source)}</div><div class="w">${esc(p.why)}</div></li>`, 'No new papers matched this week.');
   const rd=b.research_date||'';
@@ -1034,6 +1046,11 @@ function route(){
 pageSetup(); addEventListener('hashchange',route); route();
 
 // ---------- job filter ----------
+document.getElementById('govFilter').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return; const f=b.dataset.f;
+  document.querySelectorAll('#govFilter button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('#govList li[data-scope]').forEach(li=>{ li.hidden=!!f && li.dataset.scope!==f; });
+});
 document.getElementById('jobFilter').addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b) return; const f=b.dataset.f;
   document.querySelectorAll('#jobFilter button').forEach(x=>x.classList.toggle('on',x===b));

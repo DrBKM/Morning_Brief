@@ -17,6 +17,8 @@ Optional repository variables (same page, "Variables" tab):
   BRIEF_LOCAL_AREA    e.g. "Purulia, West Bengal"
   BRIEF_MODEL         model for summaries      (default claude-haiku-5-5, the cheapest)
   BRIEF_SEARCH_MODEL  model for web search     (default claude-haiku-5-5)
+  BRIEF_PAGE_URL      address of the page, used in the e-mail (e.g. https://drbkm.github.io/Morning_Brief/)
+  BRIEF_MAIL          "off" stops the new-jobs e-mail (default on; needs GAS_URL + GAS_TOKEN)
 """
 import base64
 import json
@@ -39,6 +41,8 @@ LOCAL_AREA = os.environ.get("BRIEF_LOCAL_AREA") or "Purulia, West Bengal"
 GAS_URL = os.environ.get("GAS_URL", "").strip()
 GAS_TOKEN = os.environ.get("GAS_TOKEN", "").strip()
 PASSPHRASE = os.environ.get("BRIEF_PASSPHRASE", "")
+PAGE_URL = os.environ.get("BRIEF_PAGE_URL") or "https://drbkm.github.io/Morning_Brief/"
+MAIL_ON = (os.environ.get("BRIEF_MAIL") or "on").lower() != "off"
 MAX_SEARCHES = 6          # each web search costs $0.01; this caps the daily search bill
 UA = {"User-Agent": "Mozilla/5.0 (Morning_Brief bot)"}
 
@@ -282,6 +286,77 @@ deadlines, salaries or dates: write "see advert" if unknown.
             if it.get("url") and it["url"] not in urls:
                 it["url"] = ""
     return d
+
+
+GOV_SITES = """West Bengal: psc.wb.gov.in (WBPSC), wbcsc.org.in/wbcsc/NoticeBoard.aspx (WB College Service Commission),
+  westbengalssc.com/otr/recruitment (WBSSC), wbhealth.gov.in, wbsedcl.in, wb.gov.in, university and state-lab notices in WB.
+Central: upsc.gov.in/advertisements, curec.samarth.ac.in (central university faculty), ncs.gov.in, india.gov.in/category/jobs,
+  ssc.gov.in, DRDO / ISRO / BARC / DAE / CSIR labs, IITs/NITs/IISERs non-teaching and teaching, PSUs (BEL, BHEL, NTPC, ONGC, SAIL),
+  employmentnews.gov.in.
+Other states (nearby first): Jharkhand (jpsc.gov.in, jssc.nic.in), Odisha (opsc.gov.in, osssc.gov.in), Bihar (bpsc.bih.nic.in),
+  Assam (apsc.nic.in), Tripura, Uttar Pradesh (uppsc.up.nic.in), Maharashtra (mpsc.gov.in), Karnataka (kpsc.kar.nic.in) and others.
+Aggregators to discover adverts (always give the OFFICIAL notice link if the search shows it): freejobalert.com, linkingsky.com,
+  sarkariresult.com, employment news."""
+
+
+def gov_jobs():
+    prompt = f"""Today is {TODAY}. Use web search to find currently OPEN government job adverts in India (last date not
+passed) for a candidate who is OVER 40 YEARS OF AGE and holds an M.Sc. and Ph.D. in Physics with long research
+experience (nanomagnetism, spintronics; also AI and quantum computing).
+
+Rules:
+- Age: include only posts where a candidate above 40 can apply: upper age limit 40 or more, no upper limit,
+  or an age relaxation for experienced / Ph.D. / in-service candidates that reaches above 40. State the age limit.
+- Pay: at least INR 50,000 per month (7th CPC Level 9 or higher, WB ROPA 2019 Level 15 or higher, or a stated
+  consolidated pay of 50,000+). Give the advertised pay and an INR per-month estimate.
+- Any post a physics Ph.D. qualifies for: Assistant / Associate Professor, Lecturer, Scientist / Scientific Officer,
+  Research Officer, Technical Officer, Senior Scientific Assistant, Principal, Education Officer, Examiner of Patents,
+  administrative posts open to any graduate with an age limit above 40, etc.
+- Priority: West Bengal first, then central government, then other states.
+- Up to 15 posts, newest first.
+
+Where to look:
+{GOV_SITES}
+
+Use only facts from your search results; give the page URL where you found each post. Do not invent
+deadlines, salaries or age limits: write "see advert" if unknown.
+
+{JSON_ONLY} Schema:
+{{"gov_jobs": [{{"scope": "West Bengal" | "Central" | "Other state", "state": "...", "post": "...",
+   "organisation": "...", "qualification": "short", "age": "...", "pay": "...", "deadline": "...", "url": "..."}}]}}"""
+    text, urls = claude(prompt, SEARCH_MODEL, 5000, search=True, max_uses=8)
+    d = parse_json(text)
+    for it in d.get("gov_jobs", []):
+        if it.get("url") and it["url"] not in urls:
+            it["url"] = ""
+        it.setdefault("institution", it.get("organisation", ""))     # so merge_jobs can key posts without a link
+    return d.get("gov_jobs") or []
+
+
+def mail_new_jobs(new_gov, new_jobs):
+    """E-mails the posts first found today, through your Apps Script (sent from your own Gmail)."""
+    if not (MAIL_ON and GAS_URL and GAS_TOKEN and (new_gov or new_jobs)):
+        return
+    esc = lambda t: str(t or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    def row(j, extra):
+        t = esc(j.get("post") or "Post")
+        t = f'<a href="{esc(j["url"])}">{t}</a>' if j.get("url") else t
+        return (f'<li style="margin:0 0 10px"><b>{t}</b><br>{esc(j.get("organisation") or j.get("institution"))}'
+                f'{" · " + esc(extra) if extra else ""}<br><span style="color:#555">Pay: {esc(j.get("pay"))} · '
+                f'Age: {esc(j.get("age", "-"))} · Last date: {esc(j.get("deadline"))}</span></li>')
+    html = f'<div style="font-family:Arial,sans-serif;font-size:14px"><p>New posts found on {TODAY}.</p>'
+    if new_gov:
+        html += "<h3>Government jobs (age 40+, ₹50K+)</h3><ul>" + "".join(row(j, j.get("state") or j.get("scope")) for j in new_gov) + "</ul>"
+    if new_jobs:
+        html += "<h3>Faculty, postdoc and industry</h3><ul>" + "".join(row(j, j.get("location")) for j in new_jobs) + "</ul>"
+    html += f'<p><a href="{PAGE_URL}#sec-gov">Open the Morning Brief</a> for the full list.</p></div>'
+    subj = f"Morning Brief: {len(new_gov)} government + {len(new_jobs)} other new job(s), {NOW.strftime('%d %b')}"
+    try:
+        r = requests.post(GAS_URL, data=json.dumps({"token": GAS_TOKEN, "action": "mail", "subject": subj, "html": html}),
+                          headers={"Content-Type": "text/plain"}, timeout=60)
+        log(f"[info] new-jobs e-mail: {r.text[:200]}")
+    except Exception as ex:
+        log(f"[warn] new-jobs e-mail failed: {ex}")
 
 
 JOB_KEEP_DAYS = 30     # a job stays on the page this long after it was first found (unless its deadline passes)
@@ -931,6 +1006,18 @@ def main():
     out["jobs"] = merge_jobs(je.get("jobs"), prev.get("jobs", []))
     log(f"[info] jobs: {len(je.get('jobs') or [])} new, {len(out['jobs'])} on the page")
     out["events"] = keep("events", je.get("events"), prev.get("events"))
+
+    if NOW.weekday() in JOB_DAYS or not prev.get("gov_jobs"):
+        gj = step("government jobs", gov_jobs, default=[]) or []
+    else:
+        log("[info] government jobs: reusing the last search (searched on Mon, Wed and Fri)")
+        gj = []
+    out["gov_jobs"] = merge_jobs(gj, prev.get("gov_jobs", []))
+    log(f"[info] government jobs: {len(gj)} found, {len(out['gov_jobs'])} on the page")
+    today = NOW.strftime("%Y-%m-%d")
+    old_keys = {(j.get("url") or j.get("post", "")).lower() for j in prev.get("jobs", []) + prev.get("gov_jobs", [])}
+    fresh = lambda L: [j for j in L if j.get("seen") == today and (j.get("url") or j.get("post", "")).lower() not in old_keys]
+    mail_new_jobs(fresh(out["gov_jobs"]), fresh(out["jobs"]))
     out["jobs_checked"] = prev.get("jobs_checked", "") if not je else NOW.strftime("%Y-%m-%d")
 
     p = fetch_private()

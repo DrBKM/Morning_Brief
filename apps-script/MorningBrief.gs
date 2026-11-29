@@ -23,6 +23,11 @@ const HABIT_TAB = 'Habits';         // daily WRYTINGS ticks (created automatical
 const RITUAL_DOC = '';
 const RITUAL_TAB = 'Evening_Ritual';   // the doc tab whose title contains this text (yours: Dailly_Evening_Ritual…)
 const RITUAL_NEWEST_FIRST = true;      // new days go above the latest dated entry (false = at the end of the tab)
+// E-mail of new job finds (sent by the morning run through this script, from your own Gmail)
+const MAIL_TO = '';                  // empty = your own Gmail address; or e.g. 'you@example.com, other@example.com'
+const MAIL_NAME = 'Morning Brief';   // sender name shown in the inbox
+const MAIL_FROM = '';                // optional: a "Send mail as" address of your own domain (e.g. 'brief@expertphysics.in'),
+                                     // added first in Gmail ▸ Settings ▸ Accounts ▸ Send mail as. Empty = your Gmail address.
 const SUGAR_TAB = 'Diabetes';        // blood-sugar log (created automatically)
 const HABITS = [['W', 'Writing 200 words on my day (30 min)'], ['R', 'Reading a research article (1 hr)'],
   ['Y', 'Revising Physics (1 hr)'], ['T', 'Trading plan and execution (1 hr)'], ['I', 'Instruments revision (15 min)'],
@@ -83,6 +88,7 @@ function doPost(e) {
   try {
     const token = props_().getProperty('BRIEF_TOKEN');
     if (b.action === 'watch' && token && b.token === token) return json_(writeWatch_(b.items || [], b.date || ''));
+    if (b.action === 'mail' && token && b.token === token) return json_(sendBriefMail_(b.subject, b.html));
     if (b.action === 'pis' && token && b.token === token) return json_(writePis_(b.rows || [], b.date || '', b.gov || []));
     if (b.jkey !== journalKey_()) return json_({ ok: false, error: 'unauthorised' });
     if (b.action === 'add') return json_(addTrade_(b.t || {}));
@@ -95,6 +101,22 @@ function doPost(e) {
   } catch (err) {
     return json_({ ok: false, error: String(err.message || err) });
   } finally { lock.releaseLock(); }
+}
+
+/* ---------------- e-mail from the morning run ---------------- */
+function sendBriefMail_(subject, html) {
+  const to = MAIL_TO || Session.getEffectiveUser().getEmail();
+  const plain = String(html || '').replace(/<br\s*\/?>/gi, '\n').replace(/<\/(li|p|h3)>/gi, '\n').replace(/<[^>]+>/g, '');
+  const opt = { htmlBody: String(html || ''), name: MAIL_NAME };
+  if (MAIL_FROM) {
+    if (GmailApp.getAliases().indexOf(MAIL_FROM) < 0) return { ok: false, error: MAIL_FROM + ' is not a Send-mail-as address of this Gmail' };
+    opt.from = MAIL_FROM;
+  }
+  GmailApp.sendEmail(to, String(subject || 'Morning Brief'), plain, opt);
+  return { ok: true, to: to };
+}
+function testMail() {   // run once from the editor to allow sending and to see a test message
+  Logger.log(JSON.stringify(sendBriefMail_('Morning Brief: test e-mail', '<p>E-mail from the Morning Brief works.</p>')));
 }
 
 /* ---------------- tasks + mail ---------------- */
