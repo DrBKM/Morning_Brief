@@ -415,16 +415,26 @@ function sugarSheet_() {
   return sh;
 }
 /* ---------------- shared YouTube links ---------------- */
-function ytId_(u) {
-  const m = String(u).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|live\/|embed\/))([\w-]{11})/);
-  return m ? m[1] : (String(u).match(/youtube\.com\/playlist\?list=([\w-]+)/) ? 'list' : '');
+// Any YouTube link: videos, Shorts, Live, playlists, channels (@handle, /channel/, /c/, /user/), with or without https://
+const YT_RE_ = /(?:https?:\/\/)?(?:www\.|m\.|music\.)?(?:youtube\.com|youtu\.be)\/[^\s)>\]"'”]+/gi;
+function ytInfo_(u) {
+  u = String(u || '').trim().replace(/[.,;]+$/, '');
+  if (!/youtube\.com|youtu\.be/i.test(u)) return null;
+  if (!/^https?:/i.test(u)) u = 'https://' + u;
+  let m = u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|live\/|embed\/))([\w-]{11})/i);
+  if (m) return { url: u, id: m[1], key: m[1], kind: 'video' };
+  m = u.match(/[?&]list=([\w-]+)/i);
+  if (m) return { url: u, id: '', key: 'list:' + m[1], kind: 'playlist' };
+  m = u.match(/youtube\.com\/(@[\w.-]+|channel\/[\w-]+|c\/[\w.-]+|user\/[\w.-]+)/i);
+  if (m) return { url: u, id: '', key: 'ch:' + m[1].toLowerCase(), kind: 'channel', handle: decodeURIComponent(m[1]) };
+  return { url: u, id: '', key: u, kind: 'link' };
 }
 function docLinks_(el, out) {
   const T = DocumentApp.ElementType, type = el.getType();
   if (type === T.TEXT) {
     const t = el.asText(), s = t.getText(), idx = t.getTextAttributeIndices();
     idx.forEach((st, k) => { const u = t.getLinkUrl(st); if (u) out.push({ url: u, label: s.slice(st, k + 1 < idx.length ? idx[k + 1] : s.length).trim() }); });
-    (s.match(/https?:\/\/[^\s)>\]]+/g) || []).forEach(u => out.push({ url: u, label: '' }));
+    (s.match(YT_RE_) || []).forEach(u => out.push({ url: u, label: '' }));
     return;
   }
   if (T.RICH_LINK && type === T.RICH_LINK) { const r = el.asRichLink(); out.push({ url: r.getUrl(), label: r.getTitle() || '' }); return; }
@@ -442,27 +452,42 @@ function ytTitle_(url, id) {
   } catch (err) {}
   return '';
 }
-function readVideos_() {
-  if (!VIDEO_DOC) return { tabs: [], saved: [] };
+function videoDocTabs_() {
   const doc = DocumentApp.openById((VIDEO_DOC.match(/[-\w]{25,}/) || [VIDEO_DOC])[0]);
   const all = [], walk = tabs => tabs.forEach(t => { all.push(t); walk(t.getChildTabs()); });
   walk(doc.getTabs());
-  const saved = readSavedVideos_(), byUrl = {};
-  saved.forEach(s => { byUrl[s.key] = s; });
-  const tabs = all.map((t, i) => {
+  return { doc: doc, tabs: all };
+}
+function readVideos_() {
+  if (!VIDEO_DOC) return { tabs: [], saved: [] };
+  const d = videoDocTabs_(), saved = readSavedVideos_(), byKey = {};
+  saved.forEach(s => { byKey[s.key] = s; });
+  const tabs = d.tabs.map((t, i) => {
     const raw = []; docLinks_(t.asDocumentTab().getBody(), raw);
     const seen = {}, links = [];
     raw.forEach(x => {
-      const id = ytId_(x.url); if (!id) return;
-      const key = id === 'list' ? x.url : id; if (seen[key]) return; seen[key] = 1;
-      const s = byUrl[key];
-      links.push({ url: x.url, id: id === 'list' ? '' : id, key: key, label: x.label,
-                   title: id === 'list' ? (x.label || 'YouTube playlist') : (ytTitle_(x.url, id) || x.label || 'YouTube video'),
-                   saved: !!s, note: s ? s.note : '' });
+      const y = ytInfo_(x.url); if (!y || seen[y.key]) return; seen[y.key] = 1;
+      const s = byKey[y.key], lab = /^(https?:|www\.|youtu)/i.test(x.label) ? '' : x.label;
+      const title = y.kind === 'video' ? (ytTitle_(y.url, y.id) || lab || 'YouTube video')
+        : y.kind === 'channel' ? (lab || y.handle) + ' (channel)'
+        : y.kind === 'playlist' ? (lab || 'YouTube playlist') : (lab || y.url);
+      links.push({ url: y.url, id: y.id, key: y.key, kind: y.kind, label: lab, title: title, saved: !!s, note: s ? s.note : '' });
     });
-    return { title: t.getTitle(), order: i, url: 'https://docs.google.com/document/d/' + doc.getId() + '/edit?tab=' + t.getId(), links: links };
+    return { title: t.getTitle(), order: i, url: 'https://docs.google.com/document/d/' + d.doc.getId() + '/edit?tab=' + t.getId(), links: links };
   }).filter(t => t.links.length).reverse();             // newest tab (added last) first
-  return { doc: doc.getName(), tabs: tabs, saved: saved };
+  return { doc: d.doc.getName(), tabs: tabs, saved: saved };
+}
+function testVideos() {
+  const d = videoDocTabs_();
+  Logger.log(d.doc.getName() + ': ' + d.tabs.length + ' tabs in the doc');
+  d.tabs.forEach(t => {
+    const body = t.asDocumentTab().getBody(), raw = []; docLinks_(body, raw);
+    const yt = raw.filter(x => ytInfo_(x.url));
+    Logger.log('• ' + t.getTitle() + ': ' + body.getText().length + ' characters, ' + raw.length + ' links, ' + yt.length + ' YouTube. First: ' +
+      raw.slice(0, 5).map(x => x.url).join(' | '));
+  });
+  const v = readVideos_();
+  Logger.log(v.tabs.length + ' tabs with YouTube links; newest: ' + JSON.stringify(v.tabs[0] || {}).slice(0, 800));
 }
 function videoSheet_() {
   const ss = ss_();
@@ -491,7 +516,6 @@ function saveVideo_(b) {   // b: {key, url, title, tab, note, on}
   sh.getRange(2, 6).insertCheckboxes();
   return { ok: true, saved: now };
 }
-function testVideos() { const v = readVideos_(); Logger.log(v.doc + ': ' + v.tabs.length + ' tabs with links; newest: ' + JSON.stringify(v.tabs[0] || {}).slice(0, 1500)); }
 
 /* ---------------- diet chart (your table in the Diabetes tab) ----------------
  * Found by the weekday names (Sunday ... Saturday) in one column; the header row above them holds the meals
