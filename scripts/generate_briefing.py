@@ -565,7 +565,7 @@ def fetch_commod():
     return {"gold": yahoo("GOLDBEES.NS", True), "silver": yahoo("SILVERBEES.NS", True), "crude": yahoo("BZ=F", True)}
 
 
-CAL_DAYS = (0, 3)      # economic / results / holiday calendar searched on Mon and Thu (or when it runs out)
+CAL_DAYS = (4,)      # economic / results / holiday calendar searched on Mon and Thu (or when it runs out)
 
 
 def econ_calendar():
@@ -1102,7 +1102,7 @@ def main():
     out["commod"] = {k: keep(f"chart {k}", v, pcm.get(k)) for k, v in cm.items()}
     pcal = prev.get("calendar") or {}
     upcoming = [x for x in pcal.get("economic", []) if x.get("date", "") >= NOW.strftime("%Y-%m-%d")]
-    if NOW.weekday() in CAL_DAYS or len(upcoming) < 5:
+    if NOW.weekday() in CAL_DAYS or len(upcoming) < 2:
         cal = step("calendar", econ_calendar, default=None)
     else:
         cal = None; log("[info] calendar: reusing the last search (searched on Mon and Thu)")
