@@ -307,6 +307,9 @@
   .excat i{display:block; height:10px; background:var(--amber); border-radius:2px;} .excat b{font-family:'IBM Plex Mono',monospace; text-align:right; font-weight:500;}
   .hform{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:6px 0 10px;} .hform label{font-size:13px;}
   .hform .wbtn{background:var(--panel2); border:1px solid var(--border); color:var(--ink); border-radius:4px; padding:6px 9px; cursor:pointer; font-size:12px;}
+  .fbx{font-size:13px; margin-top:8px; display:flex; flex-direction:column; gap:6px;}
+  .fbx .fl{border-left:3px solid var(--amber); padding:4px 10px; background:var(--panel2); white-space:pre-wrap;} .fbx .fl small{display:block; color:var(--muted);}
+  .fbx a{color:var(--amber); margin-right:12px;}
   .wr-head{display:flex; justify-content:space-between; align-items:baseline; margin:4px 0 8px;} .wr-head b{font-size:16px; color:var(--amber);} .wr-head a{color:var(--amber); font-size:13px;}
   #wrText{width:100%; min-height:170px; background:var(--bg); border:1px solid var(--border); color:var(--ink); border-radius:5px; padding:12px; font:inherit; font-size:15.5px; line-height:1.6; resize:vertical;}
   .wr-bar{display:flex; align-items:center; gap:12px; margin:8px 0 10px;} .wr-bar .pj-bar{flex:1;} .wr-bar span{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--muted); white-space:nowrap;}
@@ -501,7 +504,7 @@
       <select id="calImpact" onchange="drawCal()"><option value="">Impact: all</option><option>High</option><option>Medium</option></select>
       <span class="rng" id="calRange">📅 —</span></div>
     <div class="tblwrap"><table class="wtbl calTbl" id="calTbl"><thead></thead><tbody><tr><td class="empty">Appears after the next morning run.</td></tr></tbody></table></div>
-    <p class="sub" style="margin-top:6px">Found by Claude's web search on Mon and Thu (times in IST); kept until new results come. Check the official source before trading on an event.</p>
+    <p class="sub" style="margin-top:6px">Found by Claude's web search every Friday (times in IST); kept until new results come. Check the official source before trading on an event.</p>
   </section>
 
   <div class="band span12" id="grp-trading" style="background-image:url(assets/band-trading.svg)"><h3>My trading</h3><p>Watchlist from FFA_TIE and your trade decisions</p></div>
@@ -606,7 +609,7 @@
 
   <section class="card span12" id="sec-posts">
     <h2>12A · Post Drafts — LinkedIn &amp; Facebook <span class="tag live" id="tagPosts">new each morning</span></h2>
-    <p class="sub">A fresh LinkedIn post on your field (from this week's Research Radar) and a Facebook post on a local or global problem with solutions (local and global on alternate days). Edit here, press <b>Copy</b>, then paste in LinkedIn / Facebook. Press <b>♥ Save to sheet</b> (after Unlock) to keep a draft you like in the <b>Social_Posts</b> tab.</p>
+    <p class="sub">A fresh LinkedIn post on your field, leaning to quantum approaches, and a Facebook post on Bengal, national or rare global news with a quote / shayari / song and a picture idea. No paper, story, topic or quote is repeated within 30 days. Edit here, press <b>Copy</b>, then paste in LinkedIn / Facebook. Press <b>♥ Save to sheet</b> (after Unlock) to keep a draft you like in the <b>Social_Posts</b> tab.</p>
     <div class="posts">
       <div class="post">
         <h4><span class="pill" style="background:#0a66c2;color:#fff;border-color:#0a66c2">LinkedIn</span><span id="liTopic">—</span></h4>
@@ -619,6 +622,7 @@
         <h4><span class="pill" style="background:#1877f2;color:#fff;border-color:#1877f2">Facebook</span><span id="fbTopic">—</span></h4>
         <div class="m" id="fbSrc"></div>
         <textarea id="fbText" placeholder="Appears after the next morning run."></textarea>
+        <div class="fbx" id="fbExtra"></div>
         <div class="pbar"><button class="btnsm" onclick="copyPost('fb')">Copy</button><button class="btnsm ghost" onclick="savePost('fb')">♥ Save to sheet</button>
           <a href="#" onclick="openPost('fb');return false;">Copy &amp; open Facebook ↗</a><span class="sub" id="fbMsg"></span></div>
       </div>
@@ -1221,9 +1225,9 @@ document.getElementById('jobFilter').addEventListener('click',e=>{
 });
 
 // ---------- daily habits (W R Y T I N G S) ----------
-const HAB=[['W', 'Wonders I see/believe. Writing 200 words on my day (30 min)'],['R', 'Recreations I can do. Reading a research article (1 hr)'],['Y', 'PHYSICS, I can teach w/o Revising (1 hr)'],
-  ['T', 'TRENDS -Trading plan and execution (1 hr)'],['I', 'Instruments & Industrious - revision (15 min)'],['N', 'No-ego-initiation skills (15 min); Competence & Selability-social cohesion'],
-  ['G', 'Gratefulness & Gravity i can change of the present situation (15 min)'],['S', 'Success (physical, mental, social-money & spiritual)']];
+const HAB=[['W','Writing 200 words on my day (30 min)'],['R','Reading a research article (1 hr)'],['Y','Revising Physics (1 hr)'],
+  ['T','Trading plan and execution (1 hr)'],['I','Instruments revision (15 min)'],['N','Sharpening negotiation skills (15 min)'],
+  ['G','Measuring gravity of the present situation (15 min)'],['S','Spirituality and health (mental and physical)']];
 let HROWS=[], HCUR=['','','','','','','',''];
 const isoToday=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
 const addDays=(iso,n)=>{ const d=new Date(iso+'T00:00:00Z'); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10); };
@@ -1614,6 +1618,13 @@ function showPosts(p){
       : (d.link?`${esc(d.scope||'')} news · from <a href="${esc(d.link)}" target="_blank" rel="noopener">${esc(d.source||'news')}</a>`:esc((d.scope||'')+' news')))+` · drafted ${dd}`;
     let t=d.text; try{ const e=localStorage.getItem(PKEY(w)); if(e) t=e; }catch(e){}
     const ta=document.getElementById(w+'Text'); ta.value=t;
+    if(k==='facebook'){
+      const f=d.flair||{}, q=encodeURIComponent(d.photo_words||d.topic||'');
+      const lab={quote:'💬 Quote',shayari:'✍️ Shayari',song:'🎵 Song to add on Facebook'}[f.type]||'✨';
+      document.getElementById('fbExtra').innerHTML=(f.text?`<div class="fl"><small>${lab}</small>${esc(f.text)}${f.by?` — <i>${esc(f.by)}</i>`:''}</div>`:'')+
+        (d.picture?`<div>🖼️ <b>Picture idea:</b> ${esc(d.picture)}</div>`:'')+
+        (q?`<div>Free photos: <a href="https://unsplash.com/s/photos/${q}" target="_blank" rel="noopener">Unsplash ↗</a><a href="https://pixabay.com/images/search/${q}/" target="_blank" rel="noopener">Pixabay ↗</a><a href="https://www.pexels.com/search/${q}/" target="_blank" rel="noopener">Pexels ↗</a></div>`:'');
+    }
     ta.oninput=()=>{ try{ localStorage.setItem(PKEY(w), ta.value); }catch(e){} };
   });
 }

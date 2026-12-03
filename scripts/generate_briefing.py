@@ -254,14 +254,38 @@ POST_ME = ("Dr. Bipul Kumar Mahato, experimental physicist (Ph.D., S. N. Bose Na
            "and building skills in AI and quantum computing; he also teaches physics in Purulia, West Bengal")
 
 
-def social_posts(papers, headlines):
-    """Daily drafts: one LinkedIn post on his field, one Facebook post on a local or global problem and a solution."""
-    pblock = "\n".join(f"[{i}] ({p.get('topic')}) {p.get('title')} :: {p.get('source')} :: {p.get('why')}"
-                       for i, p in enumerate(papers or [])) or "(no papers this week)"
+NO_REPEAT_DAYS = 30   # a paper, news story, topic or quote is not used again within this many days
+QUANTUM_WORDS = ("quantum", "qubit", "entangl", "coheren", "magnon-photon", "cavity", "superconduct", "topolog",
+                 "nv cent", "spin qubit", "quantum sens", "quantum comput", "quantum magnon")
+FB_FLAIR = ("quote", "shayari", "song")      # rotates: a short quote, an original shayari, or a song to add on Facebook
+_key = lambda x: re.sub(r"\W+", " ", str(x or "").lower()).strip()[:90]
+
+
+def social_posts(papers, headlines, cands=None, history=None):
+    """Daily drafts: one LinkedIn post (quantum-leaning) on his field, one Facebook post on a news problem,
+    with nothing repeated from the last NO_REPEAT_DAYS days."""
+    since = (NOW - timedelta(days=NO_REPEAT_DAYS)).strftime("%Y-%m-%d")
+    hist = [h for h in (history or []) if h.get("date", "") >= since]
+    used = {_key(v) for h in hist for v in (h.get("li_link"), h.get("li_title"), h.get("fb_link"), h.get("fb_title")) if v}
+
+    # paper pool: this week's picks + other fresh candidates, minus anything posted in the last month; quantum first
+    pool, seen = [], set()
+    for p in list(papers or []) + [{"topic": "", "title": c.get("title"), "source": c.get("source"), "link": c.get("link"),
+                                    "why": c.get("summary", "")[:220]} for c in (cands or [])]:
+        k1, k2 = _key(p.get("link")), _key(p.get("title"))
+        if not p.get("title") or k1 in used or k2 in used or k2 in seen:
+            continue
+        seen.add(k2); pool.append(p)
+    isq = lambda p: any(w in (str(p.get("title")) + " " + str(p.get("why"))).lower() for w in QUANTUM_WORDS)
+    pool = sorted(pool, key=lambda p: not isq(p))[:16]
+    pblock = "\n".join(f"[{i}] {'(QUANTUM) ' if isq(p) else ''}{p.get('title')} :: {p.get('source')} :: {p.get('why')}"
+                       for i, p in enumerate(pool)) or "(no unused papers)"
+
     kind = ("Bengal", "National", "Rare global")[NOW.toordinal() % 3]      # rotate the Facebook topic each day
-    news = fetch_social_news(kind) or headlines or []
-    hblock = "\n".join(f"- [{h.get('source', '')}] {h.get('title', '')} <{h.get('link', '')}>"
-                       for h in news[:24] if isinstance(h, dict)) or "(no headlines)"
+    flair = FB_FLAIR[(NOW.toordinal() // 3) % 3]
+    news = [n for n in (fetch_social_news(kind) or headlines or [])
+            if isinstance(n, dict) and _key(n.get("link")) not in used and _key(n.get("title")) not in used]
+    hblock = "\n".join(f"[{i}] [{h.get('source', '')}] {h.get('title', '')}" for i, h in enumerate(news[:24])) or "(no headlines)"
     fb_brief = {
         "Bengal": "a LOCAL (Purulia / Bankura / Jangalmahal) or STATE-level (West Bengal) problem taken from these "
                   "Bengal news items (Bengali-medium readers: simple English, you may add one short Bengali line)",
@@ -269,21 +293,40 @@ def social_posts(papers, headlines):
         "Rare global": "a RARE or unusual GLOBAL story from these items (science, environment, a surprising "
                        "discovery or a little-known global problem) and what it teaches ordinary people",
     }[kind]
+    flair_rule = {
+        "quote": "Open the post with ONE short, well-known quote that fits the theme, by Rabindranath Tagore, Swami "
+                 "Vivekananda, Kabir, Kazi Nazrul Islam, Gandhi, Einstein or a similar figure. Use only a quote you are "
+                 "sure is genuinely theirs (no invented or doubtful attributions); give the name.",
+        "shayari": "Open the post with an ORIGINAL two-line shayari you write yourself on the theme (Hindi or Bengali "
+                   "in Roman letters, plus a one-line English meaning). Mark it '— original'. Do not copy any poet.",
+        "song": "Suggest ONE well-known song (Bengali, Hindi or English) whose mood fits the post, to add as Facebook "
+                "music: give only the song title, film/album and singer. Do NOT quote any lyrics.",
+    }[flair]
+    recent_li = "; ".join(h.get("li_topic", "") for h in hist if h.get("li_topic")) or "none"
+    recent_fb = "; ".join(h.get("fb_topic", "") for h in hist if h.get("fb_topic")) or "none"
+    recent_q = "; ".join(h.get("quote", "") for h in hist if h.get("quote")) or "none"
     prompt = f"""Today is {TODAY}. Write two social-media drafts for {POST_ME}.
 
-1) LINKEDIN post (professional, first person, 120-200 words) on spintronics, magnonics, nanomagnetism, AI,
-quantum computing / qubits or new technologies. Base it on ONE paper from this week's list (say which number),
-explain the finding in plain words, why it matters for technology (memory, computing, energy, sensors),
-and add a short personal researcher's view and a question to invite comments. Credit the journal; do not
-invent numbers or claims that the summary does not give. If the list is empty, write on a broader idea in
-the field without citing results. End with 4-6 hashtags.
+1) LINKEDIN post (professional, first person, 120-200 words). FOCUS ON QUANTUM APPROACHES: quantum
+magnonics, spin qubits, quantum sensing with spins / NV centres, magnon-photon coupling, quantum materials,
+quantum computing hardware and algorithms, and how spintronics / magnonics feed quantum technology. Prefer a
+paper marked (QUANTUM); otherwise take a spintronics / AI paper and draw out its quantum angle where it is real.
+Base it on ONE paper from the list (say which number), explain the finding in plain words, why it matters,
+a short personal researcher's view and a question to invite comments. Credit the journal; do not invent
+numbers or claims the summary does not give. If the list is empty, write on a quantum idea without citing
+results. End with 4-6 hashtags.
+Do NOT repeat these topics from the last month: {recent_li}
 
-2) FACEBOOK post (warm, simple English, 100-170 words) on {fb_brief}. Pick ONE news item (give its number
-in the list, counting from 0): state the problem or story, why it matters to ordinary people, and 2-3
-practical solutions people or local bodies can act on, ending with an encouraging line. No statistics unless
-they appear in the news item; no party politics; no blaming of individuals. End with 3-5 hashtags.
+2) FACEBOOK post (warm, simple English, 100-170 words) on {fb_brief}. Pick ONE news item (give its number):
+state the problem or story, why it matters to ordinary people, and 2-3 practical solutions people or local
+bodies can act on, ending with an encouraging line. No statistics unless they appear in the news item; no
+party politics; no blaming of individuals. End with 3-5 hashtags and 2-3 fitting emojis in the text.
+{flair_rule}
+Also give a PICTURE idea for the post (one line) and 2-4 search words to find a free photo.
+Do NOT repeat these topics from the last month: {recent_fb}
+Do NOT reuse these quotes / shayari / songs: {recent_q}
 
-This week's papers:
+Papers (not used in the last month):
 {pblock}
 
 Today's news ({kind}):
@@ -291,20 +334,36 @@ Today's news ({kind}):
 
 {JSON_ONLY} Schema:
 {{"linkedin": {{"paper": <paper number or null>, "topic": "short topic", "text": "the full post with hashtags"}},
-  "facebook": {{"news": <news number or null>, "topic": "short problem title", "text": "the full post with hashtags"}}}}"""
+  "facebook": {{"news": <news number or null>, "topic": "short problem title",
+               "flair": {{"type": "{flair}", "text": "the quote / shayari with meaning / song title - film - singer", "by": "author or 'original' or singer"}},
+               "picture": "one-line picture idea", "photo_words": "2-4 words",
+               "text": "the full post (starting with the quote or shayari if any) with emojis and hashtags"}}}}"""
     text, _ = claude(prompt, MODEL, 4000)
     d = parse_json(text)
     li, fb = d.get("linkedin") or {}, d.get("facebook") or {}
     i = li.get("paper")
-    if isinstance(i, int) and 0 <= i < len(papers or []):
-        li["source"], li["link"] = papers[i].get("source", ""), papers[i].get("link", "")
+    if isinstance(i, int) and 0 <= i < len(pool):
+        li["source"], li["link"], li["paper_title"] = pool[i].get("source", ""), pool[i].get("link", ""), pool[i].get("title", "")
     fb["scope"] = kind
     j = fb.get("news")
     if isinstance(j, int) and 0 <= j < len(news):
-        fb["source"], fb["link"] = news[j].get("source", ""), news[j].get("link", "")
+        fb["source"], fb["link"], fb["news_title"] = news[j].get("source", ""), news[j].get("link", ""), news[j].get("title", "")
     for x in (li, fb):
         x["date"] = NOW.strftime("%Y-%m-%d")
     return {"linkedin": li if li.get("text") else None, "facebook": fb if fb.get("text") else None}
+
+
+def post_history(prev_hist, posts):
+    """Remember what was posted (papers, news, topics, quotes) for NO_REPEAT_DAYS + 15 days."""
+    li, fb, today = posts.get("linkedin") or {}, posts.get("facebook") or {}, NOW.strftime("%Y-%m-%d")
+    keep_from = (NOW - timedelta(days=NO_REPEAT_DAYS + 15)).strftime("%Y-%m-%d")
+    hist = [h for h in (prev_hist or []) if h.get("date", "") >= keep_from and h.get("date") != today]
+    if li.get("date") == today or fb.get("date") == today:
+        fl = fb.get("flair") or {}
+        hist.append({"date": today, "li_link": li.get("link", ""), "li_title": li.get("paper_title", ""), "li_topic": li.get("topic", ""),
+                     "fb_link": fb.get("link", ""), "fb_title": fb.get("news_title", ""), "fb_topic": fb.get("topic", ""),
+                     "quote": (fl.get("text", "") if isinstance(fl, dict) else "")[:120]})
+    return hist
 
 
 def research_pick(cands):
@@ -565,7 +624,7 @@ def fetch_commod():
     return {"gold": yahoo("GOLDBEES.NS", True), "silver": yahoo("SILVERBEES.NS", True), "crude": yahoo("BZ=F", True)}
 
 
-CAL_DAYS = (4,)      # economic / results / holiday calendar searched on Mon and Thu (or when it runs out)
+CAL_DAYS = (4,)        # event calendar searched on Friday only (or when no upcoming event is left)
 
 
 def econ_calendar():
@@ -626,6 +685,9 @@ def stock_news(name):
         return []
 
 
+WATCH_BATCH = 25      # stocks per Claude call (about 4,000 words of reply)
+
+
 def watchlist_update(watch):
     rows = (watch or {}).get("rows") or []
     if not rows:
@@ -636,9 +698,12 @@ def watchlist_update(watch):
         if name:
             items.append({"row": r.get("row"), "stock": name, "why": r.get("why", ""), "heads": stock_news(name),
                           "fund": r.get("fund", ""), "checked": r.get("checked", "")})
-    block = "\n".join(f"[{i}] {it['stock']} | thesis: {it['why'] or '-'} | headlines: " +
-                      (" || ".join(it["heads"]) or "none") for i, it in enumerate(items))
-    prompt = f"""Today is {TODAY}. These are stocks on an Indian investor's watchlist, each with the last
+    replies = []
+    for start in range(0, len(items), WATCH_BATCH):      # batches, so no reply is cut off by the length limit
+        part = items[start:start + WATCH_BATCH]
+        block = "\n".join(f"[{start + i}] {it['stock']} | thesis: {it['why'] or '-'} | headlines: " +
+                          (" || ".join(it["heads"]) or "none") for i, it in enumerate(part))
+        prompt = f"""Today is {TODAY}. These are stocks on an Indian investor's watchlist, each with the last
 3 days of news headlines. For each stock:
 - nse: its NSE trading symbol (e.g. SBIN, BHARTIARTL, BAJFINANCE, TORNTPHARM); "" if you are not sure
 - news: one short paraphrased line (max 22 words) on what the news says; "No notable news." if none
@@ -646,13 +711,18 @@ def watchlist_update(watch):
 - lean: "Buy on dips", "Hold", "Watch", "Reduce" or "Avoid", judged ONLY from this news and the thesis
 - why: max 12 words
 Be conservative: with no clear news, use "Hold" for long-term theses and "Watch" otherwise.
+Keep the number in square brackets as "i".
 
 {block}
 
-{JSON_ONLY} Schema: {{"stocks": [{{"i": 0, "nse": "", "news": "", "tone": "", "lean": "", "why": ""}}]}}"""
-    text, _ = claude(prompt, MODEL, 9000)
+{JSON_ONLY} Schema: {{"stocks": [{{"i": {start}, "nse": "", "news": "", "tone": "", "lean": "", "why": ""}}]}}"""
+        try:
+            text, _ = claude(prompt, MODEL, 8000)
+            replies += parse_json(text).get("stocks", [])
+        except Exception as ex:
+            log(f"[warn] watchlist batch {start // WATCH_BATCH + 1}: {ex}")
     out = []
-    for s in parse_json(text).get("stocks", []):
+    for s in replies:
         i = s.get("i")
         if not (isinstance(i, int) and 0 <= i < len(items)):
             continue
@@ -1102,10 +1172,10 @@ def main():
     out["commod"] = {k: keep(f"chart {k}", v, pcm.get(k)) for k, v in cm.items()}
     pcal = prev.get("calendar") or {}
     upcoming = [x for x in pcal.get("economic", []) if x.get("date", "") >= NOW.strftime("%Y-%m-%d")]
-    if NOW.weekday() in CAL_DAYS or len(upcoming) < 2:
+    if NOW.weekday() in CAL_DAYS or not upcoming:
         cal = step("calendar", econ_calendar, default=None)
     else:
-        cal = None; log("[info] calendar: reusing the last search (searched on Mon and Thu)")
+        cal = None; log("[info] calendar: reusing the last search (searched on Fridays)")
     out["calendar"] = merge_calendar(cal, pcal)
     out["calendar_checked"] = NOW.strftime("%Y-%m-%d") if cal else prev.get("calendar_checked", "")
     log(f"[info] calendar: {len(out['calendar']['economic'])} economic events, {len(out['calendar']['results'])} results, {len(out['calendar']['holidays'])} holidays")
@@ -1137,9 +1207,15 @@ def main():
         if out["research"]: KEPT.append("research papers")
         log(f"[info] research: no new papers, keeping {len(out['research'])} from {out['research_date'] or 'earlier'}")
 
-    sp = step("social posts", social_posts, out["research"], out.get("headlines"), default={}) or {}
     pp = prev.get("posts") or {}
+    hist0 = list(prev.get("post_history") or [])
+    if not hist0 and (pp.get("linkedin") or pp.get("facebook")):     # first run: remember the drafts already on the page
+        l0, f0 = pp.get("linkedin") or {}, pp.get("facebook") or {}
+        hist0.append({"date": l0.get("date") or f0.get("date") or "", "li_link": l0.get("link", ""), "li_topic": l0.get("topic", ""),
+                      "fb_link": f0.get("link", ""), "fb_topic": f0.get("topic", "")})
+    sp = step("social posts", social_posts, out["research"], out.get("headlines"), cands, hist0, default={}) or {}
     out["posts"] = {k: keep(f"{k} post", sp.get(k), pp.get(k)) for k in ("linkedin", "facebook")}
+    out["post_history"] = post_history(hist0, sp)
 
     if NOW.weekday() in JOB_DAYS or not prev.get("jobs"):
         je = step("jobs/events", jobs_and_events, default={}) or {}
