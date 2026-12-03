@@ -281,6 +281,32 @@
   .vid .vc label{font-size:13px; cursor:pointer; user-select:none;} .vid .vc input[type=text]{flex:1; min-width:180px; background:var(--bg); border:1px solid var(--border); color:var(--ink); padding:6px 8px; border-radius:4px; font-size:13px;}
   .vid.on{background:rgba(232,199,102,.06);}
   @media(max-width:600px){.vid{grid-template-columns:96px 1fr;} .vid img{width:96px; height:54px;}}
+  .span5{grid-column:span 5;} .span7{grid-column:span 7;} @media(max-width:900px){.span5,.span7{grid-column:span 12;}}
+  .calTabs{display:inline-flex; border:1px solid var(--border); border-radius:8px; padding:4px; gap:4px; margin-bottom:10px; flex-wrap:wrap;}
+  .calTabs button{background:none; border:none; color:var(--ink); padding:7px 14px; border-radius:6px; cursor:pointer; font-size:13px;}
+  .calTabs button.on{background:#2f6fe0; color:#fff; font-weight:600;}
+  .calFilt{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:10px; font-size:13px;}
+  .calFilt select{background:var(--bg); border:1px solid var(--border); color:var(--ink); padding:6px 10px; border-radius:6px; font-size:13px;}
+  .calFilt .rng{border:1px solid var(--border); border-radius:6px; padding:6px 12px; color:var(--muted);}
+  .imp{display:inline-block; min-width:64px; text-align:center; padding:3px 10px; border-radius:5px; font-size:12px; font-weight:600;}
+  .imp.High{background:rgba(255,95,95,.18); color:#ff8a8a;} .imp.Medium{background:rgba(232,163,61,.18); color:var(--amber);}
+  .calTbl tr.today td{background:rgba(91,157,217,.08);}
+  .cgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;} @media(max-width:900px){.cgrid{grid-template-columns:1fr;}}
+  .cbox h4{margin:0; font-size:14px;} .cbox .pv{font-family:'IBM Plex Mono',monospace; font-size:18px; margin:2px 0 6px;}
+  .apb{background:transparent!important; color:var(--green)!important; border:1px solid rgba(62,209,140,.45)!important; padding:3px 10px!important; margin-top:6px;}
+  .apb.done{background:rgba(62,209,140,.16)!important; cursor:default;}
+  .ytf ol{columns:2; column-gap:18px; padding-left:0; list-style:none; margin:8px 0;} @media(max-width:600px){.ytf ol{columns:1;}}
+  .ytf li{break-inside:avoid; padding:6px 0; border-bottom:1px solid var(--border); font-size:13px; display:flex; gap:8px; align-items:flex-start;}
+  .ytf li.ok span{color:var(--muted); text-decoration:line-through;} .ytf li small{display:block; color:var(--green); font-size:11px;}
+  .ytf .bar{height:6px; background:var(--panel2); border-radius:3px; overflow:hidden; margin:6px 0;} .ytf .bar i{display:block; height:100%; background:var(--green);}
+  .ytf input[type=text]{width:100%; background:var(--bg); border:1px solid var(--border); color:var(--ink); padding:6px 8px; border-radius:4px; font-size:13px;}
+  .aica{display:flex; gap:16px; align-items:center; flex-wrap:wrap;} .aica a.big{background:#2f6fe0; color:#fff; padding:10px 18px; border-radius:6px; font-weight:600; text-decoration:none;}
+  .exform{display:grid; grid-template-columns:150px 120px 1fr 200px auto; gap:8px; margin-bottom:10px;} @media(max-width:760px){.exform{grid-template-columns:1fr 1fr;}}
+  .exform input,.exform select,.hform input{background:var(--bg); border:1px solid var(--border); color:var(--ink); padding:7px 8px; border-radius:4px; font-size:13px;}
+  .excat{display:flex; flex-direction:column; gap:5px; margin:8px 0 12px;} .excat div{display:grid; grid-template-columns:170px 1fr 90px; gap:8px; align-items:center; font-size:13px;}
+  .excat i{display:block; height:10px; background:var(--amber); border-radius:2px;} .excat b{font-family:'IBM Plex Mono',monospace; text-align:right; font-weight:500;}
+  .hform{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:6px 0 10px;} .hform label{font-size:13px;}
+  .hform .wbtn{background:var(--panel2); border:1px solid var(--border); color:var(--ink); border-radius:4px; padding:6px 9px; cursor:pointer; font-size:12px;}
   .wr-head{display:flex; justify-content:space-between; align-items:baseline; margin:4px 0 8px;} .wr-head b{font-size:16px; color:var(--amber);} .wr-head a{color:var(--amber); font-size:13px;}
   #wrText{width:100%; min-height:170px; background:var(--bg); border:1px solid var(--border); color:var(--ink); border-radius:5px; padding:12px; font:inherit; font-size:15.5px; line-height:1.6; resize:vertical;}
   .wr-bar{display:flex; align-items:center; gap:12px; margin:8px 0 10px;} .wr-bar .pj-bar{flex:1;} .wr-bar span{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--muted); white-space:nowrap;}
@@ -355,7 +381,7 @@
     <div class="hero-sub"><span id="heroDate"></span> · market opens 9:15 AM IST</div>
     <nav class="hero-chips">
       <a href="#sec-markets">Sensex &amp; Nifty</a><a href="#sec-oc">Option chain</a><a href="#sec-fii">FII / DII</a><a href="#sec-watch">Watchlist</a><a href="#sec-journal">Trade decisions</a>
-      <a href="#sec-jobs">Physics jobs</a><a href="#sec-posts">Post drafts</a><a href="#sec-gov">Govt jobs</a><a href="#sec-research">Research</a><a href="#sec-pi">PI grants</a><a href="#sec-write">Writing</a><a href="#sec-video">Videos</a><a href="#sec-proj">Projects</a><a href="#sec-mail">Emails</a>
+      <a href="#sec-jobs">Physics jobs</a><a href="#sec-posts">Post drafts</a><a href="#sec-gov">Govt jobs</a><a href="#sec-research">Research</a><a href="#sec-pi">PI grants</a><a href="#sec-write">Writing</a><a href="#sec-exp">Expenses</a><a href="#sec-video">Videos</a><a href="#sec-proj">Projects</a><a href="#sec-mail">Emails</a>
     </nav>
     <nav class="hero-chips quick" aria-label="Quick links">
       <span>Tools</span>
@@ -467,6 +493,17 @@
       Labels come from the bullish share of positions (53–58% mild, 58–65% medium, above 65% strong; the same in reverse for bearish). They are this page's own rule, not Sensibull's.</p>
   </section>
 
+  <section class="card span12" id="sec-cal">
+    <h2>6A · Event Calendar <span class="tag live" id="tagCal">next 2 weeks</span></h2>
+    <div class="calTabs" id="calTabs"><button class="on" data-t="economic">Economic Calendar</button><button data-t="results">Stock Results Calendar</button><button data-t="holidays">Holiday Calendar</button></div>
+    <div class="calFilt"><b>Filters</b>
+      <select id="calCountry" onchange="drawCal()"><option value="">Country: all</option></select>
+      <select id="calImpact" onchange="drawCal()"><option value="">Impact: all</option><option>High</option><option>Medium</option></select>
+      <span class="rng" id="calRange">📅 —</span></div>
+    <div class="tblwrap"><table class="wtbl calTbl" id="calTbl"><thead></thead><tbody><tr><td class="empty">Appears after the next morning run.</td></tr></tbody></table></div>
+    <p class="sub" style="margin-top:6px">Found by Claude's web search on Mon and Thu (times in IST); kept until new results come. Check the official source before trading on an event.</p>
+  </section>
+
   <div class="band span12" id="grp-trading" style="background-image:url(assets/band-trading.svg)"><h3>My trading</h3><p>Watchlist from FFA_TIE and your trade decisions</p></div>
   <section class="card span12" id="sec-watch">
     <h2>7 · My Watchlist — FFA_TIE <span class="tag manual" id="tagWatch">private</span></h2>
@@ -543,6 +580,16 @@
     </div>
   </section>
 
+  <section class="card span12" id="sec-etf">
+    <h2>10A · Gold, Silver &amp; Crude — 3-month charts <span class="tag live" id="tagEtf">daily close</span></h2>
+    <div class="cgrid">
+      <div class="cbox"><h4>Gold ETF · GOLDBEES (NSE)</h4><div class="pv" id="pvGold">—</div><div class="spark" id="sparkGold"></div></div>
+      <div class="cbox"><h4>Silver ETF · SILVERBEES (NSE)</h4><div class="pv" id="pvSilver">—</div><div class="spark" id="sparkSilver"></div></div>
+      <div class="cbox"><h4>Crude oil · Brent (US$/bbl)</h4><div class="pv" id="pvCrude">—</div><div class="spark" id="sparkCrude"></div></div>
+    </div>
+    <p class="sub" style="margin-top:6px">India has no listed crude-oil ETF, so crude shows Brent futures. Updated each morning run.</p>
+  </section>
+
   <div class="band span12" id="grp-science" style="background-image:url(assets/band-science.svg)"><h3>Science &amp; career</h3><p>Physics and government jobs, the week's research in your fields, and LinkedIn / Facebook post drafts</p></div>
   <section class="card span6" id="sec-jobs">
     <h2>11 · Jobs — Faculty, Postdoc &amp; Industry <span class="tag live" id="tagJobs">India ₹1 L+ · abroad ₹5 L+ /month</span></h2>
@@ -615,12 +662,37 @@
     <div class="wr-list" id="wrList"><p class="empty">Unlock with your passphrase (bar at the top).</p></div>
   </section>
 
-  <section class="card span12" id="sec-video">
+  <section class="card span12" id="sec-aica">
+    <h2>14C · AI Career Accelerator — weekly classes <span class="tag manual">link</span></h2>
+    <div class="aica"><a class="big" href="https://app.aicareeraccelerator.in/" target="_blank" rel="noopener">Open classes &amp; recordings ↗</a>
+      <span class="sub">Weekly class updates and recordings of past classes: app.aicareeraccelerator.in</span></div>
+  </section>
+
+  <section class="card span7" id="sec-video">
     <h2>14A · Shared YouTube Videos <span class="tag manual" id="tagVideo">private · from the shared doc</span></h2>
-    <p class="sub">All YouTube links from the shared Google Doc, newest weekly tab first. Tick <b>★ Save</b> on a video you like and add a short note: it goes to the <b>Videos</b> tab of your sheet (untick to remove it there).</p>
+    <p class="sub">All YouTube links from the shared Google Doc, newest weekly tab first. Tick <b>★ Save</b> on a video you like and add a short note: it goes to the <b>Saved_Videos</b> tab of your sheet (untick to remove it there).</p>
     <div class="jobfilter" id="vidFilter"><button class="on" data-f="all">All weeks</button><button data-f="new">Newest tab</button><button data-f="saved">★ Saved</button>
       <button type="button" data-x="open" title="Open every week">▾ Open all</button><button type="button" data-x="close" title="Close every week">▸ Close all</button></div>
     <div id="vidList"><p class="empty">Unlock with your passphrase (bar at the top).</p></div>
+  </section>
+
+  <section class="card span5 ytf" id="sec-ytflow">
+    <h2>14B · Workflow to make a YT video <span class="tag manual" id="tagYt">from the Videos tab</span></h2>
+    <input type="text" id="ytName" placeholder="Video I'm making now (title)" onchange="ytSaveName()">
+    <div class="bar"><i id="ytBar" style="width:0"></i></div><div class="sub" id="ytProg"></div>
+    <ol id="ytSteps"><li class="empty">Unlock with your passphrase (bar at the top).</li></ol>
+    <div class="pbar"><button class="btnsm" onclick="ytFinish()">✓ Video finished — start the next</button><span class="sub" id="ytMsg"></span></div>
+    <p class="sub" style="margin:6px 0 0">Steps are read from your <b>Videos</b> tab (the cells under "Workflow to make YT video"). Ticks are saved as you go; "Video finished" logs the video in <b>YT_Workflow_Log</b> and clears the ticks.</p>
+  </section>
+
+  <section class="card span12" id="sec-exp">
+    <h2>14D · Daily Expenses <span class="tag manual" id="tagExp">private · Transactions_19</span></h2>
+    <div class="exform"><input type="date" id="exDate"><input id="exAmt" placeholder="Amount ₹" inputmode="decimal"><input id="exDesc" placeholder="Description" maxlength="200">
+      <select id="exCat"><option value="">Category…</option></select><button class="btnsm" id="exSave" onclick="addExpense()">Add expense</button></div>
+    <span class="sub" id="exMsg"></span>
+    <div class="sg-cards" id="exCards"><p class="empty">Unlock with your passphrase (bar at the top).</p></div>
+    <div class="excat" id="exCatBars"></div>
+    <div class="tblwrap"><table class="wtbl" id="exTbl"><thead><tr><th>Date</th><th>Amount</th><th>Description</th><th>Category</th></tr></thead><tbody></tbody></table></div>
   </section>
 
   <section class="card span12">
@@ -676,6 +748,17 @@
   <section class="card span12" id="sec-sugar">
     <h2>19 · Diabetes Log <span class="tag manual">private · saved to Google Sheet</span></h2>
     <p class="sub">Add a reading here or type it straight into the <b>Diabetes</b> tab. Averages are worked out for you, here and in the sheet.</p>
+    <div class="diet" id="healthBox">
+      <h4>Walk, water &amp; medicine <small id="hDayLbl"></small></h4>
+      <div class="hform"><input type="date" id="hDate" onchange="loadHealthDay()">
+        <label>Walk steps <input id="hSteps" inputmode="numeric" style="width:100px" placeholder="0"></label>
+        <label>Water (L) <input id="hWater" inputmode="decimal" style="width:70px" placeholder="0"></label>
+        <button class="wbtn" onclick="addWater(0.25)">+250 ml</button><button class="wbtn" onclick="addWater(0.5)">+500 ml</button>
+        <span id="hMeds"></span>
+        <input id="hNote" placeholder="Note" maxlength="200" style="flex:1; min-width:140px">
+        <button class="btnsm" onclick="saveHealth()">Save day</button><span class="sub" id="hMsg"></span></div>
+      <div class="sg-cards" id="hCards"></div>
+    </div>
     <div class="diet" id="dietBox">
       <h4>Diet plan for <span id="dtDay">today</span><small id="dtWeek"></small></h4>
       <div id="dtRows"><p class="empty">Unlock with your passphrase (bar at the top).</p></div>
@@ -890,13 +973,18 @@ function fill(id, arr, row, emptyMsg){
 function renderPublic(b){
   fill('jobList', b.jobs, j=>`<li data-type="${esc(j.type||'Faculty')}" data-region="${esc(j.region||'India')}"><span class="pill ${j.type==='Industry'?'go':j.type==='Postdoc'?'amb':''}">${esc(j.type||'Faculty')}</span><span class="pill">${esc(j.region||'India')}</span>${link(j.url, j.post||'Assistant Professor (Physics)')}
     <div class="m">${esc(j.institution)}${j.location?' · '+esc(j.location):''}</div>
-    <div class="w"><span class="pill go">${esc(j.pay||'see advert')}</span><span class="pill hot">last date: ${esc(j.deadline||'see advert')}</span>${j.seen?`<span class="pill">found ${esc(j.seen.slice(8,10)+'/'+j.seen.slice(5,7))}</span>`:''}</div></li>`,
+    <div class="w"><span class="pill go">${esc(j.pay||'see advert')}</span><span class="pill hot">last date: ${esc(j.deadline||'see advert')}</span>${j.seen?`<span class="pill">found ${esc(j.seen.slice(8,10)+'/'+j.seen.slice(5,7))}</span>`:''}</div>${apBtn(j)}</li>`,
     'No open posts in the list yet.');
   showPosts(b.posts||{});
+  CAL=b.calendar||null; CALCHK=b.calendar_checked||''; drawCal();
+  if(b.commod){ [['gold','Gold','₹'],['silver','Silver','₹'],['crude','Crude','$']].forEach(([k,n,c])=>{ const q=b.commod[k]; if(!q) return;
+    document.getElementById('pv'+n).innerHTML=`${c}${Number(q.close).toLocaleString('en-IN')} <span class="${q.chg>=0?'up':'down'}" style="font-size:13px">${q.chg>=0?'+':''}${q.chg} (${q.pct}%)</span> <span class="sub" style="font-size:11px">${esc(q.date||'')}</span>`;
+    spark('spark'+n,q); }); }
   fill('govList', b.gov_jobs, j=>`<li data-scope="${esc(j.scope||'Central')}"><span class="pill ${j.scope==='West Bengal'?'go':j.scope==='Other state'?'amb':''}">${esc(j.scope==='Other state'?(j.state||'Other state'):(j.scope||'Central'))}</span>${link(j.url, j.post||'Post')}
     <div class="m">${esc(j.organisation||j.institution||'')}${j.qualification?' · '+esc(j.qualification):''}</div>
-    <div class="w"><span class="pill go">${esc(j.pay||'see advert')}</span><span class="pill">age: ${esc(j.age||'see advert')}</span><span class="pill hot">last date: ${esc(j.deadline||'see advert')}</span>${j.seen?`<span class="pill">found ${esc(j.seen.slice(8,10)+'/'+j.seen.slice(5,7))}</span>`:''}</div></li>`,
+    <div class="w"><span class="pill go">${esc(j.pay||'see advert')}</span><span class="pill">age: ${esc(j.age||'see advert')}</span><span class="pill hot">last date: ${esc(j.deadline||'see advert')}</span>${j.seen?`<span class="pill">found ${esc(j.seen.slice(8,10)+'/'+j.seen.slice(5,7))}</span>`:''}</div>${apBtn(j)}</li>`,
     'No open government posts in the list yet.');
+  markApplied();
   fill('paperList', b.research, p=>`<li><span class="pill amb">${esc(p.topic)}</span>${link(p.link, p.title)}
     <div class="m">${esc(p.source)}</div><div class="w">${esc(p.why)}</div></li>`, 'No new papers matched this week.');
   const rd=b.research_date||'';
@@ -1018,6 +1106,10 @@ async function loadJournal(){
     drawRitual(d.ritual, d.ritualError);
     drawSavedPosts(d.posts, d.postError);
     VIDS=d.videos||null; VIDERR=d.videoError||''; drawVideos();
+    YTF=d.ytflow||null; YTERR=d.ytflowError||''; drawYt();
+    APPLIED=d.applied||[]; APPERR=d.appliedError||''; markApplied();
+    EXP=d.expenses||null; EXPERR=d.expError||''; drawExp();
+    HEALTH=d.health||null; HERR=d.healthError||''; loadHealthDay();
   }catch(e){ tb.innerHTML='<tr><td colspan="6" class="empty">Could not reach the Google Sheet ('+esc(e.message)+').</td></tr>'; }
 }
 function drawJournal(){
@@ -1280,6 +1372,145 @@ async function saveRitual(){
   b.disabled=false;
 }
 
+// ---------- event calendar ----------
+let CAL=null, CALCHK='', CALT='economic';
+const FLAG={USA:'🇺🇸',India:'🇮🇳',China:'🇨🇳','Euro area':'🇪🇺',UK:'🇬🇧',Japan:'🇯🇵'};
+function calDate(d,t){ const x=new Date(d+'T00:00:00'); return x.toLocaleDateString('en-GB',{day:'2-digit',month:'short'})+', '+x.toLocaleDateString('en-GB',{weekday:'short'})+(t?' '+t:''); }
+function drawCal(){
+  const tb=document.querySelector('#calTbl tbody'), th=document.querySelector('#calTbl thead');
+  if(!CAL){ return; }
+  const today=istToday(), L=(CAL[CALT]||[]).filter(x=>x.date>=today);
+  const cs=document.getElementById('calCountry'), cur=cs.value;
+  const cn=[...new Set((CAL.economic||[]).map(x=>x.country).filter(Boolean))];
+  cs.innerHTML='<option value="">Country: all</option>'+cn.map(c=>`<option${c===cur?' selected':''}>${esc(c)}</option>`).join('');
+  cs.disabled=document.getElementById('calImpact').disabled=CALT!=='economic';
+  const imp=document.getElementById('calImpact').value;
+  const rows=L.filter(x=>CALT!=='economic'||((!cs.value||x.country===cs.value)&&(!imp||x.impact===imp)));
+  const all=CAL[CALT]||[];
+  document.getElementById('calRange').textContent='📅 '+(rows.length?calDate(rows[0].date).split(',')[0]+' to '+calDate(rows[rows.length-1].date).split(',')[0]:'—');
+  document.getElementById('tagCal').textContent=CALCHK?'searched '+CALCHK.slice(8,10)+'/'+CALCHK.slice(5,7):'next 2 weeks';
+  if(CALT==='economic'){
+    th.innerHTML='<tr><th>Date</th><th>Country</th><th>Event</th><th style="text-align:center">Impact</th></tr>';
+    tb.innerHTML=rows.map(x=>`<tr class="${x.date===today?'today':''}"><td class="num">${esc(calDate(x.date,x.time))}</td><td>${FLAG[x.country]||'🌐'} ${esc(x.country||'')}</td><td>${esc(x.event||'')}</td><td style="text-align:center"><span class="imp ${esc(x.impact||'Medium')}">${esc(x.impact||'Medium')}</span></td></tr>`).join('')||'<tr><td colspan="4" class="empty">No events match.</td></tr>';
+  }else if(CALT==='results'){
+    th.innerHTML='<tr><th>Date</th><th>Company</th><th>Period</th></tr>';
+    tb.innerHTML=rows.map(x=>`<tr class="${x.date===today?'today':''}"><td class="num">${esc(calDate(x.date))}</td><td>${esc(x.company||'')}</td><td>${esc(x.period||'')}</td></tr>`).join('')||'<tr><td colspan="3" class="empty">No results dates in the window.</td></tr>';
+  }else{
+    th.innerHTML='<tr><th>Date</th><th>Holiday</th><th>Market</th></tr>';
+    tb.innerHTML=rows.map(x=>`<tr class="${x.date===today?'today':''}"><td class="num">${esc(calDate(x.date))}</td><td>${esc(x.name||'')}</td><td>${esc(x.market||'')}</td></tr>`).join('')||'<tr><td colspan="3" class="empty">No market holidays in the window.</td></tr>';
+  }
+}
+document.getElementById('calTabs').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; CALT=b.dataset.t;
+  document.querySelectorAll('#calTabs button').forEach(x=>x.classList.toggle('on',x===b)); drawCal(); });
+
+// ---------- jobs: mark "applied" (Job_Appl tab) ----------
+let APPLIED=[], APPERR='', JOBMAP={};
+const jkeyOf=j=>(j.url||j.post||'').toLowerCase();
+function apBtn(j){ const k=jkeyOf(j); if(!k) return ''; JOBMAP[k]=j; return `<div><button class="btnsm apb" data-k="${esc(k)}" onclick="applyJob(this)">✓ I applied</button></div>`; }
+function markApplied(){
+  const got={}; (APPLIED||[]).forEach(a=>{ if(a.url) got[a.url.toLowerCase()]=a.date; if(a.post) got[a.post.toLowerCase()]=got[a.post.toLowerCase()]||a.date; });
+  document.querySelectorAll('.apb').forEach(b=>{ const j=JOBMAP[b.dataset.k]||{}, d=got[b.dataset.k]||got[(j.post||'').toLowerCase()];
+    if(d!==undefined){ b.classList.add('done'); b.textContent='Applied ✓'+(d?' '+d.slice(8,10)+'/'+d.slice(5,7):''); b.disabled=true; } });
+}
+async function applyJob(b){
+  if(!JR.url){ b.textContent='Unlock first'; return; }
+  const j=JOBMAP[b.dataset.k]; if(!j) return;
+  b.disabled=true; b.textContent='Saving…';
+  try{ const r=await jcall({action:'applied',job:j}); if(!r.ok) throw new Error(r.error);
+    APPLIED.unshift({url:j.url||'',post:j.post||'',date:istToday()}); markApplied();
+  }catch(e){ b.disabled=false; b.textContent='Not saved: '+e.message; }
+}
+
+// ---------- YouTube making workflow ----------
+let YTF=null, YTERR='';
+function drawYt(){
+  const L=document.getElementById('ytSteps');
+  if(!YTF){ L.innerHTML='<li class="empty">'+(YTERR?esc(YTERR):'Unlock with your passphrase (bar at the top).')+'</li>'; return; }
+  const n=YTF.steps.length, k=YTF.steps.filter(s=>YTF.done[s]).length;
+  document.getElementById('ytName').value=YTF.video||'';
+  document.getElementById('ytBar').style.width=(n?k/n*100:0)+'%';
+  document.getElementById('ytProg').textContent=`${k} of ${n} steps done`+(YTF.started?` · started ${YTF.started}`:'');
+  L.innerHTML=YTF.steps.map((s,i)=>`<li class="${YTF.done[s]?'ok':''}"><input type="checkbox" data-i="${i}" ${YTF.done[s]?'checked':''} onchange="ytTick(this)"><div><span>${esc(s)}</span>${YTF.done[s]?`<small>✓ ${esc(YTF.done[s])}</small>`:''}</div></li>`).join('')||'<li class="empty">No steps found under "Workflow to make YT video".</li>';
+}
+async function ytTick(cb){
+  const s=YTF.steps[+cb.dataset.i], m=document.getElementById('ytMsg');
+  try{ const r=await jcall({action:'ytstep',step:s,on:cb.checked}); if(!r.ok) throw new Error(r.error); YTF.done=r.done; drawYt(); m.textContent=''; }
+  catch(e){ cb.checked=!cb.checked; m.textContent='Not saved: '+e.message; }
+}
+async function ytSaveName(){ if(!YTF) return; try{ const r=await jcall({action:'ytstep',video:document.getElementById('ytName').value}); if(r.ok) YTF.video=r.video; }catch(e){} }
+async function ytFinish(){
+  const m=document.getElementById('ytMsg'); if(!YTF){ m.textContent='Unlock first.'; return; }
+  if(!confirmBox('Log this video as finished and clear all ticks?')) return;
+  m.textContent='Saving…';
+  try{ const r=await jcall({action:'ytdone',video:document.getElementById('ytName').value}); if(!r.ok) throw new Error(r.error);
+    YTF.done={}; YTF.video=''; YTF.started=''; drawYt(); m.textContent='Logged in YT_Workflow_Log ✓'; }
+  catch(e){ m.textContent='Not saved: '+e.message; }
+}
+function confirmBox(t){ const m=document.getElementById('ytMsg'); if(m.dataset.ask===t){ delete m.dataset.ask; return true; } m.dataset.ask=t; m.textContent=t+' Press again to confirm.'; return false; }
+
+// ---------- daily expenses (Transactions_19) ----------
+let EXP=null, EXPERR='';
+const inr=n=>'₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});
+function drawExp(){
+  const C=document.getElementById('exCards'), di=document.getElementById('exDate');
+  if(!di.value) di.value=istToday();
+  if(!EXP){ C.innerHTML='<p class="empty">'+(EXPERR?'Expenses: '+esc(EXPERR):'Unlock with your passphrase (bar at the top).')+'</p>'; return; }
+  const cs=document.getElementById('exCat'), cur=cs.value;
+  cs.innerHTML='<option value="">Category…</option>'+(EXP.cats||[]).map(c=>`<option${c===cur?' selected':''}>${esc(c)}</option>`).join('');
+  const E=EXP.entries||[], t=istToday(), mon=t.slice(0,7), d7=new Date(Date.now()-6*864e5).toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
+  const sum=f=>E.filter(f).reduce((a,x)=>a+x.amount,0);
+  C.innerHTML=[['Today',sum(x=>x.date===t)],['Last 7 days',sum(x=>x.date>=d7)],['This month',sum(x=>x.date.slice(0,7)===mon)]]
+    .map(([l,v])=>`<div class="sg-card"><span>${l}</span><b>${inr(v)}</b></div>`).join('');
+  const by={}; E.filter(x=>x.date.slice(0,7)===mon).forEach(x=>{ const k=x.cat||'(no category)'; by[k]=(by[k]||0)+x.amount; });
+  const top=Object.entries(by).sort((a,b)=>b[1]-a[1]), mx=top.length?top[0][1]:1;
+  document.getElementById('exCatBars').innerHTML=top.length?'<span style="font-size:13px;font-weight:600">This month by category</span>'+top.map(([k,v])=>`<div><span>${esc(k)}</span><i style="width:${Math.max(2,v/mx*100)}%"></i><b>${inr(v)}</b></div>`).join(''):'';
+  document.querySelector('#exTbl tbody').innerHTML=E.slice().sort((a,b)=>a.date<b.date?1:-1).slice(0,60)
+    .map(x=>`<tr><td class="num">${esc(x.date.slice(8,10)+'/'+x.date.slice(5,7))}</td><td class="num">${inr(x.amount)}</td><td>${esc(x.desc)}</td><td>${esc(x.cat)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">No expenses in the last 2 months.</td></tr>';
+}
+async function addExpense(){
+  const m=document.getElementById('exMsg'), b=document.getElementById('exSave');
+  if(!JR.url){ m.textContent='Unlock first.'; return; }
+  const a=parseFloat(document.getElementById('exAmt').value); if(!a){ m.textContent='Enter the amount.'; return; }
+  const body={action:'expense',date:document.getElementById('exDate').value||istToday(),amount:a,desc:document.getElementById('exDesc').value.trim(),cat:document.getElementById('exCat').value};
+  b.disabled=true; m.textContent='Saving…';
+  try{ const r=await jcall(body); if(!r.ok) throw new Error(r.error);
+    EXP.entries.push({date:body.date,amount:a,desc:body.desc,cat:body.cat}); drawExp();
+    document.getElementById('exAmt').value=''; document.getElementById('exDesc').value=''; m.textContent='Saved ✓ (row '+r.row+')'; }
+  catch(e){ m.textContent='Not saved: '+e.message; }
+  b.disabled=false;
+}
+
+// ---------- walk steps, water, medicine (Health_Daily) ----------
+let HEALTH=null, HERR='';
+function loadHealthDay(){
+  const di=document.getElementById('hDate'); if(!di.value) di.value=istToday();
+  const C=document.getElementById('hCards');
+  if(!HEALTH){ C.innerHTML='<p class="empty">'+(HERR?'Health log: '+esc(HERR):'Unlock with your passphrase (bar at the top).')+'</p>'; return; }
+  const r=(HEALTH.rows||[]).find(x=>x.date===di.value)||{steps:'',water:'',meds:{},note:''};
+  document.getElementById('hSteps').value=r.steps||''; document.getElementById('hWater').value=r.water||''; document.getElementById('hNote').value=r.note||'';
+  document.getElementById('hMeds').innerHTML=(HEALTH.meds||[]).map((m,i)=>`<label><input type="checkbox" data-m="${esc(m)}" ${r.meds&&r.meds[m]?'checked':''}> ${esc(m)}</label>`).join(' ');
+  document.getElementById('hDayLbl').textContent=di.value===istToday()?'today':di.value;
+  const R=HEALTH.rows||[], d7=new Date(Date.now()-6*864e5).toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'}), w=R.filter(x=>x.date>=d7);
+  const avg=f=>w.length?w.reduce((a,x)=>a+f(x),0)/w.length:0, nm=(HEALTH.meds||[]).length;
+  const medOk=w.filter(x=>nm&&(HEALTH.meds||[]).every(m=>x.meds[m])).length;
+  const t=R.find(x=>x.date===istToday())||{steps:0,water:0};
+  C.innerHTML=[['Steps today',Number(t.steps||0).toLocaleString('en-IN')],['Water today',(t.water||0)+' L'],
+    ['Avg steps (7 days)',Math.round(avg(x=>x.steps)).toLocaleString('en-IN')],['Avg water (7 days)',avg(x=>x.water).toFixed(1)+' L'],
+    ['All medicine taken',medOk+' of '+w.length+' days']].map(([l,v])=>`<div class="sg-card"><span>${l}</span><b>${v}</b></div>`).join('');
+}
+function addWater(x){ const i=document.getElementById('hWater'); i.value=Math.round(((parseFloat(i.value)||0)+x)*100)/100; }
+async function saveHealth(){
+  const m=document.getElementById('hMsg'); if(!JR.url){ m.textContent='Unlock first.'; return; }
+  const meds={}; document.querySelectorAll('#hMeds input[data-m]').forEach(c=>meds[c.dataset.m]=c.checked);
+  const body={action:'health',date:document.getElementById('hDate').value||istToday(),steps:document.getElementById('hSteps').value,
+    water:document.getElementById('hWater').value,meds:meds,note:document.getElementById('hNote').value};
+  m.textContent='Saving…';
+  try{ const r=await jcall(body); if(!r.ok) throw new Error(r.error);
+    const R=HEALTH.rows, i=R.findIndex(x=>x.date===body.date), o={date:body.date,steps:+body.steps||0,water:+body.water||0,meds:meds,note:body.note};
+    if(i>=0) R[i]=o; else R.unshift(o); loadHealthDay(); m.textContent='Saved ✓'; }
+  catch(e){ m.textContent='Not saved: '+e.message; }
+}
+
 // ---------- shared YouTube videos ----------
 let VIDS=null, VIDERR='', VIDF='all';
 function drawVideos(){
@@ -1336,7 +1567,7 @@ document.getElementById('vidFilter').addEventListener('click',e=>{
 // ---------- diet chart (Diabetes tab) ----------
 let DIET=null, DIETERR='';
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-const istToday=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
+function istToday(){ return new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'}); }
 function weekStart(s){ const d=new Date(s+'T00:00:00'); d.setDate(d.getDate()-d.getDay()); return d.toDateString(); }
 function drawDiet(){
   const box=document.getElementById('dtRows'), di=document.getElementById('dtDate');
@@ -1380,7 +1611,7 @@ function showPosts(p){
     const dd=(d.date||'').slice(8,10)+'/'+(d.date||'').slice(5,7);
     document.getElementById(w+'Src').innerHTML=(k==='linkedin'
       ? (d.link?`Based on: <a href="${esc(d.link)}" target="_blank" rel="noopener">${esc(d.source||'paper')}</a>`:'General post on the field')
-      : esc((d.scope||'')+' problem'))+` · drafted ${dd}`;
+      : (d.link?`${esc(d.scope||'')} news · from <a href="${esc(d.link)}" target="_blank" rel="noopener">${esc(d.source||'news')}</a>`:esc((d.scope||'')+' news')))+` · drafted ${dd}`;
     let t=d.text; try{ const e=localStorage.getItem(PKEY(w)); if(e) t=e; }catch(e){}
     const ta=document.getElementById(w+'Text'); ta.value=t;
     ta.oninput=()=>{ try{ localStorage.setItem(PKEY(w), ta.value); }catch(e){} };

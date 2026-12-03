@@ -30,7 +30,14 @@ const MAIL_FROM = '';                // optional: a "Send mail as" address of yo
                                      // added first in Gmail ▸ Settings ▸ Accounts ▸ Send mail as. Empty = your Gmail address.
 // Shared YouTube doc (a new tab is added every week). It must be shared (Viewer is enough) with THIS Google account.
 const VIDEO_DOC = 'https://docs.google.com/document/d/1FzKi8Yv-kOjYPuhvvHD5gFcOB2tzD9hODCuFyrYLM-0/edit';
-const VIDEO_TAB = 'Videos';          // the links you tick go here, with your note (created automatically)
+const VIDEO_TAB = 'Saved_Videos';    // the links you tick go here, with your note (created automatically)
+const OLD_VIDEO_TAB = 'Videos';      // your tab with "Workflow to make YT video"; old ★ saves are moved out of it once
+const YT_LOG_TAB = 'YT_Workflow_Log';// one row per finished video (created automatically)
+const JOB_TAB = 'Job_Appl';          // jobs you applied for: a new row is added below row 3
+const EXP_TAB = 'Transactions_19';   // daily expenses (Amount / Description / Category columns)
+const EXP_CAT_TAB = 'Sum_May25_Onward', EXP_CAT_COL = 2;   // expense categories: column B of this tab
+const HEALTH_TAB = 'Health_Daily';   // daily walk steps, water and medicine (created automatically)
+const MEDS = ['Morning medicine', 'Night medicine'];   // one tick box each on the page: rename / add as you like
 const SOCIAL_TAB = 'Social_Posts'; // LinkedIn / Facebook drafts you liked (created automatically)
 const SUGAR_TAB = 'Diabetes';        // blood-sugar log (created automatically)
 const HABITS = [['W', 'Writing 200 words on my day (30 min)'], ['R', 'Reading a research article (1 hr)'],
@@ -80,6 +87,10 @@ function doGet(e) {
     try { out.projects = readProjects_(); } catch (err) { out.projectError = String(err); }
     try { out.pis = readPis_(); } catch (err) { out.piError = String(err); }
     try { out.videos = readVideos_(); } catch (err) { out.videoError = String(err.message || err); }
+    try { out.ytflow = readYtFlow_(); } catch (err) { out.ytflowError = String(err.message || err); }
+    try { out.applied = readApplied_(); } catch (err) { out.appliedError = String(err.message || err); }
+    try { out.expenses = readExpenses_(62); } catch (err) { out.expError = String(err.message || err); }
+    try { out.health = readHealth_(120); } catch (err) { out.healthError = String(err.message || err); }
     try { out.posts = readPosts_(30); } catch (err) { out.postError = String(err); }
     try { out.ritual = readRitual_(10); } catch (err) { out.ritualError = String(err.message || err); }
     return json_(out);
@@ -107,6 +118,11 @@ function doPost(e) {
     if (b.action === 'post') return json_(savePost_(b));
     if (b.action === 'diet') return json_(saveDiet_(b));
     if (b.action === 'video') return json_(saveVideo_(b));
+    if (b.action === 'ytstep') return json_(ytStep_(b));
+    if (b.action === 'ytdone') return json_(ytFinish_(b));
+    if (b.action === 'applied') return json_(saveApplied_(b));
+    if (b.action === 'expense') return json_(addExpense_(b));
+    if (b.action === 'health') return json_(saveHealth_(b));
     return json_({ ok: false, error: 'unknown action' });
   } catch (err) {
     return json_({ ok: false, error: String(err.message || err) });
@@ -498,7 +514,230 @@ function videoSheet_() {
     .setFontWeight('bold').setBackground('#e8eefc');
   sh.setFrozenRows(1); sh.setColumnWidth(2, 160); sh.setColumnWidth(3, 340); sh.setColumnWidth(4, 260); sh.setColumnWidth(5, 340);
   sh.getRange('F2:F2000').insertCheckboxes(); sh.hideColumns(7);
+  // move earlier ★ saves (rows "yyyy-MM-dd HH:mm | tab | title | youtube link | note | ✓ | key") out of the Videos tab
+  const old = ss.getSheetByName(OLD_VIDEO_TAB);
+  if (old && old.getLastRow() > 1) {
+    const v = old.getRange(1, 1, old.getLastRow(), 7).getValues(), keep = [];
+    for (let r = v.length - 1; r >= 1; r--) {
+      const a = v[r][0], when = a instanceof Date ? Utilities.formatDate(a, 'Asia/Kolkata', 'yyyy-MM-dd HH:mm') : String(a);
+      if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(when) && /youtu/i.test(String(v[r][3])) && String(v[r][6])) {
+        keep.unshift([when, v[r][1], v[r][2], v[r][3], v[r][4], v[r][5] === true, v[r][6]]); old.deleteRow(r + 1);
+      }
+    }
+    if (keep.length) { sh.getRange(2, 1, keep.length, 7).setValues(keep); }
+    if (String(old.getRange(1, 1).getValue()) === 'Saved on' && String(old.getRange(1, 4).getValue()) === 'Link')
+      old.getRange(1, 1, 1, 7).clearContent().setFontWeight('normal').setBackground(null);   // our old header row
+    try { old.showColumns(7); } catch (err) {}
+  }
   return sh;
+}
+
+/* ---------------- YouTube making workflow (your steps in the Videos tab) ----------------
+ * The steps are the cells below the cell that says "Workflow to make YT video". Ticks are kept by the script
+ * (they do not change your tab); "Video finished" writes one row to YT_Workflow_Log and clears the ticks. */
+function readYtFlow_() {
+  const sh = ss_().getSheetByName(OLD_VIDEO_TAB);
+  if (!sh) throw new Error('no "' + OLD_VIDEO_TAB + '" tab');
+  const v = sh.getDataRange().getDisplayValues();
+  let r0 = -1, c0 = -1;
+  for (let r = 0; r < v.length && r0 < 0; r++)
+    for (let c = 0; c < v[r].length; c++) if (/workflow/i.test(v[r][c])) { r0 = r; c0 = c; break; }
+  if (r0 < 0) throw new Error('no cell with "Workflow to make YT video" in the ' + OLD_VIDEO_TAB + ' tab');
+  const steps = []; let blank = 0;
+  for (let r = r0 + 1; r < v.length && blank < 3 && steps.length < 80; r++) {
+    let t = String(v[r][c0] || '').trim();
+    if (/^\d+[.)]?$/.test(t) && v[r][c0 + 1]) t = t + ' ' + String(v[r][c0 + 1]).trim();   // number in one cell, text in the next
+    if (!t && v[r][c0 + 1]) t = String(v[r][c0 + 1]).trim();
+    if (!t) { blank++; continue; }
+    blank = 0; steps.push(t);
+  }
+  const st = JSON.parse(props_().getProperty('YTFLOW') || '{}');
+  return { title: String(v[r0][c0]).trim(), steps: steps, done: st.done || {}, video: st.video || '', started: st.started || '' };
+}
+function ytStep_(b) {
+  const st = JSON.parse(props_().getProperty('YTFLOW') || '{}');
+  st.done = st.done || {};
+  const now = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'dd MMM HH:mm');
+  if (b.video !== undefined) st.video = String(b.video || '').slice(0, 200);
+  if (b.step) { if (b.on) st.done[b.step] = now; else delete st.done[b.step]; }
+  if (!st.started) st.started = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyy-MM-dd');
+  props_().setProperty('YTFLOW', JSON.stringify(st));
+  return { ok: true, done: st.done, video: st.video };
+}
+function ytFinish_(b) {
+  const f = readYtFlow_(), ss = ss_();
+  let sh = ss.getSheetByName(YT_LOG_TAB);
+  if (!sh) {
+    sh = ss.insertSheet(YT_LOG_TAB);
+    sh.getRange(1, 1, 1, 5).setValues([['Finished on', 'Video', 'Started', 'Steps done', 'Steps and dates']]).setFontWeight('bold').setBackground('#e8eefc');
+    sh.setFrozenRows(1); sh.setColumnWidth(2, 260); sh.setColumnWidth(5, 600);
+  }
+  const done = f.steps.filter(s => f.done[s]);
+  sh.insertRowAfter(1);
+  sh.getRange(2, 1, 1, 5).setValues([[Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyy-MM-dd HH:mm'), String(b.video || f.video || ''),
+    f.started, done.length + ' of ' + f.steps.length, done.map(s => s + ' (' + f.done[s] + ')').join('\n')]]);
+  props_().deleteProperty('YTFLOW');
+  return { ok: true };
+}
+
+/* ---------------- jobs you applied for (Job_Appl tab) ---------------- */
+const JOB_FIELDS_ = [['deadline', /last\s*date|deadline|closing/i], ['applied', /applied|date|when/i], ['post', /post|position|title|job|role|designation/i],
+  ['institution', /institut|organi[sz]|universit|college|company|employer|department/i], ['location', /locat|place|city|state|country/i],
+  ['pay', /pay|salary|stipend|scale|ctc/i], ['url', /link|url|web|advert/i], ['type', /type|category|kind/i], ['age', /age/i],
+  ['status', /status|stage/i], ['source', /source|found/i]];
+function jobMap_(sh) {
+  const n = Math.max(1, Math.min(3, sh.getLastRow())), w = Math.max(1, sh.getLastColumn());
+  const v = sh.getRange(1, 1, n, w).getDisplayValues();
+  let best = null;
+  v.forEach((row, r) => {
+    const m = {}; let hits = 0;
+    row.forEach((h, c) => { const f = JOB_FIELDS_.find(x => x[1].test(h) && m[x[0]] === undefined); if (f && String(h).trim()) { m[f[0]] = c; hits++; } });
+    if (hits >= 2 && (!best || hits >= best.hits)) best = { map: m, hits: hits, row: r + 1 };
+  });
+  if (best) return best;
+  const d = {}; ['applied', 'post', 'institution', 'location', 'pay', 'deadline', 'url', 'status'].forEach((k, i) => d[k] = i);
+  return { map: d, hits: 0, row: 3, fallback: true };
+}
+function saveApplied_(b) {
+  const sh = ss_().getSheetByName(JOB_TAB);
+  if (!sh) return { ok: false, error: 'no "' + JOB_TAB + '" tab in the sheet' };
+  const m = jobMap_(sh).map, j = b.job || {};
+  const val = { applied: Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyy-MM-dd'), post: j.post || '', institution: j.institution || j.organisation || '',
+    location: j.location || j.state || j.scope || '', pay: j.pay || '', deadline: j.deadline || '', url: j.url || '', type: j.type || j.scope || '',
+    age: j.age || '', status: 'Applied', source: 'Morning Brief' };
+  const width = Math.max(sh.getLastColumn(), Math.max.apply(null, Object.values(m)) + 1);
+  const row = new Array(width).fill('');
+  Object.keys(m).forEach(k => { if (val[k] !== undefined) row[m[k]] = val[k]; });
+  sh.insertRowAfter(3);
+  if (sh.getLastRow() >= 5) sh.getRange(5, 1, 1, width).copyTo(sh.getRange(4, 1, 1, width), SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
+  sh.getRange(4, 1, 1, width).setValues([row]);
+  return { ok: true, row: 4 };
+}
+function readApplied_() {
+  const sh = ss_().getSheetByName(JOB_TAB);
+  if (!sh || sh.getLastRow() < 4) return [];
+  const m = jobMap_(sh).map, n = Math.min(400, sh.getLastRow() - 3);
+  return sh.getRange(4, 1, n, sh.getLastColumn()).getDisplayValues()
+    .map(r => ({ url: m.url !== undefined ? r[m.url] : '', post: m.post !== undefined ? r[m.post] : '', date: m.applied !== undefined ? r[m.applied] : '' }))
+    .filter(x => x.url || x.post);
+}
+
+/* ---------------- expenses (Transactions_19) ----------------
+ * Header row = the row with "Amount" (also "Description", "Category"). Dates sit in one column on the first row
+ * of each day's block; the rows under it (without a date) belong to that day. */
+const ymd_ = d => Utilities.formatDate(d, 'Asia/Kolkata', 'yyyy-MM-dd');
+function expTable_() {
+  const sh = ss_().getSheetByName(EXP_TAB);
+  if (!sh) throw new Error('no "' + EXP_TAB + '" tab');
+  const v = sh.getDataRange().getValues();
+  let h = -1;
+  for (let r = 0; r < Math.min(10, v.length) && h < 0; r++) if (v[r].some(x => /^amount/i.test(String(x).trim()))) h = r;
+  if (h < 0) throw new Error('no "Amount" heading in the first rows of ' + EXP_TAB);
+  const col = re => v[h].findIndex(x => re.test(String(x).trim()));
+  const amt = col(/^amount/i), desc = col(/^desc|^particular|^detail|^item/i), cat = col(/^categ|^head|^type/i);
+  const counts = v[0].map(() => 0);
+  for (let r = h + 1; r < Math.min(v.length, h + 400); r++) v[r].forEach((x, c) => { if (x instanceof Date) counts[c]++; });
+  const dc = counts.indexOf(Math.max.apply(null, counts));
+  if (counts[dc] === 0) throw new Error('no date column found in ' + EXP_TAB);
+  const blocks = [];                                   // [{date, start, end}] (0-based rows, end inclusive)
+  for (let r = h + 1; r < v.length; r++) {
+    if (v[r][dc] instanceof Date) { if (blocks.length) blocks[blocks.length - 1].end = r - 1; blocks.push({ date: ymd_(v[r][dc]), start: r, end: r }); }
+  }
+  if (blocks.length) blocks[blocks.length - 1].end = Math.max(blocks[blocks.length - 1].start, v.length - 1);
+  return { sh: sh, v: v, h: h, amt: amt, desc: desc, cat: cat, dc: dc, blocks: blocks };
+}
+function expCategories_() {
+  const sh = ss_().getSheetByName(EXP_CAT_TAB);
+  if (!sh) return [];
+  const v = sh.getRange(1, EXP_CAT_COL, Math.min(300, Math.max(1, sh.getLastRow())), 1).getDisplayValues().map(r => String(r[0]).trim());
+  const seen = {};
+  return v.filter(x => x && !/^(categor|total|sum|grand|head)/i.test(x) && !/^[-\d.,₹ ]+$/.test(x) && !seen[x] && (seen[x] = 1));
+}
+function readExpenses_(days) {
+  const t = expTable_(), from = ymd_(new Date(Date.now() - days * 864e5)), today = ymd_(new Date()), out = [];
+  t.blocks.forEach(b => {
+    if (b.date < from || b.date > today) return;
+    for (let r = b.start; r <= b.end; r++) {
+      const a = t.v[r][t.amt];
+      if (a === '' || a === null) continue;
+      out.push({ date: b.date, amount: Number(a) || 0, desc: t.desc >= 0 ? String(t.v[r][t.desc]) : '', cat: t.cat >= 0 ? String(t.v[r][t.cat]) : '' });
+    }
+  });
+  return { entries: out, cats: expCategories_() };
+}
+function addExpense_(b) {
+  const amount = Number(b.amount);
+  if (!amount) return { ok: false, error: 'amount missing' };
+  const day = String(b.date || ymd_(new Date())), t = expTable_(), sh = t.sh, W = t.v[0].length;
+  let blk = t.blocks.find(x => x.date === day), row;
+  if (blk) {
+    for (let r = blk.start; r <= blk.end; r++) if (t.v[r][t.amt] === '' || t.v[r][t.amt] === null) { row = r + 1; break; }
+    if (!row) {                                         // day's rows are full: add one under them
+      sh.insertRowAfter(blk.end + 1);
+      sh.getRange(blk.end + 1, 1, 1, W).copyTo(sh.getRange(blk.end + 2, 1, 1, W), SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
+      sh.getRange(blk.end + 1, 1, 1, W).copyTo(sh.getRange(blk.end + 2, 1, 1, W), SpreadsheetApp.CopyPasteType.PASTE_DATA_VALIDATION, false);
+      row = blk.end + 2;
+    }
+  } else {                                              // no block for that day yet: make one like the others
+    const desc = t.blocks.length > 1 && t.blocks[0].date > t.blocks[t.blocks.length - 1].date;
+    const tpl = t.blocks[0] || { start: t.h + 1, end: t.h + 3 }, size = tpl.end - tpl.start + 1;
+    let at;                                             // 1-based row the new block starts at
+    if (desc) { const nx = t.blocks.find(x => x.date < day); at = nx ? nx.start + 1 : t.v.length + 1; }
+    else { const nx = t.blocks.find(x => x.date > day); at = nx ? nx.start + 1 : t.v.length + 1; }
+    if (at <= t.v.length) sh.insertRowsBefore(at, size); else sh.insertRowsAfter(t.v.length, size);
+    const src = tpl.start + 1 + (at <= tpl.start + 1 ? size : 0);
+    sh.getRange(src, 1, size, W).copyTo(sh.getRange(at, 1, size, W), SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
+    sh.getRange(src, 1, size, W).copyTo(sh.getRange(at, 1, size, W), SpreadsheetApp.CopyPasteType.PASTE_DATA_VALIDATION, false);
+    const p = day.split('-').map(Number), dt = new Date(p[0], p[1] - 1, p[2]);
+    sh.getRange(at, t.dc + 1).setValue(dt);
+    if (t.dc > 0 && /^(mon|tue|wed|thu|fri|sat|sun)/i.test(String(t.v[tpl.start][t.dc - 1])))
+      sh.getRange(at, t.dc).setValue(Utilities.formatDate(dt, 'Asia/Kolkata', 'EEE'));
+    row = at;
+  }
+  sh.getRange(row, t.amt + 1).setValue(amount);
+  if (t.desc >= 0) sh.getRange(row, t.desc + 1).setValue(String(b.desc || ''));
+  if (t.cat >= 0 && b.cat) sh.getRange(row, t.cat + 1).setValue(String(b.cat));
+  return { ok: true, row: row };
+}
+
+/* ---------------- daily health: walk steps, water, medicine (Health_Daily tab) ---------------- */
+function healthSheet_() {
+  const ss = ss_();
+  let sh = ss.getSheetByName(HEALTH_TAB);
+  if (sh) return sh;
+  sh = ss.insertSheet(HEALTH_TAB);
+  sh.getRange(1, 1, 1, 5 + MEDS.length).setValues([['Date', 'Walk steps', 'Water (litres)'].concat(MEDS, ['Note', 'Updated'])])
+    .setFontWeight('bold').setBackground('#e8eefc');
+  sh.setFrozenRows(1); sh.setColumnWidth(4 + MEDS.length, 300);
+  return sh;
+}
+function readHealth_(n) {
+  const sh = healthSheet_(), last = sh.getLastRow(), w = sh.getLastColumn();
+  if (last < 2) return { meds: MEDS, rows: [] };
+  const head = sh.getRange(1, 1, 1, w).getDisplayValues()[0];
+  const rows = sh.getRange(2, 1, last - 1, w).getValues().map(r => {
+    const o = { date: r[0] instanceof Date ? ymd_(r[0]) : String(r[0]), steps: Number(r[1]) || 0, water: Number(r[2]) || 0, meds: {}, note: '' };
+    head.forEach((h, c) => { if (MEDS.indexOf(h) >= 0) o.meds[h] = r[c] === true || /^(yes|true|✓)/i.test(String(r[c])); if (h === 'Note') o.note = String(r[c] || ''); });
+    return o;
+  }).filter(o => /^\d{4}-\d{2}-\d{2}$/.test(o.date));
+  rows.sort((a, b) => a.date < b.date ? 1 : -1);
+  return { meds: MEDS, rows: rows.slice(0, n) };
+}
+function saveHealth_(b) {
+  const sh = healthSheet_(), day = String(b.date || ymd_(new Date()));
+  let head = sh.getRange(1, 1, 1, sh.getLastColumn()).getDisplayValues()[0];
+  MEDS.forEach(m => { if (head.indexOf(m) < 0) { const c = head.indexOf('Note') + 1 || head.length + 1; sh.insertColumnBefore(c); sh.getRange(1, c).setValue(m).setFontWeight('bold').setBackground('#e8eefc'); head = sh.getRange(1, 1, 1, sh.getLastColumn()).getDisplayValues()[0]; } });
+  const last = sh.getLastRow();
+  let row = 0;
+  if (last > 1) sh.getRange(2, 1, last - 1, 1).getValues().forEach((r, i) => { const d = r[0] instanceof Date ? ymd_(r[0]) : String(r[0]); if (d === day) row = i + 2; });
+  if (!row) { sh.insertRowAfter(1); row = 2; const p = day.split('-').map(Number); sh.getRange(2, 1).setValue(new Date(p[0], p[1] - 1, p[2])).setNumberFormat('yyyy-mm-dd'); }
+  const set = (h, v) => { const c = head.indexOf(h); if (c >= 0) sh.getRange(row, c + 1).setValue(v); };
+  if (b.steps !== undefined && b.steps !== '') set('Walk steps', Number(b.steps) || 0);
+  if (b.water !== undefined && b.water !== '') set('Water (litres)', Number(b.water) || 0);
+  MEDS.forEach(m => { if (b.meds && m in b.meds) { const c = head.indexOf(m) + 1; sh.getRange(row, c).insertCheckboxes().setValue(!!b.meds[m]); } });
+  if (b.note !== undefined) set('Note', String(b.note || ''));
+  set('Updated', Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyy-MM-dd HH:mm'));
+  return { ok: true, row: row };
 }
 function readSavedVideos_() {
   const sh = videoSheet_(), last = sh.getLastRow();

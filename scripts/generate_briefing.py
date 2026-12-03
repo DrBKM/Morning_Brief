@@ -59,6 +59,30 @@ MARKET_FEEDS = [
     ("Moneycontrol — Business", "https://www.moneycontrol.com/rss/business.xml"),
     ("CNBC — Finance", "https://www.cnbc.com/id/20910258/device/rss/rss.html"),
 ]
+# news for the Facebook post: Bengal (local / state), national, and rare / unusual global stories
+SOCIAL_FEEDS = {
+    "Bengal": [("Times of India — Kolkata", "https://timesofindia.indiatimes.com/rssfeeds/-2128830821.cms"),
+               ("The Hindu — West Bengal", "https://www.thehindu.com/news/national/other-states/feeder/default.rss"),
+               ("Anandabazar Patrika", "https://www.anandabazar.com/rss/west-bengal")],
+    "National": [("The Hindu — National", "https://www.thehindu.com/news/national/feeder/default.rss"),
+                 ("Times of India — India", "https://timesofindia.indiatimes.com/rssfeeds/-2128936835.cms")],
+    "Rare global": [("BBC — Science & Environment", "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml"),
+                    ("BBC — World", "https://feeds.bbci.co.uk/news/world/rss.xml"),
+                    ("The Guardian — Science", "https://www.theguardian.com/science/rss")],
+}
+
+
+def fetch_social_news(kind):
+    items = []
+    for name, url in SOCIAL_FEEDS[kind]:
+        try:
+            for e in get_feed(url).entries[:12]:
+                items.append({"source": name, "title": e.get("title", "").strip(), "link": e.get("link", "")})
+        except Exception as ex:
+            log(f"[warn] news feed {name}: {ex}")
+    return items
+
+
 RESEARCH_FEEDS = [
     ("Nature", "https://www.nature.com/nature.rss"),
     ("Science", "https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=science"),
@@ -234,8 +258,17 @@ def social_posts(papers, headlines):
     """Daily drafts: one LinkedIn post on his field, one Facebook post on a local or global problem and a solution."""
     pblock = "\n".join(f"[{i}] ({p.get('topic')}) {p.get('title')} :: {p.get('source')} :: {p.get('why')}"
                        for i, p in enumerate(papers or [])) or "(no papers this week)"
-    hblock = "\n".join(f"- {h.get('title', '')}" for h in (headlines or [])[:20] if isinstance(h, dict)) or "(no headlines)"
-    local = NOW.toordinal() % 2 == 0          # alternate: local problem one day, global the next
+    kind = ("Bengal", "National", "Rare global")[NOW.toordinal() % 3]      # rotate the Facebook topic each day
+    news = fetch_social_news(kind) or headlines or []
+    hblock = "\n".join(f"- [{h.get('source', '')}] {h.get('title', '')} <{h.get('link', '')}>"
+                       for h in news[:24] if isinstance(h, dict)) or "(no headlines)"
+    fb_brief = {
+        "Bengal": "a LOCAL (Purulia / Bankura / Jangalmahal) or STATE-level (West Bengal) problem taken from these "
+                  "Bengal news items (Bengali-medium readers: simple English, you may add one short Bengali line)",
+        "National": "a NATIONAL problem in India taken from these news items",
+        "Rare global": "a RARE or unusual GLOBAL story from these items (science, environment, a surprising "
+                       "discovery or a little-known global problem) and what it teaches ordinary people",
+    }[kind]
     prompt = f"""Today is {TODAY}. Write two social-media drafts for {POST_ME}.
 
 1) LINKEDIN post (professional, first person, 120-200 words) on spintronics, magnonics, nanomagnetism, AI,
@@ -245,26 +278,30 @@ and add a short personal researcher's view and a question to invite comments. Cr
 invent numbers or claims that the summary does not give. If the list is empty, write on a broader idea in
 the field without citing results. End with 4-6 hashtags.
 
-2) FACEBOOK post (warm, simple English, 100-170 words) on a {"LOCAL problem in Purulia / West Bengal (for example water scarcity, jobs for youth, school and science education, health, farming, roads, forests, migration)" if local else "GLOBAL problem suggested by these headlines (climate, energy, health, inequality, technology, education, etc.)"}:
-state the problem, why it matters to ordinary people, and 2-3 practical solutions people or local bodies
-can act on, ending with an encouraging line. No statistics unless they appear in the headlines; no party
-politics; no blaming of individuals. End with 3-5 hashtags.
+2) FACEBOOK post (warm, simple English, 100-170 words) on {fb_brief}. Pick ONE news item (give its number
+in the list, counting from 0): state the problem or story, why it matters to ordinary people, and 2-3
+practical solutions people or local bodies can act on, ending with an encouraging line. No statistics unless
+they appear in the news item; no party politics; no blaming of individuals. End with 3-5 hashtags.
 
 This week's papers:
 {pblock}
 
-Today's headlines:
+Today's news ({kind}):
 {hblock}
 
 {JSON_ONLY} Schema:
 {{"linkedin": {{"paper": <paper number or null>, "topic": "short topic", "text": "the full post with hashtags"}},
-  "facebook": {{"scope": "{"Local" if local else "Global"}", "topic": "short problem title", "text": "the full post with hashtags"}}}}"""
+  "facebook": {{"news": <news number or null>, "topic": "short problem title", "text": "the full post with hashtags"}}}}"""
     text, _ = claude(prompt, MODEL, 4000)
     d = parse_json(text)
     li, fb = d.get("linkedin") or {}, d.get("facebook") or {}
     i = li.get("paper")
     if isinstance(i, int) and 0 <= i < len(papers or []):
         li["source"], li["link"] = papers[i].get("source", ""), papers[i].get("link", "")
+    fb["scope"] = kind
+    j = fb.get("news")
+    if isinstance(j, int) and 0 <= j < len(news):
+        fb["source"], fb["link"] = news[j].get("source", ""), news[j].get("link", "")
     for x in (li, fb):
         x["date"] = NOW.strftime("%Y-%m-%d")
     return {"linkedin": li if li.get("text") else None, "facebook": fb if fb.get("text") else None}
@@ -521,6 +558,51 @@ def yahoo(sym, hist=False):
     except Exception as ex:
         log(f"[warn] price {sym}: {ex}")
         return None
+
+
+def fetch_commod():
+    """3-month charts: Nippon India Gold BeES, Silver BeES (NSE ETFs) and Brent crude (US$/bbl)."""
+    return {"gold": yahoo("GOLDBEES.NS", True), "silver": yahoo("SILVERBEES.NS", True), "crude": yahoo("BZ=F", True)}
+
+
+CAL_DAYS = (0, 3)      # economic / results / holiday calendar searched on Mon and Thu (or when it runs out)
+
+
+def econ_calendar():
+    prompt = f"""Today is {TODAY}. Use web search to build a market event calendar for an Indian equity / options
+trader for the next 16 days (today included), like the Sensibull calendar.
+
+1) "economic": scheduled macro events with Medium or High market impact for India and the USA (plus big ones
+   for China, Euro area, UK, Japan): RBI / Fed / ECB rate decisions, CPI / WPI inflation, GDP, PMI, IIP,
+   non-farm payrolls, jobless claims, FOMC minutes, trade data, etc. Times in IST.
+2) "results": quarterly results dates of Nifty 50 / large Indian companies in that window (skip if none).
+3) "holidays": NSE / BSE trading holidays in the next 60 days, and US market holidays.
+
+Use only dates your search results show; do not guess. Up to 30 economic events.
+
+{JSON_ONLY} Schema:
+{{"economic": [{{"date": "YYYY-MM-DD", "time": "7:00 PM", "country": "USA" | "India" | "China" | "Euro area" | "UK" | "Japan",
+   "event": "...", "impact": "High" | "Medium"}}],
+  "results": [{{"date": "YYYY-MM-DD", "company": "...", "period": "Q3 FY27"}}],
+  "holidays": [{{"date": "YYYY-MM-DD", "name": "...", "market": "NSE/BSE" | "US"}}]}}"""
+    text, _ = claude(prompt, SEARCH_MODEL, 6000, search=True, max_uses=5)
+    d = parse_json(text)
+    return {k: [x for x in (d.get(k) or []) if isinstance(x, dict) and re.match(r"\d{4}-\d{2}-\d{2}$", str(x.get("date", "")))]
+            for k in ("economic", "results", "holidays")}
+
+
+def merge_calendar(new, old):
+    """Keep upcoming items from the last search until a new search brings fresh ones; drop past dates."""
+    today = NOW.strftime("%Y-%m-%d")
+    out = {}
+    for k, f in (("economic", "event"), ("results", "company"), ("holidays", "name")):
+        seen, L = set(), []
+        for x in (new or {}).get(k, []) + (old or {}).get(k, []):
+            key = (x.get("date"), str(x.get(f, "")).lower()[:40])
+            if x.get("date", "") >= today and key not in seen:
+                seen.add(key); L.append(x)
+        out[k] = sorted(L, key=lambda x: (x["date"], x.get("time", "")))
+    return out
 
 
 def fetch_indices():
@@ -1015,6 +1097,18 @@ def main():
     der, pder = fetch_derivatives(), prev.get("derivs") or {}
     out["derivs"] = {k: keep(f"derivatives {k}", v, pder.get(k)) for k, v in der.items()}
     log(f"[info] indices: {out['indices']}")
+
+    cm, pcm = fetch_commod(), prev.get("commod") or {}
+    out["commod"] = {k: keep(f"chart {k}", v, pcm.get(k)) for k, v in cm.items()}
+    pcal = prev.get("calendar") or {}
+    upcoming = [x for x in pcal.get("economic", []) if x.get("date", "") >= NOW.strftime("%Y-%m-%d")]
+    if NOW.weekday() in CAL_DAYS or len(upcoming) < 5:
+        cal = step("calendar", econ_calendar, default=None)
+    else:
+        cal = None; log("[info] calendar: reusing the last search (searched on Mon and Thu)")
+    out["calendar"] = merge_calendar(cal, pcal)
+    out["calendar_checked"] = NOW.strftime("%Y-%m-%d") if cal else prev.get("calendar_checked", "")
+    log(f"[info] calendar: {len(out['calendar']['economic'])} economic events, {len(out['calendar']['results'])} results, {len(out['calendar']['holidays'])} holidays")
 
     headlines = fetch_headlines()
     log(f"[info] {len(headlines)} market headlines")
