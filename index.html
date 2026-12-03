@@ -1221,9 +1221,9 @@ document.getElementById('jobFilter').addEventListener('click',e=>{
 });
 
 // ---------- daily habits (W R Y T I N G S) ----------
-const HAB=[['W','Writing 200 words on my day (30 min)'],['R','Reading a research article (1 hr)'],['Y','Revising Physics (1 hr)'],
-  ['T','Trading plan and execution (1 hr)'],['I','Instruments revision (15 min)'],['N','Sharpening negotiation skills (15 min)'],
-  ['G','Measuring gravity of the present situation (15 min)'],['S','Spirituality and health (mental and physical)']];
+const HAB=[['W', 'Wonders I see/believe. Writing 200 words on my day (30 min)'],['R', 'Recreations I can do. Reading a research article (1 hr)'],['Y', 'PHYSICS, I can teach w/o Revising (1 hr)'],
+  ['T', 'TRENDS -Trading plan and execution (1 hr)'],['I', 'Instruments & Industrious - revision (15 min)'],['N', 'No-ego-initiation skills (15 min); Competence & Selability-social cohesion'],
+  ['G', 'Gratefulness & Gravity i can change of the present situation (15 min)'],['S', 'Success (physical, mental, social-money & spiritual)']];
 let HROWS=[], HCUR=['','','','','','','',''];
 const isoToday=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
 const addDays=(iso,n)=>{ const d=new Date(iso+'T00:00:00Z'); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10); };
