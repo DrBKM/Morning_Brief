@@ -1904,5 +1904,38 @@
  "kept": [
   "events",
   "emails"
- ]
+ ],
+ "btst": {
+  "verdict": {
+   "nifty": "No trade / stay flat",
+   "banknifty": "No trade / stay flat",
+   "confidence": "Medium",
+   "why": "The Fed's hawkish 2027 signal, a US CPI print due after the Indian close, weak US futures and IT selling point down, but FII buying, a mixed options chain and a 26,000 call wall leave no clean edge for either BTST or STBT."
+  },
+  "macro": [
+   "The Fed delivered a second 25 bp hike this year and its updated dot plot points to at least two more hikes in 2027, which has weighed on global risk sentiment.",
+   "US November CPI is due at 8:30 ET (about 7 PM IST), after the Indian close. Consensus is roughly 3.7% headline year on year and 2.9% core, so a hot print is a direct overnight risk for Indian markets.",
+   "US index futures were lower before CPI: Dow futures were down about 0.8% and Nasdaq 100 futures about 1.2%, with tech weakened by an AI data-center financing delay and Nvidia regulatory concerns.",
+   "Crude is elevated and headline-sensitive. Brent sources cluster around $88 to $91 with Middle East and Hormuz shipping risk, and the script shows crude at 89.87, so oil is not an obvious tailwind for a directional bet.",
+   "Dollar index around 104.7 to 105 and US 10-year yield around 4.94% to 4.97% after the Fed. Tighter-for-longer signals are typically associated with rupee pressure and higher Indian bond yields, and an Indian 10-year supply headline is in the news.",
+   "Flows are mixed: FPI cash was net buyers of Rs 3,412 cr on 09-Dec while DII cash was net sellers of Rs 654 cr, so domestic support is not clearly absorbing global selling."
+  ],
+  "micro": [
+   "Nifty closed at 25,717.8, down 0.95%, after briefly crossing 26,000 earlier in the session. Profit booking near 26,000 and the broader IT and metal selling drove the decline.",
+   "IT was the main drag: Infosys, HCLTech and Wipro fell about 2% intraday after the Fed decision. Reliance and JSW Steel were also weak, and SAIL fell over 4% as its government OFS opened at a floor of Rs 148.",
+   "Nifty options (15-Dec expiry) show PCR 0.63, max pain 25,850 above spot, a call wall at 26,000 and a put wall at 25,000. Put-light positioning and the 26,000 call cap lean mildly bearish, while max pain above spot pulls mildly up, so the chain gives conflicting signals.",
+   "Bank Nifty closed at 63,879.2, down 0.65%, with PCR 0.9 and options walls at 65,000 and 66,000 in the script data. I found no bank-specific news for tonight or tomorrow morning, so there is no bank-level catalyst to support a trade.",
+   "Market breadth and news flow are not confirming a reversal: the day's large block deals in Mphasis and Meesho and the SAIL OFS add supply pressure, and I found no major results or events scheduled for tomorrow morning that would clearly support a BTST or STBT setup in liquid F&O names."
+  ],
+  "stocks": [],
+  "risks": [
+   "A hot US CPI print or a stronger-than-expected inflation reading could push US yields and the dollar higher, adding pressure to Indian markets at the open tomorrow.",
+   "A further tech selloff after the Fed and the Nvidia and AI data-center headlines could spill into Indian IT, which is a large index weight.",
+   "Middle East and Hormuz tanker and shipping risk could push crude higher, which would hurt the rupee, India's inflation outlook and the broader market.",
+   "Rupee and yen pressure with USD/JPY near 161 raises intervention or volatility risk across Asia.",
+   "Supply overhangs from the SAIL OFS and Indian government bond supply could weigh on sentiment, and a sharp FII reversal would be a risk if today's buying does not continue.",
+   "Data caveat: the cited Brent, yield and Fed-rate levels differ slightly across sources, and the Indian options and Bank Nifty figures come from the script, so no trade is the conservative call."
+  ],
+  "time": "2026-12-10 15:29"
+ }
 }
