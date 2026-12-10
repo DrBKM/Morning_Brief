@@ -381,6 +381,72 @@ def post_history(prev_hist, posts):
     return hist
 
 
+ENGLISH_THEMES = [
+    "introducing yourself at a conference or a new workplace", "a faculty job interview", "explaining your research simply to a non-scientist",
+    "asking a question after a seminar talk", "a phone or video call with a professor or collaborator", "teaching a class: starting, explaining, checking understanding",
+    "small talk at tea time with colleagues", "politely disagreeing in a meeting", "asking for help or a favour", "giving and receiving compliments",
+    "apologising and explaining a delay", "talking about your family and hometown", "at a doctor's clinic or pharmacy", "at a bank, post office or government office",
+    "ordering food and talking with a waiter", "travel: airport, immigration counter, hotel", "giving directions and asking the way",
+    "congratulating, condoling and wishing people", "talking about your hobbies and YouTube channel", "negotiating politely (price, deadline, salary)",
+    "giving feedback to a student", "presenting a slide in a talk", "talking about news and current events", "telling a short story or an anecdote",
+    "handling a complaint calmly", "making plans with friends", "discussing money and trading", "explaining a process step by step",
+]
+
+
+def english_coach(history=None):
+    """Daily spoken-English lesson for a Bengali speaker: phrases, corrections, words, a speaking task, a sound tip."""
+    since = (NOW - timedelta(days=NO_REPEAT_DAYS)).strftime("%Y-%m-%d")
+    recent = [h for h in (history or []) if h.get("date", "") >= since]
+    used_t = [h.get("theme", "") for h in recent]
+    used_w = sorted({w for h in recent for w in h.get("words", [])})
+    left = [t for t in ENGLISH_THEMES if t not in used_t] or ENGLISH_THEMES
+    theme = left[NOW.toordinal() % len(left)]
+    prompt = f"""You are a warm, practical spoken-English coach for Dr Bipul, a Bengali-speaking physicist (postdoc in Singapore,
+teacher, YouTuber) from Purulia, West Bengal. He thinks in Bengali, so his English sentences come out translated, stiff or
+too formal; he wants to speak smoothly, simply and politely, with natural feeling and good stress and intonation.
+Today's situation: {theme}.
+Words already taught in the last month (do not repeat): {", ".join(used_w) or "none"}.
+
+Make today's lesson. Use SHORT, SIMPLE, natural sentences people really say (international English, polite, warm).
+- phrases: 6 ready-to-use sentences for the situation; each with the Bengali meaning (Bengali script), when to use it,
+  and a softer/more polite variant.
+- fix: 4 typical mistakes a Bengali/Indian speaker makes in this situation (direct translation, "Myself…", "do the needful",
+  "I am having…", wrong tense or article, "revert back", over-formal words); give the stiff sentence, the natural one, and why (one line).
+- words: 3 useful words or phrasal verbs for the situation, with an easy pronunciation guide (stress in CAPITALS, e.g. "in-ter-PRE-ta-tion"),
+  Bengali meaning, and one example sentence.
+- dialogue: a natural 6-8 line conversation for the situation (A = Bipul, B = the other person).
+- speak: a 1-minute speaking task: the question to answer aloud, a 3-step outline, 5 linking phrases, and a model answer of
+  110-140 words in simple spoken English (contractions are good).
+- sound: one pronunciation/intonation point Bengali speakers find hard (v/w, z/j, s/sh, "th", word stress, falling tone for polite
+  statements, rising tone for yes/no questions, not stressing every word), a short tip and one practice sentence.
+- confidence: one short encouraging line (not cheesy) about speaking without fear of mistakes.
+
+Return JSON:
+{{"theme": "{theme}",
+ "phrases": [{{"en": "", "bn": "", "when": "", "polite": ""}}],
+ "fix": [{{"stiff": "", "better": "", "why": ""}}],
+ "words": [{{"word": "", "say": "", "bn": "", "example": ""}}],
+ "dialogue": [{{"who": "A", "line": ""}}],
+ "speak": {{"question": "", "outline": ["", "", ""], "links": [""], "model": ""}},
+ "sound": {{"focus": "", "tip": "", "practice": ""}},
+ "confidence": ""}}
+{JSON_ONLY}"""
+    d = parse_json(claude(prompt, MODEL, 4000))
+    if not d.get("phrases"):
+        raise ValueError("no phrases")
+    d["date"] = NOW.strftime("%Y-%m-%d")
+    return d
+
+
+def english_history(prev_hist, lesson):
+    today = NOW.strftime("%Y-%m-%d")
+    keep_from = (NOW - timedelta(days=NO_REPEAT_DAYS + 15)).strftime("%Y-%m-%d")
+    hist = [h for h in (prev_hist or []) if h.get("date", "") >= keep_from and h.get("date") != today]
+    if lesson and lesson.get("date") == today:
+        hist.append({"date": today, "theme": lesson.get("theme", ""), "words": [w.get("word", "").lower() for w in lesson.get("words", [])]})
+    return hist
+
+
 def research_pick(cands):
     if not cands:
         return []
@@ -1308,6 +1374,11 @@ def main():
     sp = step("social posts", social_posts, out["research"], out.get("headlines"), cands, hist0, default={}) or {}
     out["posts"] = {k: keep(f"{k} post", sp.get(k), pp.get(k)) for k in ("linkedin", "facebook", "story")}
     out["post_history"] = post_history(hist0, sp)
+
+    eh = list(prev.get("english_history") or [])
+    eng = step("English coach", english_coach, eh, default=None)
+    out["english"] = keep("English coach", eng, prev.get("english"))
+    out["english_history"] = english_history(eh, eng)
 
     if NOW.weekday() in JOB_DAYS or not prev.get("jobs"):
         je = step("jobs/events", jobs_and_events, default={}) or {}

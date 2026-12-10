@@ -331,6 +331,19 @@
   .kgrid{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:14px;} @media(max-width:900px){.kgrid{grid-template-columns:1fr;}}
   .kgrid h3{font-size:15px; margin:0 0 6px; color:var(--amber);}
   .kmath{font-family:"IBM Plex Mono",monospace; font-size:13.5px; line-height:1.9; background:var(--panel2); border:1px solid var(--border); border-radius:6px; padding:10px 14px;}
+  .eng .row{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:6px 0 12px; font-size:13px;}
+  .eng select{background:var(--bg); border:1px solid var(--border); color:var(--ink); padding:6px 8px; border-radius:4px;}
+  .eng .ctabs{display:inline-flex; gap:4px; border:1px solid var(--border); border-radius:8px; padding:4px; margin-bottom:6px; flex-wrap:wrap;}
+  .eng .ctabs button{background:none; border:none; color:var(--ink); padding:7px 14px; border-radius:6px; cursor:pointer; font-size:13px;} .eng .ctabs button.on{background:#2f6fe0; color:#fff;}
+  .egrid{display:grid; grid-template-columns:1fr 1fr; gap:18px;} @media(max-width:900px){.egrid{grid-template-columns:1fr;}}
+  .egrid h3{font-size:15px; color:var(--amber); margin:0 0 6px;}
+  .eitem{border-bottom:1px solid var(--border); padding:7px 0; font-size:14px; line-height:1.5;}
+  .eitem .bn{font-family:"Noto Serif Bengali",serif; color:var(--muted); font-size:14px;} .eitem small{color:var(--muted); display:block;}
+  .eitem .bad{color:#ff8a8a; text-decoration:line-through;} .eitem .good{color:var(--green); font-weight:600;}
+  .say{background:none; border:1px solid var(--border); color:var(--amber); border-radius:50%; width:26px; height:26px; cursor:pointer; font-size:12px; margin-right:6px; vertical-align:middle;}
+  .dlg div{padding:3px 0; font-size:14px;} .dlg b{display:inline-block; width:22px; color:var(--amber);}
+  .shrow{border:1px solid var(--border); border-radius:6px; padding:10px 12px; margin-bottom:8px; background:var(--panel2);}
+  .shrow .t{font-size:15px; margin-bottom:6px;} .shrow .res{font-size:13px; margin-top:6px;} .shrow .res .miss{color:#ff8a8a;} .shrow .res .hit{color:var(--green);}
   .klinks{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:10px;}
   .klinks a{display:block; border:1px solid var(--border); border-radius:6px; padding:10px 12px; color:var(--ink); text-decoration:none; background:var(--panel2);}
   .klinks a b{display:block; color:var(--amber); margin-bottom:2px;} .klinks a span{font-size:12px; color:var(--muted);}
@@ -452,6 +465,27 @@
       <div id="storyBox"><p class="empty">Appears after the next morning run.</p></div>
     </section>
   </div>
+
+  <section class="card span12 eng" id="sec-eng" data-page="home">
+    <h2>Speak English with confidence <span class="tag live" id="tagEng">daily lesson</span> <span class="tag manual" id="engStreak"></span></h2>
+    <div class="ctabs" id="engTabs"><button class="on" data-e="learn">1 · Today's lesson</button><button data-e="shadow">2 · Listen &amp; repeat</button><button data-e="talk">3 · 1-minute talk</button></div>
+    <div class="row eng-voice"><label>Voice <select id="engVoice"></select></label><label>Speed <input type="range" id="engRate" min="0.6" max="1.2" step="0.05" value="0.9"> <span id="engRateV">0.9</span></label>
+      <span class="sub" id="engSupport"></span></div>
+    <div data-ep="learn"><div id="engLesson"><p class="empty">The first lesson appears after the next morning run.</p></div></div>
+    <div data-ep="shadow" hidden>
+      <p class="sub">Press <b>▶ Listen</b>, then <b>🎙 Repeat</b> and say the same sentence. The words you said are matched; missed words are shown in red. Copy the rhythm and feeling, not just the words.</p>
+      <div id="engShadow"></div>
+    </div>
+    <div data-ep="talk" hidden>
+      <div id="engQ" class="qcard" style="font-size:15px"></div>
+      <div class="row" style="margin-top:10px"><button class="btnsm" id="engGo" type="button">🎙 Start 1-minute talk</button><span class="out" id="engTimer" style="font-size:22px">1:00</span>
+        <button class="btnsm" id="engPlay" type="button" hidden>▶ Hear my recording</button><button class="btnsm" id="engCopy" type="button" hidden>📋 Copy for Claude feedback</button></div>
+      <div id="engLive" class="kmath" style="min-height:60px; font-family:Inter,sans-serif"></div>
+      <div id="engStats" class="bt-v"></div>
+      <details style="margin-top:8px"><summary class="sub" style="cursor:pointer">Show the model answer</summary><div id="engModel" style="margin-top:6px"></div></details>
+      <p class="sub" style="margin-top:6px">Speak for one minute without stopping, even with mistakes. Then hear yourself, read the transcript, and press “Copy for Claude feedback” and paste it into the Claude app for corrections. Your voice stays on your device; speech-to-text uses your browser's (Chrome / Edge / Safari) service.</p>
+    </div>
+  </section>
 
   <div class="band span12" id="grp-markets" style="background-image:url(assets/band-markets.svg)"><h3>Markets today</h3><p>Overnight news, Sensex &amp; Nifty, option chain, FII/DII and stocks in focus</p></div>
   <section class="card span8">
@@ -1088,7 +1122,7 @@ function renderPublic(b){
     <div class="w"><span class="pill go">${esc(j.pay||'see advert')}</span><span class="pill hot">last date: ${esc(j.deadline||'see advert')}</span>${j.seen?`<span class="pill">found ${esc(j.seen.slice(8,10)+'/'+j.seen.slice(5,7))}</span>`:''}</div>${apBtn(j)}</li>`,
     'No open posts in the list yet.');
   showPosts(b.posts||{});
-  drawStory((b.posts||{}).story); drawBtst(b.btst);
+  drawStory((b.posts||{}).story); drawBtst(b.btst); drawEnglish(b.english);
   CAL=b.calendar||null; CALCHK=b.calendar_checked||''; drawCal();
   if(b.commod){ [['gold','Gold','₹'],['silver','Silver','₹'],['crude','Crude','$']].forEach(([k,n,c])=>{ const q=b.commod[k]; if(!q) return;
     document.getElementById('pv'+n).innerHTML=`${c}${Number(q.close).toLocaleString('en-IN')} <span class="${q.chg>=0?'up':'down'}" style="font-size:13px">${q.chg>=0?'+':''}${q.chg} (${q.pct}%)</span> <span class="sub" style="font-size:11px">${esc(q.date||'')}</span>`;
@@ -1501,6 +1535,97 @@ function drawQuote(){
   const d=box.querySelector('details'); if(d) d.ontoggle=()=>{ QEN=d.open; try{localStorage.setItem('qen',QEN?'1':'');}catch(e){} };
 }
 fetch('assets/pranabananda.json').then(r=>r.json()).then(d=>{ QUOTES=d.quotes||[]; drawQuote(); setInterval(drawQuote,60000); }).catch(()=>{ document.getElementById('quoteBox').textContent='Quote file not found (assets/pranabananda.json).'; });
+
+// ---------- English speaking coach ----------
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let ENG=null, ENG_VOICES=[];
+function engVoices(){ if(!window.speechSynthesis) return; ENG_VOICES=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+  const S=document.getElementById('engVoice'); let pref=''; try{pref=localStorage.getItem('engVoice')||'';}catch(e){}
+  S.innerHTML=ENG_VOICES.map((v,i)=>`<option value="${i}">${esc(v.name)} (${v.lang})</option>`).join('')||'<option>default</option>';
+  let i=ENG_VOICES.findIndex(v=>v.name===pref); if(i<0) i=ENG_VOICES.findIndex(v=>/en-GB/i.test(v.lang)); if(i<0) i=ENG_VOICES.findIndex(v=>/en-IN/i.test(v.lang)); if(i>=0) S.value=i; }
+function say(t){ if(!window.speechSynthesis) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t);
+  const v=ENG_VOICES[+document.getElementById('engVoice').value]; if(v){u.voice=v; u.lang=v.lang;} u.rate=+document.getElementById('engRate').value; speechSynthesis.speak(u); return u; }
+const sayBtn=t=>`<button class="say" type="button" title="Listen" data-say="${esc(t)}">▶</button>`;
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-say]'); if(b) say(b.dataset.say); });
+function engMark(){ try{ const d=istToday(), a=JSON.parse(localStorage.getItem('engDays')||'[]'); if(!a.includes(d)){a.push(d); localStorage.setItem('engDays',JSON.stringify(a.slice(-400)));} }catch(e){} engStreak(); }
+function engStreak(){ let a=[]; try{a=JSON.parse(localStorage.getItem('engDays')||'[]');}catch(e){}
+  let n=0, d=new Date(istToday()+'T12:00:00'); if(!a.includes(istToday())) d.setDate(d.getDate()-1);
+  while(a.includes(d.toISOString().slice(0,10))){ n++; d.setDate(d.getDate()-1); }
+  document.getElementById('engStreak').textContent=n?`🔥 ${n}-day practice streak`:'practise today to start a streak'; }
+function drawEnglish(L){
+  if(!L||!L.phrases) return; ENG=L;
+  document.getElementById('tagEng').textContent=(L.theme||'daily lesson')+(L.date?' · '+L.date.slice(8,10)+'/'+L.date.slice(5,7):'');
+  const P=(L.phrases||[]).map(x=>`<div class="eitem">${sayBtn(x.en)}<b>${esc(x.en)}</b><div class="bn">${esc(x.bn||'')}</div><small>${esc(x.when||'')}${x.polite?' · softer: <i>'+esc(x.polite)+'</i> '+sayBtn(x.polite):''}</small></div>`).join('');
+  const F=(L.fix||[]).map(x=>`<div class="eitem"><span class="bad">${esc(x.stiff)}</span><br>${sayBtn(x.better)}<span class="good">${esc(x.better)}</span><small>${esc(x.why||'')}</small></div>`).join('');
+  const W=(L.words||[]).map(x=>`<div class="eitem">${sayBtn(x.word)}<b>${esc(x.word)}</b> <span class="sub">/${esc(x.say||'')}/</span> <span class="bn">${esc(x.bn||'')}</span><small>${sayBtn(x.example)}${esc(x.example||'')}</small></div>`).join('');
+  const D=(L.dialogue||[]).map(x=>`<div>${sayBtn(x.line)}<b>${esc(x.who)}</b>${esc(x.line)}</div>`).join('');
+  const S=L.sound||{};
+  document.getElementById('engLesson').innerHTML=`${L.confidence?`<p class="qcard" style="font-size:15px">💬 ${esc(L.confidence)}</p>`:''}
+   <div class="egrid"><div><h3>Say it like this</h3>${P}<h3 style="margin-top:14px">Sound natural, not translated</h3>${F}</div>
+   <div><h3>Words of the day</h3>${W}<h3 style="margin-top:14px">Conversation ${sayBtn((L.dialogue||[]).map(x=>x.line).join(' … '))}</h3><div class="dlg">${D}</div>
+   ${S.focus?`<h3 style="margin-top:14px">Sound &amp; tone: ${esc(S.focus)}</h3><p style="font-size:14px">${esc(S.tip||'')}</p><p>${sayBtn(S.practice||'')}<b>${esc(S.practice||'')}</b></p>`:''}</div></div>`;
+  // shadowing list
+  const lines=[...(L.phrases||[]).map(x=>x.en),...(L.fix||[]).map(x=>x.better),...(L.dialogue||[]).filter(x=>x.who==='A').map(x=>x.line),S.practice].filter(Boolean);
+  document.getElementById('engShadow').innerHTML=lines.map((t,i)=>`<div class="shrow"><div class="t">${esc(t)}</div><button class="btnsm" type="button" data-say="${esc(t)}">▶ Listen</button> <button class="btnsm" type="button" data-rep="${i}">🎙 Repeat</button><div class="res" id="shres${i}"></div></div>`).join('');
+  document.getElementById('engShadow').dataset.lines=JSON.stringify(lines);
+  const sp=L.speak||{};
+  document.getElementById('engQ').innerHTML=`<b>${esc(sp.question||'')}</b>${(sp.outline||[]).length?'<ol style="margin:6px 0 0 18px">'+sp.outline.map(o=>`<li>${esc(o)}</li>`).join('')+'</ol>':''}${(sp.links||[]).length?`<small>Linking phrases: ${sp.links.map(esc).join(' · ')}</small>`:''}`;
+  document.getElementById('engModel').innerHTML=sp.model?`${sayBtn(sp.model)}${esc(sp.model)}`:'';
+}
+const normW=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]/g,' ').split(/\s+/).filter(Boolean);
+document.getElementById('engShadow').addEventListener('click',e=>{
+  const b=e.target.closest('[data-rep]'); if(!b) return;
+  const i=+b.dataset.rep, t=JSON.parse(document.getElementById('engShadow').dataset.lines)[i], R=document.getElementById('shres'+i);
+  if(!SR){ R.textContent='Speech-to-text needs Chrome, Edge or Safari.'; return; }
+  const r=new SR(); r.lang='en-IN'; r.interimResults=false; r.maxAlternatives=1; R.textContent='Listening… speak now'; b.disabled=true;
+  r.onresult=ev=>{ const said=ev.results[0][0].transcript, sw=new Set(normW(said)), tw=normW(t), hit=tw.filter(w=>sw.has(w)).length;
+    R.innerHTML=`You said: “${esc(said)}”<br>${tw.map(w=>`<span class="${sw.has(w)?'hit':'miss'}">${esc(w)}</span>`).join(' ')} — <b>${Math.round(100*hit/tw.length)}%</b>`; engMark(); };
+  r.onerror=ev=>{ R.textContent='Could not hear: '+ev.error+(ev.error==='not-allowed'?' (allow the microphone)':''); };
+  r.onend=()=>{ b.disabled=false; if(R.textContent.startsWith('Listening')) R.textContent='Nothing heard, try again.'; };
+  r.start();
+});
+// 1-minute talk
+(function(){
+  let rec=null, media=null, chunks=[], url='', timer=null, left=60, final='', started=0;
+  const go=document.getElementById('engGo'), T=document.getElementById('engTimer'), LV=document.getElementById('engLive');
+  const FILL=['um','uh','umm','er','actually','basically','like','you know','means','so so','i mean','na'];
+  function stop(){ clearInterval(timer); timer=null; try{rec&&rec.stop();}catch(e){} try{media&&media.state!=='inactive'&&media.stop();}catch(e){} go.textContent='🎙 Start 1-minute talk'; }
+  function stats(){ const secs=Math.max(1,Math.round((Date.now()-started)/1000)), words=normW(final), low=' '+words.join(' ')+' ';
+    const f=FILL.map(w=>[w,(low.match(new RegExp(' '+w+' ','g'))||[]).length]).filter(x=>x[1]);
+    const wpm=Math.round(words.length*60/secs);
+    document.getElementById('engStats').innerHTML=`<div><small>Words</small><b>${words.length}</b></div><div><small>Speed</small><b>${wpm} wpm</b><small>${wpm<90?'a little slow — keep going':wpm>160?'slow down a little':'good pace (100–150)'}</small></div>
+      <div><small>Filler words</small><b>${f.reduce((a,x)=>a+x[1],0)}</b><small>${f.map(x=>x[0]+' ×'+x[1]).join(', ')||'none — great'}</small></div><div><small>Different words</small><b>${new Set(words).size}</b></div>`;
+    document.getElementById('engCopy').hidden=!words.length; }
+  go.onclick=async()=>{
+    if(timer){ stop(); return; }
+    if(!SR){ LV.textContent='Speech-to-text needs Chrome, Edge or Safari. You can still record and listen.'; }
+    final=''; LV.textContent=''; left=60; T.textContent='1:00'; document.getElementById('engStats').innerHTML=''; document.getElementById('engPlay').hidden=true;
+    try{ const st=await navigator.mediaDevices.getUserMedia({audio:true}); chunks=[]; media=new MediaRecorder(st);
+      media.ondataavailable=e=>chunks.push(e.data); media.onstop=()=>{ st.getTracks().forEach(t=>t.stop()); if(url) URL.revokeObjectURL(url); url=URL.createObjectURL(new Blob(chunks,{type:media.mimeType})); document.getElementById('engPlay').hidden=false; };
+      media.start(); }catch(e){ LV.textContent='Microphone not allowed: '+e.message; return; }
+    if(SR){ rec=new SR(); rec.lang='en-IN'; rec.continuous=true; rec.interimResults=true;
+      rec.onresult=ev=>{ let interim=''; for(let i=ev.resultIndex;i<ev.results.length;i++){ const t=ev.results[i][0].transcript; if(ev.results[i].isFinal) final+=t+' '; else interim+=t; }
+        LV.innerHTML=esc(final)+'<span class="sub">'+esc(interim)+'</span>'; };
+      rec.onend=()=>{ if(timer) try{rec.start();}catch(e){} else stats(); };
+      try{ rec.start(); }catch(e){} }
+    started=Date.now(); go.textContent='⏹ Stop';
+    timer=setInterval(()=>{ left--; T.textContent='0:'+String(Math.max(0,left)).padStart(2,'0'); if(left<=0){ stop(); engMark(); setTimeout(stats,600); } },1000);
+  };
+  document.getElementById('engPlay').onclick=()=>{ if(url) new Audio(url).play(); };
+  document.getElementById('engCopy').onclick=function(){
+    const q=(ENG&&ENG.speak&&ENG.speak.question)||'a one-minute talk';
+    const txt=`I am a Bengali speaker practising spoken English. Below is the speech-to-text of my one-minute answer to: "${q}"\n\n"${final.trim()}"\n\nPlease: (1) rewrite it in natural, simple, polite spoken English keeping my meaning; (2) list my grammar or word-choice mistakes with the correct form; (3) point out where I sounded translated from Bengali; (4) give 3 short tips for my next try. Be encouraging and brief.`;
+    navigator.clipboard.writeText(txt).then(()=>{ this.textContent='Copied ✓ — paste into Claude'; });
+  };
+})();
+document.getElementById('engTabs').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('#engTabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('#sec-eng [data-ep]').forEach(p=>p.hidden=p.dataset.ep!==b.dataset.e); });
+document.getElementById('engRate').oninput=e=>document.getElementById('engRateV').textContent=e.target.value;
+document.getElementById('engVoice').onchange=e=>{ const v=ENG_VOICES[+e.target.value]; try{ v&&localStorage.setItem('engVoice',v.name);}catch(x){} };
+if(window.speechSynthesis){ engVoices(); speechSynthesis.onvoiceschanged=engVoices; }
+document.getElementById('engSupport').textContent=(window.speechSynthesis?'':'Listening needs a newer browser. ')+(SR?'':'Speech-to-text works in Chrome / Edge / Safari.');
+engStreak();
 
 // ---------- story of the day ----------
 function drawStory(s){
