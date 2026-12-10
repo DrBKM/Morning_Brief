@@ -1657,7 +1657,6 @@ document.getElementById('calcTabs').addEventListener('click',e=>{ const b=e.targ
    ['MIT OpenCourseWare','https://www.youtube.com/@mitocw','Full university courses'],
    ['Stanford Online','https://www.youtube.com/@stanfordonline','Lectures incl. Susskind, AI courses'],
    ['NPTEL','https://www.youtube.com/@nptelhrd','IIT courses: physics, maths, electronics'],
-   ['UV Physics','https://www.youtube.com/@uvnagee','Physics lectures'],
    ['UV Physics — playlist','https://www.youtube.com/watch?v=ZuvCUU2jD30&list=PLxhaPrr4aQ9lnBEOoy7r6KNlrTG_obLgr','Saved playlist']];
   document.getElementById('ytList').innerHTML=YT.map(([n,u,d])=>`<a href="${u}" target="_blank" rel="noopener"><b>▶ ${esc(n)}</b><span>${esc(d)}</span></a>`).join('');
 })();
