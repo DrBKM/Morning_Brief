@@ -307,7 +307,6 @@ def social_posts(papers, headlines, cands=None, history=None):
     recent_li = "; ".join(h.get("li_topic", "") for h in hist if h.get("li_topic")) or "none"
     recent_fb = "; ".join(h.get("fb_topic", "") for h in hist if h.get("fb_topic")) or "none"
     recent_q = "; ".join(h.get("quote", "") for h in hist if h.get("quote")) or "none"
-    recent_st = "; ".join(h.get("story", "") for h in hist if h.get("story")) or "none"
     prompt = f"""Today is {TODAY}. Write two social-media drafts for {POST_ME}.
 
 1) LINKEDIN post (professional, first person, 120-200 words). FOCUS ON QUANTUM APPROACHES: quantum
@@ -330,13 +329,6 @@ Also give a PICTURE idea for the post (one line) and 2-4 search words to find a 
 Do NOT repeat these topics from the last month: {recent_fb}
 Do NOT reuse these quotes / shayari / songs: {recent_q}
 
-3) STORY for personality development (250-350 words), told with a storytelling technique: a hook in the
-first line, a curious character, rising tension or a puzzle, a turning point, and a clear moral. Make it
-inquisitive and memorable, mixing values with technology, spirituality or science (a real scientist's or
-inventor's life episode, a parable with a modern tech twist, a spiritual teacher's lesson applied today).
-If you use a real person, keep facts accurate and well known; otherwise make clear it is a parable. It
-should be presentable aloud in 2-3 minutes. Do NOT repeat these story themes from the last month: {recent_st}
-
 Papers (not used in the last month):
 {pblock}
 
@@ -348,12 +340,10 @@ Today's news ({kind}):
   "facebook": {{"news": <news number or null>, "topic": "short problem title",
                "flair": {{"type": "{flair}", "text": "the quote / shayari with meaning / song title - film - singer", "by": "author or 'original' or singer"}},
                "picture": "one-line picture idea", "photo_words": "2-4 words",
-               "text": "the full post (starting with the quote or shayari if any) with emojis and hashtags"}},
-  "story": {{"title": "...", "kind": "science" | "technology" | "spiritual" | "moral", "text": "the story in paragraphs",
-            "moral": "one line", "tip": "one line on how to present it (pause, question to the audience, etc.)"}}}}"""
-    text, _ = claude(prompt, MODEL, 6000)
+               "text": "the full post (starting with the quote or shayari if any) with emojis and hashtags"}}}}"""
+    text, _ = claude(prompt, MODEL, 4500)
     d = parse_json(text)
-    li, fb, st = d.get("linkedin") or {}, d.get("facebook") or {}, d.get("story") or {}
+    li, fb = d.get("linkedin") or {}, d.get("facebook") or {}
     i = li.get("paper")
     if isinstance(i, int) and 0 <= i < len(pool):
         li["source"], li["link"], li["paper_title"] = pool[i].get("source", ""), pool[i].get("link", ""), pool[i].get("title", "")
@@ -361,23 +351,21 @@ Today's news ({kind}):
     j = fb.get("news")
     if isinstance(j, int) and 0 <= j < len(news):
         fb["source"], fb["link"], fb["news_title"] = news[j].get("source", ""), news[j].get("link", ""), news[j].get("title", "")
-    for x in (li, fb, st):
+    for x in (li, fb):
         x["date"] = NOW.strftime("%Y-%m-%d")
-    return {"linkedin": li if li.get("text") else None, "facebook": fb if fb.get("text") else None,
-            "story": st if st.get("text") else None}
+    return {"linkedin": li if li.get("text") else None, "facebook": fb if fb.get("text") else None}
 
 
 def post_history(prev_hist, posts):
     """Remember what was posted (papers, news, topics, quotes) for NO_REPEAT_DAYS + 15 days."""
     li, fb, today = posts.get("linkedin") or {}, posts.get("facebook") or {}, NOW.strftime("%Y-%m-%d")
-    st = posts.get("story") or {}
     keep_from = (NOW - timedelta(days=NO_REPEAT_DAYS + 15)).strftime("%Y-%m-%d")
     hist = [h for h in (prev_hist or []) if h.get("date", "") >= keep_from and h.get("date") != today]
     if li.get("date") == today or fb.get("date") == today:
         fl = fb.get("flair") or {}
         hist.append({"date": today, "li_link": li.get("link", ""), "li_title": li.get("paper_title", ""), "li_topic": li.get("topic", ""),
                      "fb_link": fb.get("link", ""), "fb_title": fb.get("news_title", ""), "fb_topic": fb.get("topic", ""),
-                     "quote": (fl.get("text", "") if isinstance(fl, dict) else "")[:120], "story": st.get("title", "")})
+                     "quote": (fl.get("text", "") if isinstance(fl, dict) else "")[:120]})
     return hist
 
 
@@ -431,11 +419,104 @@ Return JSON:
  "sound": {{"focus": "", "tip": "", "practice": ""}},
  "confidence": ""}}
 {JSON_ONLY}"""
-    d = parse_json(claude(prompt, MODEL, 4000))
+    text, _ = claude(prompt, MODEL, 4000)
+    d = parse_json(text)
     if not d.get("phrases"):
         raise ValueError("no phrases")
     d["date"] = NOW.strftime("%Y-%m-%d")
     return d
+
+
+# Daily charisma & storytelling practice, built on ideas from Robert Greene's "The Art of Seduction",
+# applied to social charm: audiences, students, viewers, colleagues, interviews and warmth at home.
+# The book's manipulative steps (isolating people, stirring anxiety, deception, physical lures) are left out on purpose.
+CHARM_TOPICS = [
+    ("The Charmer", "character type", "make others the centre: listen, mirror their mood, make them feel clever and at ease"),
+    ("The Charismatic", "character type", "inner purpose and conviction that shows in voice, eyes and calm; speak from belief"),
+    ("The Star", "character type", "a vivid, slightly larger-than-life presence on camera and on stage; a recognisable style"),
+    ("The Natural", "character type", "childlike curiosity, play and spontaneity; delight openly in ideas"),
+    ("The Ideal Lover (of ideas)", "character type", "notice what people long to become and reflect that ideal back to them"),
+    ("The Dandy", "character type", "a distinctive personal style (dress, phrases, habits) that people remember"),
+    ("The Siren (as speaker)", "character type", "a voice and pace that pulls people in; pauses, warmth, music in speech"),
+    ("The Coquette (as teacher)", "character type", "give, then hold back: reveal ideas step by step so people come back for more"),
+    ("Avoid the Anti-Seducer", "warning", "the traits that repel: talking too much, insecurity, complaining, rigidity, no sense of humour"),
+    ("Choose the right audience", "process", "know who you speak to: what they need, fear and enjoy; pick your moment"),
+    ("Approach indirectly", "process", "start with something interesting to them, not with yourself or your request"),
+    ("Send intriguing signals", "process", "show two sides (rigorous scientist + warm villager, serious + funny) to spark curiosity"),
+    ("Appear in demand", "process", "let your work speak: results, students' successes, what others say; never beg for attention"),
+    ("Master insinuation", "process", "plant ideas with stories and questions instead of lecturing; let people reach the conclusion"),
+    ("Enter their spirit", "process", "join people's world: their language, interests and pace before leading them"),
+    ("Keep them in suspense", "process", "open loops, cliff-hangers, the unexpected turn; never be fully predictable"),
+    ("The power of words", "process", "vivid, sensory, emotional language; speak to feelings and imagination, not only facts"),
+    ("Pay attention to detail", "process", "small thoughtful gestures: remembering names, a handwritten note, the right example"),
+    ("Poeticise your presence", "process", "leave a pleasant, slightly mysterious memory: end on a high note, do not over-stay"),
+    ("Honest vulnerability", "process", "share a real struggle or mistake at the right moment; it disarms and builds trust"),
+    ("Prove yourself through action", "process", "one bold, generous, competent act convinces more than many words"),
+    ("Spiritual and higher lures", "process", "connect your message to meaning, purpose, service and something larger than self"),
+    ("Give them space", "process", "step back after giving value; let people come to you and choose freely"),
+    ("The bold move", "process", "know when to stop explaining and ask clearly and confidently"),
+    ("Keep the spell alive", "process", "after the first success, keep freshness: new stories, surprises, gratitude"),
+    ("The storyteller's hook", "storytelling", "first line that creates a question in the listener's mind"),
+    ("Show, don't tell", "storytelling", "scenes, sounds and objects instead of explanations"),
+    ("The pause and the turn", "storytelling", "silence before the key line; the twist that changes the meaning"),
+]
+
+
+def charm_lesson(history=None):
+    """One technique a day: the idea, behaviours, get-up, a story to tell, and step-by-step actions."""
+    since = (NOW - timedelta(days=NO_REPEAT_DAYS)).strftime("%Y-%m-%d")
+    recent = [h for h in (history or []) if h.get("date", "") >= since]
+    used = {h.get("topic", "") for h in recent}
+    used_st = "; ".join(h.get("story", "") for h in recent if h.get("story")) or "none"
+    left = [t for t in CHARM_TOPICS if t[0] not in used] or CHARM_TOPICS
+    name, kind, idea = left[NOW.toordinal() % len(left)]
+    prompt = f"""You are a charisma and storytelling coach for Dr Bipul: Bengali physicist, teacher, YouTuber (Self-love world love),
+postdoc in Singapore, from Purulia. He wants to become magnetic and persuasive through storytelling: in classes, talks,
+interviews, videos, with colleagues and at home with his family.
+Today's technique, from Robert Greene's "The Art of Seduction" ({kind}): {name}, used as: {idea}.
+Explain it in your own words (do not quote the book). Keep it ethical: charm built on attention, warmth, honesty and value,
+never deception, pressure, guilt or making anyone insecure; use it with audiences, students and colleagues, and to bring
+warmth at home, not to pursue anyone romantically.
+
+Give:
+- idea: 2-3 sentences on what the technique is and why it works (psychology).
+- greene_example: one short historical figure or example Greene uses for it, in your own words (1-2 sentences, accurate).
+- behaviour: 4 concrete behaviours to practise TODAY (observable actions).
+- getup: what to wear / grooming, voice (pace, pitch, pauses), body (posture, eyes, hands, smile) for today.
+- story: an ORIGINAL story he can tell aloud in 2-3 minutes (220-320 words) that uses the technique, built with a
+  storytelling method: hook line, a curious character, tension or puzzle, turning point, resolution and a takeaway.
+  Mix science, technology, teaching or spiritual life; Indian/Bengali settings are welcome. If a real person is in it,
+  keep facts accurate and well known; otherwise make it clearly a parable. Not one of these recent stories: {used_st}.
+  Also list the story beats and mark where to pause.
+- steps: 5 step-by-step actions to use the technique and tell the story today (where, to whom, what to say, how).
+- script: 3 short lines he can actually say (opening, bridge, close).
+- avoid: one line on how this technique turns manipulative or off-putting if overdone.
+- reflect: one evening question to review how it went.
+
+Return JSON:
+{{"technique": {{"name": "{name}", "kind": "{kind}", "idea": "", "greene_example": ""}},
+ "behaviour": ["", "", "", ""],
+ "getup": {{"look": "", "voice": "", "body": ""}},
+ "story": {{"title": "", "hook": "", "text": "paragraphs separated by blank lines", "beats": [""], "takeaway": ""}},
+ "steps": [{{"step": "", "how": ""}}],
+ "script": ["", "", ""],
+ "avoid": "", "reflect": ""}}
+{JSON_ONLY}"""
+    text, _ = claude(prompt, MODEL, 4500)
+    d = parse_json(text)
+    if not (d.get("story") or {}).get("text"):
+        raise ValueError("no story")
+    d["date"] = NOW.strftime("%Y-%m-%d")
+    return d
+
+
+def charm_history(prev_hist, lesson):
+    today = NOW.strftime("%Y-%m-%d")
+    keep_from = (NOW - timedelta(days=NO_REPEAT_DAYS + 15)).strftime("%Y-%m-%d")
+    hist = [h for h in (prev_hist or []) if h.get("date", "") >= keep_from and h.get("date") != today]
+    if lesson and lesson.get("date") == today:
+        hist.append({"date": today, "topic": (lesson.get("technique") or {}).get("name", ""), "story": (lesson.get("story") or {}).get("title", "")})
+    return hist
 
 
 def english_history(prev_hist, lesson):
@@ -1372,13 +1453,18 @@ def main():
         hist0.append({"date": l0.get("date") or f0.get("date") or "", "li_link": l0.get("link", ""), "li_topic": l0.get("topic", ""),
                       "fb_link": f0.get("link", ""), "fb_topic": f0.get("topic", "")})
     sp = step("social posts", social_posts, out["research"], out.get("headlines"), cands, hist0, default={}) or {}
-    out["posts"] = {k: keep(f"{k} post", sp.get(k), pp.get(k)) for k in ("linkedin", "facebook", "story")}
+    out["posts"] = {k: keep(f"{k} post", sp.get(k), pp.get(k)) for k in ("linkedin", "facebook")}
     out["post_history"] = post_history(hist0, sp)
 
     eh = list(prev.get("english_history") or [])
     eng = step("English coach", english_coach, eh, default=None)
     out["english"] = keep("English coach", eng, prev.get("english"))
     out["english_history"] = english_history(eh, eng)
+
+    ch = list(prev.get("charm_history") or [])
+    cl = step("charisma lesson", charm_lesson, ch, default=None)
+    out["charm"] = keep("charisma lesson", cl, prev.get("charm"))
+    out["charm_history"] = charm_history(ch, cl)
 
     if NOW.weekday() in JOB_DAYS or not prev.get("jobs"):
         je = step("jobs/events", jobs_and_events, default={}) or {}

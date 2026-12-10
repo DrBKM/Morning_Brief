@@ -154,7 +154,7 @@
     header .clockbar .item:nth-child(n+3){display:none;}
     .tabbar{display:flex; position:fixed; left:0; right:0; bottom:0; z-index:20; background:rgba(10,14,19,.97); backdrop-filter:blur(8px);
       border-top:1px solid var(--border); padding:6px 4px calc(6px + env(safe-area-inset-bottom));}
-    .tabbar a{flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:var(--muted); text-decoration:none; font-size:10.5px; padding:4px 0;}
+    .tabbar a{flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; gap:3px; color:var(--muted); text-decoration:none; font-size:9.5px; padding:4px 0; white-space:nowrap;}
     .tabbar a:active,.tabbar a.on{color:var(--amber);}
     .tabbar svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;}
     .card,.band{scroll-margin-top:12px;}
@@ -310,7 +310,7 @@
   .fbx{font-size:13px; margin-top:8px; display:flex; flex-direction:column; gap:6px;}
   .fbx .fl{border-left:3px solid var(--amber); padding:4px 10px; background:var(--panel2); white-space:pre-wrap;} .fbx .fl small{display:block; color:var(--muted);}
   .fbx a{color:var(--amber); margin-right:12px;}
-  #homeExtra{display:grid; grid-template-columns:1fr 1fr; gap:18px;} @media(max-width:900px){#homeExtra{grid-template-columns:1fr;}}
+  #homeExtra{display:grid; grid-template-columns:1fr; gap:18px;}
   .qcard{border-left:4px solid var(--amber); padding:10px 16px; background:var(--panel2); border-radius:4px; font-size:16px; line-height:1.55;}
   .qcard .bn{font-family:"Noto Serif Bengali",serif; font-size:19px; line-height:1.75;}
   .qcard details.qen{margin-top:6px; font-size:14px; color:var(--muted);} .qcard details.qen summary{cursor:pointer; color:var(--amber); font-size:12.5px;}
@@ -344,6 +344,18 @@
   .dlg div{padding:3px 0; font-size:14px;} .dlg b{display:inline-block; width:22px; color:var(--amber);}
   .shrow{border:1px solid var(--border); border-radius:6px; padding:10px 12px; margin-bottom:8px; background:var(--panel2);}
   .shrow .t{font-size:15px; margin-bottom:6px;} .shrow .res{font-size:13px; margin-top:6px;} .shrow .res .miss{color:#ff8a8a;} .shrow .res .hit{color:var(--green);}
+  .charm .cgrid{display:grid; grid-template-columns:1.15fr .85fr; gap:20px;} @media(max-width:900px){.charm .cgrid{grid-template-columns:1fr;}}
+  .charm h3{font-size:15px; color:var(--amber); margin:14px 0 6px;} .charm h3:first-child{margin-top:0;}
+  .charm .tech{border-left:4px solid var(--amber); background:var(--panel2); border-radius:4px; padding:10px 16px; margin-bottom:12px;}
+  .charm .tech b{font-size:18px;} .charm .tech small{color:var(--muted); display:block; margin-top:4px;}
+  .charm .story p{font-size:15px; line-height:1.7; margin:0 0 10px;} .charm .story .hook{font-size:17px; font-style:italic; color:var(--amber);}
+  .charm .beats{display:flex; flex-wrap:wrap; gap:6px; margin:6px 0;} .charm .beats span{border:1px solid var(--border); border-radius:12px; padding:3px 10px; font-size:12.5px; background:var(--panel2);}
+  .charm .gu{display:grid; grid-template-columns:1fr; gap:8px;}
+  .charm .gu div{border:1px solid var(--border); border-radius:6px; padding:8px 10px; font-size:13.5px; background:var(--panel2);} .charm .gu b{display:block; color:var(--amber); font-size:12px; text-transform:uppercase; letter-spacing:.5px;}
+  .charm .tick{display:flex; gap:10px; align-items:flex-start; padding:7px 0; border-bottom:1px solid var(--border); font-size:14px; cursor:pointer;}
+  .charm .tick input{margin-top:3px; width:17px; height:17px; accent-color:var(--green); flex:none;} .charm .tick.on span{color:var(--muted); text-decoration:line-through;}
+  .charm .tick small{display:block; color:var(--muted);}
+  .charm .script div{font-size:15px; padding:6px 0;} .charm .warn{color:#ff9f8a; font-size:13.5px;}
   .klinks{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:10px;}
   .klinks a{display:block; border:1px solid var(--border); border-radius:6px; padding:10px 12px; color:var(--ink); text-decoration:none; background:var(--panel2);}
   .klinks a b{display:block; color:var(--amber); margin-bottom:2px;} .klinks a span{font-size:12px; color:var(--muted);}
@@ -404,7 +416,7 @@
     <div class="item"><span class="lbl">BRIEF PREPARED</span><span class="val" id="briefTime">--</span></div>
   </div>
   <nav class="pagenav" id="pageNav" aria-label="Pages">
-    <a href="#home">Home</a><a href="#markets">Markets</a><a href="#trading">My trading</a><a href="#global">Global</a><a href="#science">Science &amp; career</a><a href="#myday">My day</a><a href="#knowledge">Knowledge</a>
+    <a href="#home">Home</a><a href="#markets">Markets</a><a href="#global">Global</a><a href="#trading">Trading &amp; money</a><a href="#science">Career</a><a href="#studio">Create</a><a href="#grow">Grow</a><a href="#myday">My day</a><a href="#knowledge">Knowledge</a>
   </nav>
 </header>
 
@@ -453,56 +465,28 @@
 </div>
 
 <main>
-  <section class="card span12 homegrid" id="homeGrid" data-page="home" aria-label="Pages"></section>
-  <div class="span12" id="homeExtra" data-page="home">
+<div class="span12" id="homeExtra" data-page="home">
     <section class="card" id="sec-quote">
       <h2>আজকের ভাবনা · Thought for the day <span class="tag live" id="tagQuote">স্বামী প্রণবানন্দ</span></h2>
       <div class="qcard" id="quoteBox">Loading…</div>
       <p class="sub" style="margin-top:8px">সকাল ৬টায় একটি ও বিকেল ৩:৩০-এ আর একটি উপদেশ — “অভীপ্সুদের প্রতি স্বামী প্রণবানন্দের উপদেশ” (ভারত সেবাশ্রম সংঘ)। Tap “English” for the translation.</p>
     </section>
-    <section class="card story" id="sec-story">
-      <h2>Story of the day <span class="tag live" id="tagStory">personality development</span></h2>
-      <div id="storyBox"><p class="empty">Appears after the next morning run.</p></div>
-    </section>
   </div>
-
-  <section class="card span12 eng" id="sec-eng" data-page="home">
-    <h2>Speak English with confidence <span class="tag live" id="tagEng">daily lesson</span> <span class="tag manual" id="engStreak"></span></h2>
-    <div class="ctabs" id="engTabs"><button class="on" data-e="learn">1 · Today's lesson</button><button data-e="shadow">2 · Listen &amp; repeat</button><button data-e="talk">3 · 1-minute talk</button></div>
-    <div class="row eng-voice"><label>Voice <select id="engVoice"></select></label><label>Speed <input type="range" id="engRate" min="0.6" max="1.2" step="0.05" value="0.9"> <span id="engRateV">0.9</span></label>
-      <span class="sub" id="engSupport"></span></div>
-    <div data-ep="learn"><div id="engLesson"><p class="empty">The first lesson appears after the next morning run.</p></div></div>
-    <div data-ep="shadow" hidden>
-      <p class="sub">Press <b>▶ Listen</b>, then <b>🎙 Repeat</b> and say the same sentence. The words you said are matched; missed words are shown in red. Copy the rhythm and feeling, not just the words.</p>
-      <div id="engShadow"></div>
-    </div>
-    <div data-ep="talk" hidden>
-      <div id="engQ" class="qcard" style="font-size:15px"></div>
-      <div class="row" style="margin-top:10px"><button class="btnsm" id="engGo" type="button">🎙 Start 1-minute talk</button><span class="out" id="engTimer" style="font-size:22px">1:00</span>
-        <button class="btnsm" id="engPlay" type="button" hidden>▶ Hear my recording</button><button class="btnsm" id="engCopy" type="button" hidden>📋 Copy for Claude feedback</button></div>
-      <div id="engLive" class="kmath" style="min-height:60px; font-family:Inter,sans-serif"></div>
-      <div id="engStats" class="bt-v"></div>
-      <details style="margin-top:8px"><summary class="sub" style="cursor:pointer">Show the model answer</summary><div id="engModel" style="margin-top:6px"></div></details>
-      <p class="sub" style="margin-top:6px">Speak for one minute without stopping, even with mistakes. Then hear yourself, read the transcript, and press “Copy for Claude feedback” and paste it into the Claude app for corrections. Your voice stays on your device; speech-to-text uses your browser's (Chrome / Edge / Safari) service.</p>
-    </div>
-  </section>
-
-  <div class="band span12" id="grp-markets" style="background-image:url(assets/band-markets.svg)"><h3>Markets today</h3><p>Overnight news, Sensex &amp; Nifty, option chain, FII/DII and stocks in focus</p></div>
-  <section class="card span8">
-    <h2>1 · Overnight Global Events &amp; Sentiment <span class="tag manual" id="tagGlobal">fill in daily</span></h2>
+<section class="card span12 homegrid" id="homeGrid" data-page="home" aria-label="Pages"></section>
+  <div class="band span12" id="grp-markets" style="background-image:url(assets/band-markets.svg)"><h3>Markets today</h3><p>Overnight news, Sensex &amp; Nifty, option chain, FII/DII, event calendar and the 3:15 PM BTST check</p></div>
+<section class="card span8">
+    <h2>M1 · Overnight Global Events &amp; Sentiment <span class="tag manual" id="tagGlobal">fill in daily</span></h2>
     <p class="sub">Auto-filled by GitHub Actions at 8:05 AM IST from RSS headlines — edit freely, it's overwritten fresh each morning.</p>
     <textarea id="notesGlobal" placeholder="e.g. Middle East tensions eased overnight; US jobless claims came in below estimate, risk-on tone; oil giving back Tuesday's spike...">Run the GitHub Action (or wait for tomorrow's 8:05 AM run) to auto-fill this panel.</textarea>
     <ul class="stock-list" id="headlineList" style="margin-top:10px;"></ul>
   </section>
-
-  <section class="card span4">
-    <h2>2 · Central Banks &amp; Rate Moves <span class="tag manual" id="tagRates">fill in daily</span></h2>
+<section class="card span4">
+    <h2>M2 · Central Banks &amp; Rate Moves <span class="tag manual" id="tagRates">fill in daily</span></h2>
     <p class="sub">Fed / ECB / BoE / RBI decisions, dot-plot shifts, speeches.</p>
     <textarea id="notesRates" placeholder="e.g. Fed held rates, dovish tilt in minutes; RBI next MPC on...">Run the GitHub Action (or wait for tomorrow's 8:05 AM run) to auto-fill this panel.</textarea>
   </section>
-
-  <section class="card span6" id="sec-markets">
-    <h2>3 · Sensex &amp; Nifty — Today's Read</h2>
+<section class="card span6" id="sec-markets">
+    <h2>M3 · Sensex &amp; Nifty — Today's Read</h2>
     <p class="sub">Last close and a 3-month daily chart, filled automatically by the morning run. For live charts, use the links below (TradingView does not allow these Indian indices in embedded widgets).</p>
     <div class="idx-grid">
       <div class="idx-box">
@@ -533,9 +517,8 @@
       <p class="sub" style="margin-top:10px;" id="biasNote">Option trade lean: favour premium-selling strategies — iron condor / short strangle around expected range, with defined-risk wings given event risk.</p>
     </div>
   </section>
-
-  <section class="card span6">
-    <h2>4 · Stocks to Watch <span class="tag manual">edit list</span></h2>
+<section class="card span6">
+    <h2>M4 · Stocks to Watch <span class="tag manual">edit list</span></h2>
     <p class="sub">Names with overnight news, results, or unusual options activity.</p>
     <ul class="stock-list" id="watchList">
       <li><input type="text" value="RELIANCE — Q results due, watch guidance"><span class="mono muted">—</span></li>
@@ -544,9 +527,8 @@
       <li><input type="text" value="ONGC / OIL — crude move overnight"><span class="mono muted">—</span></li>
     </ul>
   </section>
-
-  <section class="card span12" id="sec-oc">
-    <h2>5 · Option Chain — Open Interest <span class="tag live" id="ocTag">NSE · last close</span></h2>
+<section class="card span12" id="sec-oc">
+    <h2>M5 · Option Chain — Open Interest <span class="tag live" id="ocTag">NSE · last close</span></h2>
     <p class="sub">Call and put open interest by strike for the nearest expiry, from NSE's option chain. Big put OI often acts as support, big call OI as resistance.</p>
     <div class="occtl"><div class="jobfilter" id="ocSym"><button class="on" data-s="nifty">NIFTY</button><button data-s="banknifty">BANK NIFTY</button></div>
       <div class="jobfilter" id="ocMode"><button class="on" data-m="oi">Open interest</button><button data-m="chg">Change in OI</button></div></div>
@@ -554,9 +536,8 @@
     <div class="occhart" id="ocChart"><p class="empty">Appears after the next morning run.</p></div>
     <div class="oclegend"><span><i style="background:var(--green)"></i>Put OI</span><span><i style="background:var(--red)"></i>Call OI</span><span><i class="dash"></i>Spot</span></div>
   </section>
-
-  <section class="card span12" id="sec-fii">
-    <h2>6 · FII / DII Activity &amp; Participant OI <span class="tag live" id="fiiTag">NSE</span></h2>
+<section class="card span12" id="sec-fii">
+    <h2>M6 · FII / DII Activity &amp; Participant OI <span class="tag live" id="fiiTag">NSE</span></h2>
     <p class="sub">Cash-market buying and selling, and who holds which side of index futures and options (NSE participant-wise open interest).</p>
     <div class="cashgrid" id="cashGrid"></div>
     <div class="tblwrap"><table class="ptbl" id="pTbl"><thead><tr><th>Who</th><th>Segment</th><th class="r">Bearish</th><th>Bullish</th><th class="r">Net OI</th><th class="r c6">Change</th></tr></thead>
@@ -564,9 +545,8 @@
     <p class="sub" style="margin-top:8px">Bullish side = futures bought, or calls bought + puts sold. Bearish side = futures sold, or puts bought + calls sold.
       Labels come from the bullish share of positions (53–58% mild, 58–65% medium, above 65% strong; the same in reverse for bearish). They are this page's own rule, not Sensibull's.</p>
   </section>
-
-  <section class="card span12" id="sec-cal">
-    <h2>6A · Event Calendar <span class="tag live" id="tagCal">next 2 weeks</span></h2>
+<section class="card span12" id="sec-cal">
+    <h2>M7 · Event Calendar <span class="tag live" id="tagCal">next 2 weeks</span></h2>
     <div class="calTabs" id="calTabs"><button class="on" data-t="economic">Economic Calendar</button><button data-t="results">Stock Results Calendar</button><button data-t="holidays">Holiday Calendar</button></div>
     <div class="calFilt"><b>Filters</b>
       <select id="calCountry" onchange="drawCal()"><option value="">Country: all</option></select>
@@ -575,16 +555,53 @@
     <div class="tblwrap"><table class="wtbl calTbl" id="calTbl"><thead></thead><tbody><tr><td class="empty">Appears after the next morning run.</td></tr></tbody></table></div>
     <p class="sub" style="margin-top:6px">Found by Claude's web search every Friday (times in IST); kept until new results come. Check the official source before trading on an event.</p>
   </section>
-
-  <section class="card span12" id="sec-btst">
-    <h2>6B · 3:15 PM check — BTST or STBT? <span class="tag live" id="tagBtst">weekdays before the close</span></h2>
+<section class="card span12" id="sec-btst">
+    <h2>M8 · 3:15 PM check — BTST or STBT? <span class="tag live" id="tagBtst">weekdays before the close</span></h2>
     <div id="btstBox"><p class="empty">Appears after the afternoon run (about 3:15 PM IST on weekdays).</p></div>
     <p class="sub" style="margin-top:6px">Claude's quick macro + micro read of the day near the close, with web search. A research aid, not a recommendation: check the chart and your own plan before any trade.</p>
   </section>
-
-  <div class="band span12" id="grp-trading" style="background-image:url(assets/band-trading.svg)"><h3>My trading</h3><p>Watchlist from FFA_TIE and your trade decisions</p></div>
-  <section class="card span12" id="sec-watch">
-    <h2>7 · My Watchlist — FFA_TIE <span class="tag manual" id="tagWatch">private</span></h2>
+  <div class="band span12" id="grp-global" style="background-image:url(assets/band-global.svg)"><h3>Global markets</h3><p>Gold, currency, bonds, crude, world indices and 3-month charts</p></div>
+<section class="card span6">
+    <h2>G1 · Gold, Currency, Bonds, Crude <span class="tag live" id="commodTag">live · finnhub</span></h2>
+    <p class="sub">Auto-refreshes every 5 minutes once an API key is saved.</p>
+    <div class="ticker-row"><span class="name">Gold (XAU/USD)</span><span class="price" id="q_gold">—</span></div>
+    <div class="ticker-row"><span class="name">Crude (WTI, USO proxy)</span><span class="price" id="q_oil">—</span></div>
+    <div class="ticker-row"><span class="name">USD/INR</span><span class="price" id="q_usdinr">—</span></div>
+    <div class="ticker-row"><span class="name">DXY (dollar index, UUP proxy)</span><span class="price" id="q_dxy">—</span></div>
+    <textarea id="notesPolicy" placeholder="Govt policy sentiment — budget signals, RBI liquidity stance, import duty changes..." style="margin-top:12px;">Run the GitHub Action (or wait for tomorrow's 8:05 AM run) to auto-fill this panel.</textarea>
+  </section>
+<section class="card span6">
+    <h2>G2 · Global Markets <span class="tag live" id="globalTag">live · finnhub</span></h2>
+    <p class="sub">Wall Street close, Asia overnight, Europe/London pre-open countdown.</p>
+    <div class="ticker-row"><span class="name">Nasdaq 100 (QQQ)</span><span class="price" id="q_nasdaq">—</span></div>
+    <div class="ticker-row"><span class="name">S&amp;P 500 (SPY)</span><span class="price" id="q_spx">—</span></div>
+    <div class="ticker-row"><span class="name">Nikkei 225 (EWJ proxy)</span><span class="price" id="q_nikkei">—</span></div>
+    <div class="ticker-row"><span class="name">Hang Seng (FXI proxy)</span><span class="price" id="q_hsi">—</span></div>
+    <div class="open-countdown">
+      <div class="oc-box">
+        <div class="mkt">European markets</div>
+        <div class="time mono" id="cdEurope">--:--:--</div>
+        <div class="status" id="stEurope">to open · 12:30 PM IST</div>
+      </div>
+      <div class="oc-box">
+        <div class="mkt">London (LSE)</div>
+        <div class="time mono" id="cdLondon">--:--:--</div>
+        <div class="status" id="stLondon">to open · 1:30 PM IST</div>
+      </div>
+    </div>
+  </section>
+<section class="card span12" id="sec-etf">
+    <h2>G3 · Gold, Silver &amp; Crude — 3-month charts <span class="tag live" id="tagEtf">daily close</span></h2>
+    <div class="cgrid">
+      <div class="cbox"><h4>Gold ETF · GOLDBEES (NSE)</h4><div class="pv" id="pvGold">—</div><div class="spark" id="sparkGold"></div></div>
+      <div class="cbox"><h4>Silver ETF · SILVERBEES (NSE)</h4><div class="pv" id="pvSilver">—</div><div class="spark" id="sparkSilver"></div></div>
+      <div class="cbox"><h4>Crude oil · Brent (US$/bbl)</h4><div class="pv" id="pvCrude">—</div><div class="spark" id="sparkCrude"></div></div>
+    </div>
+    <p class="sub" style="margin-top:6px">India has no listed crude-oil ETF, so crude shows Brent futures. Updated each morning run.</p>
+  </section>
+  <div class="band span12" id="grp-trading" style="background-image:url(assets/band-trading.svg)"><h3>Trading &amp; money</h3><p>Watchlist, trade decisions, earnings and daily expenses</p></div>
+<section class="card span12" id="sec-watch">
+    <h2>T1 · My Watchlist — FFA_TIE <span class="tag manual" id="tagWatch">private</span></h2>
     <p class="sub">From your Google Sheet. Fundamentals come from Screener.in and are re-checked every 15 days (new stocks the next morning). Prices are last close; news is from the last 3 days, summarised by Claude.
       The lean is a news-based note, not advice. It is also written into the sheet's News and Action columns (only in empty cells or old 🤖 notes).</p>
     <div class="tblwrap"><table class="wtbl" id="watchTbl">
@@ -592,9 +609,8 @@
       <tbody><tr><td colspan="6" class="empty">Unlock with your passphrase (bar at the top).</td></tr></tbody>
     </table></div>
   </section>
-
-  <section class="card span12" id="sec-journal">
-    <h2>8 · Trade Decisions <span class="tag manual" id="tagJournal">private · saved to Google Sheet</span></h2>
+<section class="card span12" id="sec-journal">
+    <h2>T2 · Trade Decisions <span class="tag manual" id="tagJournal">private · saved to Google Sheet</span></h2>
     <p class="sub">Write your decision and the points behind it before the trade. Mark Correct / Wrong at the end of the day
       (plain stock or index entries are also marked automatically at 3:45 PM if you turned that on). Everything is saved in the <b>Trade_Journal</b> tab.</p>
     <div class="jform">
@@ -625,90 +641,70 @@
       <tbody><tr><td colspan="6" class="empty">Unlock with your passphrase (bar at the top).</td></tr></tbody>
     </table></div>
   </section>
-
-  <div class="band span12" id="grp-global" style="background-image:url(assets/band-global.svg)"><h3>Global markets</h3><p>Gold, currency, bonds, crude and world indices</p></div>
-  <section class="card span6">
-    <h2>9 · Gold, Currency, Bonds, Crude <span class="tag live" id="commodTag">live · finnhub</span></h2>
-    <p class="sub">Auto-refreshes every 5 minutes once an API key is saved.</p>
-    <div class="ticker-row"><span class="name">Gold (XAU/USD)</span><span class="price" id="q_gold">—</span></div>
-    <div class="ticker-row"><span class="name">Crude (WTI, USO proxy)</span><span class="price" id="q_oil">—</span></div>
-    <div class="ticker-row"><span class="name">USD/INR</span><span class="price" id="q_usdinr">—</span></div>
-    <div class="ticker-row"><span class="name">DXY (dollar index, UUP proxy)</span><span class="price" id="q_dxy">—</span></div>
-    <textarea id="notesPolicy" placeholder="Govt policy sentiment — budget signals, RBI liquidity stance, import duty changes..." style="margin-top:12px;">Run the GitHub Action (or wait for tomorrow's 8:05 AM run) to auto-fill this panel.</textarea>
+<section class="card span12 earn" id="sec-earn">
+    <h2>T3 · Earnings 2026 <span class="tag manual" id="tagEarn">private · 1st_Jan_2026_Onward</span></h2>
+    <div class="sg-cards" id="earnCards"><p class="empty">Unlock with your passphrase (bar at the top).</p></div>
+    <div class="calc" style="margin:4px 0 10px"><div class="row">
+      <b style="font-size:13px">Add today's earning:</b>
+      <input id="erDate" type="date"><select id="erHead"><option value="">— income head —</option></select>
+      <input id="erAmt" type="number" step="any" placeholder="₹ amount (− for loss)" style="width:170px">
+      <input id="erNote" type="text" placeholder="note (optional)" style="width:200px">
+      <button class="btnsm" type="button" id="erSave" onclick="saveEarn()">Add</button><span class="sub" id="erMsg"></span></div></div>
+    <div class="tblwrap"><table class="wtbl" id="earnTbl"></table></div>
+    <details style="margin-top:8px"><summary class="sub" style="cursor:pointer">Recent entries (Earn_Log tab)</summary><div class="tblwrap"><table class="wtbl" id="earnLog"></table></div></details>
+    <p class="sub" style="margin-top:6px">Each amount is added to that head's <b>Actual</b> cell in your sheet and also listed in the Earn_Log tab. If the Actual cell has a formula, the formula is left alone and the amount is only listed in Earn_Log.</p>
   </section>
-
-  <section class="card span6">
-    <h2>10 · Global Markets <span class="tag live" id="globalTag">live · finnhub</span></h2>
-    <p class="sub">Wall Street close, Asia overnight, Europe/London pre-open countdown.</p>
-    <div class="ticker-row"><span class="name">Nasdaq 100 (QQQ)</span><span class="price" id="q_nasdaq">—</span></div>
-    <div class="ticker-row"><span class="name">S&amp;P 500 (SPY)</span><span class="price" id="q_spx">—</span></div>
-    <div class="ticker-row"><span class="name">Nikkei 225 (EWJ proxy)</span><span class="price" id="q_nikkei">—</span></div>
-    <div class="ticker-row"><span class="name">Hang Seng (FXI proxy)</span><span class="price" id="q_hsi">—</span></div>
-    <div class="open-countdown">
-      <div class="oc-box">
-        <div class="mkt">European markets</div>
-        <div class="time mono" id="cdEurope">--:--:--</div>
-        <div class="status" id="stEurope">to open · 12:30 PM IST</div>
-      </div>
-      <div class="oc-box">
-        <div class="mkt">London (LSE)</div>
-        <div class="time mono" id="cdLondon">--:--:--</div>
-        <div class="status" id="stLondon">to open · 1:30 PM IST</div>
-      </div>
-    </div>
+<section class="card span12" id="sec-exp">
+    <h2>T4 · Daily Expenses <span class="tag manual" id="tagExp">private · Transactions_19</span></h2>
+    <div class="exform"><input type="date" id="exDate"><input id="exAmt" placeholder="Amount ₹" inputmode="decimal"><input id="exDesc" placeholder="Description" maxlength="200">
+      <select id="exCat"><option value="">Category…</option></select><button class="btnsm" id="exSave" onclick="addExpense()">Add expense</button></div>
+    <span class="sub" id="exMsg"></span>
+    <div class="sg-cards" id="exCards"><p class="empty">Unlock with your passphrase (bar at the top).</p></div>
+    <div class="excat" id="exCatBars"></div>
+    <div class="tblwrap"><table class="wtbl" id="exTbl"><thead><tr><th>Date</th><th>Amount</th><th>Description</th><th>Category</th></tr></thead><tbody></tbody></table></div>
   </section>
-
-  <section class="card span12" id="sec-etf">
-    <h2>10A · Gold, Silver &amp; Crude — 3-month charts <span class="tag live" id="tagEtf">daily close</span></h2>
-    <div class="cgrid">
-      <div class="cbox"><h4>Gold ETF · GOLDBEES (NSE)</h4><div class="pv" id="pvGold">—</div><div class="spark" id="sparkGold"></div></div>
-      <div class="cbox"><h4>Silver ETF · SILVERBEES (NSE)</h4><div class="pv" id="pvSilver">—</div><div class="spark" id="sparkSilver"></div></div>
-      <div class="cbox"><h4>Crude oil · Brent (US$/bbl)</h4><div class="pv" id="pvCrude">—</div><div class="spark" id="sparkCrude"></div></div>
-    </div>
-    <p class="sub" style="margin-top:6px">India has no listed crude-oil ETF, so crude shows Brent futures. Updated each morning run.</p>
-  </section>
-
-  <section class="card span12 calc" id="sec-calc">
-    <h2>10B · Calculators <span class="tag manual">units · Upstox charges · land</span></h2>
-    <div class="ctabs" id="calcTabs"><button class="on" data-c="unit">British ⇄ SI units</button><button data-c="charge">Upstox trade charges</button><button data-c="land">Land area</button></div>
-    <div data-cp="unit">
-      <div class="row"><select id="uCat"></select><input id="uVal" type="number" value="1" step="any" style="width:130px">
-        <select id="uFrom"></select><span>→</span><select id="uTo"></select><button class="btnsm" type="button" id="uSwap">⇄</button></div>
-      <div class="out" id="uOut">—</div><div class="fac" id="uFac"></div>
-    </div>
-    <div data-cp="charge" hidden>
-      <div class="row"><select id="cSeg"><option value="intraday">Equity intraday</option><option value="delivery">Equity delivery</option><option value="futures">F&amp;O futures</option><option value="options">F&amp;O options (premium)</option></select>
-        <label>Buy price <input id="cBuy" type="number" step="any" value="1000" style="width:100px"></label>
-        <label>Sell price <input id="cSell" type="number" step="any" value="1010" style="width:100px"></label>
-        <label>Quantity <input id="cQty" type="number" step="1" value="100" style="width:90px"></label></div>
-      <div class="tblwrap"><table class="wtbl" id="cTbl"></table></div>
-      <p class="fac">Upstox rates as listed on its brokerage page (STT from 1 Apr 2026, exchange charges from 1 Mar 2026). One buy order + one sell order. Rates change: check <a href="https://upstox.com/brokerage-charges/" target="_blank" rel="noopener">upstox.com/brokerage-charges</a>.</p>
-    </div>
-    <div data-cp="land" hidden>
-      <div class="row"><input id="lVal" type="number" value="1" step="any" style="width:130px"><select id="lFrom"></select>
-        <label>1 katha = <input id="lKatha" type="number" value="720" step="any" style="width:80px"> sq ft</label>
-        <label>1 bigha = <input id="lBigha" type="number" value="20" step="any" style="width:60px"> katha</label></div>
-      <div class="tblwrap"><table class="wtbl" id="lTbl"></table></div>
-      <p class="fac">West Bengal standard: 1 decimal (shatak) = 435.6 sq ft = 1/100 acre; 1 katha = 720 sq ft = 16 chhatak; 1 bigha = 20 katha = 14,400 sq ft. Katha and bigha differ in other states (e.g. Bihar / Jharkhand): change the boxes above.</p>
-    </div>
-  </section>
-
-  <div class="band span12" id="grp-science" style="background-image:url(assets/band-science.svg)"><h3>Science &amp; career</h3><p>Physics and government jobs, the week's research in your fields, and LinkedIn / Facebook post drafts</p></div>
-  <section class="card span6" id="sec-jobs">
-    <h2>11 · Jobs — Faculty, Postdoc &amp; Industry <span class="tag live" id="tagJobs">India ₹1 L+ · abroad ₹5 L+ /month</span></h2>
+  <div class="band span12" id="grp-science" style="background-image:url(assets/band-science.svg)"><h3>Career &amp; research</h3><p>Physics and government jobs, the week's research, PIs with big grants and your AI classes</p></div>
+<section class="card span6" id="sec-jobs">
+    <h2>C1 · Jobs — Faculty, Postdoc &amp; Industry <span class="tag live" id="tagJobs">India ₹1 L+ · abroad ₹5 L+ /month</span></h2>
     <p class="sub">Nanomagnetism, magnonics, spintronics, AI/ML and quantum computing: faculty (incl. private institutes), postdocs and company R&amp;D, found by Claude's web search (Mon, Wed, Fri) and kept for 30 days or until the last date passes. Always check the official advert before applying.</p>
     <div class="jobfilter" id="jobFilter"><button class="on" data-f="">All</button><button data-f="Faculty">Faculty</button><button data-f="Postdoc">Postdoc</button><button data-f="Industry">Industry</button><button data-f="India">India</button><button data-f="Abroad">Abroad</button></div>
     <ul class="feed" id="jobList"><li class="empty">Appears after the next morning run.</li></ul>
   </section>
-
-  <section class="card span6" id="sec-research">
-    <h2>12 · Research Radar <span class="tag live" id="tagResearch">last 7 days</span></h2>
+<section class="card span6" id="sec-research">
+    <h2>C2 · Research Radar <span class="tag live" id="tagResearch">last 7 days</span></h2>
     <p class="sub">Nanomagnetism · Magnonics · Spintronics · AI · Quantum computing, from leading journals and arXiv.</p>
     <ul class="feed" id="paperList"><li class="empty">Appears after the next morning run.</li></ul>
   </section>
-
-  <section class="card span12" id="sec-posts">
-    <h2>12A · Post Drafts — LinkedIn &amp; Facebook <span class="tag live" id="tagPosts">new each morning</span></h2>
+<section class="card span12" id="sec-gov">
+    <h2>C3 · Government Jobs — India <span class="tag live" id="tagGov">age 40+ · ₹50K+ /month</span></h2>
+    <p class="sub">Open government posts a physics Ph.D. over 40 can apply for: West Bengal first (WBPSC, WB College Service Commission, WBSSC), then central (UPSC, CUREC/Samarth, NCS, india.gov.in, DRDO, ISRO, CSIR, PSUs) and other states, found by Claude's web search (Mon, Wed, Fri). New finds are e-mailed to you. Always check the official notice before applying.</p>
+    <div class="jobfilter" id="govFilter"><button class="on" data-f="">All</button><button data-f="West Bengal">West Bengal</button><button data-f="Central">Central</button><button data-f="Other state">Other states</button></div>
+    <ul class="feed" id="govList"><li class="empty">Appears after the next morning run.</li></ul>
+    <p class="sub" style="margin-top:8px">Official sites: <a href="https://psc.wb.gov.in/index.jsp" target="_blank" rel="noopener">WBPSC</a> · <a href="https://wbcsc.org.in/wbcsc/NoticeBoard.aspx" target="_blank" rel="noopener">WBCSC</a> · <a href="https://www.westbengalssc.com/otr/recruitment/" target="_blank" rel="noopener">WBSSC</a> · <a href="https://www.upsc.gov.in/advertisements/" target="_blank" rel="noopener">UPSC</a> · <a href="https://curec.samarth.ac.in/index.php/search/site/search" target="_blank" rel="noopener">CUREC</a> · <a href="https://ncs.gov.in/home-profile" target="_blank" rel="noopener">NCS</a> · <a href="https://www.india.gov.in/category/jobs" target="_blank" rel="noopener">india.gov.in</a> · <a href="https://www.jpsc.gov.in/" target="_blank" rel="noopener">JPSC</a> · <a href="https://www.opsc.gov.in/" target="_blank" rel="noopener">OPSC</a> · <a href="https://www.freejobalert.com/" target="_blank" rel="noopener">FreeJobAlert</a> · <a href="https://linkingsky.com/" target="_blank" rel="noopener">LinkingSky</a></p>
+  </section>
+<section class="card span12" id="sec-pi">
+    <h2>C4 · PIs with Big Grants <span class="tag manual" id="tagPi">private · from your Google Sheet</span></h2>
+    <p class="sub">Group leaders holding large running grants in experimental magnetism &amp; spintronics, AI / ML and quantum computation, worldwide.
+      You keep this list in the <b>PI_Grants</b> tab of your Google Sheet; you get a reminder on the 1st of every month to update it.
+      "Remaining" is worked out from the end date.</p>
+    <div class="jobfilter" id="piFilter"><button class="on" data-f="">All</button><button data-f="Magnetism & Spintronics">Magnetism &amp; Spintronics</button><button data-f="AI / ML">AI / ML</button><button data-f="Quantum computation">Quantum computation</button><button data-f="hire">Hiring permanent staff</button></div>
+    <div class="tblwrap"><table class="ptbl pitbl" id="piTbl"><thead><tr><th>PI · email</th><th>Institution</th><th>Grant</th><th class="r">Amount</th><th>Remaining</th><th>Permanent staff?</th><th>Website</th></tr></thead>
+      <tbody><tr><td colspan="7" class="empty">Unlock with your passphrase (bar at the top).</td></tr></tbody></table></div>
+    <p class="sub" id="piStamp" style="margin-top:8px"></p>
+    <div class="pi-remind" id="piRemind" hidden></div>
+    <h3 class="subh">Government funding &amp; institutions</h3>
+    <p class="sub">National missions and programmes funding these fields, with the institutions they fund (from the <b>Gov_Funds</b> tab). <a id="govLink" href="#" target="_blank" rel="noopener" hidden>Edit in Google Sheet ↗</a></p>
+    <div class="tblwrap"><table class="ptbl pitbl" id="govTbl"><thead><tr><th>Programme</th><th>Field</th><th class="r">Budget</th><th>Period · remaining</th><th>Main institutions / hubs</th><th>Jobs?</th></tr></thead>
+      <tbody><tr><td colspan="6" class="empty">Unlock with your passphrase (bar at the top).</td></tr></tbody></table></div>
+  </section>
+<section class="card span12" id="sec-aica">
+    <h2>C5 · AI Career Accelerator — weekly classes <span class="tag manual">link</span></h2>
+    <div class="aica"><a class="big" href="https://app.aicareeraccelerator.in/" target="_blank" rel="noopener">Open classes &amp; recordings ↗</a>
+      <span class="sub">Weekly class updates and recordings of past classes: app.aicareeraccelerator.in</span></div>
+  </section>
+  <div class="band span12" id="grp-studio" style="background-image:url(assets/band-day.svg)"><h3>Create &amp; share</h3><p>LinkedIn / Facebook drafts, shared YouTube ideas and your video workflow</p></div>
+<section class="card span12" id="sec-posts">
+    <h2>S1 · Post Drafts — LinkedIn &amp; Facebook <span class="tag live" id="tagPosts">new each morning</span></h2>
     <p class="sub">A fresh LinkedIn post on your field, leaning to quantum approaches, and a Facebook post on Bengal, national or rare global news with a quote / shayari / song and a picture idea. No paper, story, topic or quote is repeated within 30 days. Edit here, press <b>Copy</b>, then paste in LinkedIn / Facebook. Press <b>♥ Save to sheet</b> (after Unlock) to keep a draft you like in the <b>Social_Posts</b> tab.</p>
     <div class="posts">
       <div class="post">
@@ -729,98 +725,50 @@
     </div>
     <div class="wr-list" id="postList"><p class="empty">Your saved posts show here after Unlock.</p></div>
   </section>
-
-  <section class="card span12" id="sec-gov">
-    <h2>11A · Government Jobs — India <span class="tag live" id="tagGov">age 40+ · ₹50K+ /month</span></h2>
-    <p class="sub">Open government posts a physics Ph.D. over 40 can apply for: West Bengal first (WBPSC, WB College Service Commission, WBSSC), then central (UPSC, CUREC/Samarth, NCS, india.gov.in, DRDO, ISRO, CSIR, PSUs) and other states, found by Claude's web search (Mon, Wed, Fri). New finds are e-mailed to you. Always check the official notice before applying.</p>
-    <div class="jobfilter" id="govFilter"><button class="on" data-f="">All</button><button data-f="West Bengal">West Bengal</button><button data-f="Central">Central</button><button data-f="Other state">Other states</button></div>
-    <ul class="feed" id="govList"><li class="empty">Appears after the next morning run.</li></ul>
-    <p class="sub" style="margin-top:8px">Official sites: <a href="https://psc.wb.gov.in/index.jsp" target="_blank" rel="noopener">WBPSC</a> · <a href="https://wbcsc.org.in/wbcsc/NoticeBoard.aspx" target="_blank" rel="noopener">WBCSC</a> · <a href="https://www.westbengalssc.com/otr/recruitment/" target="_blank" rel="noopener">WBSSC</a> · <a href="https://www.upsc.gov.in/advertisements/" target="_blank" rel="noopener">UPSC</a> · <a href="https://curec.samarth.ac.in/index.php/search/site/search" target="_blank" rel="noopener">CUREC</a> · <a href="https://ncs.gov.in/home-profile" target="_blank" rel="noopener">NCS</a> · <a href="https://www.india.gov.in/category/jobs" target="_blank" rel="noopener">india.gov.in</a> · <a href="https://www.jpsc.gov.in/" target="_blank" rel="noopener">JPSC</a> · <a href="https://www.opsc.gov.in/" target="_blank" rel="noopener">OPSC</a> · <a href="https://www.freejobalert.com/" target="_blank" rel="noopener">FreeJobAlert</a> · <a href="https://linkingsky.com/" target="_blank" rel="noopener">LinkingSky</a></p>
-  </section>
-
-  <section class="card span12" id="sec-pi">
-    <h2>13 · PIs with Big Grants <span class="tag manual" id="tagPi">private · from your Google Sheet</span></h2>
-    <p class="sub">Group leaders holding large running grants in experimental magnetism &amp; spintronics, AI / ML and quantum computation, worldwide.
-      You keep this list in the <b>PI_Grants</b> tab of your Google Sheet; you get a reminder on the 1st of every month to update it.
-      "Remaining" is worked out from the end date.</p>
-    <div class="jobfilter" id="piFilter"><button class="on" data-f="">All</button><button data-f="Magnetism & Spintronics">Magnetism &amp; Spintronics</button><button data-f="AI / ML">AI / ML</button><button data-f="Quantum computation">Quantum computation</button><button data-f="hire">Hiring permanent staff</button></div>
-    <div class="tblwrap"><table class="ptbl pitbl" id="piTbl"><thead><tr><th>PI · email</th><th>Institution</th><th>Grant</th><th class="r">Amount</th><th>Remaining</th><th>Permanent staff?</th><th>Website</th></tr></thead>
-      <tbody><tr><td colspan="7" class="empty">Unlock with your passphrase (bar at the top).</td></tr></tbody></table></div>
-    <p class="sub" id="piStamp" style="margin-top:8px"></p>
-    <div class="pi-remind" id="piRemind" hidden></div>
-    <h3 class="subh">Government funding &amp; institutions</h3>
-    <p class="sub">National missions and programmes funding these fields, with the institutions they fund (from the <b>Gov_Funds</b> tab). <a id="govLink" href="#" target="_blank" rel="noopener" hidden>Edit in Google Sheet ↗</a></p>
-    <div class="tblwrap"><table class="ptbl pitbl" id="govTbl"><thead><tr><th>Programme</th><th>Field</th><th class="r">Budget</th><th>Period · remaining</th><th>Main institutions / hubs</th><th>Jobs?</th></tr></thead>
-      <tbody><tr><td colspan="6" class="empty">Unlock with your passphrase (bar at the top).</td></tr></tbody></table></div>
-  </section>
-
-  <div class="band span12" id="grp-day" style="background-image:url(assets/band-day.svg)"><h3>My day</h3><p>Daily writing, events, projects, emails, daily habits and health log</p></div>
-  <section class="card span12" id="sec-write">
-    <h2>14 · Daily Writing — Evening Ritual <span class="tag manual" id="tagWrite">private · saved to Google Doc</span></h2>
-    <p class="sub">Write your lines for the day. They go into your <b>Evening_Rituals</b> doc under today's date, in the same style as your entries.
-      Saving again the same day adds to today's entry. 200 words ticks <b>W</b> in Daily Habits.</p>
-    <div class="wr-head"><b id="wrDay"></b><a id="wrOpen" href="#" target="_blank" rel="noopener" hidden>Open the doc ↗</a></div>
-    <textarea id="wrText" placeholder="আজকের দিনটা কেমন গেল… / How did today go?"></textarea>
-    <div class="wr-bar"><div class="pj-bar"><i id="wrFill" style="width:0%;background:var(--amber)"></i></div><span id="wrCount">0 / 200 words</span></div>
-    <button class="btnsm" id="wrSave" onclick="saveRitual()">Save to Google Doc</button><span id="wrMsg" class="sub"></span>
-    <div class="wr-list" id="wrList"><p class="empty">Unlock with your passphrase (bar at the top).</p></div>
-  </section>
-
-  <section class="card span12" id="sec-aica">
-    <h2>14C · AI Career Accelerator — weekly classes <span class="tag manual">link</span></h2>
-    <div class="aica"><a class="big" href="https://app.aicareeraccelerator.in/" target="_blank" rel="noopener">Open classes &amp; recordings ↗</a>
-      <span class="sub">Weekly class updates and recordings of past classes: app.aicareeraccelerator.in</span></div>
-  </section>
-
-  <section class="card span7" id="sec-video">
-    <h2>14A · Shared YouTube Videos <span class="tag manual" id="tagVideo">private · from the shared doc</span></h2>
+<section class="card span7" id="sec-video">
+    <h2>S2 · Shared YouTube Videos <span class="tag manual" id="tagVideo">private · from the shared doc</span></h2>
     <p class="sub">All YouTube links from the shared Google Doc, newest weekly tab first. Tick <b>★ Save</b> on a video you like and add a short note: it goes to the <b>Saved_Videos</b> tab of your sheet (untick to remove it there).</p>
     <div class="jobfilter" id="vidFilter"><button class="on" data-f="all">All weeks</button><button data-f="new">Newest tab</button><button data-f="saved">★ Saved</button>
       <button type="button" data-x="open" title="Open every week">▾ Open all</button><button type="button" data-x="close" title="Close every week">▸ Close all</button></div>
     <div id="vidList"><p class="empty">Unlock with your passphrase (bar at the top).</p></div>
   </section>
-
-  <section class="card span5 ytf" id="sec-ytflow">
-    <h2>14B · Workflow to make a YT video <span class="tag manual" id="tagYt">from the Videos tab</span></h2>
+<section class="card span5 ytf" id="sec-ytflow">
+    <h2>S3 · Workflow to make a YT video <span class="tag manual" id="tagYt">from the Videos tab</span></h2>
     <input type="text" id="ytName" placeholder="Video I'm making now (title)" onchange="ytSaveName()">
     <div class="bar"><i id="ytBar" style="width:0"></i></div><div class="sub" id="ytProg"></div>
     <ol id="ytSteps"><li class="empty">Unlock with your passphrase (bar at the top).</li></ol>
     <div class="pbar"><button class="btnsm" onclick="ytFinish()">✓ Video finished — start the next</button><span class="sub" id="ytMsg"></span></div>
     <p class="sub" style="margin:6px 0 0">Steps are read from your <b>Videos</b> tab (the cells under "Workflow to make YT video"). Ticks are saved as you go; "Video finished" logs the video in <b>YT_Workflow_Log</b> and clears the ticks.</p>
   </section>
-
-  <section class="card span12" id="sec-exp">
-    <h2>14D · Daily Expenses <span class="tag manual" id="tagExp">private · Transactions_19</span></h2>
-    <div class="exform"><input type="date" id="exDate"><input id="exAmt" placeholder="Amount ₹" inputmode="decimal"><input id="exDesc" placeholder="Description" maxlength="200">
-      <select id="exCat"><option value="">Category…</option></select><button class="btnsm" id="exSave" onclick="addExpense()">Add expense</button></div>
-    <span class="sub" id="exMsg"></span>
-    <div class="sg-cards" id="exCards"><p class="empty">Unlock with your passphrase (bar at the top).</p></div>
-    <div class="excat" id="exCatBars"></div>
-    <div class="tblwrap"><table class="wtbl" id="exTbl"><thead><tr><th>Date</th><th>Amount</th><th>Description</th><th>Category</th></tr></thead><tbody></tbody></table></div>
+  <div class="band span12" id="grp-grow" style="background-image:url(assets/band-science.svg)"><h3>Grow</h3><p>Charisma &amp; storytelling practice and spoken English, a little every day</p></div>
+  <section class="card span12 charm" id="sec-charm">
+    <h2>P1 · Charisma &amp; storytelling — today's practice <span class="tag live" id="tagCharm">daily</span> <span class="tag manual" id="charmDone"></span></h2>
+    <div id="charmBox"><p class="empty">The first lesson appears after the next morning run.</p></div>
+    <p class="sub" style="margin-top:8px">One technique a day, inspired by Robert Greene's <i>The Art of Seduction</i>, used for honest charm: with students, audiences, viewers, colleagues and at home. Tick what you did; the ticks are kept in this browser.</p>
   </section>
-
-  <section class="card span12 earn" id="sec-earn">
-    <h2>14E · Earnings 2026 <span class="tag manual" id="tagEarn">private · 1st_Jan_2026_Onward</span></h2>
-    <div class="sg-cards" id="earnCards"><p class="empty">Unlock with your passphrase (bar at the top).</p></div>
-    <div class="calc" style="margin:4px 0 10px"><div class="row">
-      <b style="font-size:13px">Add today's earning:</b>
-      <input id="erDate" type="date"><select id="erHead"><option value="">— income head —</option></select>
-      <input id="erAmt" type="number" step="any" placeholder="₹ amount (− for loss)" style="width:170px">
-      <input id="erNote" type="text" placeholder="note (optional)" style="width:200px">
-      <button class="btnsm" type="button" id="erSave" onclick="saveEarn()">Add</button><span class="sub" id="erMsg"></span></div></div>
-    <div class="tblwrap"><table class="wtbl" id="earnTbl"></table></div>
-    <details style="margin-top:8px"><summary class="sub" style="cursor:pointer">Recent entries (Earn_Log tab)</summary><div class="tblwrap"><table class="wtbl" id="earnLog"></table></div></details>
-    <p class="sub" style="margin-top:6px">Each amount is added to that head's <b>Actual</b> cell in your sheet and also listed in the Earn_Log tab. If the Actual cell has a formula, the formula is left alone and the amount is only listed in Earn_Log.</p>
+<section class="card span12 eng" id="sec-eng">
+    <h2>P2 · Speak English with confidence <span class="tag live" id="tagEng">daily lesson</span> <span class="tag manual" id="engStreak"></span></h2>
+    <div class="ctabs" id="engTabs"><button class="on" data-e="learn">1 · Today's lesson</button><button data-e="shadow">2 · Listen &amp; repeat</button><button data-e="talk">3 · 1-minute talk</button></div>
+    <div class="row eng-voice"><label>Voice <select id="engVoice"></select></label><label>Speed <input type="range" id="engRate" min="0.6" max="1.2" step="0.05" value="0.9"> <span id="engRateV">0.9</span></label>
+      <span class="sub" id="engSupport"></span></div>
+    <div data-ep="learn"><div id="engLesson"><p class="empty">The first lesson appears after the next morning run.</p></div></div>
+    <div data-ep="shadow" hidden>
+      <p class="sub">Press <b>▶ Listen</b>, then <b>🎙 Repeat</b> and say the same sentence. The words you said are matched; missed words are shown in red. Copy the rhythm and feeling, not just the words.</p>
+      <div id="engShadow"></div>
+    </div>
+    <div data-ep="talk" hidden>
+      <div id="engQ" class="qcard" style="font-size:15px"></div>
+      <div class="row" style="margin-top:10px"><button class="btnsm" id="engGo" type="button">🎙 Start 1-minute talk</button><span class="out" id="engTimer" style="font-size:22px">1:00</span>
+        <button class="btnsm" id="engPlay" type="button" hidden>▶ Hear my recording</button><button class="btnsm" id="engCopy" type="button" hidden>📋 Copy for Claude feedback</button></div>
+      <div id="engLive" class="kmath" style="min-height:60px; font-family:Inter,sans-serif"></div>
+      <div id="engStats" class="bt-v"></div>
+      <details style="margin-top:8px"><summary class="sub" style="cursor:pointer">Show the model answer</summary><div id="engModel" style="margin-top:6px"></div></details>
+      <p class="sub" style="margin-top:6px">Speak for one minute without stopping, even with mistakes. Then hear yourself, read the transcript, and press “Copy for Claude feedback” and paste it into the Claude app for corrections. Your voice stays on your device; speech-to-text uses your browser's (Chrome / Edge / Safari) service.</p>
+    </div>
   </section>
-
-  <section class="card span12">
-    <h2>15 · Local Events <span class="tag live" id="tagArea">near you</span></h2>
-    <p class="sub">Worthwhile events in the next 7 days.</p>
-    <ul class="feed" id="eventList"><li class="empty">Appears after the next morning run.</li></ul>
-  </section>
-
-  <section class="card span12" id="sec-proj">
-    <h2>16 · Projects &amp; Small Tasks <span class="tag manual">private · saved to Google Sheet</span></h2>
+  <div class="band span12" id="grp-day" style="background-image:url(assets/band-day.svg)"><h3>My day</h3><p>Tasks, emails, habits, health, evening writing and local events</p></div>
+<section class="card span12" id="sec-proj">
+    <h2>D1 · Projects &amp; Small Tasks <span class="tag manual">private · saved to Google Sheet</span></h2>
     <p class="sub">From the <b>Projects</b> tab. Give a quick update each day here, or change Status / Progress % in the sheet. Every update is kept in <b>Project_Log</b>.</p>
     <div class="pj-sum" id="pjSum"></div>
     <div class="jform pj">
@@ -836,16 +784,14 @@
     <div class="jobfilter" id="pjFilter"><button class="on" data-f="active">Active</button><button data-f="Project">Projects</button><button data-f="Small task">Small tasks</button><button data-f="Completed">Completed</button><button data-f="Failed-Rejected">Failed / rejected</button><button data-f="all">All</button></div>
     <div class="pj-list" id="pjList"><p class="empty">Unlock with your passphrase (bar at the top).</p></div>
   </section>
-
-  <section class="card span12" id="sec-mail">
-    <h2>17 · Important Emails <span class="tag manual">private · last 24 h</span></h2>
+<section class="card span12" id="sec-mail">
+    <h2>D2 · Important Emails <span class="tag manual">private · last 24 h</span></h2>
     <p class="sub">Important or starred Gmail that may need you today. Unlocks with the passphrase bar at the top.</p>
     <ul class="feed" id="mailList"><li class="empty">Locked.</li></ul>
     <p class="sub" style="margin-top:10px;"><a href="#" onclick="lockAgain();return false;">Lock again / forget passphrase on this device</a></p>
   </section>
-
-  <section class="card span12" id="sec-habits">
-    <h2>18 · Daily Habits — WRYTINGS <span class="tag manual">private · saved to Google Sheet</span></h2>
+<section class="card span12" id="sec-habits">
+    <h2>D3 · Daily Habits — WRYTINGS <span class="tag manual">private · saved to Google Sheet</span></h2>
     <p class="sub">Tap once for ✓ done, twice for ✗ not done, three times to clear. Saved in the <b>Habits</b> tab, which also counts them for any period.</p>
     <div class="hab-today">
       <input type="date" id="habDate">
@@ -862,9 +808,8 @@
       <tbody><tr><td colspan="6" class="empty">Unlock with your passphrase (bar at the top).</td></tr></tbody></table></div>
     <p class="jscore" id="habSum"></p>
   </section>
-
-  <section class="card span12" id="sec-sugar">
-    <h2>19 · Diabetes Log <span class="tag manual">private · saved to Google Sheet</span></h2>
+<section class="card span12" id="sec-sugar">
+    <h2>D4 · Diabetes Log <span class="tag manual">private · saved to Google Sheet</span></h2>
     <p class="sub">Add a reading here or type it straight into the <b>Diabetes</b> tab. Averages are worked out for you, here and in the sheet.</p>
     <div class="diet" id="healthBox">
       <h4>Walk, water &amp; medicine <small id="hDayLbl"></small></h4>
@@ -898,8 +843,22 @@
     <div class="sg-cards" id="sgCards"><p class="empty">Unlock with your passphrase (bar at the top).</p></div>
     <div class="tblwrap"><table class="wtbl" id="sgTbl"><thead><tr><th>Date</th><th>Time</th><th>Type</th><th>Reading</th><th>Note</th></tr></thead><tbody></tbody></table></div>
   </section>
-
-  <section class="card span12">
+<section class="card span12" id="sec-write">
+    <h2>D5 · Daily Writing — Evening Ritual <span class="tag manual" id="tagWrite">private · saved to Google Doc</span></h2>
+    <p class="sub">Write your lines for the day. They go into your <b>Evening_Rituals</b> doc under today's date, in the same style as your entries.
+      Saving again the same day adds to today's entry. 200 words ticks <b>W</b> in Daily Habits.</p>
+    <div class="wr-head"><b id="wrDay"></b><a id="wrOpen" href="#" target="_blank" rel="noopener" hidden>Open the doc ↗</a></div>
+    <textarea id="wrText" placeholder="আজকের দিনটা কেমন গেল… / How did today go?"></textarea>
+    <div class="wr-bar"><div class="pj-bar"><i id="wrFill" style="width:0%;background:var(--amber)"></i></div><span id="wrCount">0 / 200 words</span></div>
+    <button class="btnsm" id="wrSave" onclick="saveRitual()">Save to Google Doc</button><span id="wrMsg" class="sub"></span>
+    <div class="wr-list" id="wrList"><p class="empty">Unlock with your passphrase (bar at the top).</p></div>
+  </section>
+<section class="card span12">
+    <h2>D6 · Local Events <span class="tag live" id="tagArea">near you</span></h2>
+    <p class="sub">Worthwhile events in the next 7 days.</p>
+    <ul class="feed" id="eventList"><li class="empty">Appears after the next morning run.</li></ul>
+  </section>
+<section class="card span12">
     <h2>Sources for manual review each morning</h2>
     <p class="sub">Open these before 8:30 to fill in the panels above.</p>
     <div style="display:flex; gap:18px; flex-wrap:wrap; font-size:13.5px;">
@@ -910,9 +869,8 @@
       <a href="https://www.nseindia.com/" target="_blank">NSE India →</a>
     </div>
   </section>
-
-  <div class="band span12" id="grp-know" style="background-image:url(assets/band-science.svg)"><h3>Acquired knowledge</h3><p>Fundamental constants, formula books, mind maps and good YouTube channels</p></div>
-  <section class="card span12" id="sec-const">
+  <div class="band span12" id="grp-know" style="background-image:url(assets/band-science.svg)"><h3>Knowledge &amp; tools</h3><p>Physical constants, formula books, mind maps, YouTube channels and calculators</p></div>
+<section class="card span12" id="sec-const">
     <h2>K1 · Table of physical constants &amp; data <span class="tag manual">26 constants + data sheet</span></h2>
     <p class="sub">The standard exam table of physical constants (same list as the University of Sussex table), with values updated to CODATA 2018. Rows marked “—” under # are handy combinations, not separate constants.</p>
     <div class="tblwrap"><table class="wtbl" id="constTbl"></table></div>
@@ -926,7 +884,7 @@
         <h3 style="margin-top:14px">Prefixes</h3><div class="tblwrap"><table class="wtbl" id="kPre"></table></div></div>
     </div>
   </section>
-  <section class="card span6" id="sec-books">
+<section class="card span6" id="sec-books">
     <h2>K2 · Formula books &amp; mind maps <span class="tag manual">Google Drive</span></h2>
     <div class="klinks">
       <a href="https://drive.google.com/file/d/1ohXZpMb6DrcxUU-4QeD9QW06drAKpgTC/view?usp=sharing" target="_blank" rel="noopener"><b>📘 Mathematics formula book</b><span>Google Drive · PDF</span></a>
@@ -935,9 +893,33 @@
       <a href="https://drive.google.com/drive/folders/1LLOXVKn-WCEB1dXN4coU5fDRhYvghb-5?usp=sharing" target="_blank" rel="noopener"><b>🧠 Mind maps</b><span>Google Drive folder</span></a>
     </div>
   </section>
-  <section class="card span6" id="sec-yt">
+<section class="card span6" id="sec-yt">
     <h2>K3 · Good YouTube channels <span class="tag manual">learning</span></h2>
     <div class="klinks" id="ytList"></div>
+  </section>
+<section class="card span12 calc" id="sec-calc">
+    <h2>K4 · Calculators <span class="tag manual">units · Upstox charges · land</span></h2>
+    <div class="ctabs" id="calcTabs"><button class="on" data-c="unit">British ⇄ SI units</button><button data-c="charge">Upstox trade charges</button><button data-c="land">Land area</button></div>
+    <div data-cp="unit">
+      <div class="row"><select id="uCat"></select><input id="uVal" type="number" value="1" step="any" style="width:130px">
+        <select id="uFrom"></select><span>→</span><select id="uTo"></select><button class="btnsm" type="button" id="uSwap">⇄</button></div>
+      <div class="out" id="uOut">—</div><div class="fac" id="uFac"></div>
+    </div>
+    <div data-cp="charge" hidden>
+      <div class="row"><select id="cSeg"><option value="intraday">Equity intraday</option><option value="delivery">Equity delivery</option><option value="futures">F&amp;O futures</option><option value="options">F&amp;O options (premium)</option></select>
+        <label>Buy price <input id="cBuy" type="number" step="any" value="1000" style="width:100px"></label>
+        <label>Sell price <input id="cSell" type="number" step="any" value="1010" style="width:100px"></label>
+        <label>Quantity <input id="cQty" type="number" step="1" value="100" style="width:90px"></label></div>
+      <div class="tblwrap"><table class="wtbl" id="cTbl"></table></div>
+      <p class="fac">Upstox rates as listed on its brokerage page (STT from 1 Apr 2026, exchange charges from 1 Mar 2026). One buy order + one sell order. Rates change: check <a href="https://upstox.com/brokerage-charges/" target="_blank" rel="noopener">upstox.com/brokerage-charges</a>.</p>
+    </div>
+    <div data-cp="land" hidden>
+      <div class="row"><input id="lVal" type="number" value="1" step="any" style="width:130px"><select id="lFrom"></select>
+        <label>1 katha = <input id="lKatha" type="number" value="720" step="any" style="width:80px"> sq ft</label>
+        <label>1 bigha = <input id="lBigha" type="number" value="20" step="any" style="width:60px"> katha</label></div>
+      <div class="tblwrap"><table class="wtbl" id="lTbl"></table></div>
+      <p class="fac">West Bengal standard: 1 decimal (shatak) = 435.6 sq ft = 1/100 acre; 1 katha = 720 sq ft = 16 chhatak; 1 bigha = 20 katha = 14,400 sq ft. Katha and bigha differ in other states (e.g. Bihar / Jharkhand): change the boxes above.</p>
+    </div>
   </section>
 </main>
 
@@ -1122,7 +1104,7 @@ function renderPublic(b){
     <div class="w"><span class="pill go">${esc(j.pay||'see advert')}</span><span class="pill hot">last date: ${esc(j.deadline||'see advert')}</span>${j.seen?`<span class="pill">found ${esc(j.seen.slice(8,10)+'/'+j.seen.slice(5,7))}</span>`:''}</div>${apBtn(j)}</li>`,
     'No open posts in the list yet.');
   showPosts(b.posts||{});
-  drawStory((b.posts||{}).story); drawBtst(b.btst); drawEnglish(b.english);
+  drawBtst(b.btst); drawEnglish(b.english); drawCharm(b.charm);
   CAL=b.calendar||null; CALCHK=b.calendar_checked||''; drawCal();
   if(b.commod){ [['gold','Gold','₹'],['silver','Silver','₹'],['crude','Crude','$']].forEach(([k,n,c])=>{ const q=b.commod[k]; if(!q) return;
     document.getElementById('pv'+n).innerHTML=`${c}${Number(q.close).toLocaleString('en-IN')} <span class="${q.chg>=0?'up':'down'}" style="font-size:13px">${q.chg>=0?'+':''}${q.chg} (${q.pct}%)</span> <span class="sub" style="font-size:11px">${esc(q.date||'')}</span>`;
@@ -1319,8 +1301,8 @@ if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.s
   window.addEventListener('appinstalled',()=>{ bar.hidden=true; });
 })();
 // ---------- pages: #home #markets #trading #global #science #myday ----------
-const PAGES={home:'Home',markets:'Markets',trading:'My trading',global:'Global markets',science:'Science & career',myday:'My day',knowledge:'Knowledge'};
-const BAND2PAGE={'grp-markets':'markets','grp-trading':'trading','grp-global':'global','grp-science':'science','grp-day':'myday','grp-know':'knowledge'};
+const PAGES={home:'Home',markets:'Markets',global:'Global markets',trading:'Trading & money',science:'Career & research',studio:'Create & share',grow:'Grow',myday:'My day',knowledge:'Knowledge & tools'};
+const BAND2PAGE={'grp-markets':'markets','grp-trading':'trading','grp-global':'global','grp-science':'science','grp-studio':'studio','grp-grow':'grow','grp-day':'myday','grp-know':'knowledge'};
 let CURPAGE='';
 function pageSetup(){
   let cur='markets';
@@ -1328,7 +1310,7 @@ function pageSetup(){
   const icons={}; document.querySelectorAll('.tabbar a').forEach(a=>{ const s=a.querySelector('svg'); if(s) icons[a.getAttribute('href').slice(1)]=s.outerHTML; });
   document.getElementById('homeGrid').innerHTML='<div class="hg">'+Object.keys(PAGES).filter(p=>p!=='home').map(p=>{
     const band=document.querySelector(`.band[data-page="${p}"]`), secs=[...document.querySelectorAll(`main section.card[data-page="${p}"] h2`)];
-    const items=secs.map(h=>{ const t=h.firstChild.textContent.replace(/^\s*\d+\s*·\s*/,'').trim(), id=h.closest('section').id; return id?`<a href="#${id}">${esc(t)}</a>`:`<span>${esc(t)}</span>`; }).join('');
+    const items=secs.map(h=>{ const t=h.firstChild.textContent.replace(/^\s*[A-Z]?\d+[A-Z]?\s*·\s*/,'').trim(), id=h.closest('section').id; return id?`<a href="#${id}">${esc(t)}</a>`:`<span>${esc(t)}</span>`; }).join('');
     return `<div class="hgc" style="background-image:linear-gradient(180deg,rgba(13,17,23,.55),rgba(13,17,23,.96)),${band?band.style.backgroundImage:'none'}">
       <a class="hgt" href="#${p}">${icons[p]||''}<b>${esc(PAGES[p])}</b><span>Open ›</span></a><p>${band?esc(band.querySelector('p').textContent):''}</p><div class="hgl">${items}</div></div>`;
   }).join('')+'</div>';
@@ -1627,16 +1609,44 @@ if(window.speechSynthesis){ engVoices(); speechSynthesis.onvoiceschanged=engVoic
 document.getElementById('engSupport').textContent=(window.speechSynthesis?'':'Listening needs a newer browser. ')+(SR?'':'Speech-to-text works in Chrome / Edge / Safari.');
 engStreak();
 
-// ---------- story of the day ----------
-function drawStory(s){
-  const B=document.getElementById('storyBox'); if(!s||!s.text) return;
-  const ps=String(s.text).split(/\n\s*\n|\n/).filter(x=>x.trim());
-  B.innerHTML=`<h4>${esc(s.title||'Story')}</h4>${ps.slice(0,2).map(p=>`<p>${esc(p)}</p>`).join('')}`+
-    (ps.length>2?`<details><summary>Read the full story</summary>${ps.slice(2).map(p=>`<p>${esc(p)}</p>`).join('')}</details>`:'')+
-    (s.moral?`<p class="moral">Moral: ${esc(s.moral)}</p>`:'')+(s.tip?`<p class="sub">🎤 Presenting tip: ${esc(s.tip)}</p>`:'')+
-    `<div class="pbar"><button class="btnsm" onclick="navigator.clipboard.writeText(document.getElementById('storyBox').innerText).then(()=>this.textContent='Copied ✓')">Copy story</button></div>`;
-  document.getElementById('tagStory').textContent=(s.kind||'story')+(s.date?' · '+s.date.slice(8,10)+'/'+s.date.slice(5,7):'');
+// ---------- charisma & storytelling (daily) ----------
+let CHARM=null;
+function charmKey(){ return 'charm|'+((CHARM&&CHARM.date)||istToday()); }
+function charmTicks(){ try{ return JSON.parse(localStorage.getItem(charmKey())||'{}'); }catch(e){ return {}; } }
+function charmCount(){ const t=charmTicks(), n=Object.values(t).filter(Boolean).length, all=document.querySelectorAll('#charmBox .tick').length;
+  document.getElementById('charmDone').textContent=all?`${n} / ${all} done today`:''; }
+function drawCharm(L){
+  if(!L||!L.story) return; CHARM=L;
+  const T=L.technique||{}, G=L.getup||{}, S=L.story||{}, t=charmTicks();
+  const tick=(id,main,sub)=>`<label class="tick${t[id]?' on':''}"><input type="checkbox" data-ck="${id}"${t[id]?' checked':''}><span>${main}${sub?`<small>${sub}</small>`:''}</span></label>`;
+  const paras=String(S.text||'').split(/\n\s*\n|\n/).filter(x=>x.trim());
+  document.getElementById('tagCharm').textContent=(T.kind||'technique')+(L.date?' · '+L.date.slice(8,10)+'/'+L.date.slice(5,7):'');
+  document.getElementById('charmBox').innerHTML=`
+   <div class="tech"><b>${esc(T.name||'')}</b><p style="margin:6px 0 0">${esc(T.idea||'')}</p>${T.greene_example?`<small>In the book: ${esc(T.greene_example)}</small>`:''}</div>
+   <div class="cgrid">
+    <div class="story">
+      <h3>Today's story to tell — ${esc(S.title||'')} ${typeof sayBtn==='function'?sayBtn([S.hook,...paras].filter(Boolean).join(' ')):''}</h3>
+      ${S.hook?`<p class="hook">“${esc(S.hook)}”</p>`:''}${paras.map(p=>`<p>${esc(p)}</p>`).join('')}
+      ${S.takeaway?`<p><b>Takeaway:</b> ${esc(S.takeaway)}</p>`:''}
+      ${(S.beats||[]).length?`<h3>Story beats (practise these, not the words)</h3><div class="beats">${S.beats.map((b,i)=>`<span>${i+1}. ${esc(b)}</span>`).join('')}</div>`:''}
+      <div class="pbar"><button class="btnsm" type="button" id="charmCopy">Copy story</button></div>
+      <h3>Get-up for today</h3><div class="gu"><div><b>Look</b>${esc(G.look||'')}</div><div><b>Voice</b>${esc(G.voice||'')}</div><div><b>Body</b>${esc(G.body||'')}</div></div>
+      ${L.avoid?`<p class="warn" style="margin-top:10px">⚠ Don't overdo it: ${esc(L.avoid)}</p>`:''}
+      ${L.reflect?`<p class="sub">🌙 Tonight, ask yourself: <b>${esc(L.reflect)}</b></p>`:''}
+    </div>
+    <div>
+      <h3>Act it today — step by step</h3>${(L.steps||[]).map((s,i)=>tick('s'+i,`<b>${i+1}.</b> ${esc(s.step||'')}`,esc(s.how||''))).join('')}
+      <h3>Behaviour to practise</h3>${(L.behaviour||[]).map((b,i)=>tick('b'+i,esc(b))).join('')}
+      ${(L.script||[]).length?`<h3>Lines you can say</h3><div class="script">${L.script.map(x=>`<div>${typeof sayBtn==='function'?sayBtn(x):''}${esc(x)}</div>`).join('')}</div>`:''}
+    </div>
+   </div>
+   `;
+  document.getElementById('charmCopy').onclick=function(){ navigator.clipboard.writeText([S.title,S.hook,...paras,S.takeaway?'Takeaway: '+S.takeaway:''].filter(Boolean).join('\n\n')).then(()=>this.textContent='Copied ✓'); };
+  charmCount();
 }
+document.getElementById('charmBox').addEventListener('change',e=>{ const c=e.target.closest('[data-ck]'); if(!c) return;
+  const t=charmTicks(); t[c.dataset.ck]=c.checked; try{ localStorage.setItem(charmKey(),JSON.stringify(t)); }catch(x){}
+  c.closest('.tick').classList.toggle('on',c.checked); charmCount(); });
 
 // ---------- 3:15 PM BTST / STBT check ----------
 function drawBtst(b){
@@ -2210,11 +2220,13 @@ document.getElementById('ocMode').addEventListener('click',e=>{ const b=e.target
 <nav class="tabbar" aria-label="Pages">
   <a href="#home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg>Home</a>
   <a href="#markets"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Markets</a>
-  <a href="#trading"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Trading</a>
   <a href="#global"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Global</a>
-  <a href="#science"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>Science</a>
+  <a href="#trading"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Money</a>
+  <a href="#science"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>Career</a>
+  <a href="#studio"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>Create</a>
+  <a href="#grow"><svg viewBox="0 0 24 24"><path d="M12 21V11M12 11c0-4 3-7 8-7 0 4-3 7-8 7zM12 14c0-3-2-6-7-6 0 3 2 6 7 6z"/></svg>Grow</a>
   <a href="#myday"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>My day</a>
-  <a href="#knowledge"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 5v16M8 7h7"/></svg>Knowledge</a>
+  <a href="#knowledge"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 5v16M8 7h7"/></svg>Learn</a>
 </nav>
 </body>
 </html>
