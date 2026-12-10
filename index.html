@@ -328,6 +328,9 @@
   .calc .row{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px; font-size:13px;}
   .calc input,.calc select{background:var(--bg); border:1px solid var(--border); color:var(--ink); padding:7px 9px; border-radius:4px; font-size:13px;}
   .calc .out{font-family:'IBM Plex Mono',monospace; font-size:18px; margin:6px 0;} .calc .fac{color:var(--muted); font-size:12.5px;}
+  .kgrid{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:14px;} @media(max-width:900px){.kgrid{grid-template-columns:1fr;}}
+  .kgrid h3{font-size:15px; margin:0 0 6px; color:var(--amber);}
+  .kmath{font-family:"IBM Plex Mono",monospace; font-size:13.5px; line-height:1.9; background:var(--panel2); border:1px solid var(--border); border-radius:6px; padding:10px 14px;}
   .klinks{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:10px;}
   .klinks a{display:block; border:1px solid var(--border); border-radius:6px; padding:10px 12px; color:var(--ink); text-decoration:none; background:var(--panel2);}
   .klinks a b{display:block; color:var(--amber); margin-bottom:2px;} .klinks a span{font-size:12px; color:var(--muted);}
@@ -876,9 +879,18 @@
 
   <div class="band span12" id="grp-know" style="background-image:url(assets/band-science.svg)"><h3>Acquired knowledge</h3><p>Fundamental constants, formula books, mind maps and good YouTube channels</p></div>
   <section class="card span12" id="sec-const">
-    <h2>K1 · The 26 physical constants <span class="tag manual">CODATA 2018 values</span></h2>
+    <h2>K1 · Table of physical constants &amp; data <span class="tag manual">26 constants + data sheet</span></h2>
     <p class="sub">The standard exam table of physical constants (same list as the University of Sussex table), with values updated to CODATA 2018. Rows marked “—” under # are handy combinations, not separate constants.</p>
     <div class="tblwrap"><table class="wtbl" id="constTbl"></table></div>
+    <p class="sub" style="margin-top:8px">📄 <a href="assets/Physical_constants.pdf" target="_blank" rel="noopener">Open the original 2-page PDF (Table of Physical Constants)</a></p>
+    <div class="kgrid">
+      <div><h3>Rest masses of some leptons and hadrons (MeV/c²)</h3><div class="tblwrap"><table class="wtbl" id="kMass"></table></div>
+        <h3 style="margin-top:14px">Other data and conversion factors</h3><div class="tblwrap"><table class="wtbl" id="kOther"></table></div>
+        <h3 style="margin-top:14px">Trigonometrical identities</h3><div class="kmath" id="kTrig"></div></div>
+      <div><h3>Quarks</h3><div class="tblwrap"><table class="wtbl" id="kQuark"></table></div>
+        <h3 style="margin-top:14px">Astrophysical data</h3><div class="tblwrap"><table class="wtbl" id="kAstro"></table></div>
+        <h3 style="margin-top:14px">Prefixes</h3><div class="tblwrap"><table class="wtbl" id="kPre"></table></div></div>
+    </div>
   </section>
   <section class="card span6" id="sec-books">
     <h2>K2 · Formula books &amp; mind maps <span class="tag manual">Google Drive</span></h2>
@@ -1645,6 +1657,19 @@ document.getElementById('calcTabs').addEventListener('click',e=>{ const b=e.targ
   let n=0;
   document.getElementById('constTbl').innerHTML='<thead><tr><th>#</th><th>Constant</th><th>Symbol</th><th>Value</th></tr></thead><tbody>'+
     C.map(r=>`<tr><td class="num">${r[3]?'—':++n}</td><td>${r[0]}</td><td>${r[1]}</td><td class="num">${r[2]}</td></tr>`).join('')+'</tbody>';
+  const T=(id,head,rows)=>{ document.getElementById(id).innerHTML=(head?'<thead><tr>'+head.map(x=>`<th>${x}</th>`).join('')+'</tr></thead>':'')+'<tbody>'+rows.map(r=>'<tr>'+r.map((c,i)=>`<td${i&&/^[-−+∼~\d0.]/.test(c)?' class="num"':''}>${c}</td>`).join('')+'</tr>').join('')+'</tbody>'; };
+  T('kMass',['Particle','Mass','Particle','Mass','Particle','Mass'],(()=>{ const m=[['e<sup>±</sup>','0.5110'],['μ<sup>±</sup>','105.66'],['τ<sup>±</sup>','1777'],['π<sup>0</sup>','134.98'],['π<sup>±</sup>','139.57'],['K<sup>±</sup>','493.7'],['K<sup>0</sup>','497.7'],['η','547'],['D<sup>0</sup>','1865'],['D<sup>±</sup>','1869'],['p','938.3'],['n','939.6'],['Λ<sup>0</sup>','1115.7'],['Σ<sup>+</sup>','1189'],['Σ<sup>0</sup>','1193'],['Σ<sup>−</sup>','1197'],['Ξ<sup>0</sup>','1315'],['Ξ<sup>−</sup>','1321'],['Ω<sup>−</sup>','1672'],['Z<sup>0</sup>','91.187 × 10³'],['W<sup>±</sup>','80.41 × 10³']];
+    const r=[]; for(let i=0;i<m.length;i+=3) r.push([...m[i],...(m[i+1]||['','']),...(m[i+2]||['',''])]); return r; })());
+  T('kQuark',['Quark','Charge','I<sub>3</sub>','S','C','B','T','Mass (GeV/c²)'],[
+    ['u','+2/3','+1/2','0','0','0','0','∼0.003'],['d','−1/3','−1/2','0','0','0','0','∼0.006'],['c','+2/3','0','0','+1','0','0','∼1.25'],
+    ['s','−1/3','0','−1','0','0','0','∼0.11'],['t','+2/3','0','0','0','0','+1','174.3'],['b','−1/3','0','0','0','−1','0','4.2']]);
+  T('kAstro',null,[['1 astronomical unit','AU','1.496 × 10¹¹ m'],['1 parsec','pc','3.086 × 10¹⁶ m'],['Luminosity of Sun','L<sub>⊙</sub>','3.85 × 10²⁶ W'],
+    ['Mass of Sun','M<sub>⊙</sub>','1.989 × 10³⁰ kg'],['Radius of Sun','R<sub>⊙</sub>','6.96 × 10⁸ m'],['Mass of Earth','M<sub>E</sub>','5.9742 × 10²⁴ kg'],['Radius of Earth','R<sub>E</sub>','6.3781 × 10⁶ m']]);
+  T('kOther',null,[['1 ångstrom','Å','10⁻¹⁰ m'],['1 fermi','fm','10⁻¹⁵ m'],['1 barn','b','10⁻²⁸ m²'],['1 pascal','Pa','1 N m⁻²'],['1 standard atmosphere','atm','1.0132 × 10⁵ Pa'],
+    ['Standard acceleration due to gravity','g','9.807 m s⁻²'],['1 electron volt','eV','1.6022 × 10⁻¹⁹ J'],['','eV/hc','8.065 × 10⁵ m⁻¹'],['','eV/k<sub>B</sub>','1.1604 × 10⁴ K'],['Wavelength of 1 eV photon','λ','1.2399 × 10⁻⁶ m']]);
+  document.getElementById('kTrig').innerHTML=['sin(θ + φ) = sin θ cos φ + cos θ sin φ','cos(θ + φ) = cos θ cos φ − sin θ sin φ','sin α + sin β = 2 sin ½(α + β) cos ½(α − β)',
+    'cos α + cos β = 2 cos ½(α + β) cos ½(α − β)','cos α − cos β = 2 sin ½(α + β) sin ½(β − α)','In a triangle ABC: a/sin A = b/sin B = c/sin C','and a² = b² + c² − 2bc cos A'].join('<br>');
+  T('kPre',null,[['T = tera = 10¹²','c = centi = 10⁻²'],['G = giga = 10⁹','m = milli = 10⁻³'],['M = mega = 10⁶','μ = micro = 10⁻⁶'],['k = kilo = 10³','n = nano = 10⁻⁹'],['','p = pico = 10⁻¹²'],['','f = femto = 10⁻¹⁵']]);
   // YouTube channels: add or remove lines here
   const YT=[['Self-love world love (my channel)','https://www.youtube.com/@Self-love-world-love','Self-love, mind and life'],
    ['Recommended video','https://www.youtube.com/watch?v=0mn_poI3bx4','Saved video'],
@@ -1657,7 +1682,7 @@ document.getElementById('calcTabs').addEventListener('click',e=>{ const b=e.targ
    ['MIT OpenCourseWare','https://www.youtube.com/@mitocw','Full university courses'],
    ['Stanford Online','https://www.youtube.com/@stanfordonline','Lectures incl. Susskind, AI courses'],
    ['NPTEL','https://www.youtube.com/@nptelhrd','IIT courses: physics, maths, electronics'],
-   ['UV Physics — playlist','https://www.youtube.com/watch?v=ZuvCUU2jD30&list=PLxhaPrr4aQ9lnBEOoy7r6KNlrTG_obLgr','Saved playlist']];
+   ['UV Physics','https://www.youtube.com/@uvnagee','Physics lectures']];
   document.getElementById('ytList').innerHTML=YT.map(([n,u,d])=>`<a href="${u}" target="_blank" rel="noopener"><b>▶ ${esc(n)}</b><span>${esc(d)}</span></a>`).join('');
 })();
 
