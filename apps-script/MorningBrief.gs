@@ -37,6 +37,8 @@ const JOB_TAB = 'Job_Appl';          // jobs you applied for: a new row is added
 const EXP_TAB = 'Transactions_19';   // daily expenses (Amount / Description / Category columns)
 const EXP_CAT_TAB = 'Sum_May25_Onward', EXP_CAT_COL = 2;   // expense categories: column B of this tab
 const EARN_TAB = '1st_Jan_2026_Onward';
+const EARN_IN_TAB = 'Transactions_20';   // daily earnings: each new one is a new row inserted above EARN_ROW
+const EARN_ROW = 5, EARN_AMT_COL = 15, EARN_MEANS_COL = 16;   // row 5; column O = NET earning, column P = Means of Earning (dropdown)
 const EARN_LOG = 'Earn_Log';               // every amount added from the page is also listed here (Date, Head, Amount, Note)
    // the Income table (Planned / Actual / Diff.) is read from this tab
 const HEALTH_TAB = 'Health_Daily';   // daily walk steps, water and medicine (created automatically)
@@ -91,7 +93,7 @@ function doGet(e) {
     try { out.projects = readProjects_(); } catch (err) { out.projectError = String(err); }
     try { out.pis = readPis_(); } catch (err) { out.piError = String(err); }
     try { out.videos = readVideos_(); } catch (err) { out.videoError = String(err.message || err); }
-    try { out.earn = readEarnings_(); } catch (err) { out.earnError = String(err.message || err); }
+    try { out.earn = readEarn20_(45); } catch (err) { out.earnError = String(err.message || err); }
     try { out.ytflow = readYtFlow_(); } catch (err) { out.ytflowError = String(err.message || err); }
     try { out.applied = readApplied_(); } catch (err) { out.appliedError = String(err.message || err); }
     try { out.expenses = readExpenses_(62); } catch (err) { out.expError = String(err.message || err); }
@@ -128,7 +130,7 @@ function doPost(e) {
     if (b.action === 'applied') return json_(saveApplied_(b));
     if (b.action === 'expense') return json_(addExpense_(b));
     if (b.action === 'health') return json_(saveHealth_(b));
-    if (b.action === 'earn') return json_(addEarning_(b));
+    if (b.action === 'earn') return json_(addEarn20_(b));
     return json_({ ok: false, error: 'unknown action' });
   } catch (err) {
     return json_({ ok: false, error: String(err.message || err) });
@@ -704,6 +706,80 @@ function addExpense_(b) {
   if (t.desc >= 0) sh.getRange(row, t.desc + 1).setValue(String(b.desc || ''));
   if (t.cat >= 0 && b.cat) sh.getRange(row, t.cat + 1).setValue(String(b.cat));
   return { ok: true, row: row };
+}
+
+/* ---------------- daily earnings into Transactions_20 ----------------
+ * Same idea as the expenses: the amount goes in "NET earning" and the head in "Means of Earning" (the dropdown),
+ * in that day's rows. Your formulas in 1st_Jan_2026_Onward add them up; nothing else in the sheet is changed. */
+function earn20Table_() {
+  const sh = ss_().getSheetByName(EARN_IN_TAB);
+  if (!sh) throw new Error('no "' + EARN_IN_TAB + '" tab');
+  const v = sh.getDataRange().getValues();
+  let h = -1, amt = -1, means = -1;
+  for (let r = 0; r < Math.min(15, v.length) && h < 0; r++) {
+    const a = v[r].findIndex(x => /^net\s*earn/i.test(String(x).trim()));
+    if (a >= 0) { h = r; amt = a; means = v[r].findIndex(x => /^means/i.test(String(x).trim())); }
+  }
+  if (h < 0) h = EARN_ROW - 2;                          // header not found: assume the row above row 5
+  if (means < 0) means = amt + 1;
+  const counts = v[0].map(() => 0);
+  for (let r = h + 1; r < Math.min(v.length, h + 400); r++) v[r].forEach((x, c) => { if (x instanceof Date) counts[c]++; });
+  let dc = counts.indexOf(Math.max.apply(null, counts)); if (counts[dc] === 0) dc = -1;
+  const blocks = [];
+  if (dc >= 0) {
+    for (let r = h + 1; r < v.length; r++)
+      if (v[r][dc] instanceof Date) { if (blocks.length) blocks[blocks.length - 1].end = r - 1; blocks.push({ date: ymd_(v[r][dc]), start: r, end: r }); }
+    if (blocks.length) blocks[blocks.length - 1].end = Math.max(blocks[blocks.length - 1].start, v.length - 1);
+  }
+  return { sh: sh, v: v, h: h, amt: amt, means: means, dc: dc, blocks: blocks };
+}
+function earnMeans_(t) {
+  const seen = {}, out = [];
+  const add = x => { x = String(x || '').trim(); if (x && !seen[x]) { seen[x] = 1; out.push(x); } };
+  try {                                                  // the dropdown's own list
+    for (let r = t.h + 2; r <= Math.min(t.v.length, t.h + 40) && !out.length; r++) {
+      const dv = t.sh.getRange(r, t.means + 1).getDataValidation(); if (!dv) continue;
+      const ty = dv.getCriteriaType(), cv = dv.getCriteriaValues();
+      if (ty === SpreadsheetApp.DataValidationCriteria.VALUE_IN_LIST) cv[0].forEach(add);
+      else if (ty === SpreadsheetApp.DataValidationCriteria.VALUE_IN_RANGE) cv[0].getDisplayValues().forEach(row => row.forEach(add));
+    }
+  } catch (e) {}
+  if (!out.length) for (let r = t.h + 1; r < t.v.length; r++) add(t.v[r][t.means]);   // fall back to the names already used
+  return out.filter(x => !/^(means|total|sum)/i.test(x));
+}
+// a "Date" heading in the same header row as "NET earning", if there is one (0-based column, or -1)
+function earnDateCol_(t) { return t.v[t.h].findIndex(x => /^date/i.test(String(x).trim())); }
+function readEarn20_(days) {
+  const t = earn20Table_(), dcol = earnDateCol_(t), out = [];
+  for (let r = EARN_ROW - 1; r < t.v.length && out.length < 15; r++) {       // newest rows are at the top
+    const a = t.v[r][EARN_AMT_COL - 1]; if (a === '' || a === null) continue;
+    const d = dcol >= 0 && t.v[r][dcol] instanceof Date ? ymd_(t.v[r][dcol]) : '';
+    out.push({ date: d, amount: Number(a) || 0, means: String(t.v[r][EARN_MEANS_COL - 1] || '') });
+  }
+  t.means = EARN_MEANS_COL - 1;
+  return { tab: EARN_IN_TAB, entries: out, means: earnMeans_(t) };
+}
+// Inserts a new row above row 5 (it becomes row 5), with the format and dropdown of the row below,
+// puts the amount in column O and the means in column P (and today's date if the tab has a "Date" column).
+function addEarn20_(b) {
+  const amount = Number(b.amount), means = String(b.means || '').trim();
+  if (!amount) return { ok: false, error: 'amount missing' };
+  if (!means) return { ok: false, error: 'choose the means of earning' };
+  const sh = ss_().getSheetByName(EARN_IN_TAB);
+  if (!sh) return { ok: false, error: 'no "' + EARN_IN_TAB + '" tab' };
+  const W = sh.getMaxColumns();
+  sh.insertRowBefore(EARN_ROW);
+  const below = sh.getRange(EARN_ROW + 1, 1, 1, W), row = sh.getRange(EARN_ROW, 1, 1, W);
+  below.copyTo(row, SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
+  below.copyTo(row, SpreadsheetApp.CopyPasteType.PASTE_DATA_VALIDATION, false);
+  sh.getRange(EARN_ROW, EARN_AMT_COL).setValue(amount);
+  sh.getRange(EARN_ROW, EARN_MEANS_COL).setValue(means);
+  try {
+    const t = earn20Table_(), dcol = earnDateCol_(t);
+    if (dcol >= 0) { const p = String(b.date || ymd_(new Date())).split('-').map(Number); sh.getRange(EARN_ROW, dcol + 1).setValue(new Date(p[0], p[1] - 1, p[2])); }
+  } catch (e) {}
+  SpreadsheetApp.flush();
+  return { ok: true, row: EARN_ROW, earn: readEarn20_(45) };
 }
 
 /* ---------------- earnings (Income table in 1st_Jan_2026_Onward) ----------------

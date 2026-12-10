@@ -642,17 +642,12 @@
     </table></div>
   </section>
 <section class="card span12 earn" id="sec-earn">
-    <h2>T3 · Earnings 2026 <span class="tag manual" id="tagEarn">private · 1st_Jan_2026_Onward</span></h2>
-    <div class="sg-cards" id="earnCards"><p class="empty">Unlock with your passphrase (bar at the top).</p></div>
-    <div class="calc" style="margin:4px 0 10px"><div class="row">
-      <b style="font-size:13px">Add today's earning:</b>
-      <input id="erDate" type="date"><select id="erHead"><option value="">— income head —</option></select>
-      <input id="erAmt" type="number" step="any" placeholder="₹ amount (− for loss)" style="width:170px">
-      <input id="erNote" type="text" placeholder="note (optional)" style="width:200px">
-      <button class="btnsm" type="button" id="erSave" onclick="saveEarn()">Add</button><span class="sub" id="erMsg"></span></div></div>
-    <div class="tblwrap"><table class="wtbl" id="earnTbl"></table></div>
-    <details style="margin-top:8px"><summary class="sub" style="cursor:pointer">Recent entries (Earn_Log tab)</summary><div class="tblwrap"><table class="wtbl" id="earnLog"></table></div></details>
-    <p class="sub" style="margin-top:6px">Each amount is added to that head's <b>Actual</b> cell in your sheet and also listed in the Earn_Log tab. If the Actual cell has a formula, the formula is left alone and the amount is only listed in Earn_Log.</p>
+    <h2>T3 · Daily Earnings <span class="tag manual" id="tagEarn">private · Transactions_20</span></h2>
+    <div class="exform"><input type="date" id="erDate"><input id="erAmt" placeholder="Amount ₹ (− for loss)" inputmode="decimal">
+      <select id="erHead"><option value="">Means of earning…</option></select><button class="btnsm" id="erSave" type="button" onclick="saveEarn()">Add earning</button></div>
+    <span class="sub" id="erMsg"></span>
+    <div class="tblwrap" style="margin-top:8px"><table class="wtbl" id="earnLog"><tbody><tr><td class="empty">Unlock with your passphrase (bar at the top).</td></tr></tbody></table></div>
+    <p class="sub" style="margin-top:6px">Each earning is a new row inserted above row 5 of <b>Transactions_20</b> (same format and dropdown as the row below): the amount in column O and the means of earning in column P. Your totals in 1st_Jan_2026_Onward update by themselves.</p>
   </section>
 <section class="card span12" id="sec-exp">
     <h2>T4 · Daily Expenses <span class="tag manual" id="tagExp">private · Transactions_19</span></h2>
@@ -1666,32 +1661,26 @@ let EARN=null;
 async function saveEarn(){
   const m=document.getElementById('erMsg'), b=document.getElementById('erSave');
   if(!JR.url){ m.textContent='Unlock first.'; return; }
-  const head=document.getElementById('erHead').value, a=parseFloat(document.getElementById('erAmt').value);
-  if(!head){ m.textContent='Choose the income head.'; return; } if(!a){ m.textContent='Enter the amount.'; return; }
+  const means=document.getElementById('erHead').value, a=parseFloat(document.getElementById('erAmt').value);
+  if(!a){ m.textContent='Enter the amount.'; return; } if(!means){ m.textContent='Choose the means of earning.'; return; }
   b.disabled=true; m.textContent='Saving…';
-  try{ const r=await jcall({action:'earn',date:document.getElementById('erDate').value||istToday(),head,amount:a,note:document.getElementById('erNote').value.trim()});
+  try{ const r=await jcall({action:'earn',date:document.getElementById('erDate').value||istToday(),amount:a,means});
     if(!r.ok) throw new Error(r.error);
-    drawEarn(r.earn); document.getElementById('erHead').value=head; document.getElementById('erAmt').value=''; document.getElementById('erNote').value='';
-    m.textContent=r.added==='yes'?'Saved ✓ — added to Actual':'Saved ✓ in Earn_Log — '+r.added; }
+    drawEarn(r.earn); document.getElementById('erAmt').value=''; m.textContent='Saved ✓ — new row 5 in Transactions_20'; }
   catch(e){ m.textContent='Not saved: '+e.message; }
   b.disabled=false;
 }
 function drawEarn(e, err){
-  EARN=e||EARN; const di=document.getElementById('erDate'); if(di&&!di.value) di.value=istToday();
-  const hs=document.getElementById('erHead');
-  if(e&&e.rows&&hs){ const cur=hs.value; hs.innerHTML='<option value="">— income head —</option>'+e.rows.map(r=>`<option>${esc(r.name)}</option>`).join(''); hs.value=cur; }
+  const di=document.getElementById('erDate'); if(di&&!di.value) di.value=istToday();
   const LG=document.getElementById('earnLog');
-  if(e&&LG) LG.innerHTML=(e.log||[]).length?'<thead><tr><th>Date</th><th>Head</th><th class="num">Amount</th><th>Note</th><th>Added to Actual?</th></tr></thead><tbody>'+
-    e.log.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.head)}</td><td class="num ${x.amount<0?'neg':'pos'}">₹${x.amount.toLocaleString('en-IN')}</td><td>${esc(x.note)}</td><td>${esc(x.added)}</td></tr>`).join('')+'</tbody>':'<tbody><tr><td class="empty">Nothing added from the page yet.</td></tr></tbody>';
-  const C=document.getElementById('earnCards'), T=document.getElementById('earnTbl');
-  if(!e){ C.innerHTML='<p class="empty">'+(err?'Earnings: '+esc(err):'Unlock with your passphrase (bar at the top).')+'</p>'; T.innerHTML=''; return; }
-  const neg=x=>/^\s*-/.test(String(x)), cls=x=>String(x).trim()?(neg(x)?'neg':'pos'):'';
-  const t=e.totals||{};
-  C.innerHTML=[['Net total earning',e.net],['Planned',t.planned],['Actual',t.actual],['Difference',t.diff]].filter(x=>x[1])
-    .map(([l,v])=>`<div class="sg-card"><span>${l}</span><b class="${l==='Planned'?'':cls(v)}">${esc(v)}</b></div>`).join('');
-  T.innerHTML='<thead><tr><th>Income head</th><th class="num">Planned</th><th class="num">Actual</th><th class="num">Diff.</th></tr></thead><tbody>'+
-    (e.rows||[]).map(r=>`<tr><td>${esc(r.name)}</td><td class="num">${esc(r.planned)}</td><td class="num ${cls(r.actual)}">${esc(r.actual)}</td><td class="num ${cls(r.diff)}">${esc(r.diff)}</td></tr>`).join('')+
-    (e.totals?`<tr class="tot"><td>Totals</td><td class="num">${esc(t.planned)}</td><td class="num ${cls(t.actual)}">${esc(t.actual)}</td><td class="num ${cls(t.diff)}">${esc(t.diff)}</td></tr>`:'')+'</tbody>';
+  if(!e){ LG.innerHTML='<tbody><tr><td class="empty">'+(err?'Earnings: '+esc(err):'Unlock with your passphrase (bar at the top).')+'</td></tr></tbody>'; return; }
+  EARN=e;
+  const hs=document.getElementById('erHead'), cur=hs.value;
+  hs.innerHTML='<option value="">Means of earning…</option>'+(e.means||[]).map(x=>`<option>${esc(x)}</option>`).join(''); hs.value=cur;
+  const E=(e.entries||[]).slice(0,15);   // newest first, as in the sheet
+  LG.innerHTML=E.length?'<thead><tr><th>Date</th><th>Means of earning</th><th class="num">Amount</th></tr></thead><tbody>'+
+    E.map(x=>`<tr><td>${x.date?esc(x.date.slice(8,10)+'/'+x.date.slice(5,7)):'—'}</td><td>${esc(x.means)}</td><td class="num ${x.amount<0?'neg':'pos'}">₹${x.amount.toLocaleString('en-IN')}</td></tr>`).join('')+'</tbody>'
+    :'<tbody><tr><td class="empty">No earnings entered yet.</td></tr></tbody>';
 }
 
 // ---------- calculators ----------
