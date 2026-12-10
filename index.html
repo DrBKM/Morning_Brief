@@ -876,11 +876,9 @@
 
   <div class="band span12" id="grp-know" style="background-image:url(assets/band-science.svg)"><h3>Acquired knowledge</h3><p>Fundamental constants, formula books, mind maps and good YouTube channels</p></div>
   <section class="card span12" id="sec-const">
-    <h2>K1 · The 26 fundamental constants of physics <span class="tag manual">Standard Model + gravity</span></h2>
-    <p class="sub">The dimensionless numbers that the Standard Model and cosmology need as inputs (masses are given as a ratio to the Planck mass m<sub>P</sub> = 1.22089 × 10<sup>19</sup> GeV/c²). Values are approximate (PDG 2024, NuFIT); neutrino masses are not yet known individually.</p>
+    <h2>K1 · The 26 physical constants <span class="tag manual">CODATA 2018 values</span></h2>
+    <p class="sub">The standard exam table of physical constants (same list as the University of Sussex table), with values updated to CODATA 2018. Rows marked “—” under # are handy combinations, not separate constants.</p>
     <div class="tblwrap"><table class="wtbl" id="constTbl"></table></div>
-    <h3 style="margin:16px 0 6px; font-size:15px">The 7 SI defining constants (exact) and G</h3>
-    <div class="tblwrap"><table class="wtbl" id="siTbl"></table></div>
   </section>
   <section class="card span6" id="sec-books">
     <h2>K2 · Formula books &amp; mind maps <span class="tag manual">Google Drive</span></h2>
@@ -1615,25 +1613,38 @@ document.getElementById('calcTabs').addEventListener('click',e=>{ const b=e.targ
 
 // ---------- knowledge page ----------
 (function(){
-  const mP=1.22089e19, G=[
-   ['Fine-structure constant α','≈ 7.2973525643 × 10⁻³ (1/137.036)','Electromagnetic coupling'],
-   ['Strong coupling α<sub>s</sub>(M<sub>Z</sub>)','≈ 0.1180','Strong-force coupling at the Z mass'],
-   ...[['up quark',2.16e-3],['down quark',4.70e-3],['strange quark',0.0935],['charm quark',1.273],['bottom quark',4.183],['top quark',172.57],
-       ['electron',0.51099895e-3],['muon',0.1056584],['tau',1.77693],['W boson',80.37],['Z boson',91.1876],['Higgs boson',125.20]]
-      .map(([n,m])=>[`m<sub>${n}</sub> / m<sub>P</sub>`,`≈ ${(m/mP).toExponential(3)}`,`${n}: ${m>=1?m+' GeV':(m*1000).toPrecision(4)+' MeV'}`]),
-   ['m<sub>ν1</sub> / m<sub>P</sub>','not yet measured','Neutrino 1 · Σm<sub>ν</sub> &lt; ~0.12 eV (cosmology)'],
-   ['m<sub>ν2</sub> / m<sub>P</sub>','not yet measured','Neutrino 2 · Δm²₂₁ ≈ 7.4 × 10⁻⁵ eV²'],
-   ['m<sub>ν3</sub> / m<sub>P</sub>','not yet measured','Neutrino 3 · |Δm²₃₂| ≈ 2.5 × 10⁻³ eV²'],
-   ['CKM angle θ₁₂','≈ 13.04°','Quark mixing (Cabibbo angle)'],['CKM angle θ₂₃','≈ 2.38°','Quark mixing'],['CKM angle θ₁₃','≈ 0.201°','Quark mixing'],
-   ['CKM phase δ','≈ 1.14 rad (≈ 65.5°)','CP violation in quarks'],
-   ['PMNS angle θ₁₂','≈ 33.4°','Neutrino mixing (solar)'],['PMNS angle θ₂₃','≈ 49°','Neutrino mixing (atmospheric)'],['PMNS angle θ₁₃','≈ 8.6°','Neutrino mixing (reactor)'],
-   ['PMNS phase δ<sub>CP</sub>','≈ 200° (poorly known)','CP violation in neutrinos'],
-   ['Cosmological constant (ρ<sub>Λ</sub> in Planck units)','≈ 10⁻¹²³ (Λ ≈ 1.1 × 10⁻⁵² m⁻²)','Dark energy']];
-  document.getElementById('constTbl').innerHTML='<thead><tr><th>#</th><th>Constant</th><th>Value</th><th>What it is</th></tr></thead><tbody>'+G.map((r,i)=>`<tr><td class="num">${i+1}</td><td>${r[0]}</td><td class="num">${r[1]}</td><td>${r[2]}</td></tr>`).join('')+'</tbody>';
-  const SI=[['Caesium hyperfine frequency Δν<sub>Cs</sub>','9 192 631 770 Hz'],['Speed of light c','299 792 458 m s⁻¹'],['Planck constant h','6.626 070 15 × 10⁻³⁴ J s'],
-   ['Elementary charge e','1.602 176 634 × 10⁻¹⁹ C'],['Boltzmann constant k','1.380 649 × 10⁻²³ J K⁻¹'],['Avogadro constant N<sub>A</sub>','6.022 140 76 × 10²³ mol⁻¹'],
-   ['Luminous efficacy K<sub>cd</sub>','683 lm W⁻¹'],['Newton constant G (measured)','6.674 30(15) × 10⁻¹¹ m³ kg⁻¹ s⁻²']];
-  document.getElementById('siTbl').innerHTML='<tbody>'+SI.map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td></tr>`).join('')+'</tbody>';
+  const C=[
+   ['Electron rest mass','m<sub>e</sub>','9.109 × 10⁻³¹ kg'],
+   ['Proton rest mass','m<sub>p</sub>','1.6726 × 10⁻²⁷ kg'],
+   ['Electronic charge','e','1.6022 × 10⁻¹⁹ C'],
+   ['Speed of light in free space','c','2.9979 × 10⁸ m s⁻¹'],
+   ['Permeability of free space','μ<sub>0</sub>','1.25664 × 10⁻⁶ H m⁻¹ (≈ 4π × 10⁻⁷)'],
+   ['Permittivity of free space','ε<sub>0</sub>','8.854 × 10⁻¹² F m⁻¹'],
+   ['Planck’s constant','h','6.626 × 10⁻³⁴ J s'],
+   ['Reduced Planck’s constant','ħ = h/2π','1.0546 × 10⁻³⁴ J s'],
+   ['','ħc','197.33 MeV fm',1],
+   ['Boltzmann’s constant','k<sub>B</sub>','1.3807 × 10⁻²³ J K⁻¹'],
+   ['Gas constant (per kg of hydrogen)','R = k<sub>B</sub>/m<sub>H</sub>','8.250 × 10³ J kg⁻¹ K⁻¹'],
+   ['Molar gas constant','R','8.314 J mol⁻¹ K⁻¹'],
+   ['Avogadro’s number','N<sub>A</sub>','6.022 × 10²³ mol⁻¹'],
+   ['Standard molar volume (0 °C, 1 atm)','V<sub>m</sub>','22.414 × 10⁻³ m³ mol⁻¹'],
+   ['Unified atomic mass unit (¹²C scale)','u','931.49 MeV/c² = 1.66054 × 10⁻²⁷ kg'],
+   ['Mass of hydrogen atom','m<sub>H</sub>','1.0078 u = 1.6735 × 10⁻²⁷ kg'],
+   ['Bohr magneton','μ<sub>B</sub>','9.274 × 10⁻²⁴ A m² (J T⁻¹)'],
+   ['Nuclear magneton','μ<sub>N</sub>','5.051 × 10⁻²⁷ A m² (J T⁻¹)'],
+   ['Proton magnetic moment','μ<sub>p</sub>','2.7928 μ<sub>N</sub>'],
+   ['Neutron magnetic moment','μ<sub>n</sub>','−1.9130 μ<sub>N</sub>'],
+   ['Bohr radius','a<sub>0</sub>','5.292 × 10⁻¹¹ m'],
+   ['Fine structure constant','α = e²/(4πε<sub>0</sub>ħc)','1/137.036 = 7.297 × 10⁻³'],
+   ['Compton wavelength of electron','λ<sub>C</sub> = h/(m<sub>e</sub>c)','2.4263 × 10⁻¹² m'],
+   ['Rydberg’s constant','R<sub>∞</sub>','1.0974 × 10⁷ m⁻¹'],
+   ['','R<sub>∞</sub>hc','13.606 eV',1],
+   ['Stefan–Boltzmann constant','σ','5.670 × 10⁻⁸ W m⁻² K⁻⁴'],
+   ['Radiation density constant','a = 4σ/c','7.566 × 10⁻¹⁶ J m⁻³ K⁻⁴'],
+   ['Gravitational constant','G','6.674 × 10⁻¹¹ N m² kg⁻²']];
+  let n=0;
+  document.getElementById('constTbl').innerHTML='<thead><tr><th>#</th><th>Constant</th><th>Symbol</th><th>Value</th></tr></thead><tbody>'+
+    C.map(r=>`<tr><td class="num">${r[3]?'—':++n}</td><td>${r[0]}</td><td>${r[1]}</td><td class="num">${r[2]}</td></tr>`).join('')+'</tbody>';
   // YouTube channels: add or remove lines here
   const YT=[['Self-love world love (my channel)','https://www.youtube.com/@Self-love-world-love','Self-love, mind and life'],
    ['Recommended video','https://www.youtube.com/watch?v=0mn_poI3bx4','Saved video'],
@@ -1645,7 +1656,9 @@ document.getElementById('calcTabs').addEventListener('click',e=>{ const b=e.targ
    ['Sabine Hossenfelder','https://www.youtube.com/@SabineHossenfelder','Physics news, foundations of physics'],
    ['MIT OpenCourseWare','https://www.youtube.com/@mitocw','Full university courses'],
    ['Stanford Online','https://www.youtube.com/@stanfordonline','Lectures incl. Susskind, AI courses'],
-   ['NPTEL','https://www.youtube.com/@nptelhrd','IIT courses: physics, maths, electronics']];
+   ['NPTEL','https://www.youtube.com/@nptelhrd','IIT courses: physics, maths, electronics'],
+   ['UV Physics','https://www.youtube.com/@uvnagee','Physics lectures'],
+   ['UV Physics — playlist','https://www.youtube.com/watch?v=ZuvCUU2jD30&list=PLxhaPrr4aQ9lnBEOoy7r6KNlrTG_obLgr','Saved playlist']];
   document.getElementById('ytList').innerHTML=YT.map(([n,u,d])=>`<a href="${u}" target="_blank" rel="noopener"><b>▶ ${esc(n)}</b><span>${esc(d)}</span></a>`).join('');
 })();
 
