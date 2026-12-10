@@ -36,6 +36,7 @@ const YT_LOG_TAB = 'YT_Workflow_Log';// one row per finished video (created auto
 const JOB_TAB = 'Job_Appl';          // jobs you applied for: a new row is added below row 3
 const EXP_TAB = 'Transactions_19';   // daily expenses (Amount / Description / Category columns)
 const EXP_CAT_TAB = 'Sum_May25_Onward', EXP_CAT_COL = 2;   // expense categories: column B of this tab
+const EARN_TAB = '1st_Jan_2026_Onward';   // the Income table (Planned / Actual / Diff.) is read from this tab
 const HEALTH_TAB = 'Health_Daily';   // daily walk steps, water and medicine (created automatically)
 const MEDS = ['Morning medicine', 'Night medicine'];   // one tick box each on the page: rename / add as you like
 const SOCIAL_TAB = 'Social_Posts'; // LinkedIn / Facebook drafts you liked (created automatically)
@@ -77,6 +78,7 @@ function doGet(e) {
     try { res.emails = readEmails_(); } catch (err) { res.emails = []; res.mailError = String(err); }
     try { res.watch = readWatch_(); } catch (err) { res.watch = { error: String(err) }; }
     try { res.pis = readPis_(); } catch (err) { res.pis = { error: String(err) }; }
+    try { res.applied = readApplied_(); } catch (err) { res.applied = []; }
     return json_(res);
   }
   if (p.jkey && p.jkey === journalKey_()) {               // web page: journal, habits, sugar log
@@ -87,6 +89,7 @@ function doGet(e) {
     try { out.projects = readProjects_(); } catch (err) { out.projectError = String(err); }
     try { out.pis = readPis_(); } catch (err) { out.piError = String(err); }
     try { out.videos = readVideos_(); } catch (err) { out.videoError = String(err.message || err); }
+    try { out.earn = readEarnings_(); } catch (err) { out.earnError = String(err.message || err); }
     try { out.ytflow = readYtFlow_(); } catch (err) { out.ytflowError = String(err.message || err); }
     try { out.applied = readApplied_(); } catch (err) { out.appliedError = String(err.message || err); }
     try { out.expenses = readExpenses_(62); } catch (err) { out.expError = String(err.message || err); }
@@ -698,6 +701,40 @@ function addExpense_(b) {
   if (t.desc >= 0) sh.getRange(row, t.desc + 1).setValue(String(b.desc || ''));
   if (t.cat >= 0 && b.cat) sh.getRange(row, t.cat + 1).setValue(String(b.cat));
   return { ok: true, row: row };
+}
+
+/* ---------------- earnings (Income table in 1st_Jan_2026_Onward) ----------------
+ * Finds the cell "Income", the header row with "Planned / Actual / Diff." below it, the "Totals" row, and the
+ * income heads under it (read only; you keep editing the sheet as before). */
+function readEarnings_() {
+  const sh = ss_().getSheetByName(EARN_TAB);
+  if (!sh) throw new Error('no "' + EARN_TAB + '" tab');
+  const v = sh.getDataRange().getDisplayValues();
+  let r0 = -1, c0 = -1;
+  for (let r = 0; r < Math.min(v.length, 60) && r0 < 0; r++)
+    for (let c = 0; c < v[r].length; c++) if (/^income$/i.test(String(v[r][c]).trim())) { r0 = r; c0 = c; break; }
+  if (r0 < 0) throw new Error('no "Income" heading in ' + EARN_TAB);
+  let h = -1, cp = -1, ca = -1, cd = -1;
+  for (let r = r0; r < Math.min(v.length, r0 + 6) && h < 0; r++) {
+    const row = v[r].map(x => String(x).trim());
+    const p = row.findIndex((x, c) => c > c0 && /^planned/i.test(x));
+    if (p >= 0) { h = r; cp = p; ca = row.findIndex((x, c) => c > c0 && /^actual/i.test(x)); cd = row.findIndex((x, c) => c > c0 && /^diff/i.test(x)); }
+  }
+  if (h < 0) throw new Error('no "Planned" heading under Income in ' + EARN_TAB);
+  let net = '';
+  for (let r = r0; r < h + 1; r++) for (let c = c0; c < v[r].length; c++)
+    if (/net\s*total/i.test(v[r][c])) { for (let k = c + 1; k < v[r].length; k++) if (String(v[r][k]).trim()) { net = v[r][k]; break; } }
+  const rows = []; let totals = null, blank = 0;
+  for (let r = h + 1; r < v.length && blank < 3 && rows.length < 80; r++) {
+    const name = String(v[r][c0] || '').trim() || String(v[r][c0 + 1] || '').trim();
+    const o = { name: name, planned: cp >= 0 ? v[r][cp] : '', actual: ca >= 0 ? v[r][ca] : '', diff: cd >= 0 ? v[r][cd] : '' };
+    if (!name && !o.planned && !o.actual) { blank++; continue; }
+    blank = 0;
+    if (/^totals?$/i.test(name)) { totals = o; continue; }
+    if (!totals && !name) { totals = o; continue; }       // a totals row without a label, right under the header
+    if (name) rows.push(o);
+  }
+  return { tab: EARN_TAB, net: net, totals: totals, rows: rows };
 }
 
 /* ---------------- daily health: walk steps, water, medicine (Health_Daily tab) ---------------- */

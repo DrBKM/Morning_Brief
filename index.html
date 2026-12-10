@@ -310,6 +310,25 @@
   .fbx{font-size:13px; margin-top:8px; display:flex; flex-direction:column; gap:6px;}
   .fbx .fl{border-left:3px solid var(--amber); padding:4px 10px; background:var(--panel2); white-space:pre-wrap;} .fbx .fl small{display:block; color:var(--muted);}
   .fbx a{color:var(--amber); margin-right:12px;}
+  #homeExtra{display:grid; grid-template-columns:1fr 1fr; gap:18px;} @media(max-width:900px){#homeExtra{grid-template-columns:1fr;}}
+  .qcard{border-left:4px solid var(--amber); padding:10px 16px; background:var(--panel2); border-radius:4px; font-size:16px; line-height:1.55;}
+  .qcard small{display:block; color:var(--muted); font-size:12px; margin-top:6px;}
+  .story h4{margin:0 0 6px; font-size:17px;} .story p{margin:0 0 9px; line-height:1.6; font-size:14.5px;} .story .moral{color:var(--amber); font-weight:600;}
+  .story details summary{cursor:pointer; color:var(--amber); font-size:13px;}
+  .bt-v{display:flex; flex-wrap:wrap; gap:10px; margin:6px 0 10px;} .bt-v div{border:1px solid var(--border); border-radius:6px; padding:8px 14px; background:var(--panel2);}
+  .bt-v b{display:block; font-size:16px;} .bt-v small{color:var(--muted); font-size:11.5px;}
+  .bt-cols{display:grid; grid-template-columns:1fr 1fr; gap:16px;} @media(max-width:800px){.bt-cols{grid-template-columns:1fr;}}
+  .bt-cols ul{margin:4px 0; padding-left:18px; font-size:13.5px; line-height:1.5;}
+  li.appl{opacity:.42;} li.appl:hover{opacity:.8;}
+  .earn td.neg{color:#ff8a8a;} .earn td.pos{color:var(--green);} .earn tr.tot td{font-weight:700; border-top:2px solid var(--border);}
+  .calc .ctabs{display:inline-flex; gap:4px; border:1px solid var(--border); border-radius:8px; padding:4px; margin-bottom:12px; flex-wrap:wrap;}
+  .calc .ctabs button{background:none; border:none; color:var(--ink); padding:7px 14px; border-radius:6px; cursor:pointer; font-size:13px;} .calc .ctabs button.on{background:#2f6fe0; color:#fff;}
+  .calc .row{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px; font-size:13px;}
+  .calc input,.calc select{background:var(--bg); border:1px solid var(--border); color:var(--ink); padding:7px 9px; border-radius:4px; font-size:13px;}
+  .calc .out{font-family:'IBM Plex Mono',monospace; font-size:18px; margin:6px 0;} .calc .fac{color:var(--muted); font-size:12.5px;}
+  .klinks{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:10px;}
+  .klinks a{display:block; border:1px solid var(--border); border-radius:6px; padding:10px 12px; color:var(--ink); text-decoration:none; background:var(--panel2);}
+  .klinks a b{display:block; color:var(--amber); margin-bottom:2px;} .klinks a span{font-size:12px; color:var(--muted);}
   .wr-head{display:flex; justify-content:space-between; align-items:baseline; margin:4px 0 8px;} .wr-head b{font-size:16px; color:var(--amber);} .wr-head a{color:var(--amber); font-size:13px;}
   #wrText{width:100%; min-height:170px; background:var(--bg); border:1px solid var(--border); color:var(--ink); border-radius:5px; padding:12px; font:inherit; font-size:15.5px; line-height:1.6; resize:vertical;}
   .wr-bar{display:flex; align-items:center; gap:12px; margin:8px 0 10px;} .wr-bar .pj-bar{flex:1;} .wr-bar span{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--muted); white-space:nowrap;}
@@ -367,7 +386,7 @@
     <div class="item"><span class="lbl">BRIEF PREPARED</span><span class="val" id="briefTime">--</span></div>
   </div>
   <nav class="pagenav" id="pageNav" aria-label="Pages">
-    <a href="#home">Home</a><a href="#markets">Markets</a><a href="#trading">My trading</a><a href="#global">Global</a><a href="#science">Science &amp; career</a><a href="#myday">My day</a>
+    <a href="#home">Home</a><a href="#markets">Markets</a><a href="#trading">My trading</a><a href="#global">Global</a><a href="#science">Science &amp; career</a><a href="#myday">My day</a><a href="#knowledge">Knowledge</a>
   </nav>
 </header>
 
@@ -417,6 +436,17 @@
 
 <main>
   <section class="card span12 homegrid" id="homeGrid" data-page="home" aria-label="Pages"></section>
+  <div class="span12" id="homeExtra" data-page="home">
+    <section class="card" id="sec-quote">
+      <h2>Thought for the day <span class="tag live" id="tagQuote">Swami Pranabananda</span></h2>
+      <div class="qcard" id="quoteBox">Loading…</div>
+      <p class="sub" style="margin-top:8px">A new advice at 6:00 AM and another at 3:30 PM, from “Divine Messages of Swami Pranavananda” (Bharat Sevashram Sangha).</p>
+    </section>
+    <section class="card story" id="sec-story">
+      <h2>Story of the day <span class="tag live" id="tagStory">personality development</span></h2>
+      <div id="storyBox"><p class="empty">Appears after the next morning run.</p></div>
+    </section>
+  </div>
 
   <div class="band span12" id="grp-markets" style="background-image:url(assets/band-markets.svg)"><h3>Markets today</h3><p>Overnight news, Sensex &amp; Nifty, option chain, FII/DII and stocks in focus</p></div>
   <section class="card span8">
@@ -507,6 +537,12 @@
     <p class="sub" style="margin-top:6px">Found by Claude's web search every Friday (times in IST); kept until new results come. Check the official source before trading on an event.</p>
   </section>
 
+  <section class="card span12" id="sec-btst">
+    <h2>6B · 3:15 PM check — BTST or STBT? <span class="tag live" id="tagBtst">weekdays before the close</span></h2>
+    <div id="btstBox"><p class="empty">Appears after the afternoon run (about 3:15 PM IST on weekdays).</p></div>
+    <p class="sub" style="margin-top:6px">Claude's quick macro + micro read of the day near the close, with web search. A research aid, not a recommendation: check the chart and your own plan before any trade.</p>
+  </section>
+
   <div class="band span12" id="grp-trading" style="background-image:url(assets/band-trading.svg)"><h3>My trading</h3><p>Watchlist from FFA_TIE and your trade decisions</p></div>
   <section class="card span12" id="sec-watch">
     <h2>7 · My Watchlist — FFA_TIE <span class="tag manual" id="tagWatch">private</span></h2>
@@ -591,6 +627,31 @@
       <div class="cbox"><h4>Crude oil · Brent (US$/bbl)</h4><div class="pv" id="pvCrude">—</div><div class="spark" id="sparkCrude"></div></div>
     </div>
     <p class="sub" style="margin-top:6px">India has no listed crude-oil ETF, so crude shows Brent futures. Updated each morning run.</p>
+  </section>
+
+  <section class="card span12 calc" id="sec-calc">
+    <h2>10B · Calculators <span class="tag manual">units · Upstox charges · land</span></h2>
+    <div class="ctabs" id="calcTabs"><button class="on" data-c="unit">British ⇄ SI units</button><button data-c="charge">Upstox trade charges</button><button data-c="land">Land area</button></div>
+    <div data-cp="unit">
+      <div class="row"><select id="uCat"></select><input id="uVal" type="number" value="1" step="any" style="width:130px">
+        <select id="uFrom"></select><span>→</span><select id="uTo"></select><button class="btnsm" type="button" id="uSwap">⇄</button></div>
+      <div class="out" id="uOut">—</div><div class="fac" id="uFac"></div>
+    </div>
+    <div data-cp="charge" hidden>
+      <div class="row"><select id="cSeg"><option value="intraday">Equity intraday</option><option value="delivery">Equity delivery</option><option value="futures">F&amp;O futures</option><option value="options">F&amp;O options (premium)</option></select>
+        <label>Buy price <input id="cBuy" type="number" step="any" value="1000" style="width:100px"></label>
+        <label>Sell price <input id="cSell" type="number" step="any" value="1010" style="width:100px"></label>
+        <label>Quantity <input id="cQty" type="number" step="1" value="100" style="width:90px"></label></div>
+      <div class="tblwrap"><table class="wtbl" id="cTbl"></table></div>
+      <p class="fac">Upstox rates as listed on its brokerage page (STT from 1 Apr 2026, exchange charges from 1 Mar 2026). One buy order + one sell order. Rates change: check <a href="https://upstox.com/brokerage-charges/" target="_blank" rel="noopener">upstox.com/brokerage-charges</a>.</p>
+    </div>
+    <div data-cp="land" hidden>
+      <div class="row"><input id="lVal" type="number" value="1" step="any" style="width:130px"><select id="lFrom"></select>
+        <label>1 katha = <input id="lKatha" type="number" value="720" step="any" style="width:80px"> sq ft</label>
+        <label>1 bigha = <input id="lBigha" type="number" value="20" step="any" style="width:60px"> katha</label></div>
+      <div class="tblwrap"><table class="wtbl" id="lTbl"></table></div>
+      <p class="fac">West Bengal standard: 1 decimal (shatak) = 435.6 sq ft = 1/100 acre; 1 katha = 720 sq ft = 16 chhatak; 1 bigha = 20 katha = 14,400 sq ft. Katha and bigha differ in other states (e.g. Bihar / Jharkhand): change the boxes above.</p>
+    </div>
   </section>
 
   <div class="band span12" id="grp-science" style="background-image:url(assets/band-science.svg)"><h3>Science &amp; career</h3><p>Physics and government jobs, the week's research in your fields, and LinkedIn / Facebook post drafts</p></div>
@@ -699,6 +760,13 @@
     <div class="tblwrap"><table class="wtbl" id="exTbl"><thead><tr><th>Date</th><th>Amount</th><th>Description</th><th>Category</th></tr></thead><tbody></tbody></table></div>
   </section>
 
+  <section class="card span12 earn" id="sec-earn">
+    <h2>14E · Earnings 2026 <span class="tag manual" id="tagEarn">private · 1st_Jan_2026_Onward</span></h2>
+    <div class="sg-cards" id="earnCards"><p class="empty">Unlock with your passphrase (bar at the top).</p></div>
+    <div class="tblwrap"><table class="wtbl" id="earnTbl"></table></div>
+    <p class="sub" style="margin-top:6px">Read from the Income table of your sheet each time you open the page; edit the numbers in the sheet.</p>
+  </section>
+
   <section class="card span12">
     <h2>15 · Local Events <span class="tag live" id="tagArea">near you</span></h2>
     <p class="sub">Worthwhile events in the next 7 days.</p>
@@ -797,6 +865,27 @@
     </div>
   </section>
 
+  <div class="band span12" id="grp-know" style="background-image:url(assets/band-science.svg)"><h3>Acquired knowledge</h3><p>Fundamental constants, formula books, mind maps and good YouTube channels</p></div>
+  <section class="card span12" id="sec-const">
+    <h2>K1 · The 26 fundamental constants of physics <span class="tag manual">Standard Model + gravity</span></h2>
+    <p class="sub">The dimensionless numbers that the Standard Model and cosmology need as inputs (masses are given as a ratio to the Planck mass m<sub>P</sub> = 1.22089 × 10<sup>19</sup> GeV/c²). Values are approximate (PDG 2024, NuFIT); neutrino masses are not yet known individually.</p>
+    <div class="tblwrap"><table class="wtbl" id="constTbl"></table></div>
+    <h3 style="margin:16px 0 6px; font-size:15px">The 7 SI defining constants (exact) and G</h3>
+    <div class="tblwrap"><table class="wtbl" id="siTbl"></table></div>
+  </section>
+  <section class="card span6" id="sec-books">
+    <h2>K2 · Formula books &amp; mind maps <span class="tag manual">Google Drive</span></h2>
+    <div class="klinks">
+      <a href="https://drive.google.com/file/d/1ohXZpMb6DrcxUU-4QeD9QW06drAKpgTC/view?usp=sharing" target="_blank" rel="noopener"><b>📘 Mathematics formula book</b><span>Google Drive · PDF</span></a>
+      <a href="https://drive.google.com/file/d/1HPB2FtloS5mU8MoKbwugRKiahVy3pO3Y/view?usp=sharing" target="_blank" rel="noopener"><b>📗 Physics formula book — 1</b><span>Google Drive · PDF</span></a>
+      <a href="https://drive.google.com/file/d/1JNW7Jb0dFmNG1AK5sy18mdJc0jKqqT9z/view?usp=sharing" target="_blank" rel="noopener"><b>📗 Physics formula book — 2</b><span>Google Drive · PDF</span></a>
+      <a href="https://drive.google.com/drive/folders/1LLOXVKn-WCEB1dXN4coU5fDRhYvghb-5?usp=sharing" target="_blank" rel="noopener"><b>🧠 Mind maps</b><span>Google Drive folder</span></a>
+    </div>
+  </section>
+  <section class="card span6" id="sec-yt">
+    <h2>K3 · Good YouTube channels <span class="tag manual">learning</span></h2>
+    <div class="klinks" id="ytList"></div>
+  </section>
 </main>
 
 <footer>
@@ -907,8 +996,8 @@ async function loadBriefing(){
     const tagHtml = `auto · ${istTime} IST`;
     if(Array.isArray(b.kept) && b.kept.length){   // sections that kept the last good result this morning
       let k=document.getElementById('keptNote');
-      if(!k){ k=document.createElement('div'); k.id='keptNote'; k.style.cssText='margin:8px 16px;padding:6px 10px;border:1px solid #6b5a1e;border-radius:6px;font-size:13px;color:#e8c766;background:rgba(232,199,102,.08)';
-        const m=document.querySelector('main')||document.body; m.insertBefore(k,m.firstChild); }
+      if(!k){ k=document.createElement('div'); k.id='keptNote'; k.style.cssText='max-width:1344px;margin:12px auto 0;padding:6px 10px;border:1px solid #6b5a1e;border-radius:6px;font-size:13px;color:#e8c766;background:rgba(232,199,102,.08)';
+        const m=document.querySelector('main'); m.parentNode.insertBefore(k,m); }   // outside the grid, so it never takes a grid cell
       k.textContent='Nothing new this morning for: '+b.kept.join(', ')+'. Showing the last results until new ones come.';
     }
     for(const id of ['tagGlobal','tagRates']){
@@ -980,6 +1069,7 @@ function renderPublic(b){
     <div class="w"><span class="pill go">${esc(j.pay||'see advert')}</span><span class="pill hot">last date: ${esc(j.deadline||'see advert')}</span>${j.seen?`<span class="pill">found ${esc(j.seen.slice(8,10)+'/'+j.seen.slice(5,7))}</span>`:''}</div>${apBtn(j)}</li>`,
     'No open posts in the list yet.');
   showPosts(b.posts||{});
+  drawStory((b.posts||{}).story); drawBtst(b.btst);
   CAL=b.calendar||null; CALCHK=b.calendar_checked||''; drawCal();
   if(b.commod){ [['gold','Gold','₹'],['silver','Silver','₹'],['crude','Crude','$']].forEach(([k,n,c])=>{ const q=b.commod[k]; if(!q) return;
     document.getElementById('pv'+n).innerHTML=`${c}${Number(q.close).toLocaleString('en-IN')} <span class="${q.chg>=0?'up':'down'}" style="font-size:13px">${q.chg>=0?'+':''}${q.chg} (${q.pct}%)</span> <span class="sub" style="font-size:11px">${esc(q.date||'')}</span>`;
@@ -1114,6 +1204,7 @@ async function loadJournal(){
     APPLIED=d.applied||[]; APPERR=d.appliedError||''; markApplied();
     EXP=d.expenses||null; EXPERR=d.expError||''; drawExp();
     HEALTH=d.health||null; HERR=d.healthError||''; loadHealthDay();
+    drawEarn(d.earn, d.earnError);
   }catch(e){ tb.innerHTML='<tr><td colspan="6" class="empty">Could not reach the Google Sheet ('+esc(e.message)+').</td></tr>'; }
 }
 function drawJournal(){
@@ -1175,8 +1266,8 @@ if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.s
   window.addEventListener('appinstalled',()=>{ bar.hidden=true; });
 })();
 // ---------- pages: #home #markets #trading #global #science #myday ----------
-const PAGES={home:'Home',markets:'Markets',trading:'My trading',global:'Global markets',science:'Science & career',myday:'My day'};
-const BAND2PAGE={'grp-markets':'markets','grp-trading':'trading','grp-global':'global','grp-science':'science','grp-day':'myday'};
+const PAGES={home:'Home',markets:'Markets',trading:'My trading',global:'Global markets',science:'Science & career',myday:'My day',knowledge:'Knowledge'};
+const BAND2PAGE={'grp-markets':'markets','grp-trading':'trading','grp-global':'global','grp-science':'science','grp-day':'myday','grp-know':'knowledge'};
 let CURPAGE='';
 function pageSetup(){
   let cur='markets';
@@ -1376,6 +1467,156 @@ async function saveRitual(){
   b.disabled=false;
 }
 
+// ---------- thought for the day (Swami Pranabananda): 6:00 AM and 3:30 PM ----------
+let QUOTES=null;
+function istNow(){ const s=new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata',hour12:false}); return new Date(s); }
+function drawQuote(){
+  const box=document.getElementById('quoteBox'); if(!QUOTES||!QUOTES.length) return;
+  const n=istNow(), mins=n.getHours()*60+n.getMinutes();
+  let day=Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5), slot;
+  if(mins<360){ day-=1; slot=1; } else slot = mins>=930 ? 1 : 0;           // before 6 AM: yesterday's afternoon advice
+  const i=((day*2+slot)%QUOTES.length+QUOTES.length)%QUOTES.length;
+  box.innerHTML=esc(QUOTES[i])+`<small>— Swami Pranabananda · ${slot?'afternoon (from 3:30 PM)':'morning (from 6:00 AM)'}</small>`;
+}
+fetch('assets/pranabananda.json').then(r=>r.json()).then(d=>{ QUOTES=d.quotes||[]; drawQuote(); setInterval(drawQuote,60000); }).catch(()=>{ document.getElementById('quoteBox').textContent='Quote file not found (assets/pranabananda.json).'; });
+
+// ---------- story of the day ----------
+function drawStory(s){
+  const B=document.getElementById('storyBox'); if(!s||!s.text) return;
+  const ps=String(s.text).split(/\n\s*\n|\n/).filter(x=>x.trim());
+  B.innerHTML=`<h4>${esc(s.title||'Story')}</h4>${ps.slice(0,2).map(p=>`<p>${esc(p)}</p>`).join('')}`+
+    (ps.length>2?`<details><summary>Read the full story</summary>${ps.slice(2).map(p=>`<p>${esc(p)}</p>`).join('')}</details>`:'')+
+    (s.moral?`<p class="moral">Moral: ${esc(s.moral)}</p>`:'')+(s.tip?`<p class="sub">🎤 Presenting tip: ${esc(s.tip)}</p>`:'')+
+    `<div class="pbar"><button class="btnsm" onclick="navigator.clipboard.writeText(document.getElementById('storyBox').innerText).then(()=>this.textContent='Copied ✓')">Copy story</button></div>`;
+  document.getElementById('tagStory').textContent=(s.kind||'story')+(s.date?' · '+s.date.slice(8,10)+'/'+s.date.slice(5,7):'');
+}
+
+// ---------- 3:15 PM BTST / STBT check ----------
+function drawBtst(b){
+  const B=document.getElementById('btstBox'); if(!b||!b.verdict) return;
+  const v=b.verdict, col=t=>/btst/i.test(t)?'up':/stbt/i.test(t)?'down':'';
+  const ul=a=>(a&&a.length)?'<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':'<p class="sub">—</p>';
+  B.innerHTML=`<div class="bt-v"><div><small>Nifty</small><b class="${col(v.nifty)}">${esc(v.nifty||'—')}</b></div><div><small>Bank Nifty</small><b class="${col(v.banknifty)}">${esc(v.banknifty||'—')}</b></div>
+    <div><small>Confidence</small><b>${esc(v.confidence||'—')}</b></div></div>${v.why?`<p>${esc(v.why)}</p>`:''}
+    <div class="bt-cols"><div><b>Macro</b>${ul(b.macro)}</div><div><b>Micro</b>${ul(b.micro)}</div></div>`+
+    ((b.stocks||[]).length?`<div class="tblwrap"><table class="wtbl"><thead><tr><th>Stock</th><th>Call</th><th>Why</th><th>Stop-loss</th></tr></thead><tbody>${b.stocks.map(s=>`<tr><td>${esc(s.stock)}</td><td class="${col(s.call)}">${esc(s.call)}</td><td>${esc(s.why)}</td><td>${esc(s.sl||'')}</td></tr>`).join('')}</tbody></table></div>`:'')+
+    `<div><b>Overnight risks</b>${ul(b.risks)}</div>`;
+  const t=b.time||''; document.getElementById('tagBtst').textContent='checked '+t.slice(8,10)+'/'+t.slice(5,7)+' '+t.slice(11,16);
+}
+
+// ---------- earnings (1st_Jan_2026_Onward) ----------
+function drawEarn(e, err){
+  const C=document.getElementById('earnCards'), T=document.getElementById('earnTbl');
+  if(!e){ C.innerHTML='<p class="empty">'+(err?'Earnings: '+esc(err):'Unlock with your passphrase (bar at the top).')+'</p>'; T.innerHTML=''; return; }
+  const neg=x=>/^\s*-/.test(String(x)), cls=x=>String(x).trim()?(neg(x)?'neg':'pos'):'';
+  const t=e.totals||{};
+  C.innerHTML=[['Net total earning',e.net],['Planned',t.planned],['Actual',t.actual],['Difference',t.diff]].filter(x=>x[1])
+    .map(([l,v])=>`<div class="sg-card"><span>${l}</span><b class="${l==='Planned'?'':cls(v)}">${esc(v)}</b></div>`).join('');
+  T.innerHTML='<thead><tr><th>Income head</th><th class="num">Planned</th><th class="num">Actual</th><th class="num">Diff.</th></tr></thead><tbody>'+
+    (e.rows||[]).map(r=>`<tr><td>${esc(r.name)}</td><td class="num">${esc(r.planned)}</td><td class="num ${cls(r.actual)}">${esc(r.actual)}</td><td class="num ${cls(r.diff)}">${esc(r.diff)}</td></tr>`).join('')+
+    (e.totals?`<tr class="tot"><td>Totals</td><td class="num">${esc(t.planned)}</td><td class="num ${cls(t.actual)}">${esc(t.actual)}</td><td class="num ${cls(t.diff)}">${esc(t.diff)}</td></tr>`:'')+'</tbody>';
+}
+
+// ---------- calculators ----------
+const UNITS={
+ 'Length':{si:'m',u:{'inch':0.0254,'foot':0.3048,'yard':0.9144,'mile':1609.344,'nautical mile':1852,'millimetre':0.001,'centimetre':0.01,'metre':1,'kilometre':1000}},
+ 'Area':{si:'m²',u:{'sq inch':6.4516e-4,'sq foot':0.09290304,'sq yard':0.83612736,'acre':4046.8564224,'sq mile':2589988.110336,'sq centimetre':1e-4,'sq metre':1,'hectare':1e4,'sq kilometre':1e6}},
+ 'Volume':{si:'m³',u:{'fluid ounce (UK)':2.84130625e-5,'fluid ounce (US)':2.95735295625e-5,'pint (UK)':5.6826125e-4,'pint (US)':4.73176473e-4,'gallon (UK)':4.54609e-3,'gallon (US)':3.785411784e-3,'cubic inch':1.6387064e-5,'cubic foot':0.028316846592,'millilitre':1e-6,'litre':1e-3,'cubic metre':1}},
+ 'Mass':{si:'kg',u:{'grain':6.479891e-5,'ounce':0.028349523125,'pound':0.45359237,'stone':6.35029318,'short ton (US)':907.18474,'long ton (UK)':1016.0469088,'gram':0.001,'kilogram':1,'tonne':1000}},
+ 'Speed':{si:'m/s',u:{'foot per second':0.3048,'mile per hour':0.44704,'knot':1852/3600,'km per hour':1/3.6,'metre per second':1}},
+ 'Force':{si:'N',u:{'poundal':0.138254954376,'pound-force':4.4482216152605,'kilogram-force':9.80665,'dyne':1e-5,'newton':1}},
+ 'Pressure':{si:'Pa',u:{'psi (lbf/in²)':6894.757293168,'inch of mercury':3386.389,'mm of mercury':133.322387415,'atmosphere':101325,'bar':1e5,'pascal':1,'kilopascal':1000}},
+ 'Energy':{si:'J',u:{'foot-pound force':1.3558179483314,'BTU':1055.05585262,'calorie':4.184,'kilocalorie':4184,'kilowatt-hour':3.6e6,'electronvolt':1.602176634e-19,'joule':1}},
+ 'Power':{si:'W',u:{'BTU per hour':0.29307107017,'horsepower (imperial)':745.69987158227,'horsepower (metric)':735.49875,'watt':1,'kilowatt':1000}},
+ 'Temperature':{si:'K',u:{'°F':null,'°R (Rankine)':null,'°C':null,'K':null}}
+};
+const toK={'°F':x=>(x-32)*5/9+273.15,'°R (Rankine)':x=>x*5/9,'°C':x=>x+273.15,'K':x=>x}, fromK={'°F':k=>(k-273.15)*9/5+32,'°R (Rankine)':k=>k*9/5,'°C':k=>k-273.15,'K':k=>k};
+const fmt=x=>{ if(!isFinite(x)) return '—'; const a=Math.abs(x); return (a!==0&&(a<1e-4||a>=1e9))?x.toExponential(6):(+x.toPrecision(10)).toLocaleString('en-IN',{maximumFractionDigits:8}); };
+function uFill(){ const c=document.getElementById('uCat').value, ks=Object.keys(UNITS[c].u), f=document.getElementById('uFrom'), t=document.getElementById('uTo');
+  f.innerHTML=ks.map(k=>`<option>${k}</option>`).join(''); t.innerHTML=f.innerHTML; t.selectedIndex=Math.max(0,ks.findIndex(k=>UNITS[c].u[k]===1)); if(c==='Temperature') t.selectedIndex=2; uCalc(); }
+function uCalc(){
+  const c=document.getElementById('uCat').value, a=document.getElementById('uFrom').value, b=document.getElementById('uTo').value, x=parseFloat(document.getElementById('uVal').value)||0;
+  const O=document.getElementById('uOut'), F=document.getElementById('uFac');
+  if(c==='Temperature'){ O.textContent=`${fmt(x)} ${a} = ${fmt(fromK[b](toK[a](x)))} ${b}`;
+    F.innerHTML='°C = (°F − 32) × 5/9 · K = °C + 273.15 · °R = °F + 459.67 (temperature has an offset, so it has no single factor)'; return; }
+  const U=UNITS[c].u, r=U[a]/U[b];
+  O.textContent=`${fmt(x)} ${a} = ${fmt(x*r)} ${b}`;
+  F.innerHTML=`Conversion factor: 1 ${a} = ${fmt(r)} ${b} · 1 ${b} = ${fmt(1/r)} ${a}<br>In SI: 1 ${a} = ${fmt(U[a])} ${UNITS[c].si} · 1 ${b} = ${fmt(U[b])} ${UNITS[c].si}`;
+}
+document.getElementById('uCat').innerHTML=Object.keys(UNITS).map(k=>`<option>${k}</option>`).join('');
+document.getElementById('uCat').onchange=uFill; ['uVal','uFrom','uTo'].forEach(id=>document.getElementById(id).addEventListener('input',uCalc));
+document.getElementById('uSwap').onclick=()=>{ const f=document.getElementById('uFrom'), t=document.getElementById('uTo'), v=f.value; f.value=t.value; t.value=v; uCalc(); };
+uFill();
+
+// Upstox charges (one buy + one sell order). Rates as % of value unless noted.
+const UPX={
+ intraday:{name:'Equity intraday',brk:o=>Math.min(20,o*0.001),stt:{sell:0.025},txn:0.00307,stamp:0.003,dp:0},
+ delivery:{name:'Equity delivery',brk:o=>20,stt:{buy:0.1,sell:0.1},txn:0.00307,stamp:0.015,dp:20},
+ futures:{name:'F&O futures',brk:o=>Math.min(20,o*0.0005),stt:{sell:0.05},txn:0.00183,stamp:0.002,dp:0},
+ options:{name:'F&O options',brk:o=>20,stt:{sell:0.15},txn:0.03553,stamp:0.003,dp:0}
+};
+function cCalc(){
+  const R=UPX[document.getElementById('cSeg').value], bp=+document.getElementById('cBuy').value||0, sp=+document.getElementById('cSell').value||0, q=+document.getElementById('cQty').value||0;
+  const bv=bp*q, sv=sp*q, to=bv+sv;
+  const brk=(bv?R.brk(bv):0)+(sv?R.brk(sv):0), stt=bv*(R.stt.buy||0)/100+sv*(R.stt.sell||0)/100, txn=to*R.txn/100, sebi=to*10/1e7, stamp=bv*R.stamp/100;
+  const dp=sv&&R.dp?R.dp:0, gst=0.18*(brk+txn+dp), tot=brk+stt+txn+sebi+stamp+dp+gst, gross=sv-bv;
+  const r2=x=>'₹'+x.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const rows=[['Turnover',r2(to)],['Brokerage',r2(brk)],['STT / CTT',r2(stt)],['Exchange transaction (NSE)',r2(txn)],['SEBI fee (₹10 / crore)',r2(sebi)],['Stamp duty (buy side)',r2(stamp)]]
+    .concat(dp?[['DP charge (sell)',r2(dp)]]:[]).concat([['GST 18% (brokerage + exchange'+(dp?' + DP':'')+')',r2(gst)],['Total charges',r2(tot)],['Gross P&L',r2(gross)],['Net P&L after charges',r2(gross-tot)],['Points to break even',q?(tot/q).toFixed(2):'—']]);
+  document.getElementById('cTbl').innerHTML='<tbody>'+rows.map(([a,b],i)=>`<tr${i>=7&&i<=9||a.startsWith('Total')?' style="font-weight:700"':''}><td>${a}</td><td class="num ${a.startsWith('Net')?(gross-tot>=0?'up':'down'):''}">${b}</td></tr>`).join('')+'</tbody>';
+}
+['cSeg','cBuy','cSell','cQty'].forEach(id=>document.getElementById(id).addEventListener('input',cCalc)); cCalc();
+
+// land area (West Bengal standard by default)
+function landUnits(){ const k=(+document.getElementById('lKatha').value||720)*0.09290304, bg=(+document.getElementById('lBigha').value||20)*k;
+  return {'sq foot':0.09290304,'sq yard':0.83612736,'sq metre':1,'chhatak':k/16,'decimal (shatak)':40.468564224,'katha (cottah)':k,'bigha':bg,'acre':4046.8564224,'hectare':1e4}; }
+function lCalc(){
+  const U=landUnits(), f=document.getElementById('lFrom'); if(!f.options.length){ f.innerHTML=Object.keys(U).map(k=>`<option${k==='decimal (shatak)'?' selected':''}>${k}</option>`).join(''); }
+  const x=parseFloat(document.getElementById('lVal').value)||0, a=f.value, m2=x*U[a];
+  document.getElementById('lTbl').innerHTML='<thead><tr><th>Unit</th><th class="num">'+fmt(x)+' '+esc(a)+' =</th><th class="num">1 unit in m²</th><th class="num">1 unit in sq ft</th></tr></thead><tbody>'+
+    Object.keys(U).map(k=>`<tr${k===a?' style="font-weight:700"':''}><td>${k}</td><td class="num">${fmt(m2/U[k])}</td><td class="num">${fmt(U[k])}</td><td class="num">${fmt(U[k]/0.09290304)}</td></tr>`).join('')+'</tbody>';
+}
+['lVal','lFrom','lKatha','lBigha'].forEach(id=>document.getElementById(id).addEventListener('input',lCalc)); lCalc();
+document.getElementById('calcTabs').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('#calcTabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('#sec-calc [data-cp]').forEach(p=>p.hidden=p.dataset.cp!==b.dataset.c); });
+
+// ---------- knowledge page ----------
+(function(){
+  const mP=1.22089e19, G=[
+   ['Fine-structure constant α','≈ 7.2973525643 × 10⁻³ (1/137.036)','Electromagnetic coupling'],
+   ['Strong coupling α<sub>s</sub>(M<sub>Z</sub>)','≈ 0.1180','Strong-force coupling at the Z mass'],
+   ...[['up quark',2.16e-3],['down quark',4.70e-3],['strange quark',0.0935],['charm quark',1.273],['bottom quark',4.183],['top quark',172.57],
+       ['electron',0.51099895e-3],['muon',0.1056584],['tau',1.77693],['W boson',80.37],['Z boson',91.1876],['Higgs boson',125.20]]
+      .map(([n,m])=>[`m<sub>${n}</sub> / m<sub>P</sub>`,`≈ ${(m/mP).toExponential(3)}`,`${n}: ${m>=1?m+' GeV':(m*1000).toPrecision(4)+' MeV'}`]),
+   ['m<sub>ν1</sub> / m<sub>P</sub>','not yet measured','Neutrino 1 · Σm<sub>ν</sub> &lt; ~0.12 eV (cosmology)'],
+   ['m<sub>ν2</sub> / m<sub>P</sub>','not yet measured','Neutrino 2 · Δm²₂₁ ≈ 7.4 × 10⁻⁵ eV²'],
+   ['m<sub>ν3</sub> / m<sub>P</sub>','not yet measured','Neutrino 3 · |Δm²₃₂| ≈ 2.5 × 10⁻³ eV²'],
+   ['CKM angle θ₁₂','≈ 13.04°','Quark mixing (Cabibbo angle)'],['CKM angle θ₂₃','≈ 2.38°','Quark mixing'],['CKM angle θ₁₃','≈ 0.201°','Quark mixing'],
+   ['CKM phase δ','≈ 1.14 rad (≈ 65.5°)','CP violation in quarks'],
+   ['PMNS angle θ₁₂','≈ 33.4°','Neutrino mixing (solar)'],['PMNS angle θ₂₃','≈ 49°','Neutrino mixing (atmospheric)'],['PMNS angle θ₁₃','≈ 8.6°','Neutrino mixing (reactor)'],
+   ['PMNS phase δ<sub>CP</sub>','≈ 200° (poorly known)','CP violation in neutrinos'],
+   ['Cosmological constant (ρ<sub>Λ</sub> in Planck units)','≈ 10⁻¹²³ (Λ ≈ 1.1 × 10⁻⁵² m⁻²)','Dark energy']];
+  document.getElementById('constTbl').innerHTML='<thead><tr><th>#</th><th>Constant</th><th>Value</th><th>What it is</th></tr></thead><tbody>'+G.map((r,i)=>`<tr><td class="num">${i+1}</td><td>${r[0]}</td><td class="num">${r[1]}</td><td>${r[2]}</td></tr>`).join('')+'</tbody>';
+  const SI=[['Caesium hyperfine frequency Δν<sub>Cs</sub>','9 192 631 770 Hz'],['Speed of light c','299 792 458 m s⁻¹'],['Planck constant h','6.626 070 15 × 10⁻³⁴ J s'],
+   ['Elementary charge e','1.602 176 634 × 10⁻¹⁹ C'],['Boltzmann constant k','1.380 649 × 10⁻²³ J K⁻¹'],['Avogadro constant N<sub>A</sub>','6.022 140 76 × 10²³ mol⁻¹'],
+   ['Luminous efficacy K<sub>cd</sub>','683 lm W⁻¹'],['Newton constant G (measured)','6.674 30(15) × 10⁻¹¹ m³ kg⁻¹ s⁻²']];
+  document.getElementById('siTbl').innerHTML='<tbody>'+SI.map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td></tr>`).join('')+'</tbody>';
+  // YouTube channels: add or remove lines here
+  const YT=[['Self-love world love (my channel)','https://www.youtube.com/@Self-love-world-love','Self-love, mind and life'],
+   ['Recommended video','https://www.youtube.com/watch?v=0mn_poI3bx4','Saved video'],
+   ['3Blue1Brown','https://www.youtube.com/@3blue1brown','Visual mathematics, linear algebra, neural networks'],
+   ['Veritasium','https://www.youtube.com/@veritasium','Physics and science stories'],
+   ['PBS Space Time','https://www.youtube.com/@pbsspacetime','Quantum mechanics, relativity, cosmology'],
+   ['MinutePhysics','https://www.youtube.com/@minutephysics','Short physics explanations'],
+   ['Qiskit','https://www.youtube.com/@qiskit','Quantum computing lectures and coding'],
+   ['Sabine Hossenfelder','https://www.youtube.com/@SabineHossenfelder','Physics news, foundations of physics'],
+   ['MIT OpenCourseWare','https://www.youtube.com/@mitocw','Full university courses'],
+   ['Stanford Online','https://www.youtube.com/@stanfordonline','Lectures incl. Susskind, AI courses'],
+   ['NPTEL','https://www.youtube.com/@nptelhrd','IIT courses: physics, maths, electronics']];
+  document.getElementById('ytList').innerHTML=YT.map(([n,u,d])=>`<a href="${u}" target="_blank" rel="noopener"><b>▶ ${esc(n)}</b><span>${esc(d)}</span></a>`).join('');
+})();
+
 // ---------- event calendar ----------
 let CAL=null, CALCHK='', CALT='economic';
 const FLAG={USA:'🇺🇸',India:'🇮🇳',China:'🇨🇳','Euro area':'🇪🇺',UK:'🇬🇧',Japan:'🇯🇵'};
@@ -1414,7 +1655,7 @@ function apBtn(j){ const k=jkeyOf(j); if(!k) return ''; JOBMAP[k]=j; return `<di
 function markApplied(){
   const got={}; (APPLIED||[]).forEach(a=>{ if(a.url) got[a.url.toLowerCase()]=a.date; if(a.post) got[a.post.toLowerCase()]=got[a.post.toLowerCase()]||a.date; });
   document.querySelectorAll('.apb').forEach(b=>{ const j=JOBMAP[b.dataset.k]||{}, d=got[b.dataset.k]||got[(j.post||'').toLowerCase()];
-    if(d!==undefined){ b.classList.add('done'); b.textContent='Applied ✓'+(d?' '+d.slice(8,10)+'/'+d.slice(5,7):''); b.disabled=true; } });
+    if(d!==undefined){ b.classList.add('done'); b.textContent='Applied ✓'+(d?' '+d.slice(8,10)+'/'+d.slice(5,7):''); b.disabled=true; const li=b.closest('li'); if(li) li.classList.add('appl'); } });
 }
 async function applyJob(b){
   if(!JR.url){ b.textContent='Unlock first'; return; }
@@ -1779,6 +2020,7 @@ document.getElementById('ocMode').addEventListener('click',e=>{ const b=e.target
   <a href="#global"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Global</a>
   <a href="#science"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>Science</a>
   <a href="#myday"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>My day</a>
+  <a href="#knowledge"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 5v16M8 7h7"/></svg>Knowledge</a>
 </nav>
 </body>
 </html>

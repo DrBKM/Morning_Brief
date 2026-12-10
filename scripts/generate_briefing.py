@@ -287,11 +287,13 @@ def social_posts(papers, headlines, cands=None, history=None):
             if isinstance(n, dict) and _key(n.get("link")) not in used and _key(n.get("title")) not in used]
     hblock = "\n".join(f"[{i}] [{h.get('source', '')}] {h.get('title', '')}" for i, h in enumerate(news[:24])) or "(no headlines)"
     fb_brief = {
-        "Bengal": "a LOCAL (Purulia / Bankura / Jangalmahal) or STATE-level (West Bengal) problem taken from these "
-                  "Bengal news items (Bengali-medium readers: simple English, you may add one short Bengali line)",
-        "National": "a NATIONAL problem in India taken from these news items",
+        "Bengal": "a POSITIVE perspective on a LOCAL (Purulia / Bankura / Jangalmahal) or STATE-level (West Bengal) "
+                  "story from these Bengal news items: an achievement, a good initiative, or a problem seen with hope "
+                  "and a way forward (Bengali-medium readers: simple English, you may add one short Bengali line)",
+        "National": "a POSITIVE perspective on a NATIONAL story in India from these news items: progress, a good "
+                    "example, or a challenge seen constructively",
         "Rare global": "a RARE or unusual GLOBAL story from these items (science, environment, a surprising "
-                       "discovery or a little-known global problem) and what it teaches ordinary people",
+                       "discovery, a hopeful development) told with a positive perspective and what it teaches us",
     }[kind]
     flair_rule = {
         "quote": "Open the post with ONE short, well-known quote that fits the theme, by Rabindranath Tagore, Swami "
@@ -305,6 +307,7 @@ def social_posts(papers, headlines, cands=None, history=None):
     recent_li = "; ".join(h.get("li_topic", "") for h in hist if h.get("li_topic")) or "none"
     recent_fb = "; ".join(h.get("fb_topic", "") for h in hist if h.get("fb_topic")) or "none"
     recent_q = "; ".join(h.get("quote", "") for h in hist if h.get("quote")) or "none"
+    recent_st = "; ".join(h.get("story", "") for h in hist if h.get("story")) or "none"
     prompt = f"""Today is {TODAY}. Write two social-media drafts for {POST_ME}.
 
 1) LINKEDIN post (professional, first person, 120-200 words). FOCUS ON QUANTUM APPROACHES: quantum
@@ -318,13 +321,21 @@ results. End with 4-6 hashtags.
 Do NOT repeat these topics from the last month: {recent_li}
 
 2) FACEBOOK post (warm, simple English, 100-170 words) on {fb_brief}. Pick ONE news item (give its number):
-state the problem or story, why it matters to ordinary people, and 2-3 practical solutions people or local
-bodies can act on, ending with an encouraging line. No statistics unless they appear in the news item; no
+tell the story with a POSITIVE, hopeful perspective (what is going right, or how a problem can be turned
+around), why it matters to ordinary people, and 2-3 practical things people or local bodies can do or learn,
+ending with an encouraging line. No statistics unless they appear in the news item; no
 party politics; no blaming of individuals. End with 3-5 hashtags and 2-3 fitting emojis in the text.
 {flair_rule}
 Also give a PICTURE idea for the post (one line) and 2-4 search words to find a free photo.
 Do NOT repeat these topics from the last month: {recent_fb}
 Do NOT reuse these quotes / shayari / songs: {recent_q}
+
+3) STORY for personality development (250-350 words), told with a storytelling technique: a hook in the
+first line, a curious character, rising tension or a puzzle, a turning point, and a clear moral. Make it
+inquisitive and memorable, mixing values with technology, spirituality or science (a real scientist's or
+inventor's life episode, a parable with a modern tech twist, a spiritual teacher's lesson applied today).
+If you use a real person, keep facts accurate and well known; otherwise make clear it is a parable. It
+should be presentable aloud in 2-3 minutes. Do NOT repeat these story themes from the last month: {recent_st}
 
 Papers (not used in the last month):
 {pblock}
@@ -337,10 +348,12 @@ Today's news ({kind}):
   "facebook": {{"news": <news number or null>, "topic": "short problem title",
                "flair": {{"type": "{flair}", "text": "the quote / shayari with meaning / song title - film - singer", "by": "author or 'original' or singer"}},
                "picture": "one-line picture idea", "photo_words": "2-4 words",
-               "text": "the full post (starting with the quote or shayari if any) with emojis and hashtags"}}}}"""
-    text, _ = claude(prompt, MODEL, 4000)
+               "text": "the full post (starting with the quote or shayari if any) with emojis and hashtags"}},
+  "story": {{"title": "...", "kind": "science" | "technology" | "spiritual" | "moral", "text": "the story in paragraphs",
+            "moral": "one line", "tip": "one line on how to present it (pause, question to the audience, etc.)"}}}}"""
+    text, _ = claude(prompt, MODEL, 6000)
     d = parse_json(text)
-    li, fb = d.get("linkedin") or {}, d.get("facebook") or {}
+    li, fb, st = d.get("linkedin") or {}, d.get("facebook") or {}, d.get("story") or {}
     i = li.get("paper")
     if isinstance(i, int) and 0 <= i < len(pool):
         li["source"], li["link"], li["paper_title"] = pool[i].get("source", ""), pool[i].get("link", ""), pool[i].get("title", "")
@@ -348,21 +361,23 @@ Today's news ({kind}):
     j = fb.get("news")
     if isinstance(j, int) and 0 <= j < len(news):
         fb["source"], fb["link"], fb["news_title"] = news[j].get("source", ""), news[j].get("link", ""), news[j].get("title", "")
-    for x in (li, fb):
+    for x in (li, fb, st):
         x["date"] = NOW.strftime("%Y-%m-%d")
-    return {"linkedin": li if li.get("text") else None, "facebook": fb if fb.get("text") else None}
+    return {"linkedin": li if li.get("text") else None, "facebook": fb if fb.get("text") else None,
+            "story": st if st.get("text") else None}
 
 
 def post_history(prev_hist, posts):
     """Remember what was posted (papers, news, topics, quotes) for NO_REPEAT_DAYS + 15 days."""
     li, fb, today = posts.get("linkedin") or {}, posts.get("facebook") or {}, NOW.strftime("%Y-%m-%d")
+    st = posts.get("story") or {}
     keep_from = (NOW - timedelta(days=NO_REPEAT_DAYS + 15)).strftime("%Y-%m-%d")
     hist = [h for h in (prev_hist or []) if h.get("date", "") >= keep_from and h.get("date") != today]
     if li.get("date") == today or fb.get("date") == today:
         fl = fb.get("flair") or {}
         hist.append({"date": today, "li_link": li.get("link", ""), "li_title": li.get("paper_title", ""), "li_topic": li.get("topic", ""),
                      "fb_link": fb.get("link", ""), "fb_title": fb.get("news_title", ""), "fb_topic": fb.get("topic", ""),
-                     "quote": (fl.get("text", "") if isinstance(fl, dict) else "")[:120]})
+                     "quote": (fl.get("text", "") if isinstance(fl, dict) else "")[:120], "story": st.get("title", "")})
     return hist
 
 
@@ -520,8 +535,12 @@ def _deadline_passed(text):
     return False
 
 
+JOB_MAX = 40
+APPLIED = set()       # links / posts you marked "I applied" (Job_Appl tab): kept, and removed first only when the list is full
+
+
 def merge_jobs(new, old):
-    """Rolling job list: today's finds first, then earlier finds that are still open (max 40)."""
+    """Rolling job list: today's finds first, then earlier finds that are still open (max JOB_MAX)."""
     today = NOW.strftime("%Y-%m-%d")
     key = lambda j: (j.get("url") or "").rstrip("/").lower() or (j.get("post", "") + "|" + j.get("institution", "")).lower()
     seen, out = set(), []
@@ -539,7 +558,12 @@ def merge_jobs(new, old):
             pass
         seen.add(k)
         out.append(j)
-    return out[:40]
+    applied = lambda j: (j.get("url") or "").rstrip("/").lower() in APPLIED or (j.get("post") or "").lower() in APPLIED
+    while len(out) > JOB_MAX and any(applied(j) for j in out):      # no space: drop the oldest applied post first
+        for i in range(len(out) - 1, -1, -1):
+            if applied(out[i]):
+                out.pop(i); break
+    return out[:JOB_MAX]
 
 
 def private_digest(p):
@@ -1144,6 +1168,70 @@ def step(name, fn, *a, default=None):
         return default
 
 
+# ---------------------------------------------------------------- 3:30 PM BTST / STBT check
+def btst_check(idx, der, heads, commod):
+    def q(name, v):
+        return f"{name}: {v.get('close')} ({v.get('chg', 0):+} / {v.get('pct', 0):+}%), last closes {v.get('hist', [])[-6:]}" if v else f"{name}: n/a"
+    lines = [q(k.upper(), v) for k, v in (idx or {}).items()] + [q(k, v) for k, v in (commod or {}).items()]
+    for k in ("nifty", "banknifty"):
+        o = (der or {}).get(k)
+        if o:
+            lines.append(f"{k.upper()} options ({o.get('expiry')}): spot {o.get('spot')}, PCR {o.get('pcr')}, max pain {o.get('max_pain')}, "
+                         f"call wall {o.get('res')}, put wall {o.get('sup')}, OI change calls {o.get('chg_call')} puts {o.get('chg_put')}")
+    for c in (der or {}).get("cash") or []:
+        lines.append(f"{c['who']} cash {c['date']}: net {c['net']} cr")
+    hb = "\n".join(f"- [{h.get('source', '')}] {h.get('title', '')}" for h in (heads or [])[:20])
+    prompt = f"""It is {NOW.strftime('%A %d %B %Y, %I:%M %p')} IST, near the close of the Indian market. Do a quick MACRO and
+MICRO check for an Indian trader deciding on BTST (buy today, sell tomorrow) or STBT (sell today, buy back
+tomorrow) in Nifty / Bank Nifty and liquid F&O stocks. Use web search for today's afternoon market news,
+global cues (US futures, Asia / Europe, crude, dollar, bond yields), sector and stock movers, results or events
+due tonight / tomorrow morning.
+
+Data from the script:
+{chr(10).join(lines)}
+
+Headlines:
+{hb or '(none)'}
+
+Give: an overall verdict for Nifty and Bank Nifty ("Good for BTST", "Good for STBT" or "No trade / stay flat"),
+confidence (Low / Medium / High), 3-5 macro points, 3-5 micro points, up to 5 stock ideas (only if well
+supported by news or data; each with BTST or STBT, reason, and a stop-loss idea as % from entry), and the key
+risks overnight. Be conservative: when signals conflict, say "No trade". Do not invent prices or news.
+
+{JSON_ONLY} Schema:
+{{"verdict": {{"nifty": "...", "banknifty": "...", "confidence": "Low|Medium|High", "why": "one line"}},
+  "macro": ["..."], "micro": ["..."],
+  "stocks": [{{"stock": "...", "call": "BTST" | "STBT", "why": "...", "sl": "e.g. 1.5%"}}],
+  "risks": ["..."]}}"""
+    text, urls = claude(prompt, SEARCH_MODEL, 5000, search=True, max_uses=5)
+    d = parse_json(text)
+    d["time"] = NOW.strftime("%Y-%m-%d %H:%M")
+    return d
+
+
+def btst_main():
+    """Afternoon run (about 3:30 PM IST, weekdays): only the BTST / STBT section is refreshed; the rest is kept."""
+    try:
+        with open("data/briefing.json") as f:
+            out = json.load(f)
+    except Exception:
+        out = {}
+    if NOW.weekday() >= 5:
+        log("[info] btst: weekend, nothing to do"); return
+    idx, der = fetch_indices(), fetch_derivatives()
+    heads = fetch_headlines()
+    commod = fetch_commod()
+    res = step("BTST / STBT check", btst_check, idx, der, heads, commod, default=None)
+    if res and res.get("verdict"):
+        out["btst"] = res
+    else:
+        log("[info] btst: nothing new this run, keeping the last result")
+    os.makedirs("data", exist_ok=True)
+    with open("data/briefing.json", "w") as f:
+        json.dump(out, f, indent=1, ensure_ascii=False)
+    log("[info] wrote data/briefing.json (BTST / STBT only)")
+
+
 def main():
     if not API_KEY:
         log("[error] ANTHROPIC_API_KEY is not set"); sys.exit(1)
@@ -1161,6 +1249,10 @@ def main():
             prev_priv = decrypt(prev["private"], PASSPHRASE)
         except Exception as ex:
             log(f"[warn] could not open the previous private section: {ex}")
+    P_EARLY = fetch_private()
+    for a in (P_EARLY or {}).get("applied") or []:
+        for v in (a.get("url"), a.get("post")):
+            if v: APPLIED.add(str(v).rstrip("/").lower())
     market_keys = ("global_events", "central_banks", "policy_sentiment", "stocks_to_watch", "regime_hint")
     idx, pidx = fetch_indices(), prev.get("indices") or {}
     out["indices"] = {k: keep(f"index {k}", v, pidx.get(k)) for k, v in idx.items()}
@@ -1214,7 +1306,7 @@ def main():
         hist0.append({"date": l0.get("date") or f0.get("date") or "", "li_link": l0.get("link", ""), "li_topic": l0.get("topic", ""),
                       "fb_link": f0.get("link", ""), "fb_topic": f0.get("topic", "")})
     sp = step("social posts", social_posts, out["research"], out.get("headlines"), cands, hist0, default={}) or {}
-    out["posts"] = {k: keep(f"{k} post", sp.get(k), pp.get(k)) for k in ("linkedin", "facebook")}
+    out["posts"] = {k: keep(f"{k} post", sp.get(k), pp.get(k)) for k in ("linkedin", "facebook", "story")}
     out["post_history"] = post_history(hist0, sp)
 
     if NOW.weekday() in JOB_DAYS or not prev.get("jobs"):
@@ -1239,7 +1331,7 @@ def main():
     mail_new_jobs(fresh(out["gov_jobs"]), fresh(out["jobs"]))
     out["jobs_checked"] = prev.get("jobs_checked", "") if not je else NOW.strftime("%Y-%m-%d")
 
-    p = fetch_private()
+    p = P_EARLY
     if not p and prev.get("private"):             # Apps Script unreachable: keep the last private section as is
         KEPT.append("private sections"); out["private"] = prev["private"]
         log("[info] private: Apps Script gave nothing, keeping the last private section")
@@ -1266,6 +1358,8 @@ def main():
         else:
             log("[warn] BRIEF_PASSPHRASE not set: private sections NOT published (the page is public)")
 
+    if prev.get("btst"):
+        out["btst"] = prev["btst"]          # the 3:30 PM BTST / STBT check stays until the next afternoon run
     out["kept"] = KEPT
     os.makedirs("data", exist_ok=True)
     with open("data/briefing.json", "w") as f:
@@ -1274,4 +1368,9 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if (os.environ.get("BRIEF_MODE") or "").lower() == "btst":
+        if not API_KEY:
+            log("[error] ANTHROPIC_API_KEY is not set"); sys.exit(1)
+        btst_main()
+    else:
+        main()
