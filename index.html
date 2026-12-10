@@ -20,7 +20,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+Bengali:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#0A0E13; --panel:#10161D; --panel2:#141C24; --border:#212B35;
@@ -312,6 +312,8 @@
   .fbx a{color:var(--amber); margin-right:12px;}
   #homeExtra{display:grid; grid-template-columns:1fr 1fr; gap:18px;} @media(max-width:900px){#homeExtra{grid-template-columns:1fr;}}
   .qcard{border-left:4px solid var(--amber); padding:10px 16px; background:var(--panel2); border-radius:4px; font-size:16px; line-height:1.55;}
+  .qcard .bn{font-family:"Noto Serif Bengali",serif; font-size:19px; line-height:1.75;}
+  .qcard details.qen{margin-top:6px; font-size:14px; color:var(--muted);} .qcard details.qen summary{cursor:pointer; color:var(--amber); font-size:12.5px;}
   .qcard small{display:block; color:var(--muted); font-size:12px; margin-top:6px;}
   .story h4{margin:0 0 6px; font-size:17px;} .story p{margin:0 0 9px; line-height:1.6; font-size:14.5px;} .story .moral{color:var(--amber); font-weight:600;}
   .story details summary{cursor:pointer; color:var(--amber); font-size:13px;}
@@ -438,9 +440,9 @@
   <section class="card span12 homegrid" id="homeGrid" data-page="home" aria-label="Pages"></section>
   <div class="span12" id="homeExtra" data-page="home">
     <section class="card" id="sec-quote">
-      <h2>Thought for the day <span class="tag live" id="tagQuote">Swami Pranabananda</span></h2>
+      <h2>আজকের ভাবনা · Thought for the day <span class="tag live" id="tagQuote">স্বামী প্রণবানন্দ</span></h2>
       <div class="qcard" id="quoteBox">Loading…</div>
-      <p class="sub" style="margin-top:8px">A new advice at 6:00 AM and another at 3:30 PM, from “Divine Messages of Swami Pranavananda” (Bharat Sevashram Sangha).</p>
+      <p class="sub" style="margin-top:8px">সকাল ৬টায় একটি ও বিকেল ৩:৩০-এ আর একটি উপদেশ — “অভীপ্সুদের প্রতি স্বামী প্রণবানন্দের উপদেশ” (ভারত সেবাশ্রম সংঘ)। Tap “English” for the translation.</p>
     </section>
     <section class="card story" id="sec-story">
       <h2>Story of the day <span class="tag live" id="tagStory">personality development</span></h2>
@@ -763,8 +765,15 @@
   <section class="card span12 earn" id="sec-earn">
     <h2>14E · Earnings 2026 <span class="tag manual" id="tagEarn">private · 1st_Jan_2026_Onward</span></h2>
     <div class="sg-cards" id="earnCards"><p class="empty">Unlock with your passphrase (bar at the top).</p></div>
+    <div class="calc" style="margin:4px 0 10px"><div class="row">
+      <b style="font-size:13px">Add today's earning:</b>
+      <input id="erDate" type="date"><select id="erHead"><option value="">— income head —</option></select>
+      <input id="erAmt" type="number" step="any" placeholder="₹ amount (− for loss)" style="width:170px">
+      <input id="erNote" type="text" placeholder="note (optional)" style="width:200px">
+      <button class="btnsm" type="button" id="erSave" onclick="saveEarn()">Add</button><span class="sub" id="erMsg"></span></div></div>
     <div class="tblwrap"><table class="wtbl" id="earnTbl"></table></div>
-    <p class="sub" style="margin-top:6px">Read from the Income table of your sheet each time you open the page; edit the numbers in the sheet.</p>
+    <details style="margin-top:8px"><summary class="sub" style="cursor:pointer">Recent entries (Earn_Log tab)</summary><div class="tblwrap"><table class="wtbl" id="earnLog"></table></div></details>
+    <p class="sub" style="margin-top:6px">Each amount is added to that head's <b>Actual</b> cell in your sheet and also listed in the Earn_Log tab. If the Actual cell has a formula, the formula is left alone and the amount is only listed in Earn_Log.</p>
   </section>
 
   <section class="card span12">
@@ -1468,7 +1477,7 @@ async function saveRitual(){
 }
 
 // ---------- thought for the day (Swami Pranabananda): 6:00 AM and 3:30 PM ----------
-let QUOTES=null;
+let QUOTES=null, QEN=false; try{ QEN=!!localStorage.getItem('qen'); }catch(e){}
 function istNow(){ const s=new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata',hour12:false}); return new Date(s); }
 function drawQuote(){
   const box=document.getElementById('quoteBox'); if(!QUOTES||!QUOTES.length) return;
@@ -1476,7 +1485,10 @@ function drawQuote(){
   let day=Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5), slot;
   if(mins<360){ day-=1; slot=1; } else slot = mins>=930 ? 1 : 0;           // before 6 AM: yesterday's afternoon advice
   const i=((day*2+slot)%QUOTES.length+QUOTES.length)%QUOTES.length;
-  box.innerHTML=esc(QUOTES[i])+`<small>— Swami Pranabananda · ${slot?'afternoon (from 3:30 PM)':'morning (from 6:00 AM)'}</small>`;
+  const q=QUOTES[i], bn=typeof q==='string'?'':(q.bn||''), en=typeof q==='string'?q:(q.en||'');
+  box.innerHTML=(bn?`<div class="bn">${esc(bn)}</div>`:'')+(en?(bn?`<details class="qen"${QEN?' open':''}><summary>English</summary>${esc(en)}</details>`:esc(en)):'')+
+    `<small>— স্বামী প্রণবানন্দ · ${slot?'বিকেল (৩:৩০ থেকে)':'সকাল (৬:০০ থেকে)'}</small>`;
+  const d=box.querySelector('details'); if(d) d.ontoggle=()=>{ QEN=d.open; try{localStorage.setItem('qen',QEN?'1':'');}catch(e){} };
 }
 fetch('assets/pranabananda.json').then(r=>r.json()).then(d=>{ QUOTES=d.quotes||[]; drawQuote(); setInterval(drawQuote,60000); }).catch(()=>{ document.getElementById('quoteBox').textContent='Quote file not found (assets/pranabananda.json).'; });
 
@@ -1505,7 +1517,27 @@ function drawBtst(b){
 }
 
 // ---------- earnings (1st_Jan_2026_Onward) ----------
+let EARN=null;
+async function saveEarn(){
+  const m=document.getElementById('erMsg'), b=document.getElementById('erSave');
+  if(!JR.url){ m.textContent='Unlock first.'; return; }
+  const head=document.getElementById('erHead').value, a=parseFloat(document.getElementById('erAmt').value);
+  if(!head){ m.textContent='Choose the income head.'; return; } if(!a){ m.textContent='Enter the amount.'; return; }
+  b.disabled=true; m.textContent='Saving…';
+  try{ const r=await jcall({action:'earn',date:document.getElementById('erDate').value||istToday(),head,amount:a,note:document.getElementById('erNote').value.trim()});
+    if(!r.ok) throw new Error(r.error);
+    drawEarn(r.earn); document.getElementById('erHead').value=head; document.getElementById('erAmt').value=''; document.getElementById('erNote').value='';
+    m.textContent=r.added==='yes'?'Saved ✓ — added to Actual':'Saved ✓ in Earn_Log — '+r.added; }
+  catch(e){ m.textContent='Not saved: '+e.message; }
+  b.disabled=false;
+}
 function drawEarn(e, err){
+  EARN=e||EARN; const di=document.getElementById('erDate'); if(di&&!di.value) di.value=istToday();
+  const hs=document.getElementById('erHead');
+  if(e&&e.rows&&hs){ const cur=hs.value; hs.innerHTML='<option value="">— income head —</option>'+e.rows.map(r=>`<option>${esc(r.name)}</option>`).join(''); hs.value=cur; }
+  const LG=document.getElementById('earnLog');
+  if(e&&LG) LG.innerHTML=(e.log||[]).length?'<thead><tr><th>Date</th><th>Head</th><th class="num">Amount</th><th>Note</th><th>Added to Actual?</th></tr></thead><tbody>'+
+    e.log.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.head)}</td><td class="num ${x.amount<0?'neg':'pos'}">₹${x.amount.toLocaleString('en-IN')}</td><td>${esc(x.note)}</td><td>${esc(x.added)}</td></tr>`).join('')+'</tbody>':'<tbody><tr><td class="empty">Nothing added from the page yet.</td></tr></tbody>';
   const C=document.getElementById('earnCards'), T=document.getElementById('earnTbl');
   if(!e){ C.innerHTML='<p class="empty">'+(err?'Earnings: '+esc(err):'Unlock with your passphrase (bar at the top).')+'</p>'; T.innerHTML=''; return; }
   const neg=x=>/^\s*-/.test(String(x)), cls=x=>String(x).trim()?(neg(x)?'neg':'pos'):'';

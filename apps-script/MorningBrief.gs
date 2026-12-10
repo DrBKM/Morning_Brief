@@ -36,7 +36,9 @@ const YT_LOG_TAB = 'YT_Workflow_Log';// one row per finished video (created auto
 const JOB_TAB = 'Job_Appl';          // jobs you applied for: a new row is added below row 3
 const EXP_TAB = 'Transactions_19';   // daily expenses (Amount / Description / Category columns)
 const EXP_CAT_TAB = 'Sum_May25_Onward', EXP_CAT_COL = 2;   // expense categories: column B of this tab
-const EARN_TAB = '1st_Jan_2026_Onward';   // the Income table (Planned / Actual / Diff.) is read from this tab
+const EARN_TAB = '1st_Jan_2026_Onward';
+const EARN_LOG = 'Earn_Log';               // every amount added from the page is also listed here (Date, Head, Amount, Note)
+   // the Income table (Planned / Actual / Diff.) is read from this tab
 const HEALTH_TAB = 'Health_Daily';   // daily walk steps, water and medicine (created automatically)
 const MEDS = ['Morning medicine', 'Night medicine'];   // one tick box each on the page: rename / add as you like
 const SOCIAL_TAB = 'Social_Posts'; // LinkedIn / Facebook drafts you liked (created automatically)
@@ -126,6 +128,7 @@ function doPost(e) {
     if (b.action === 'applied') return json_(saveApplied_(b));
     if (b.action === 'expense') return json_(addExpense_(b));
     if (b.action === 'health') return json_(saveHealth_(b));
+    if (b.action === 'earn') return json_(addEarning_(b));
     return json_({ ok: false, error: 'unknown action' });
   } catch (err) {
     return json_({ ok: false, error: String(err.message || err) });
@@ -706,7 +709,7 @@ function addExpense_(b) {
 /* ---------------- earnings (Income table in 1st_Jan_2026_Onward) ----------------
  * Finds the cell "Income", the header row with "Planned / Actual / Diff." below it, the "Totals" row, and the
  * income heads under it (read only; you keep editing the sheet as before). */
-function readEarnings_() {
+function earnTable_() {
   const sh = ss_().getSheetByName(EARN_TAB);
   if (!sh) throw new Error('no "' + EARN_TAB + '" tab');
   const v = sh.getDataRange().getDisplayValues();
@@ -727,14 +730,56 @@ function readEarnings_() {
   const rows = []; let totals = null, blank = 0;
   for (let r = h + 1; r < v.length && blank < 3 && rows.length < 80; r++) {
     const name = String(v[r][c0] || '').trim() || String(v[r][c0 + 1] || '').trim();
-    const o = { name: name, planned: cp >= 0 ? v[r][cp] : '', actual: ca >= 0 ? v[r][ca] : '', diff: cd >= 0 ? v[r][cd] : '' };
+    const o = { name: name, planned: cp >= 0 ? v[r][cp] : '', actual: ca >= 0 ? v[r][ca] : '', diff: cd >= 0 ? v[r][cd] : '', row: r + 1 };
     if (!name && !o.planned && !o.actual) { blank++; continue; }
     blank = 0;
     if (/^totals?$/i.test(name)) { totals = o; continue; }
     if (!totals && !name) { totals = o; continue; }       // a totals row without a label, right under the header
     if (name) rows.push(o);
   }
-  return { tab: EARN_TAB, net: net, totals: totals, rows: rows };
+  return { sh: sh, ca: ca, net: net, totals: totals, rows: rows };
+}
+function readEarnings_() {
+  const t = earnTable_();
+  const strip = o => o && { name: o.name, planned: o.planned, actual: o.actual, diff: o.diff };
+  return { tab: EARN_TAB, net: t.net, totals: strip(t.totals), rows: t.rows.map(strip), log: readEarnLog_(15) };
+}
+function earnLogSheet_() {
+  const ss = ss_(); let sh = ss.getSheetByName(EARN_LOG);
+  if (sh) return sh;
+  sh = ss.insertSheet(EARN_LOG);
+  sh.getRange(1, 1, 1, 6).setValues([['Date', 'Income head', 'Amount', 'Note', 'Added to Actual?', 'Saved at']]).setFontWeight('bold').setBackground('#e8eefc');
+  sh.setFrozenRows(1); sh.setColumnWidth(2, 200); sh.setColumnWidth(4, 260);
+  return sh;
+}
+function readEarnLog_(n) {
+  const sh = earnLogSheet_(), last = sh.getLastRow();
+  if (last < 2) return [];
+  const k = Math.min(n, last - 1);
+  return sh.getRange(last - k + 1, 1, k, 5).getValues().reverse()
+    .map(r => ({ date: r[0] instanceof Date ? ymd_(r[0]) : String(r[0]), head: String(r[1]), amount: Number(r[2]) || 0, note: String(r[3] || ''), added: String(r[4] || '') }));
+}
+// Adds one day's earning: listed in Earn_Log, and added to the head's "Actual" cell when that cell is a plain number
+// (if Actual is a formula, the formula is left alone and the amount is only listed in Earn_Log).
+function addEarning_(b) {
+  const amount = Number(b.amount);
+  if (!amount) return { ok: false, error: 'amount missing' };
+  const head = String(b.head || '').trim(), day = String(b.date || ymd_(new Date()));
+  const t = earnTable_(), row = t.rows.find(o => o.name.toLowerCase() === head.toLowerCase());
+  if (!row) return { ok: false, error: 'income head "' + head + '" not found in ' + EARN_TAB };
+  let added = 'no (Actual is a formula)';
+  if (t.ca >= 0) {
+    const cell = t.sh.getRange(row.row, t.ca + 1);
+    if (!cell.getFormula()) {
+      const old = Number(String(cell.getValue()).replace(/[^\d.\-]/g, '')) || 0;
+      cell.setValue(Math.round((old + amount) * 100) / 100);
+      added = 'yes';
+    }
+  } else added = 'no (no Actual column)';
+  const p = day.split('-').map(Number);
+  earnLogSheet_().appendRow([new Date(p[0], p[1] - 1, p[2]), row.name, amount, String(b.note || ''), added, new Date()]);
+  SpreadsheetApp.flush();
+  return { ok: true, added: added, earn: readEarnings_() };
 }
 
 /* ---------------- daily health: walk steps, water, medicine (Health_Daily tab) ---------------- */
