@@ -30,7 +30,7 @@
   *{box-sizing:border-box; margin:0; padding:0;}
   body{
     background:var(--bg); color:var(--ink);
-    font-family:'Inter',sans-serif; font-size:15px; line-height:1.5;
+    font-family:'Inter','Noto Serif Bengali',sans-serif; font-size:15px; line-height:1.5;
     padding-bottom:60px;
   }
   h1,h2,h3,.num{font-family:'Barlow Condensed',sans-serif;}
@@ -348,7 +348,7 @@
   .charm h3{font-size:15px; color:var(--amber); margin:14px 0 6px;} .charm h3:first-child{margin-top:0;}
   .charm .tech{border-left:4px solid var(--amber); background:var(--panel2); border-radius:4px; padding:10px 16px; margin-bottom:12px;}
   .charm .tech b{font-size:18px;} .charm .tech small{color:var(--muted); display:block; margin-top:4px;}
-  .charm .story p{font-size:15px; line-height:1.7; margin:0 0 10px;} .charm .story .hook{font-size:17px; font-style:italic; color:var(--amber);}
+  .charm{font-family:'Inter','Noto Serif Bengali',sans-serif;} .charm .story p{font-size:16px; line-height:1.8; margin:0 0 10px;} .charm .story .hook{font-size:17px; font-style:italic; color:var(--amber);}
   .charm .beats{display:flex; flex-wrap:wrap; gap:6px; margin:6px 0;} .charm .beats span{border:1px solid var(--border); border-radius:12px; padding:3px 10px; font-size:12.5px; background:var(--panel2);}
   .charm .gu{display:grid; grid-template-columns:1fr; gap:8px;}
   .charm .gu div{border:1px solid var(--border); border-radius:6px; padding:8px 10px; font-size:13.5px; background:var(--panel2);} .charm .gu b{display:block; color:var(--amber); font-size:12px; text-transform:uppercase; letter-spacing:.5px;}
@@ -700,7 +700,7 @@
   <div class="band span12" id="grp-studio" style="background-image:url(assets/band-day.svg)"><h3>Create &amp; share</h3><p>LinkedIn / Facebook drafts, shared YouTube ideas and your video workflow</p></div>
 <section class="card span12" id="sec-posts">
     <h2>S1 · Post Drafts — LinkedIn &amp; Facebook <span class="tag live" id="tagPosts">new each morning</span></h2>
-    <p class="sub">A fresh LinkedIn post on your field, leaning to quantum approaches, and a Facebook post on Bengal, national or rare global news with a quote / shayari / song and a picture idea. No paper, story, topic or quote is repeated within 30 days. Edit here, press <b>Copy</b>, then paste in LinkedIn / Facebook. Press <b>♥ Save to sheet</b> (after Unlock) to keep a draft you like in the <b>Social_Posts</b> tab.</p>
+    <p class="sub">A fresh LinkedIn post on your field, leaning to quantum approaches, and a Facebook post <b>in Bengali</b> on a burning social problem here, how developed countries solved it with science and technology, and how the Vedic way supports it, with a quote / poem / song and a picture idea. No paper, story, topic or quote is repeated within 30 days. Edit here, press <b>Copy</b>, then paste in LinkedIn / Facebook. Press <b>♥ Save to sheet</b> (after Unlock) to keep a draft you like in the <b>Social_Posts</b> tab.</p>
     <div class="posts">
       <div class="post">
         <h4><span class="pill" style="background:#0a66c2;color:#fff;border-color:#0a66c2">LinkedIn</span><span id="liTopic">—</span></h4>
@@ -737,7 +737,7 @@
   </section>
   <div class="band span12" id="grp-grow" style="background-image:url(assets/band-science.svg)"><h3>Grow</h3><p>Charisma &amp; storytelling practice and spoken English, a little every day</p></div>
   <section class="card span12 charm" id="sec-charm">
-    <h2>P1 · Charisma &amp; storytelling — today's practice <span class="tag live" id="tagCharm">daily</span> <span class="tag manual" id="charmDone"></span></h2>
+    <h2>P1 · ব্যক্তিত্ব ও গল্প বলার জাদু · Charisma &amp; storytelling <span class="tag live" id="tagCharm">daily</span> <span class="tag manual" id="charmDone"></span></h2>
     <div id="charmBox"><p class="empty">The first lesson appears after the next morning run.</p></div>
     <p class="sub" style="margin-top:8px">One technique a day, inspired by Robert Greene's <i>The Art of Seduction</i>, used for honest charm: with students, audiences, viewers, colleagues and at home. Tick what you did; the ticks are kept in this browser.</p>
   </section>
@@ -1521,6 +1521,7 @@ function engVoices(){ if(!window.speechSynthesis) return; ENG_VOICES=speechSynth
   S.innerHTML=ENG_VOICES.map((v,i)=>`<option value="${i}">${esc(v.name)} (${v.lang})</option>`).join('')||'<option>default</option>';
   let i=ENG_VOICES.findIndex(v=>v.name===pref); if(i<0) i=ENG_VOICES.findIndex(v=>/en-GB/i.test(v.lang)); if(i<0) i=ENG_VOICES.findIndex(v=>/en-IN/i.test(v.lang)); if(i>=0) S.value=i; }
 function say(t){ if(!window.speechSynthesis) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t);
+  if(/[\u0980-\u09FF]/.test(t)){ const bv=speechSynthesis.getVoices().find(v=>/^bn/i.test(v.lang)); if(bv) u.voice=bv; u.lang=bv?bv.lang:'bn-IN'; u.rate=+document.getElementById('engRate').value; speechSynthesis.speak(u); return u; }
   const v=ENG_VOICES[+document.getElementById('engVoice').value]; if(v){u.voice=v; u.lang=v.lang;} u.rate=+document.getElementById('engRate').value; speechSynthesis.speak(u); return u; }
 const sayBtn=t=>`<button class="say" type="button" title="Listen" data-say="${esc(t)}">▶</button>`;
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-say]'); if(b) say(b.dataset.say); });
@@ -1609,7 +1610,7 @@ let CHARM=null;
 function charmKey(){ return 'charm|'+((CHARM&&CHARM.date)||istToday()); }
 function charmTicks(){ try{ return JSON.parse(localStorage.getItem(charmKey())||'{}'); }catch(e){ return {}; } }
 function charmCount(){ const t=charmTicks(), n=Object.values(t).filter(Boolean).length, all=document.querySelectorAll('#charmBox .tick').length;
-  document.getElementById('charmDone').textContent=all?`${n} / ${all} done today`:''; }
+  document.getElementById('charmDone').textContent=all?`আজ ${n} / ${all} সম্পন্ন`:''; }
 function drawCharm(L){
   if(!L||!L.story) return; CHARM=L;
   const T=L.technique||{}, G=L.getup||{}, S=L.story||{}, t=charmTicks();
@@ -1617,26 +1618,26 @@ function drawCharm(L){
   const paras=String(S.text||'').split(/\n\s*\n|\n/).filter(x=>x.trim());
   document.getElementById('tagCharm').textContent=(T.kind||'technique')+(L.date?' · '+L.date.slice(8,10)+'/'+L.date.slice(5,7):'');
   document.getElementById('charmBox').innerHTML=`
-   <div class="tech"><b>${esc(T.name||'')}</b><p style="margin:6px 0 0">${esc(T.idea||'')}</p>${T.greene_example?`<small>In the book: ${esc(T.greene_example)}</small>`:''}</div>
+   <div class="tech"><b>${esc(T.name||'')}</b><p style="margin:6px 0 0">${esc(T.idea||'')}</p>${T.greene_example?`<small>বইয়ের উদাহরণ: ${esc(T.greene_example)}</small>`:''}</div>
    <div class="cgrid">
     <div class="story">
-      <h3>Today's story to tell — ${esc(S.title||'')} ${typeof sayBtn==='function'?sayBtn([S.hook,...paras].filter(Boolean).join(' ')):''}</h3>
+      <h3>আজকের গল্প — ${esc(S.title||'')} ${typeof sayBtn==='function'?sayBtn([S.hook,...paras].filter(Boolean).join(' ')):''}</h3>
       ${S.hook?`<p class="hook">“${esc(S.hook)}”</p>`:''}${paras.map(p=>`<p>${esc(p)}</p>`).join('')}
-      ${S.takeaway?`<p><b>Takeaway:</b> ${esc(S.takeaway)}</p>`:''}
-      ${(S.beats||[]).length?`<h3>Story beats (practise these, not the words)</h3><div class="beats">${S.beats.map((b,i)=>`<span>${i+1}. ${esc(b)}</span>`).join('')}</div>`:''}
-      <div class="pbar"><button class="btnsm" type="button" id="charmCopy">Copy story</button></div>
-      <h3>Get-up for today</h3><div class="gu"><div><b>Look</b>${esc(G.look||'')}</div><div><b>Voice</b>${esc(G.voice||'')}</div><div><b>Body</b>${esc(G.body||'')}</div></div>
-      ${L.avoid?`<p class="warn" style="margin-top:10px">⚠ Don't overdo it: ${esc(L.avoid)}</p>`:''}
-      ${L.reflect?`<p class="sub">🌙 Tonight, ask yourself: <b>${esc(L.reflect)}</b></p>`:''}
+      ${S.takeaway?`<p><b>শিক্ষা:</b> ${esc(S.takeaway)}</p>`:''}
+      ${(S.beats||[]).length?`<h3>গল্পের ধাপ (শব্দ নয়, এই ধাপগুলো অনুশীলন করুন)</h3><div class="beats">${S.beats.map((b,i)=>`<span>${i+1}. ${esc(b)}</span>`).join('')}</div>`:''}
+      <div class="pbar"><button class="btnsm" type="button" id="charmCopy">গল্প কপি করুন</button></div>
+      <h3>আজকের সাজ ও ভঙ্গি</h3><div class="gu"><div><b>পোশাক · Look</b>${esc(G.look||'')}</div><div><b>কণ্ঠ · Voice</b>${esc(G.voice||'')}</div><div><b>শরীরী ভাষা · Body</b>${esc(G.body||'')}</div></div>
+      ${L.avoid?`<p class="warn" style="margin-top:10px">⚠ বাড়াবাড়ি করবেন না: ${esc(L.avoid)}</p>`:''}
+      ${L.reflect?`<p class="sub">🌙 আজ রাতে নিজেকে জিজ্ঞেস করুন: <b>${esc(L.reflect)}</b></p>`:''}
     </div>
     <div>
-      <h3>Act it today — step by step</h3>${(L.steps||[]).map((s,i)=>tick('s'+i,`<b>${i+1}.</b> ${esc(s.step||'')}`,esc(s.how||''))).join('')}
-      <h3>Behaviour to practise</h3>${(L.behaviour||[]).map((b,i)=>tick('b'+i,esc(b))).join('')}
-      ${(L.script||[]).length?`<h3>Lines you can say</h3><div class="script">${L.script.map(x=>`<div>${typeof sayBtn==='function'?sayBtn(x):''}${esc(x)}</div>`).join('')}</div>`:''}
+      <h3>আজ যা করবেন — ধাপে ধাপে</h3>${(L.steps||[]).map((s,i)=>tick('s'+i,`<b>${i+1}.</b> ${esc(s.step||'')}`,esc(s.how||''))).join('')}
+      <h3>আজকের আচরণ অনুশীলন</h3>${(L.behaviour||[]).map((b,i)=>tick('b'+i,esc(b))).join('')}
+      ${(L.script||[]).length?`<h3>যে কথাগুলো বলতে পারেন</h3><div class="script">${L.script.map(x=>`<div>${typeof sayBtn==='function'?sayBtn(x):''}${esc(x)}</div>`).join('')}</div>`:''}
     </div>
    </div>
    `;
-  document.getElementById('charmCopy').onclick=function(){ navigator.clipboard.writeText([S.title,S.hook,...paras,S.takeaway?'Takeaway: '+S.takeaway:''].filter(Boolean).join('\n\n')).then(()=>this.textContent='Copied ✓'); };
+  document.getElementById('charmCopy').onclick=function(){ navigator.clipboard.writeText([S.title,S.hook,...paras,S.takeaway?'শিক্ষা: '+S.takeaway:''].filter(Boolean).join('\n\n')).then(()=>this.textContent='কপি হয়েছে ✓'); };
   charmCount();
 }
 document.getElementById('charmBox').addEventListener('change',e=>{ const c=e.target.closest('[data-ck]'); if(!c) return;
@@ -2054,8 +2055,9 @@ function showPosts(p){
     const ta=document.getElementById(w+'Text'); ta.value=t;
     if(k==='facebook'){
       const f=d.flair||{}, q=encodeURIComponent(d.photo_words||d.topic||'');
-      const lab={quote:'💬 Quote',shayari:'✍️ Shayari',song:'🎵 Song to add on Facebook'}[f.type]||'✨';
+      const lab={quote:'💬 Quote',shayari:'✍️ মৌলিক কবিতা',song:'🎵 Song to add on Facebook'}[f.type]||'✨';
       document.getElementById('fbExtra').innerHTML=(f.text?`<div class="fl"><small>${lab}</small>${esc(f.text)}${f.by?` — <i>${esc(f.by)}</i>`:''}</div>`:'')+
+        (d.countries||d.vedic?`<div>🌍 <b>Solved in:</b> ${esc(d.countries||'—')}${d.vedic?` · 🕉️ <b>Vedic link:</b> ${esc(d.vedic)}`:''}</div>`:'')+
         (d.picture?`<div>🖼️ <b>Picture idea:</b> ${esc(d.picture)}</div>`:'')+
         (q?`<div>Free photos: <a href="https://unsplash.com/s/photos/${q}" target="_blank" rel="noopener">Unsplash ↗</a><a href="https://pixabay.com/images/search/${q}/" target="_blank" rel="noopener">Pixabay ↗</a><a href="https://www.pexels.com/search/${q}/" target="_blank" rel="noopener">Pexels ↗</a></div>`:'');
     }

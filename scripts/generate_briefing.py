@@ -257,6 +257,25 @@ POST_ME = ("Dr. Bipul Kumar Mahato, experimental physicist (Ph.D., S. N. Bose Na
 NO_REPEAT_DAYS = 30   # a paper, news story, topic or quote is not used again within this many days
 QUANTUM_WORDS = ("quantum", "qubit", "entangl", "coheren", "magnon-photon", "cavity", "superconduct", "topolog",
                  "nv cent", "spin qubit", "quantum sens", "quantum comput", "quantum magnon")
+# Facebook (in Bengali): a burning social problem here that developed countries solved with science & technology,
+# and how the Vedic / ancient Indian way supports the same answer. One issue a day, rotating, no repeat for a month.
+FB_ISSUES = [
+    "road accidents and unsafe driving", "air pollution and stubble / waste burning", "garbage on streets and open dumping",
+    "plastic waste in rivers and ponds", "water scarcity and falling groundwater", "floods and waterlogging in towns",
+    "arsenic and fluoride in drinking water", "food adulteration", "fake medicines and self-medication with antibiotics",
+    "snakebite deaths in villages", "dengue and mosquito-borne disease", "open defecation and poor sanitation",
+    "child marriage and girls leaving school", "dowry and violence against women", "superstition, witch-hunting and black magic",
+    "online fraud and cyber crime", "mobile phone addiction in children", "rising diabetes and lifestyle disease",
+    "malnutrition and anaemia in mothers and children", "heat waves and urban heat", "deforestation and loss of jungles",
+    "elephant-human conflict in Jangalmahal", "farmer distress, crop loss and poor storage", "unemployment and brain drain",
+    "migrant workers' safety", "lack of doctors in rural areas", "exam paper leaks and cheating", "old people living alone",
+    "mental health stigma and loneliness", "noise pollution and loudspeakers", "traffic jams and poor public transport",
+    "corruption and red tape in offices", "drunk driving and alcoholism", "fire safety in markets and hospitals",
+    "stray dogs and rabies", "lightning deaths in the monsoon", "soil degradation from chemical overuse",
+]
+FB_SEASON = {"lightning deaths in the monsoon": range(4, 10), "heat waves and urban heat": range(3, 7),
+             "dengue and mosquito-borne disease": range(6, 12), "floods and waterlogging in towns": range(6, 11),
+             "snakebite deaths in villages": range(5, 11)}     # months when these issues are in season
 FB_FLAIR = ("quote", "shayari", "song")      # rotates: a short quote, an original shayari, or a song to add on Facebook
 _key = lambda x: re.sub(r"\W+", " ", str(x or "").lower()).strip()[:90]
 
@@ -281,28 +300,21 @@ def social_posts(papers, headlines, cands=None, history=None):
     pblock = "\n".join(f"[{i}] {'(QUANTUM) ' if isq(p) else ''}{p.get('title')} :: {p.get('source')} :: {p.get('why')}"
                        for i, p in enumerate(pool)) or "(no unused papers)"
 
-    kind = ("Bengal", "National", "Rare global")[NOW.toordinal() % 3]      # rotate the Facebook topic each day
+    kind = ("Bengal", "National", "Rare global")[NOW.toordinal() % 3]      # news pool rotates; the issue list drives the topic
     flair = FB_FLAIR[(NOW.toordinal() // 3) % 3]
+    used_iss = {h.get("fb_issue", "") for h in hist}
+    season = [x for x in FB_ISSUES if NOW.month in FB_SEASON.get(x, range(1, 13))]
+    left_iss = [x for x in season if x not in used_iss] or season
+    issue = left_iss[NOW.toordinal() % len(left_iss)]
     news = [n for n in (fetch_social_news(kind) or headlines or [])
             if isinstance(n, dict) and _key(n.get("link")) not in used and _key(n.get("title")) not in used]
     hblock = "\n".join(f"[{i}] [{h.get('source', '')}] {h.get('title', '')}" for i, h in enumerate(news[:24])) or "(no headlines)"
-    fb_brief = {
-        "Bengal": "a POSITIVE perspective on a LOCAL (Purulia / Bankura / Jangalmahal) or STATE-level (West Bengal) "
-                  "story from these Bengal news items: an achievement, a good initiative, or a problem seen with hope "
-                  "and a way forward (Bengali-medium readers: simple English, you may add one short Bengali line)",
-        "National": "a POSITIVE perspective on a NATIONAL story in India from these news items: progress, a good "
-                    "example, or a challenge seen constructively",
-        "Rare global": "a RARE or unusual GLOBAL story from these items (science, environment, a surprising "
-                       "discovery, a hopeful development) told with a positive perspective and what it teaches us",
-    }[kind]
     flair_rule = {
-        "quote": "Open the post with ONE short, well-known quote that fits the theme, by Rabindranath Tagore, Swami "
-                 "Vivekananda, Kabir, Kazi Nazrul Islam, Gandhi, Einstein or a similar figure. Use only a quote you are "
-                 "sure is genuinely theirs (no invented or doubtful attributions); give the name.",
-        "shayari": "Open the post with an ORIGINAL two-line shayari you write yourself on the theme (Hindi or Bengali "
-                   "in Roman letters, plus a one-line English meaning). Mark it '— original'. Do not copy any poet.",
-        "song": "Suggest ONE well-known song (Bengali, Hindi or English) whose mood fits the post, to add as Facebook "
-                "music: give only the song title, film/album and singer. Do NOT quote any lyrics.",
+        "quote": "Open with ONE short, well-known quote that fits (Rabindranath Tagore, Swami Vivekananda, Kazi Nazrul Islam, "
+                 "Sri Ramakrishna, Gandhi, Einstein or similar), in Bengali. Use only a quote you are sure is genuinely theirs; give the name.",
+        "shayari": "Open with an ORIGINAL two-line Bengali kobita / chhora you write yourself on the theme. Mark it '— মৌলিক'. Do not copy any poet.",
+        "song": "Suggest ONE well-known song (Bengali preferred, or Hindi) whose mood fits, to add as Facebook music: only the song title, "
+                "film/album and singer. Do NOT quote any lyrics.",
     }[flair]
     recent_li = "; ".join(h.get("li_topic", "") for h in hist if h.get("li_topic")) or "none"
     recent_fb = "; ".join(h.get("fb_topic", "") for h in hist if h.get("fb_topic")) or "none"
@@ -319,15 +331,25 @@ numbers or claims the summary does not give. If the list is empty, write on a qu
 results. End with 4-6 hashtags.
 Do NOT repeat these topics from the last month: {recent_li}
 
-2) FACEBOOK post (warm, simple English, 100-170 words) on {fb_brief}. Pick ONE news item (give its number):
-tell the story with a POSITIVE, hopeful perspective (what is going right, or how a problem can be turned
-around), why it matters to ordinary people, and 2-3 practical things people or local bodies can do or learn,
-ending with an encouraging line. No statistics unless they appear in the news item; no
-party politics; no blaming of individuals. End with 3-5 hashtags and 2-3 fitting emojis in the text.
+2) FACEBOOK post — WRITE IT ENTIRELY IN BENGALI (Bengali script, simple everyday Bengali, 150-230 words).
+Today's social issue: {issue} (in India / West Bengal; if one of today's news items below is about this issue or a
+closely related one, use it as the hook and give its number; otherwise news = null).
+Structure:
+  a) a strong, attention-grabbing opening line about how serious the problem is here (sensational in tone, but TRUE:
+     no invented numbers; use a figure only if you are sure it is real and widely reported, and say roughly where from);
+  b) how one or two DEVELOPED countries (name them) actually overcame or greatly reduced this problem with science,
+     technology and good systems (real, well-known examples, e.g. Sweden's Vision Zero, Singapore's NEWater, Japan's
+     disaster engineering, Netherlands' flood control; be accurate);
+  c) how the Vedic / ancient Indian way supports the same solution: a real, well-known idea, practice or verse from the
+     Vedas, Upanishads, Ayurveda or Indian tradition (for example the Bhumi Sukta's "Mata Bhumih putro aham prithivyah",
+     respect for water, cleanliness, self-discipline). Quote Sanskrit ONLY if you are certain of the exact words and
+     source; otherwise describe the idea. No pseudo-science, no claims that the Vedas contained modern technology;
+  d) 2-3 practical things we can do here, from families to panchayats, and an encouraging closing line.
+No party politics, no blaming individuals or communities. 2-4 emojis in the text, end with 3-5 hashtags (Bengali or English).
 {flair_rule}
-Also give a PICTURE idea for the post (one line) and 2-4 search words to find a free photo.
+Also give a PICTURE idea (one line, in English) and 2-4 English search words to find a free photo.
 Do NOT repeat these topics from the last month: {recent_fb}
-Do NOT reuse these quotes / shayari / songs: {recent_q}
+Do NOT reuse these quotes / poems / songs: {recent_q}
 
 Papers (not used in the last month):
 {pblock}
@@ -337,7 +359,8 @@ Today's news ({kind}):
 
 {JSON_ONLY} Schema:
 {{"linkedin": {{"paper": <paper number or null>, "topic": "short topic", "text": "the full post with hashtags"}},
-  "facebook": {{"news": <news number or null>, "topic": "short problem title",
+  "facebook": {{"news": <news number or null>, "topic": "short problem title in Bengali",
+               "countries": "developed countries used as examples", "vedic": "the Vedic / Indian idea used, one line",
                "flair": {{"type": "{flair}", "text": "the quote / shayari with meaning / song title - film - singer", "by": "author or 'original' or singer"}},
                "picture": "one-line picture idea", "photo_words": "2-4 words",
                "text": "the full post (starting with the quote or shayari if any) with emojis and hashtags"}}}}"""
@@ -347,7 +370,7 @@ Today's news ({kind}):
     i = li.get("paper")
     if isinstance(i, int) and 0 <= i < len(pool):
         li["source"], li["link"], li["paper_title"] = pool[i].get("source", ""), pool[i].get("link", ""), pool[i].get("title", "")
-    fb["scope"] = kind
+    fb["scope"], fb["issue"] = kind, issue
     j = fb.get("news")
     if isinstance(j, int) and 0 <= j < len(news):
         fb["source"], fb["link"], fb["news_title"] = news[j].get("source", ""), news[j].get("link", ""), news[j].get("title", "")
@@ -364,7 +387,7 @@ def post_history(prev_hist, posts):
     if li.get("date") == today or fb.get("date") == today:
         fl = fb.get("flair") or {}
         hist.append({"date": today, "li_link": li.get("link", ""), "li_title": li.get("paper_title", ""), "li_topic": li.get("topic", ""),
-                     "fb_link": fb.get("link", ""), "fb_title": fb.get("news_title", ""), "fb_topic": fb.get("topic", ""),
+                     "fb_link": fb.get("link", ""), "fb_title": fb.get("news_title", ""), "fb_topic": fb.get("topic", ""), "fb_issue": fb.get("issue", ""),
                      "quote": (fl.get("text", "") if isinstance(fl, dict) else "")[:120]})
     return hist
 
@@ -474,6 +497,9 @@ def charm_lesson(history=None):
 postdoc in Singapore, from Purulia. He wants to become magnetic and persuasive through storytelling: in classes, talks,
 interviews, videos, with colleagues and at home with his family.
 Today's technique, from Robert Greene's "The Art of Seduction" ({kind}): {name}, used as: {idea}.
+WRITE EVERY TEXT VALUE IN BENGALI (Bengali script, natural spoken Bengali, the way he would tell it in Purulia or on
+his YouTube channel). Keep only names of people and books in their usual form. Give the technique name in Bengali with
+the English name in brackets. The "script" lines are in Bengali too.
 Explain it in your own words (do not quote the book). Keep it ethical: charm built on attention, warmth, honesty and value,
 never deception, pressure, guilt or making anyone insecure; use it with audiences, students and colleagues, and to bring
 warmth at home, not to pursue anyone romantically.
@@ -484,7 +510,7 @@ Give:
 - behaviour: 4 concrete behaviours to practise TODAY (observable actions).
 - getup: what to wear / grooming, voice (pace, pitch, pauses), body (posture, eyes, hands, smile) for today.
 - story: an ORIGINAL story he can tell aloud in 2-3 minutes (220-320 words) that uses the technique, built with a
-  storytelling method: hook line, a curious character, tension or puzzle, turning point, resolution and a takeaway.
+  storytelling method (told in Bengali): hook line, a curious character, tension or puzzle, turning point, resolution and a takeaway.
   Mix science, technology, teaching or spiritual life; Indian/Bengali settings are welcome. If a real person is in it,
   keep facts accurate and well known; otherwise make it clearly a parable. Not one of these recent stories: {used_st}.
   Also list the story beats and mark where to pause.
@@ -494,7 +520,7 @@ Give:
 - reflect: one evening question to review how it went.
 
 Return JSON:
-{{"technique": {{"name": "{name}", "kind": "{kind}", "idea": "", "greene_example": ""}},
+{{"technique": {{"name": "Bengali name ({name})", "kind": "{kind}", "idea": "", "greene_example": ""}},
  "behaviour": ["", "", "", ""],
  "getup": {{"look": "", "voice": "", "body": ""}},
  "story": {{"title": "", "hook": "", "text": "paragraphs separated by blank lines", "beats": [""], "takeaway": ""}},
@@ -506,7 +532,7 @@ Return JSON:
     d = parse_json(text)
     if not (d.get("story") or {}).get("text"):
         raise ValueError("no story")
-    d["date"] = NOW.strftime("%Y-%m-%d")
+    d["date"], d["topic_en"] = NOW.strftime("%Y-%m-%d"), name
     return d
 
 
@@ -515,7 +541,7 @@ def charm_history(prev_hist, lesson):
     keep_from = (NOW - timedelta(days=NO_REPEAT_DAYS + 15)).strftime("%Y-%m-%d")
     hist = [h for h in (prev_hist or []) if h.get("date", "") >= keep_from and h.get("date") != today]
     if lesson and lesson.get("date") == today:
-        hist.append({"date": today, "topic": (lesson.get("technique") or {}).get("name", ""), "story": (lesson.get("story") or {}).get("title", "")})
+        hist.append({"date": today, "topic": lesson.get("topic_en") or (lesson.get("technique") or {}).get("name", ""), "story": (lesson.get("story") or {}).get("title", "")})
     return hist
 
 
