@@ -355,6 +355,16 @@
   .charm .tick{display:flex; gap:10px; align-items:flex-start; padding:7px 0; border-bottom:1px solid var(--border); font-size:14px; cursor:pointer;}
   .charm .tick input{margin-top:3px; width:17px; height:17px; accent-color:var(--green); flex:none;} .charm .tick.on span{color:var(--muted); text-decoration:line-through;}
   .charm .tick small{display:block; color:var(--muted);}
+  .charm .donebar{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:12px; padding:10px 12px; border:1px dashed var(--amber); border-radius:8px;}
+  .charm .donebar button.done{background:var(--green); border-color:var(--green); color:#fff;}
+  .gram h3{font-size:15px; color:#6fa8ff; margin:14px 0 6px;} .gram .ghead{border-left:4px solid #2f6fe0; background:var(--panel2); border-radius:4px; padding:10px 16px;}
+  .gram .ghead b{font-size:18px;} .gram .pat{font-family:'JetBrains Mono',monospace; font-size:13.5px; background:var(--bg); border:1px solid var(--border); border-radius:4px; padding:4px 8px; display:inline-block; margin:6px 0;}
+  .gram .bn{font-family:'Noto Serif Bengali',serif; color:var(--muted);} .gram .ggrid{display:grid; grid-template-columns:1fr 1fr; gap:18px;} @media(max-width:900px){.gram .ggrid{grid-template-columns:1fr;}}
+  .gram .mk{padding:7px 0; border-bottom:1px solid var(--border); font-size:14px;} .gram .mk .bad{color:#ff8a7a; text-decoration:line-through;} .gram .mk .good{color:var(--green); font-weight:600;}
+  .gram .mk small{display:block; color:var(--muted);} .gram .quiz li{margin:4px 0; font-size:14px;} .gram .quiz details{display:inline;} .gram .quiz summary{display:inline; cursor:pointer; color:#6fa8ff; font-size:12.5px; margin-left:6px;}
+  .gram .rev{border:1px solid var(--border); border-radius:8px; padding:8px 12px; margin:8px 0; background:var(--panel2);} .gram .rev summary{cursor:pointer; font-size:14.5px;}
+  .gram .kind{display:inline-block; font-size:11.5px; padding:2px 8px; border-radius:10px; background:#7a4dd8; color:#fff; margin-right:6px;} .gram .kind.k7{background:#2f6fe0;}
+  .gram .gbar{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:10px;} .gram .gbar button.done{background:var(--green); border-color:var(--green); color:#fff;}
   .charm .script div{font-size:15px; padding:6px 0;} .charm .warn{color:#ff9f8a; font-size:13.5px;}
   .klinks{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:10px;}
   .klinks a{display:block; border:1px solid var(--border); border-radius:6px; padding:10px 12px; color:var(--ink); text-decoration:none; background:var(--panel2);}
@@ -739,17 +749,22 @@
   <section class="card span12 charm" id="sec-charm">
     <h2>P1 · ব্যক্তিত্ব ও গল্প বলার জাদু · Charisma &amp; storytelling <span class="tag live" id="tagCharm">daily</span> <span class="tag manual" id="charmDone"></span></h2>
     <div id="charmBox"><p class="empty">The first lesson appears after the next morning run.</p></div>
-    <p class="sub" style="margin-top:8px">One technique a day, inspired by Robert Greene's <i>The Art of Seduction</i>, used for honest charm: with students, audiences, viewers, colleagues and at home. Tick what you did; the ticks are kept in this browser.</p>
+    <p class="sub" style="margin-top:8px">One technique at a time, in Bengali, inspired by Robert Greene's <i>The Art of Seduction</i>, used for honest charm: with students, audiences, viewers, colleagues and at home. Tick what you did (kept in this browser). When you have practised it, press <b>✓ পাঠ সম্পন্ন</b> (after Unlock): it is saved in the <b>Charisma_Log</b> tab and the <b>next morning run brings a new lesson</b>. Until then the same lesson stays, so you can practise it for more days.</p>
   </section>
 <section class="card span12 eng" id="sec-eng">
     <h2>P2 · Speak English with confidence <span class="tag live" id="tagEng">daily lesson</span> <span class="tag manual" id="engStreak"></span></h2>
-    <div class="ctabs" id="engTabs"><button class="on" data-e="learn">1 · Today's lesson</button><button data-e="shadow">2 · Listen &amp; repeat</button><button data-e="talk">3 · 1-minute talk</button></div>
+    <div class="ctabs" id="engTabs"><button class="on" data-e="learn">1 · Today's lesson</button><button data-e="shadow">2 · Listen &amp; repeat</button><button data-e="talk">3 · 1-minute talk</button><button data-e="gram">4 · Grammar <span id="gramTabN"></span></button></div>
     <div class="row eng-voice"><label>Voice <select id="engVoice"></select></label><label>Speed <input type="range" id="engRate" min="0.6" max="1.2" step="0.05" value="0.9"> <span id="engRateV">0.9</span></label>
       <span class="sub" id="engSupport"></span></div>
     <div data-ep="learn"><div id="engLesson"><p class="empty">The first lesson appears after the next morning run.</p></div></div>
     <div data-ep="shadow" hidden>
       <p class="sub">Press <b>▶ Listen</b>, then <b>🎙 Repeat</b> and say the same sentence. The words you said are matched; missed words are shown in red. Copy the rhythm and feeling, not just the words.</p>
       <div id="engShadow"></div>
+    </div>
+    <div data-ep="gram" hidden class="gram">
+      <p class="sub">One grammar lesson at a time, in the chapter order of the standard grammar books (Wren &amp; Martin; Murphy's <i>English Grammar in Use</i>), written fresh with the mistakes and exceptions people usually trip on. Press <b>✓ Learnt</b> when you know it: the <b>next morning run gives the next lesson</b>, and the same lesson comes back for <b>revision after 7 days and after 30 days</b>. Everything is kept in the <b>Grammar_Lessons</b> tab of your sheet (Unlock first).</p>
+      <div id="gramDue"></div>
+      <div id="gramBox"><p class="empty">The first grammar lesson appears after the next morning run.</p></div>
     </div>
     <div data-ep="talk" hidden>
       <div id="engQ" class="qcard" style="font-size:15px"></div>
@@ -1099,7 +1114,7 @@ function renderPublic(b){
     <div class="w"><span class="pill go">${esc(j.pay||'see advert')}</span><span class="pill hot">last date: ${esc(j.deadline||'see advert')}</span>${j.seen?`<span class="pill">found ${esc(j.seen.slice(8,10)+'/'+j.seen.slice(5,7))}</span>`:''}</div>${apBtn(j)}</li>`,
     'No open posts in the list yet.');
   showPosts(b.posts||{});
-  drawBtst(b.btst); drawEnglish(b.english); drawCharm(b.charm);
+  drawBtst(b.btst); drawEnglish(b.english); drawCharm(b.charm); drawGrammar(b.grammar);
   CAL=b.calendar||null; CALCHK=b.calendar_checked||''; drawCal();
   if(b.commod){ [['gold','Gold','₹'],['silver','Silver','₹'],['crude','Crude','$']].forEach(([k,n,c])=>{ const q=b.commod[k]; if(!q) return;
     document.getElementById('pv'+n).innerHTML=`${c}${Number(q.close).toLocaleString('en-IN')} <span class="${q.chg>=0?'up':'down'}" style="font-size:13px">${q.chg>=0?'+':''}${q.chg} (${q.pct}%)</span> <span class="sub" style="font-size:11px">${esc(q.date||'')}</span>`;
@@ -1235,6 +1250,8 @@ async function loadJournal(){
     EXP=d.expenses||null; EXPERR=d.expError||''; drawExp();
     HEALTH=d.health||null; HERR=d.healthError||''; loadHealthDay();
     drawEarn(d.earn, d.earnError);
+    if(Array.isArray(d.grammar)){ GRAM_ST=d.grammar; drawGrammar(GRAM); }
+    if(Array.isArray(d.charmDone)){ CHARM_DONE=d.charmDone; charmDoneBar(); }
   }catch(e){ tb.innerHTML='<tr><td colspan="6" class="empty">Could not reach the Google Sheet ('+esc(e.message)+').</td></tr>'; }
 }
 function drawJournal(){
@@ -1629,6 +1646,7 @@ function drawCharm(L){
       <h3>আজকের সাজ ও ভঙ্গি</h3><div class="gu"><div><b>পোশাক · Look</b>${esc(G.look||'')}</div><div><b>কণ্ঠ · Voice</b>${esc(G.voice||'')}</div><div><b>শরীরী ভাষা · Body</b>${esc(G.body||'')}</div></div>
       ${L.avoid?`<p class="warn" style="margin-top:10px">⚠ বাড়াবাড়ি করবেন না: ${esc(L.avoid)}</p>`:''}
       ${L.reflect?`<p class="sub">🌙 আজ রাতে নিজেকে জিজ্ঞেস করুন: <b>${esc(L.reflect)}</b></p>`:''}
+      <div class="donebar"><button class="btnsm" type="button" id="charmDoneBtn">✓ পাঠ সম্পন্ন · Mark done</button><span class="sub" id="charmDoneMsg"></span></div>
     </div>
     <div>
       <h3>আজ যা করবেন — ধাপে ধাপে</h3>${(L.steps||[]).map((s,i)=>tick('s'+i,`<b>${i+1}.</b> ${esc(s.step||'')}`,esc(s.how||''))).join('')}
@@ -1638,8 +1656,64 @@ function drawCharm(L){
    </div>
    `;
   document.getElementById('charmCopy').onclick=function(){ navigator.clipboard.writeText([S.title,S.hook,...paras,S.takeaway?'শিক্ষা: '+S.takeaway:''].filter(Boolean).join('\n\n')).then(()=>this.textContent='কপি হয়েছে ✓'); };
-  charmCount();
+  charmCount(); charmDoneBar();
+  document.getElementById('charmDoneBtn').onclick=charmMarkDone;
 }
+let CHARM_DONE=null;
+function charmDoneBar(){
+  const b=document.getElementById('charmDoneBtn'), m=document.getElementById('charmDoneMsg'); if(!b||!CHARM) return;
+  const on=Array.isArray(CHARM_DONE)&&CHARM_DONE.includes(CHARM.date);
+  b.classList.toggle('done',on); b.textContent=on?'✓ সম্পন্ন (undo)':'✓ পাঠ সম্পন্ন · Mark done';
+  m.textContent=on?'সংরক্ষিত ✓ — পরের সকালের রানে নতুন পাঠ আসবে।':(JR.url?'অনুশীলন শেষ হলে চাপুন; তার আগে এই পাঠই থাকবে।':'আগে উপরের Unlock করুন।');
+}
+async function charmMarkDone(){
+  const m=document.getElementById('charmDoneMsg'); if(!CHARM) return;
+  if(!JR.url){ m.textContent='আগে উপরের Unlock করুন।'; return; }
+  const undo=Array.isArray(CHARM_DONE)&&CHARM_DONE.includes(CHARM.date);
+  m.textContent='সংরক্ষণ হচ্ছে…';
+  try{ const r=await jcall({action:'charmdone',date:CHARM.date||'',topic:CHARM.topic_en||((CHARM.technique||{}).name)||'',story:(CHARM.story||{}).title||'',undo});
+    if(!r.ok) throw new Error(r.error); CHARM_DONE=r.charmDone||[]; charmDoneBar(); }
+  catch(e){ m.textContent='সংরক্ষণ হয়নি: '+e.message+' (Apps Script আপডেট করেছেন?)'; }
+}
+
+// ---------- grammar: one lesson at a time + 7-day and 30-day revision ----------
+let GRAM=null, GRAM_ST=null;
+function gStat(no){ return (GRAM_ST||[]).find(r=>Number(r.no)===Number(no))||{}; }
+function gLessonHTML(L, full){
+  const ex=(L.examples||[]).map(x=>`<div class="mk">${sayBtn(x.en)}${esc(x.en)}${x.note?`<small>${esc(x.note)}</small>`:''}</div>`).join('');
+  const mk=(L.mistakes||[]).map(x=>`<div class="mk">✗ <span class="bad">${esc(x.wrong)}</span><br>✓ ${sayBtn(x.right)}<span class="good">${esc(x.right)}</span><small>${esc(x.why||'')}</small></div>`).join('');
+  const xc=(L.exceptions||[]).map(x=>`<div class="mk"><b>${esc(x.point)}</b><small>${esc(x.example||'')}</small></div>`).join('');
+  const qz=(L.quiz||[]).map(x=>`<li>${esc(x.q)} <details><summary>answer</summary> <b>${esc(x.a)}</b></details></li>`).join('');
+  return `${full?`<div class="ghead"><b>Lesson ${esc(L.no)} · ${esc(L.topic||'')}</b>${L.book_area?`<small class="sub" style="display:block">Grammar book: ${esc(L.book_area)}</small>`:''}</div>`:''}
+    <p style="font-size:15px;margin:10px 0 4px">${esc(L.rule||'')}</p>${L.pattern?`<div class="pat">${esc(L.pattern)}</div>`:''}${L.bn?`<p class="bn">${esc(L.bn)}</p>`:''}
+    <div class="ggrid"><div><h3>Where people go wrong</h3>${mk}${L.trick?`<h3>Memory trick</h3><p>💡 ${esc(L.trick)}</p>`:''}</div>
+    <div>${full?`<h3>Correct examples</h3>${ex}`:''}<h3>Exceptions &amp; special cases</h3>${xc}
+    ${qz?`<h3>Quick check</h3><ol class="quiz">${qz}</ol>`:''}${L.say?`<p>🗣 Say it 3 times: ${sayBtn(L.say)}<b>${esc(L.say)}</b></p>`:''}</div></div>`;
+}
+function drawGrammar(G){
+  if(!G) return; GRAM=G;
+  const L=G.new, st=L?gStat(L.no):{}, due=G.due||[];
+  const learnt=(GRAM_ST||[]).filter(r=>r.learnt).length||G.learnt||0;
+  document.getElementById('gramTabN').textContent=(L&&!st.learnt?'· 1 new':'')+(due.filter(d=>!gStat(d.no)[d.kind==='7-day'?'rev7':'rev30']).length?' · '+due.length+' revision':'');
+  document.getElementById('gramDue').innerHTML=due.length?`<h3>🔁 Revision due today (${due.length})</h3>`+due.map((d,i)=>{ const k=d.kind==='7-day'?'rev7':'rev30', done=!!gStat(d.no)[k];
+    return `<details class="rev"${i===0&&!done?' open':''}><summary><span class="kind ${d.kind==='7-day'?'k7':''}">${esc(d.kind)}</span><b>Lesson ${esc(d.no)} · ${esc(d.topic)}</b> <span class="sub">learnt ${esc(d.learnt||'')}</span>${done?' ✓':''}</summary>
+      ${gLessonHTML(d.lesson||{},false)}<div class="gbar"><button class="btnsm${done?' done':''}" type="button" data-gno="${esc(d.no)}" data-gk="${k}">${done?'✓ Revised (undo)':'✓ Revised'}</button><span class="sub" id="gmsg${k}${esc(d.no)}"></span></div></details>`; }).join(''):'';
+  if(!L){ return; }
+  const done=!!st.learnt;
+  document.getElementById('gramBox').innerHTML=`<h3>📘 ${done?'Lesson learnt ✓ — the next one comes with the next morning run':'New lesson'}</h3>${gLessonHTML(L,true)}
+    <div class="gbar"><button class="btnsm${done?' done':''}" type="button" data-gno="${esc(L.no)}" data-gk="learnt">${done?'✓ Learnt (undo)':'✓ Learnt — give me the next lesson'}</button>
+    <span class="sub" id="gmsglearnt${esc(L.no)}">${JR.url?'':'Unlock first to save.'}</span><span class="sub">· ${learnt} lesson(s) learnt so far${G.sheet===false?' · connect the new Apps Script to keep progress':''}</span></div>`;
+}
+document.getElementById('sec-eng').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-gk]'); if(!b||!GRAM) return;
+  const no=+b.dataset.gno, k=b.dataset.gk, m=document.getElementById('gmsg'+k+no);
+  if(!JR.url){ if(m) m.textContent='Unlock first.'; return; }
+  const les=(GRAM.new&&Number(GRAM.new.no)===no)?GRAM.new:((GRAM.due||[]).find(d=>Number(d.no)===no)||{}).lesson||{};
+  const undo=!!gStat(no)[k]; if(m) m.textContent='Saving…'; b.disabled=true;
+  try{ const r=await jcall({action:'grammar',no,kind:k,undo,topic:les.topic||'',area:les.book_area||'',lesson:JSON.stringify(les)});
+    if(!r.ok) throw new Error(r.error); GRAM_ST=r.grammar||GRAM_ST; drawGrammar(GRAM); }
+  catch(err){ if(m) m.textContent='Not saved: '+err.message+' (is the new Apps Script deployed?)'; b.disabled=false; }
+});
 document.getElementById('charmBox').addEventListener('change',e=>{ const c=e.target.closest('[data-ck]'); if(!c) return;
   const t=charmTicks(); t[c.dataset.ck]=c.checked; try{ localStorage.setItem(charmKey(),JSON.stringify(t)); }catch(x){}
   c.closest('.tick').classList.toggle('on',c.checked); charmCount(); });

@@ -214,6 +214,8 @@ def claude(prompt, model, max_tokens=1500, search=False, system=None, max_uses=N
         u = data.get("usage", {})
         log(f"[info] {model}: in {u.get('input_tokens')} out {u.get('output_tokens')} "
             f"searches {u.get('server_tool_use', {}).get('web_search_requests', 0)}")
+        if data.get("stop_reason") == "max_tokens":
+            log(f"[warn] {model}: reply cut off at max_tokens={max_tokens}")
         if data.get("stop_reason") != "pause_turn":
             break
         messages = [messages[0], {"role": "assistant", "content": data["content"]}]
@@ -229,6 +231,24 @@ def parse_json(text):
 
 
 JSON_ONLY = "Reply with ONLY one raw JSON object: no markdown fences, no text before or after it."
+
+
+def claude_json(prompt, max_tokens, need=None):
+    """Claude call that must return JSON. Bengali text uses many tokens, so a reply that is cut off or broken
+    is retried once with 1.6x the room and a request to keep it shorter."""
+    last = None
+    for attempt in (1, 2):
+        p = prompt if attempt == 1 else prompt + "\n\nIMPORTANT: your last reply was cut off or was not valid JSON. Keep every text a little shorter and close the JSON properly."
+        text, _ = claude(p, MODEL, max_tokens if attempt == 1 else int(max_tokens * 1.6))
+        try:
+            d = parse_json(text)
+            if need and not need(d):
+                raise ValueError("reply is missing the main content")
+            return d
+        except Exception as ex:
+            last = ex
+            log(f"[warn] JSON reply unusable (try {attempt}): {ex}")
+    raise last
 
 
 def market_summary(headlines):
@@ -364,8 +384,7 @@ Today's news ({kind}):
                "flair": {{"type": "{flair}", "text": "the quote / shayari with meaning / song title - film - singer", "by": "author or 'original' or singer"}},
                "picture": "one-line picture idea", "photo_words": "2-4 words",
                "text": "the full post (starting with the quote or shayari if any) with emojis and hashtags"}}}}"""
-    text, _ = claude(prompt, MODEL, 4500)
-    d = parse_json(text)
+    d = claude_json(prompt, 9000, need=lambda x: (x.get("facebook") or {}).get("text") or (x.get("linkedin") or {}).get("text"))
     li, fb = d.get("linkedin") or {}, d.get("facebook") or {}
     i = li.get("paper")
     if isinstance(i, int) and 0 <= i < len(pool):
@@ -442,12 +461,214 @@ Return JSON:
  "sound": {{"focus": "", "tip": "", "practice": ""}},
  "confidence": ""}}
 {JSON_ONLY}"""
-    text, _ = claude(prompt, MODEL, 4000)
-    d = parse_json(text)
-    if not d.get("phrases"):
-        raise ValueError("no phrases")
+    d = claude_json(prompt, 6000, need=lambda x: x.get("phrases"))
     d["date"] = NOW.strftime("%Y-%m-%d")
     return d
+
+
+# Daily grammar lessons follow the chapter order of the standard grammar books
+# (Wren & Martin, "High School English Grammar and Composition"; Murphy, "English Grammar in Use").
+# Each lesson is written fresh in Claude's own words: rule, typical mistakes, exceptions, quiz.
+GRAMMAR_BOOK = "Wren & Martin (High School English Grammar & Composition) and Murphy (English Grammar in Use)"
+GRAMMAR_SYLLABUS = [
+    # --- sentence and parts of speech
+    ("Subject and predicate; the parts of a sentence", "missing subject or verb: 'Is very hot today' ✗"),
+    ("Kinds of sentences: statement, question, command, exclamation", "question word order: 'Where you are going?' ✗"),
+    ("Nouns: countable and uncountable", "'informations, advices, furnitures, equipments, luggages' ✗"),
+    ("Plural forms and their exceptions", "irregular and zero plurals: criteria, phenomena, data, sheep, series, aircraft"),
+    ("Collective nouns and agreement", "'The police is coming' ✗; team/family singular vs plural"),
+    ("Nouns always plural or always singular", "scissors, trousers, news, mathematics, physics, people, cattle"),
+    ("Possessive 's and of", "the table's leg ✗ / the leg of the table; Ramesh's and Suresh's; a friend of mine"),
+    ("Pronouns: personal, object and reflexive", "'Myself Bipul' ✗; 'between you and I' ✗; 'Me and him went' ✗"),
+    ("Pronoun agreement: each, every, everyone, neither", "'Everyone must bring their…' vs his/her; 'Each of them have' ✗"),
+    ("Relative pronouns: who, whom, whose, which, that", "'the man which' ✗; defining vs non-defining commas"),
+    ("Articles: a / an", "an hour, a university, an MSc, a one-rupee coin, an honest man"),
+    ("Articles: the", "'the nature, the society, the life' ✗ in general sense; 'the Ganga', 'the Sun'"),
+    ("Articles: zero article", "go to school / bed / church; by bus; at night; meals; languages; 'He is in hospital'"),
+    ("Adjectives: order and position", "opinion-size-age-shape-colour-origin-material-purpose; 'a black big dog' ✗"),
+    ("Comparison of adjectives", "'more better, most cleverest' ✗; 'superior than' ✗ → superior to; elder vs older"),
+    ("Adjectives with -ed and -ing", "'I am boring' vs 'I am bored'; interested / interesting"),
+    ("Determiners: some, any, much, many, few, little", "'a few' vs 'few'; 'less people' ✗ → fewer people"),
+    ("Each, every, either, neither, both, all", "'Both of them are not' → neither of them is"),
+    # --- verbs and tenses
+    ("Verb forms: base, past, past participle", "'I have went' ✗; lie/lay, rise/raise, sit/set confusion"),
+    ("Present simple", "third-person -s: 'He go' ✗; 'Does he knows?' ✗"),
+    ("Present continuous", "planned future; temporary actions; 'I am having a car' ✗"),
+    ("State (stative) verbs", "know, believe, own, belong, understand, love, want: no -ing ('I am understanding' ✗)"),
+    ("Present perfect", "with 'yesterday / last year / in 2019' ✗; 'I have seen him yesterday' ✗"),
+    ("Present perfect continuous with since and for", "'I am waiting since 2 o'clock' ✗ → have been waiting"),
+    ("Past simple", "'Did you went?' ✗; 'I didn't knew' ✗"),
+    ("Past continuous", "interrupted actions; 'when' vs 'while'"),
+    ("Past perfect", "earlier past action; overusing 'had' for simple past ✗ ('I had gone yesterday')"),
+    ("Future: will, going to, present continuous", "decision now vs plan; 'I will go tomorrow, I have booked' ✗"),
+    ("Future continuous and future perfect", "'By next year I will complete' → will have completed"),
+    ("Time and if clauses with present tense", "'When he will come, I will tell' ✗ → When he comes"),
+    ("Used to, be used to, get used to", "'I am used to wake early' ✗ → waking"),
+    ("Subject-verb agreement: basic rules", "'One of my friends are' ✗; 'The quality of the mangoes are' ✗"),
+    ("Subject-verb agreement: tricky cases", "either…or, neither…nor, as well as, along with, a number of / the number of"),
+    # --- modals
+    ("Can, could, be able to", "'I can able to' ✗; could for past ability vs managed to"),
+    ("May, might, must, have to", "must vs have to; 'mustn't' vs 'don't have to'"),
+    ("Should, ought to, had better", "'You had better to go' ✗; 'You should to' ✗"),
+    ("Would: requests, habits and politeness", "'Would you please to' ✗; 'I would like that you come' ✗"),
+    ("Modal perfects: should have, must have, could have", "'should have done' (regret); 'must have' (deduction)"),
+    ("Need and dare", "'You need not to worry' ✗; 'Need I…?'"),
+    # --- questions, negatives, tags
+    ("Question formation and auxiliaries", "'What you want?' ✗; 'Why you are late?' ✗"),
+    ("Indirect (embedded) questions", "'Can you tell me where is the station?' ✗ → where the station is"),
+    ("Question tags", "'isn't it?' for everything ✗; 'I am right, aren't I?'; 'Let's go, shall we?'"),
+    ("Negatives and double negatives", "'I don't know nothing' ✗; 'hardly / scarcely' are already negative"),
+    ("Short answers and so / neither", "'Me also' ✗ → So do I / Me too; 'Neither do I'"),
+    # --- voice and speech
+    ("Active and passive voice: forms", "'The letter was wrote' ✗; passive in all tenses"),
+    ("Passive: when to use it and when not", "by-agent; 'It is being said' overuse; intransitive verbs cannot be passive"),
+    ("Causative: have / get something done", "'I cut my hair' (when the barber did it) → I had my hair cut"),
+    ("Direct and indirect speech: statements", "tense back-shift; 'He said me' ✗ → told me / said to me"),
+    ("Indirect speech: questions and commands", "'He asked me what was my name' ✗; 'told me to', 'asked if'"),
+    # --- non-finites
+    ("Infinitive after verbs", "want / decide / hope + to-infinitive; 'I want that you go' ✗"),
+    ("Gerund (-ing) after verbs", "avoid, enjoy, suggest, mind + -ing; 'suggest him to go' ✗"),
+    ("Verbs with to-infinitive or -ing: change of meaning", "stop / remember / forget / try / regret"),
+    ("Preposition + -ing", "'look forward to meet' ✗ → to meeting; 'interested in doing'"),
+    ("Bare infinitive after make, let, help, see", "'made him to cry' ✗; 'let me to go' ✗"),
+    ("Participles and dangling modifiers", "'Walking on the road, a dog bit me' ✗"),
+    # --- conditionals and wishes
+    ("Conditionals: zero and first", "'If it will rain' ✗"),
+    ("Second conditional and 'If I were'", "'If I was you' (informal) vs 'If I were you'; 'would' in the if-clause ✗"),
+    ("Third and mixed conditionals", "'If I would have known' ✗ → If I had known"),
+    ("Wish, if only, it's time, would rather", "'I wish I can' ✗ → could; 'It's time we go' → went"),
+    ("Unless, in case, provided, as long as", "'Unless you don't work' ✗ (double negative)"),
+    # --- adverbs and prepositions
+    ("Adverbs: form and position", "'He speaks English very well' (not 'speaks very well English'); hard / hardly, late / lately"),
+    ("Too, enough, so, such", "'too much beautiful' ✗; 'such a nice' vs 'so nice'"),
+    ("Still, yet, already, ever, just", "position and tense; 'Did you eat already?' (AmE) vs 'Have you eaten yet?'"),
+    ("Prepositions of time: in, on, at, by, until, since, for", "'on Monday morning', 'at night', 'by Friday' vs 'until Friday'"),
+    ("Prepositions of place and movement", "in / at / on; into / onto; 'reach to the station' ✗"),
+    ("Verbs with no preposition", "discuss about, return back, enter into (a room), emphasise on, request for ✗"),
+    ("Verb + preposition pairs", "depend on, consist of, accuse of, insist on, congratulate on, prefer to"),
+    ("Adjective + preposition pairs", "good at, afraid of, married to, different from, angry with a person"),
+    ("Noun + preposition pairs", "reason for, cause of, solution to, increase in, demand for, key to"),
+    ("Phrasal verbs: common ones in daily talk", "put off, turn down, carry out, look after; 'revert back' ✗"),
+    # --- conjunctions and clauses
+    ("Coordinating conjunctions and run-on sentences", "comma splices; 'and' / 'but' overuse"),
+    ("Although, though, even though, despite, in spite of", "'Although… but' ✗; 'despite of' ✗"),
+    ("Because, as, since, so, so that", "'Because of he was ill' ✗"),
+    ("Relative clauses: defining and non-defining", "commas, 'that' not after a comma, 'whose' vs 'who's'"),
+    ("Reduced relative clauses", "'The man standing there', 'a book written by'"),
+    ("Noun clauses: that, what, whether", "'What he said it is true' ✗"),
+    ("Inversion after negative adverbs", "'Never I have seen' ✗ → Never have I seen; 'No sooner… than', 'Hardly… when'"),
+    ("Emphasis: cleft sentences and do", "'It is he who…', 'What I need is…', 'I do agree'"),
+    # --- style, usage and common confusions
+    ("Parallel structure", "'He likes reading, to swim and cycling' ✗"),
+    ("Misplaced and redundant words", "'cousin brother', 'prepone', 'repeat again', 'return back', 'the reason is because'"),
+    ("Indianisms to avoid in international English", "'do the needful', 'kindly revert', 'pass out (graduate)', 'out of station'"),
+    ("Confusing words 1: affect / effect, advice / advise, practice / practise", "noun vs verb pairs"),
+    ("Confusing words 2: lose / loose, principal / principle, stationary / stationery", "spelling and meaning"),
+    ("Confusing words 3: borrow / lend, say / tell, speak / talk, learn / teach", "'Can you borrow me' ✗"),
+    ("Confusing words 4: bring / take, come / go, rob / steal, remember / remind", "direction and object"),
+    ("Confusing words 5: fun / funny, economic / economical, historic / historical", "-ic vs -ical"),
+    ("Each other / one another; other / another / others", "'another books' ✗"),
+    ("Numbers, dates and money in English", "'two thousand and twenty-six', 'a lakh' for an Indian audience only, 'twenty-first of December'"),
+    ("Punctuation: commas", "after introductory phrases; before non-defining clauses; not between subject and verb"),
+    ("Punctuation: apostrophes, colons, semicolons", "it's / its; plural without apostrophe ('PhD's' ✗)"),
+    ("Capital letters and titles", "seasons, subjects, 'Dr' vs 'Dr.' (UK / US)"),
+    ("Formal and informal register", "contractions, phrasal verbs vs Latin words, emails vs speech"),
+    ("Polite requests and softening", "'Give me…' → Could you…; 'I want' → I'd like"),
+    ("Sentence stress and weak forms in grammar words", "unstressed 'to, for, of, can, was' in natural speech"),
+    ("British and American grammar differences", "have got / have; in the team / on the team; 'Did you eat yet?'"),
+]
+
+
+def grammar_lesson(no):
+    """One grammar lesson: the rule, the mistakes Indian / Bengali speakers make, the exceptions and a short quiz."""
+    topic, focus = GRAMMAR_SYLLABUS[(no - 1) % len(GRAMMAR_SYLLABUS)]
+    rnd = (no - 1) // len(GRAMMAR_SYLLABUS) + 1
+    prompt = f"""You are an English grammar teacher for Dr Bipul, a Bengali-speaking physicist who wants to speak and write
+correct, natural English. Today is grammar lesson {no}{f" (round {rnd}: go deeper, with harder cases)" if rnd > 1 else ""},
+following the chapter order of the standard grammar books ({GRAMMAR_BOOK}).
+Topic: {topic}. Typical trouble spot: {focus}.
+Write everything in your OWN words and your OWN example sentences (do not copy any book). Simple English; add a short
+Bengali explanation (Bengali script) so the rule is clear. Focus on WHERE PEOPLE MAKE MISTAKES and on EXCEPTIONS.
+Give:
+- book_area: the chapter / unit area of a standard grammar book this belongs to (e.g. "Tenses: present perfect").
+- rule: the rule in 2-4 short sentences.
+- bn: the same idea in 2-3 Bengali sentences.
+- pattern: the form as a formula, e.g. "has / have + past participle".
+- examples: 4 natural correct sentences with a short note each.
+- mistakes: 5 typical mistakes (especially by Indian / Bengali speakers): wrong sentence, correct sentence, why (one line).
+- exceptions: 3 exceptions or special cases with an example each.
+- trick: one memory trick.
+- quiz: 6 short questions (fill the gap or correct the sentence) with answers.
+- say: one correct sentence to say aloud three times.
+Return JSON:
+{{"no": {no}, "topic": "{topic}", "book_area": "", "rule": "", "bn": "", "pattern": "",
+ "examples": [{{"en": "", "note": ""}}], "mistakes": [{{"wrong": "", "right": "", "why": ""}}],
+ "exceptions": [{{"point": "", "example": ""}}], "trick": "", "quiz": [{{"q": "", "a": ""}}], "say": ""}}
+{JSON_ONLY}"""
+    d = claude_json(prompt, 5000, need=lambda x: x.get("rule") and x.get("mistakes"))
+    d["no"], d["topic"], d["date"] = no, topic, NOW.strftime("%Y-%m-%d")
+    return d
+
+
+def _days_since(s):
+    try:
+        return (NOW.date() - datetime.strptime(str(s)[:10], "%Y-%m-%d").date()).days
+    except Exception:
+        return None
+
+
+def grammar_plan(prev_g, rows):
+    """New lesson only after the last one is marked learnt; revisions 7 and 30 days after it was learnt.
+    rows: the Grammar_Lessons tab (None when the Apps Script is the old version without it)."""
+    prev_g = prev_g or {}
+    pnew = prev_g.get("new") or None
+    out = {"book": GRAMMAR_BOOK, "due": [], "learnt": 0, "sheet": rows is not None}
+    if rows is None:                                   # sheet not connected: a new lesson every day
+        no = (pnew or {}).get("no", 0) + (0 if (pnew or {}).get("date") == NOW.strftime("%Y-%m-%d") else 1)
+        out["new"] = pnew if pnew and pnew.get("no") == no else step("grammar lesson", grammar_lesson, max(no, 1), default=pnew)
+        return out, None
+    rows = sorted([r for r in rows if r.get("no")], key=lambda r: r["no"])
+    out["learnt"] = sum(1 for r in rows if r.get("learnt"))
+    last = rows[-1] if rows else None
+    added = None
+    if last is None or last.get("learnt"):
+        no = (last["no"] + 1) if last else 1
+        new = step("grammar lesson", grammar_lesson, no, default=None)
+        if new:
+            added = new
+        else:
+            KEPT.append("grammar lesson")
+        out["new"] = new or (last.get("lesson") if last else None)
+    else:
+        les = last.get("lesson") or (pnew if pnew and pnew.get("no") == last["no"] else None)
+        if not les:
+            les = step("grammar lesson", grammar_lesson, last["no"], default=None)
+            added = les
+        out["new"] = les
+        log(f"[info] grammar: lesson {last['no']} not marked learnt yet, showing it again")
+    for r in rows:
+        d = _days_since(r.get("learnt"))
+        if d is None or not r.get("lesson"):
+            continue
+        kind = "7-day" if d >= 7 and not r.get("rev7") else "30-day" if d >= 30 and r.get("rev7") and not r.get("rev30") else None
+        if kind:
+            out["due"].append({"no": r["no"], "topic": r.get("topic", ""), "kind": kind, "learnt": r.get("learnt"), "lesson": r["lesson"]})
+    out["due"] = out["due"][:5]
+    log(f"[info] grammar: {out['learnt']} learnt, {len(out['due'])} revision(s) due today")
+    return out, added
+
+
+def grammar_to_sheet(lesson):
+    """Adds the new lesson to the Grammar_Lessons tab (the page marks it learnt / revised later)."""
+    if not (GAS_URL and GAS_TOKEN and lesson):
+        return
+    try:
+        r = requests.post(GAS_URL, data=json.dumps({"token": GAS_TOKEN, "action": "grammar_add", "no": lesson.get("no"),
+                          "topic": lesson.get("topic", ""), "area": lesson.get("book_area", ""),
+                          "lesson": json.dumps(lesson, ensure_ascii=False)}), timeout=60, headers={"Content-Type": "text/plain"})
+        log(f"[info] grammar lesson saved to sheet: {r.text[:100]}")
+    except Exception as ex:
+        log(f"[warn] grammar lesson not saved to sheet: {ex}")
 
 
 # Daily charisma & storytelling practice, built on ideas from Robert Greene's "The Art of Seduction",
@@ -528,10 +749,7 @@ Return JSON:
  "script": ["", "", ""],
  "avoid": "", "reflect": ""}}
 {JSON_ONLY}"""
-    text, _ = claude(prompt, MODEL, 4500)
-    d = parse_json(text)
-    if not (d.get("story") or {}).get("text"):
-        raise ValueError("no story")
+    d = claude_json(prompt, 10000, need=lambda x: (x.get("story") or {}).get("text"))
     d["date"], d["topic_en"] = NOW.strftime("%Y-%m-%d"), name
     return d
 
@@ -1487,9 +1705,23 @@ def main():
     out["english"] = keep("English coach", eng, prev.get("english"))
     out["english_history"] = english_history(eh, eng)
 
+    gr_rows = (P_EARLY or {}).get("grammar") if isinstance((P_EARLY or {}).get("grammar"), list) else None
+    out["grammar"], g_added = grammar_plan(prev.get("grammar"), gr_rows)
+    if g_added and gr_rows is not None:
+        grammar_to_sheet(g_added)
+
+    # charisma: a new lesson only after the page's "mark done" (Charisma_Log tab); the old English lessons are replaced
     ch = list(prev.get("charm_history") or [])
-    cl = step("charisma lesson", charm_lesson, ch, default=None)
-    out["charm"] = keep("charisma lesson", cl, prev.get("charm"))
+    pc = prev.get("charm") or {}
+    done = (P_EARLY or {}).get("charm_done")
+    bengali = bool(re.search("[\u0980-\u09FF]", str((pc.get("story") or {}).get("text", ""))))
+    if pc and bengali and isinstance(done, list) and pc.get("date") not in done:
+        log(f"[info] charisma: lesson of {pc.get('date')} not marked done yet, keeping it")
+        cl = None
+        out["charm"] = pc
+    else:
+        cl = step("charisma lesson", charm_lesson, ch, default=None)
+        out["charm"] = keep("charisma lesson", cl, pc)
     out["charm_history"] = charm_history(ch, cl)
 
     if NOW.weekday() in JOB_DAYS or not prev.get("jobs"):

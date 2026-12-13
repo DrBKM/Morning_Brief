@@ -20,7 +20,7 @@ const JOURNAL_TAB = 'Trade_Journal'; // created automatically
 const MAIL_QUERY = 'in:inbox newer_than:1d (is:important OR is:starred) -category:promotions -category:social';
 const HABIT_TAB = 'Habits';         // daily WRYTINGS ticks (created automatically)
 // Daily writing ritual: paste the link (or ID) of your Evening_Rituals Google Doc between the quotes
-const RITUAL_DOC = '';
+const RITUAL_DOC = 'https://docs.google.com/document/d/1zhKCgG5-c5YMWrL5apqqtWcqzwwHah3kiSO-YCo8KZA/edit?tab=t.0';
 const RITUAL_TAB = 'Evening_Ritual';   // the doc tab whose title contains this text (yours: Dailly_Evening_Ritual…)
 const RITUAL_NEWEST_FIRST = true;      // new days go above the latest dated entry (false = at the end of the tab)
 // E-mail of new job finds (sent by the morning run through this script, from your own Gmail)
@@ -44,7 +44,9 @@ const EARN_LOG = 'Earn_Log';               // every amount added from the page i
 const HEALTH_TAB = 'Health_Daily';   // daily walk steps, water and medicine (created automatically)
 const MEDS = ['Morning medicine', 'Night medicine'];   // one tick box each on the page: rename / add as you like
 const SOCIAL_TAB = 'Social_Posts'; // LinkedIn / Facebook drafts you liked (created automatically)
-const SUGAR_TAB = 'Diabetes';        // blood-sugar log (created automatically)
+const SUGAR_TAB = 'Diabetes';
+const GRAMMAR_TAB = 'Grammar_Lessons';   // daily grammar lessons: learnt / 7-day / 30-day revision dates (created automatically)
+const CHARM_TAB = 'Charisma_Log';        // charisma & storytelling lessons you marked done (created automatically)        // blood-sugar log (created automatically)
 const HABITS = [['W', 'Writing 200 words on my day (30 min)'], ['R', 'Reading a research article (1 hr)'],
   ['Y', 'Revising Physics (1 hr)'], ['T', 'Trading plan and execution (1 hr)'], ['I', 'Instruments revision (15 min)'],
   ['N', 'Sharpening negotiation skills (15 min)'], ['G', 'Measuring gravity of the present situation (15 min)'],
@@ -83,6 +85,8 @@ function doGet(e) {
     try { res.watch = readWatch_(); } catch (err) { res.watch = { error: String(err) }; }
     try { res.pis = readPis_(); } catch (err) { res.pis = { error: String(err) }; }
     try { res.applied = readApplied_(); } catch (err) { res.applied = []; }
+    try { res.grammar = readGrammar_(true); } catch (err) { res.grammarError = String(err); }
+    try { res.charm_done = readCharmDone_(); } catch (err) { res.charmError = String(err); }
     return json_(res);
   }
   if (p.jkey && p.jkey === journalKey_()) {               // web page: journal, habits, sugar log
@@ -100,6 +104,8 @@ function doGet(e) {
     try { out.health = readHealth_(120); } catch (err) { out.healthError = String(err.message || err); }
     try { out.posts = readPosts_(30); } catch (err) { out.postError = String(err); }
     try { out.ritual = readRitual_(10); } catch (err) { out.ritualError = String(err.message || err); }
+    try { out.grammar = readGrammar_(false); } catch (err) { out.grammarError = String(err.message || err); }
+    try { out.charmDone = readCharmDone_(); } catch (err) { out.charmError = String(err.message || err); }
     return json_(out);
   }
   return json_({ ok: false, error: 'unauthorised' });
@@ -114,6 +120,7 @@ function doPost(e) {
     const token = props_().getProperty('BRIEF_TOKEN');
     if (b.action === 'watch' && token && b.token === token) return json_(writeWatch_(b.items || [], b.date || ''));
     if (b.action === 'mail' && token && b.token === token) return json_(sendBriefMail_(b.subject, b.html));
+    if (b.action === 'grammar_add' && token && b.token === token) return json_(addGrammar_(b));
     if (b.action === 'pis' && token && b.token === token) return json_(writePis_(b.rows || [], b.date || '', b.gov || []));
     if (b.jkey !== journalKey_()) return json_({ ok: false, error: 'unauthorised' });
     if (b.action === 'add') return json_(addTrade_(b.t || {}));
@@ -131,6 +138,8 @@ function doPost(e) {
     if (b.action === 'expense') return json_(addExpense_(b));
     if (b.action === 'health') return json_(saveHealth_(b));
     if (b.action === 'earn') return json_(addEarn20_(b));
+    if (b.action === 'grammar') return json_(markGrammar_(b));
+    if (b.action === 'charmdone') return json_(charmDone_(b));
     return json_({ ok: false, error: 'unknown action' });
   } catch (err) {
     return json_({ ok: false, error: String(err.message || err) });
@@ -1347,3 +1356,103 @@ function testOutput() {
 function json_(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
+
+/* ---------------- grammar lessons (Grammar_Lessons tab) ----------------
+   One row per lesson. The page writes the dates when you press "Learnt" / "Revised";
+   you can also type a date in columns E-G yourself. Column H shows the next revision date. */
+const G_HEAD = ['No', 'Topic', 'Book area', 'Date given', 'Learnt on', '7-day revision on', '30-day revision on',
+                'Next due', 'Lesson (JSON, please do not edit)'];
+function grammarSheet_() {
+  const ss = ss_();
+  let sh = ss.getSheetByName(GRAMMAR_TAB);
+  if (sh) return sh;
+  sh = ss.insertSheet(GRAMMAR_TAB);
+  sh.getRange(1, 1, 1, G_HEAD.length).setValues([G_HEAD]).setFontWeight('bold').setBackground('#e8eefc');
+  sh.setFrozenRows(1); sh.setColumnWidth(2, 320); sh.setColumnWidth(3, 220); sh.setColumnWidth(9, 120);
+  sh.getRange('D2:H2000').setNumberFormat('yyyy-mm-dd');
+  return sh;
+}
+function gDate_(v) {
+  if (v instanceof Date) return Utilities.formatDate(v, 'Asia/Kolkata', 'yyyy-MM-dd');
+  return String(v || '').trim();
+}
+function gRowOf_(sh, no) {
+  const last = sh.getLastRow();
+  if (last < 2) return 0;
+  const ids = sh.getRange(2, 1, last - 1, 1).getValues();
+  for (let i = 0; i < ids.length; i++) if (Number(ids[i][0]) === Number(no)) return i + 2;
+  return 0;
+}
+function gNextDueFormula_(r) {
+  return '=IF(E' + r + '="","learn first",IF(F' + r + '="",E' + r + '+7,IF(G' + r + '="",E' + r + '+30,"all revised ✓")))';
+}
+function readGrammar_(withLesson) {
+  const sh = grammarSheet_(), last = sh.getLastRow();
+  if (last < 2) return [];
+  return sh.getRange(2, 1, last - 1, 9).getValues().filter(r => r[0] !== '').map(r => {
+    const o = { no: Number(r[0]), topic: String(r[1]), area: String(r[2]), given: gDate_(r[3]),
+                learnt: gDate_(r[4]), rev7: gDate_(r[5]), rev30: gDate_(r[6]) };
+    if (withLesson) { try { o.lesson = JSON.parse(r[8]); } catch (err) { o.lesson = null; } }
+    return o;
+  });
+}
+function gUpsert_(sh, no, topic, area, lesson) {
+  let r = gRowOf_(sh, no);
+  const today = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyy-MM-dd');
+  if (!r) {
+    r = sh.getLastRow() + 1;
+    sh.getRange(r, 1, 1, 4).setValues([[no, topic, area, today]]);
+    sh.getRange(r, 8).setFormula(gNextDueFormula_(r));
+  } else if (topic) {
+    sh.getRange(r, 2, 1, 2).setValues([[topic, area || sh.getRange(r, 3).getValue()]]);
+  }
+  if (lesson) sh.getRange(r, 9).setValue(String(lesson).slice(0, 49000));
+  return r;
+}
+function addGrammar_(b) {             // morning run: a new lesson
+  const sh = grammarSheet_();
+  const r = gUpsert_(sh, Number(b.no), String(b.topic || ''), String(b.area || ''), b.lesson || '');
+  return { ok: true, row: r };
+}
+function markGrammar_(b) {            // page: Learnt / 7-day revised / 30-day revised (undo = clear)
+  const col = { learnt: 5, rev7: 6, rev30: 7 }[b.kind];
+  if (!col || !b.no) return { ok: false, error: 'bad grammar mark' };
+  const sh = grammarSheet_();
+  const r = gUpsert_(sh, Number(b.no), String(b.topic || ''), String(b.area || ''), b.lesson || '');
+  sh.getRange(r, col).setValue(b.undo ? '' : Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyy-MM-dd'));
+  return { ok: true, grammar: readGrammar_(false) };
+}
+
+/* ---------------- charisma lessons marked done (Charisma_Log tab) ---------------- */
+function charmSheet_() {
+  const ss = ss_();
+  let sh = ss.getSheetByName(CHARM_TAB);
+  if (sh) return sh;
+  sh = ss.insertSheet(CHARM_TAB);
+  sh.getRange(1, 1, 1, 4).setValues([['Marked done on', 'Lesson date', 'Technique', 'Story']])
+    .setFontWeight('bold').setBackground('#e8eefc');
+  sh.setFrozenRows(1); sh.getRange('B2:B2000').setNumberFormat('@'); sh.setColumnWidth(3, 260); sh.setColumnWidth(4, 320);
+  return sh;
+}
+function readCharmDone_() {
+  const sh = charmSheet_(), last = sh.getLastRow();
+  if (last < 2) return [];
+  return sh.getRange(2, 2, last - 1, 1).getValues().map(r => gDate_(r[0])).filter(String);
+}
+function charmDone_(b) {
+  const sh = charmSheet_(), date = String(b.date || '');
+  if (!date) return { ok: false, error: 'no lesson date' };
+  const last = sh.getLastRow();
+  if (last >= 2) {                     // remove an earlier mark for the same lesson (also used for undo)
+    const v = sh.getRange(2, 2, last - 1, 1).getValues();
+    for (let i = v.length - 1; i >= 0; i--) if (gDate_(v[i][0]) === date) sh.deleteRow(i + 2);
+  }
+  if (!b.undo) {
+    sh.insertRowAfter(1);
+    sh.getRange(2, 2).setNumberFormat('@');
+    sh.getRange(2, 1, 1, 4).setValues([[Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyy-MM-dd HH:mm'), date,
+      String(b.topic || ''), String(b.story || '')]]);
+  }
+  return { ok: true, charmDone: readCharmDone_() };
+}
+
