@@ -238,7 +238,8 @@ def claude_json(prompt, max_tokens, need=None):
     is retried once with 1.6x the room and a request to keep it shorter."""
     last = None
     for attempt in (1, 2):
-        p = prompt if attempt == 1 else prompt + "\n\nIMPORTANT: your last reply was cut off or was not valid JSON. Keep every text a little shorter and close the JSON properly."
+        p = prompt if attempt == 1 else prompt + (f"\n\nIMPORTANT: your last reply had this problem: {last}. Fix it. "
+                                                   "If the reply was cut off, keep the other texts a little shorter and close the JSON properly.")
         text, _ = claude(p, MODEL, max_tokens if attempt == 1 else int(max_tokens * 1.6))
         try:
             d = parse_json(text)
@@ -341,7 +342,8 @@ def social_posts(papers, headlines, cands=None, history=None):
     recent_q = "; ".join(h.get("quote", "") for h in hist if h.get("quote")) or "none"
     prompt = f"""Today is {TODAY}. Write two social-media drafts for {POST_ME}.
 
-1) LINKEDIN post (professional, first person, 120-200 words). FOCUS ON QUANTUM APPROACHES: quantum
+1) LINKEDIN post (professional, first person, AT LEAST 200 words: aim for 220-300 words, not counting hashtags;
+use 4-5 short paragraphs). FOCUS ON QUANTUM APPROACHES: quantum
 magnonics, spin qubits, quantum sensing with spins / NV centres, magnon-photon coupling, quantum materials,
 quantum computing hardware and algorithms, and how spintronics / magnonics feed quantum technology. Prefer a
 paper marked (QUANTUM); otherwise take a spintronics / AI paper and draw out its quantum angle where it is real.
@@ -384,7 +386,14 @@ Today's news ({kind}):
                "flair": {{"type": "{flair}", "text": "the quote / shayari with meaning / song title - film - singer", "by": "author or 'original' or singer"}},
                "picture": "one-line picture idea", "photo_words": "2-4 words",
                "text": "the full post (starting with the quote or shayari if any) with emojis and hashtags"}}}}"""
-    d = claude_json(prompt, 9000, need=lambda x: (x.get("facebook") or {}).get("text") or (x.get("linkedin") or {}).get("text"))
+    tries = []
+    def _ok(x):
+        tries.append(1)
+        li_t = re.sub(r"#\S+", "", str((x.get("linkedin") or {}).get("text", "")))
+        if len(li_t.split()) < 190 and len(tries) == 1:      # ask once more for a longer post; keep the 2nd reply anyway
+            raise ValueError(f"LinkedIn post has only {len(li_t.split())} words (need 200+)")
+        return (x.get("facebook") or {}).get("text")
+    d = claude_json(prompt, 9000, need=_ok)
     li, fb = d.get("linkedin") or {}, d.get("facebook") or {}
     i = li.get("paper")
     if isinstance(i, int) and 0 <= i < len(pool):

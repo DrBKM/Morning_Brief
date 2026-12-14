@@ -1,0 +1,586 @@
+{
+"title": "Hard truths of life",
+"note": "Original lines written for this page, plus short quotes by public-domain authors (named).",
+"quotes": [
+{
+"en": "No one else will live your life for you. The day you accept this, you start acting.",
+"bn": "তোমার জীবন অন্য কেউ যাপন করে দেবে না। যেদিন এটা মেনে নেবে, সেদিন থেকেই কাজ শুরু হবে।",
+"by": ""
+},
+{
+"en": "Time does not wait for you to feel ready.",
+"bn": "তুমি তৈরি বোধ করা পর্যন্ত সময় অপেক্ষা করে না।",
+"by": ""
+},
+{
+"en": "Your health is a loan, not a gift. One day it will be called back.",
+"bn": "স্বাস্থ্য উপহার নয়, ধার। একদিন তা ফেরত চাইবেই।",
+"by": ""
+},
+{
+"en": "Most people are too busy with their own lives to judge yours as much as you fear.",
+"bn": "তুমি যতটা ভয় পাও, মানুষ ততটা তোমাকে বিচার করে না; সবাই নিজের জীবন নিয়েই ব্যস্ত।",
+"by": ""
+},
+{
+"en": "Comfort today is often paid for with regret tomorrow.",
+"bn": "আজকের আরামের দাম প্রায়ই কাল আফসোস দিয়ে মেটাতে হয়।",
+"by": ""
+},
+{
+"en": "Talent opens the door; discipline keeps you in the room.",
+"bn": "প্রতিভা দরজা খোলে; শৃঙ্খলা তোমাকে ঘরে টিকিয়ে রাখে।",
+"by": ""
+},
+{
+"en": "You cannot be loved by everyone, and trying to be will cost you yourself.",
+"bn": "সবার প্রিয় হওয়া যায় না; চেষ্টা করলে নিজেকেই হারাতে হয়।",
+"by": ""
+},
+{
+"en": "Your parents will not be here forever. Call them today, not someday.",
+"bn": "মা-বাবা চিরকাল থাকবেন না। 'একদিন' নয়, আজই ফোন করো।",
+"by": ""
+},
+{
+"en": "A goal without a daily habit is only a wish.",
+"bn": "রোজকার অভ্যাস ছাড়া লক্ষ্য কেবল একটা ইচ্ছা।",
+"by": ""
+},
+{
+"en": "Money cannot buy peace, but the lack of it can destroy peace. Respect both.",
+"bn": "টাকায় শান্তি কেনা যায় না, কিন্তু টাকার অভাব শান্তি নষ্ট করতে পারে। দুটোকেই সম্মান করো।",
+"by": ""
+},
+{
+"en": "The opinion you fear most is usually your own.",
+"bn": "যে মতামতকে সবচেয়ে বেশি ভয় পাও, সেটা সাধারণত তোমার নিজেরই।",
+"by": ""
+},
+{
+"en": "Hard work does not guarantee success, but laziness guarantees failure.",
+"bn": "পরিশ্রম সাফল্যের নিশ্চয়তা দেয় না, কিন্তু আলস্য ব্যর্থতার নিশ্চয়তা দেয়।",
+"by": ""
+},
+{
+"en": "Some doors close because you have outgrown the room.",
+"bn": "কিছু দরজা বন্ধ হয়, কারণ তুমি সেই ঘরের চেয়ে বড় হয়ে গেছ।",
+"by": ""
+},
+{
+"en": "Not every friend is meant to stay. Some come only to teach you.",
+"bn": "সব বন্ধু থাকার জন্য আসে না; কেউ কেউ আসে শুধু শেখাতে।",
+"by": ""
+},
+{
+"en": "The world rewards what you finish, not what you start.",
+"bn": "পৃথিবী পুরস্কার দেয় যা শেষ করো তার জন্য, যা শুরু করো তার জন্য নয়।",
+"by": ""
+},
+{
+"en": "If you wait for perfect conditions, you will do nothing at all.",
+"bn": "নিখুঁত পরিস্থিতির অপেক্ষায় থাকলে কিছুই করা হবে না।",
+"by": ""
+},
+{
+"en": "Your phone gives you a thousand voices and takes away the one you need: your own.",
+"bn": "ফোন তোমাকে হাজার কণ্ঠ দেয়, আর কেড়ে নেয় সবচেয়ে দরকারিটা — তোমার নিজের কণ্ঠ।",
+"by": ""
+},
+{
+"en": "You become the average of the habits you repeat when no one is watching.",
+"bn": "কেউ না দেখলে যে অভ্যাসগুলো বারবার করো, তুমি সেগুলোরই গড় হয়ে ওঠো।",
+"by": ""
+},
+{
+"en": "Excuses are comfortable lies we tell ourselves.",
+"bn": "অজুহাত হলো নিজেকে বলা আরামদায়ক মিথ্যা।",
+"by": ""
+},
+{
+"en": "Life is not fair. Waiting for it to be fair is a waste of the life you have.",
+"bn": "জীবন ন্যায্য নয়। ন্যায্য হওয়ার অপেক্ষা করা মানে নিজের জীবনটাই নষ্ট করা।",
+"by": ""
+},
+{
+"en": "What you avoid today grows bigger tomorrow.",
+"bn": "আজ যা এড়িয়ে যাও, কাল তা আরও বড় হয়ে ফিরে আসে।",
+"by": ""
+},
+{
+"en": "Silence is sometimes the strongest answer, but never the right answer to injustice.",
+"bn": "নীরবতা কখনও সবচেয়ে শক্ত উত্তর, কিন্তু অন্যায়ের সামনে কখনও সঠিক উত্তর নয়।",
+"by": ""
+},
+{
+"en": "A small step taken daily beats a giant leap planned forever.",
+"bn": "চিরকাল পরিকল্পনায় থাকা বড় লাফের চেয়ে রোজ একটা ছোট পা ফেলা ভালো।",
+"by": ""
+},
+{
+"en": "Your children learn more from what you do than from what you say.",
+"bn": "সন্তান তোমার কথার চেয়ে তোমার কাজ থেকে বেশি শেখে।",
+"by": ""
+},
+{
+"en": "Being busy is not the same as being productive.",
+"bn": "ব্যস্ত থাকা আর কাজের কাজ করা এক জিনিস নয়।",
+"by": ""
+},
+{
+"en": "Anger is a fire you light in your own house.",
+"bn": "রাগ হলো নিজের ঘরে নিজের হাতে জ্বালানো আগুন।",
+"by": ""
+},
+{
+"en": "No one cares about your effort until they see your results; keep working anyway.",
+"bn": "ফল না দেখা পর্যন্ত কেউ তোমার পরিশ্রমের খোঁজ রাখে না; তবু কাজ চালিয়ে যাও।",
+"by": ""
+},
+{
+"en": "The past cannot be changed, but it can stop being your excuse.",
+"bn": "অতীত বদলানো যায় না, কিন্তু তাকে অজুহাত বানানো বন্ধ করা যায়।",
+"by": ""
+},
+{
+"en": "Respect is earned slowly and lost in one moment.",
+"bn": "সম্মান অর্জন করতে সময় লাগে, হারাতে লাগে এক মুহূর্ত।",
+"by": ""
+},
+{
+"en": "Some people will only value you after you are gone. Value yourself now.",
+"bn": "কেউ কেউ তোমার মূল্য বুঝবে তুমি চলে যাওয়ার পর। নিজের মূল্য এখনই বোঝো।",
+"by": ""
+},
+{
+"en": "Fear is a bad advisor and a worse master.",
+"bn": "ভয় খারাপ উপদেষ্টা, আর তার চেয়েও খারাপ প্রভু।",
+"by": ""
+},
+{
+"en": "Every 'yes' to something unimportant is a 'no' to something important.",
+"bn": "অপ্রয়োজনীয় কিছুকে প্রতিটি 'হ্যাঁ' মানে জরুরি কিছুকে 'না'।",
+"by": ""
+},
+{
+"en": "You will never feel completely ready. Courage is acting anyway.",
+"bn": "সম্পূর্ণ তৈরি কখনও মনে হবে না। তবু এগিয়ে যাওয়াই সাহস।",
+"by": ""
+},
+{
+"en": "A promise to yourself is still a promise. Keep it.",
+"bn": "নিজের কাছে করা প্রতিশ্রুতিও প্রতিশ্রুতি। রাখো।",
+"by": ""
+},
+{
+"en": "The body keeps the score of every late night and every skipped walk.",
+"bn": "প্রতিটি রাত-জাগা আর বাদ দেওয়া হাঁটার হিসেব শরীর ঠিক রেখে দেয়।",
+"by": ""
+},
+{
+"en": "Knowledge that is not used slowly turns into forgetting.",
+"bn": "যে জ্ঞান কাজে লাগে না, তা ধীরে ধীরে ভুলে যাওয়ায় পরিণত হয়।",
+"by": ""
+},
+{
+"en": "People change only when the pain of staying the same is greater than the pain of change.",
+"bn": "একই রকম থাকার কষ্ট যখন বদলানোর কষ্টের চেয়ে বেশি হয়, তখনই মানুষ বদলায়।",
+"by": ""
+},
+{
+"en": "Your comfort zone is beautiful, but nothing grows there.",
+"bn": "স্বস্তির গণ্ডি সুন্দর, কিন্তু সেখানে কিছুই বাড়ে না।",
+"by": ""
+},
+{
+"en": "Not every battle deserves your energy.",
+"bn": "প্রতিটি লড়াই তোমার শক্তির যোগ্য নয়।",
+"by": ""
+},
+{
+"en": "The right time to plant a tree was twenty years ago. The second best time is today.",
+"bn": "গাছ লাগানোর সেরা সময় ছিল কুড়ি বছর আগে; দ্বিতীয় সেরা সময় আজ।",
+"by": ""
+},
+{
+"en": "A tired mind makes bad decisions. Sleep is part of your work.",
+"bn": "ক্লান্ত মন ভুল সিদ্ধান্ত নেয়। ঘুমও তোমার কাজেরই অংশ।",
+"by": ""
+},
+{
+"en": "Envy steals your joy and gives you nothing back.",
+"bn": "ঈর্ষা তোমার আনন্দ চুরি করে, বিনিময়ে কিছুই দেয় না।",
+"by": ""
+},
+{
+"en": "If you do not set priorities, others will set them for you.",
+"bn": "নিজে অগ্রাধিকার ঠিক না করলে, অন্যরা তোমার হয়ে ঠিক করে দেবে।",
+"by": ""
+},
+{
+"en": "Kind words cost nothing but are remembered for years.",
+"bn": "মিষ্টি কথায় খরচ নেই, কিন্তু মানুষ বহু বছর মনে রাখে।",
+"by": ""
+},
+{
+"en": "Success often looks sudden to those who did not see the years of work.",
+"bn": "বছরের পর বছরের পরিশ্রম যারা দেখেনি, তাদের কাছে সাফল্য হঠাৎ মনে হয়।",
+"by": ""
+},
+{
+"en": "You cannot pour from an empty cup. Rest is not laziness.",
+"bn": "খালি পাত্র থেকে ঢালা যায় না। বিশ্রাম আলস্য নয়।",
+"by": ""
+},
+{
+"en": "Debt borrows happiness from your future self.",
+"bn": "ঋণ ভবিষ্যতের তোমার কাছ থেকে সুখ ধার করে।",
+"by": ""
+},
+{
+"en": "Admitting a mistake is the fastest way to grow.",
+"bn": "ভুল স্বীকার করাই বড় হওয়ার দ্রুততম পথ।",
+"by": ""
+},
+{
+"en": "What you tolerate, you teach others to repeat.",
+"bn": "যা সহ্য করো, অন্যদের তা বারবার করতে শেখাও।",
+"by": ""
+},
+{
+"en": "Most worries never happen, but they still steal today.",
+"bn": "বেশিরভাগ দুশ্চিন্তা কখনও সত্যি হয় না, তবু তারা আজকের দিনটা চুরি করে।",
+"by": ""
+},
+{
+"en": "A degree gives you a chance; skills give you a career.",
+"bn": "ডিগ্রি সুযোগ দেয়; দক্ষতা দেয় পেশা।",
+"by": ""
+},
+{
+"en": "The people who truly care will make time; the rest will make excuses.",
+"bn": "যারা সত্যিই ভালোবাসে তারা সময় বের করে; বাকিরা অজুহাত।",
+"by": ""
+},
+{
+"en": "A good name takes a lifetime to build and one lie to damage.",
+"bn": "সুনাম গড়তে সারাজীবন লাগে, নষ্ট করতে একটা মিথ্যাই যথেষ্ট।",
+"by": ""
+},
+{
+"en": "You are not too old to start; you are too old to keep waiting.",
+"bn": "শুরু করার জন্য তুমি বুড়ো নও; অপেক্ষা করার জন্য বুড়ো হয়ে গেছ।",
+"by": ""
+},
+{
+"en": "Ask yourself better questions, and you will make better choices.",
+"bn": "নিজেকে আরও ভালো প্রশ্ন করো, তাহলে আরও ভালো সিদ্ধান্ত নেবে।",
+"by": ""
+},
+{
+"en": "Teaching is the best way to find out what you do not know.",
+"bn": "কী জানো না তা খুঁজে বের করার সেরা উপায় হলো অন্যকে শেখানো।",
+"by": ""
+},
+{
+"en": "A closed mind is a comfortable prison.",
+"bn": "বন্ধ মন একটা আরামদায়ক জেলখানা।",
+"by": ""
+},
+{
+"en": "Your attention is your wealth. Spend it carefully.",
+"bn": "তোমার মনোযোগই তোমার সম্পদ। সাবধানে খরচ করো।",
+"by": ""
+},
+{
+"en": "Strong people are not those who never fall, but those who stand up again.",
+"bn": "শক্ত মানুষ সে নয় যে কখনও পড়ে না, বরং সে যে আবার উঠে দাঁড়ায়।",
+"by": ""
+},
+{
+"en": "Life rarely gives a second chance at the same moment. Use this one.",
+"bn": "একই মুহূর্তে জীবন খুব কমই দ্বিতীয় সুযোগ দেয়। এটাই কাজে লাগাও।",
+"by": ""
+},
+{
+"en": "If it is important, you will find a way; if not, you will find an excuse.",
+"bn": "জরুরি হলে উপায় খুঁজে পাবে; না হলে পাবে অজুহাত।",
+"by": ""
+},
+{
+"en": "Overthinking turns a small problem into a big one.",
+"bn": "অতিরিক্ত চিন্তা ছোট সমস্যাকে বড় করে তোলে।",
+"by": ""
+},
+{
+"en": "Trust is like glass: once broken, even when mended, the crack shows.",
+"bn": "বিশ্বাস কাচের মতো: একবার ভাঙলে জোড়া লাগালেও দাগ থেকে যায়।",
+"by": ""
+},
+{
+"en": "The struggle you are in today builds the strength you need tomorrow.",
+"bn": "আজকের লড়াই কালকের দরকারি শক্তি তৈরি করছে।",
+"by": ""
+},
+{
+"en": "Nobody owes you a living; the world owes you only a chance.",
+"bn": "কেউ তোমার জীবিকার দায় নেয়নি; পৃথিবী তোমাকে শুধু একটা সুযোগ দেয়।",
+"by": ""
+},
+{
+"en": "Words spoken in anger cannot be taken back.",
+"bn": "রাগের মাথায় বলা কথা আর ফেরানো যায় না।",
+"by": ""
+},
+{
+"en": "Your future is hidden in your daily routine.",
+"bn": "তোমার ভবিষ্যৎ লুকিয়ে আছে তোমার রোজকার রুটিনে।",
+"by": ""
+},
+{
+"en": "A wise person learns from others' mistakes; a fool insists on making them all.",
+"bn": "বুদ্ধিমান অন্যের ভুল থেকে শেখে; বোকা সব ভুল নিজে করে দেখতে চায়।",
+"by": ""
+},
+{
+"en": "Loneliness is not cured by more people but by real ones.",
+"bn": "একাকীত্ব বেশি মানুষে কাটে না, কাটে সত্যিকারের মানুষে।",
+"by": ""
+},
+{
+"en": "Your ego will cost you more than your mistakes.",
+"bn": "তোমার অহংকার তোমার ভুলের চেয়েও বেশি দামি পড়বে।",
+"by": ""
+},
+{
+"en": "The hardest walk is the walk alone, but it builds the strongest legs.",
+"bn": "একা হাঁটাই সবচেয়ে কঠিন, কিন্তু তাতেই পা সবচেয়ে শক্ত হয়।",
+"by": ""
+},
+{
+"en": "Opportunities look like hard work, so most people miss them.",
+"bn": "সুযোগকে দেখতে পরিশ্রমের মতো লাগে, তাই বেশিরভাগ মানুষ তা হাতছাড়া করে।",
+"by": ""
+},
+{
+"en": "You cannot change people; you can only change how you respond to them.",
+"bn": "মানুষকে বদলানো যায় না; বদলানো যায় তাদের প্রতি তোমার প্রতিক্রিয়া।",
+"by": ""
+},
+{
+"en": "A day planned the night before is a day half won.",
+"bn": "আগের রাতে পরিকল্পনা করা দিন অর্ধেক জেতা দিন।",
+"by": ""
+},
+{
+"en": "Honesty may cost you something today; lies will cost you everything later.",
+"bn": "সততা আজ কিছু দাম নিতে পারে; মিথ্যা পরে সব কেড়ে নেবে।",
+"by": ""
+},
+{
+"en": "Life is short, but most days are long. Fill them well.",
+"bn": "জীবন ছোট, কিন্তু দিনগুলো লম্বা। সেগুলো ভালোভাবে ভরে তোলো।",
+"by": ""
+},
+{
+"en": "Learning never ends; the day you stop learning, you start falling behind.",
+"bn": "শেখা কখনও শেষ হয় না; যেদিন শেখা থামাবে, সেদিন থেকেই পিছিয়ে পড়বে।",
+"by": ""
+},
+{
+"en": "Real wealth is time with the people you love and a body that still works.",
+"bn": "আসল সম্পদ হলো প্রিয়জনের সঙ্গে সময় আর সুস্থ শরীর।",
+"by": ""
+},
+{
+"en": "The shortcut today is often the long road tomorrow.",
+"bn": "আজকের শর্টকাট প্রায়ই কালকের লম্বা রাস্তা হয়ে দাঁড়ায়।",
+"by": ""
+},
+{
+"en": "Your silence about your dreams protects them until they are strong.",
+"bn": "স্বপ্ন শক্ত না হওয়া পর্যন্ত চুপ থাকাই তাকে রক্ষা করে।",
+"by": ""
+},
+{
+"en": "Forgive, not because they deserve it, but because you deserve peace.",
+"bn": "ক্ষমা করো — তারা যোগ্য বলে নয়, তুমি শান্তির যোগ্য বলে।",
+"by": ""
+},
+{
+"en": "Doing the right thing is rarely popular at first.",
+"bn": "সঠিক কাজ শুরুতে খুব কমই জনপ্রিয় হয়।",
+"by": ""
+},
+{
+"en": "Not everyone who smiles at you is your friend; not everyone who corrects you is your enemy.",
+"bn": "যে হাসে সে-ই বন্ধু নয়; যে শুধরে দেয় সে-ই শত্রু নয়।",
+"by": ""
+},
+{
+"en": "The mountain you carry today was a pebble you did not remove yesterday.",
+"bn": "আজ যে পাহাড় বইছ, তা কাল সরাতে না-পারা একটা নুড়ি ছিল।",
+"by": ""
+},
+{
+"en": "A busy mind needs a quiet hour every day.",
+"bn": "ব্যস্ত মনের রোজ এক ঘণ্টা নীরবতা দরকার।",
+"by": ""
+},
+{
+"en": "We suffer more often in imagination than in reality.",
+"bn": "আমরা বাস্তবের চেয়ে কল্পনাতেই বেশি কষ্ট পাই।",
+"by": "Seneca"
+},
+{
+"en": "It is not that we have a short time to live, but that we waste a lot of it.",
+"bn": "জীবন ছোট বলে নয়, আমরা তার অনেকটাই নষ্ট করি বলে সময় কম মনে হয়।",
+"by": "Seneca"
+},
+{
+"en": "No man is free who is not master of himself.",
+"bn": "যে নিজের প্রভু নয়, সে স্বাধীন নয়।",
+"by": "Epictetus"
+},
+{
+"en": "Waste no more time arguing about what a good man should be. Be one.",
+"bn": "ভালো মানুষ কেমন হওয়া উচিত তা নিয়ে তর্কে আর সময় নষ্ট কোরো না। নিজে তেমন হও।",
+"by": "Marcus Aurelius"
+},
+{
+"en": "Arise, awake, and stop not till the goal is reached.",
+"bn": "ওঠো, জাগো, লক্ষ্যে না পৌঁছানো পর্যন্ত থেমো না।",
+"by": "Swami Vivekananda"
+},
+{
+"en": "Take up one idea. Make that one idea your life.",
+"bn": "একটি ভাবনা গ্রহণ করো। সেই একটি ভাবনাকেই তোমার জীবন করে তোলো।",
+"by": "Swami Vivekananda"
+},
+{
+"en": "Lost time is never found again.",
+"bn": "হারানো সময় আর কখনও ফিরে পাওয়া যায় না।",
+"by": "Benjamin Franklin"
+},
+{
+"en": "Well done is better than well said.",
+"bn": "ভালো বলার চেয়ে ভালো করা শ্রেয়।",
+"by": "Benjamin Franklin"
+},
+{
+"en": "The mass of men lead lives of quiet desperation.",
+"bn": "অধিকাংশ মানুষ নীরব হতাশার জীবন কাটায়।",
+"by": "Henry David Thoreau"
+},
+{
+"en": "You cannot cross the sea merely by standing and staring at the water.",
+"bn": "শুধু দাঁড়িয়ে জলের দিকে তাকিয়ে থাকলে সমুদ্র পার হওয়া যায় না।",
+"by": "Rabindranath Tagore"
+},
+{
+"en": "Faith is the bird that feels the light and sings when the dawn is still dark.",
+"bn": "বিশ্বাস সেই পাখি, যে ভোরের অন্ধকারেই আলো অনুভব করে গান গায়।",
+"by": "Rabindranath Tagore"
+},
+{
+"en": "He who has a why to live can bear almost any how.",
+"bn": "বাঁচার একটা 'কেন' যার আছে, সে প্রায় যেকোনো 'কীভাবে' সহ্য করতে পারে।",
+"by": "Friedrich Nietzsche"
+},
+{
+"en": "Knowing is not enough; we must apply. Willing is not enough; we must do.",
+"bn": "জানা যথেষ্ট নয়, প্রয়োগ করতে হবে। ইচ্ছা যথেষ্ট নয়, করতে হবে।",
+"by": "Johann Wolfgang von Goethe"
+},
+{
+"en": "Do tomorrow's work today, and today's work now.",
+"bn": "কালকের কাজ আজ করো, আজকের কাজ এখনই।",
+"by": "Kabir"
+},
+{
+"en": "The best way out is always through.",
+"bn": "বেরোনোর সেরা পথ সবসময় ভেতর দিয়েই।",
+"by": "Robert Frost"
+},
+{
+"en": "Your bank balance can be rebuilt; your health and your time cannot.",
+"bn": "ব্যাংকের টাকা আবার জমানো যায়; স্বাস্থ্য আর সময় নয়।",
+"by": ""
+},
+{
+"en": "Feelings follow actions. Start, and the motivation will come.",
+"bn": "অনুভূতি কাজের পিছু নেয়। শুরু করো, উৎসাহ নিজেই আসবে।",
+"by": ""
+},
+{
+"en": "A person who cannot say 'no' becomes a servant of everyone.",
+"bn": "যে 'না' বলতে পারে না, সে সবার দাস হয়ে যায়।",
+"by": ""
+},
+{
+"en": "Most regrets are about chances not taken, not about chances that failed.",
+"bn": "বেশিরভাগ আফসোস ব্যর্থ চেষ্টার জন্য নয়, না-করা চেষ্টার জন্য।",
+"by": ""
+},
+{
+"en": "Your circle decides your direction.",
+"bn": "তোমার সঙ্গীরাই তোমার দিক ঠিক করে দেয়।",
+"by": ""
+},
+{
+"en": "Pain is unavoidable; staying stuck in it is a choice.",
+"bn": "কষ্ট এড়ানো যায় না; তাতে আটকে থাকা নিজের বেছে নেওয়া।",
+"by": ""
+},
+{
+"en": "Clarity comes from action, not from thinking alone.",
+"bn": "শুধু ভেবে নয়, কাজ করেই স্পষ্টতা আসে।",
+"by": ""
+},
+{
+"en": "The world does not see your intentions, only your actions.",
+"bn": "পৃথিবী তোমার উদ্দেশ্য দেখে না, শুধু কাজ দেখে।",
+"by": ""
+},
+{
+"en": "Every expert was once a beginner who refused to quit.",
+"bn": "প্রত্যেক বিশেষজ্ঞ একসময় এমন এক শিক্ষানবিশ ছিল, যে হাল ছাড়েনি।",
+"by": ""
+},
+{
+"en": "A healthy morning starts the night before, with a phone put away.",
+"bn": "সুস্থ সকাল শুরু হয় আগের রাতে, ফোন সরিয়ে রাখার মধ্যে দিয়ে।",
+"by": ""
+},
+{
+"en": "Be careful what you call normal; it becomes your life.",
+"bn": "কোনটাকে স্বাভাবিক বলছ সাবধান; সেটাই তোমার জীবন হয়ে যায়।",
+"by": ""
+},
+{
+"en": "Whatever you do daily matters more than what you do once in a while.",
+"bn": "মাঝে মাঝে যা করো তার চেয়ে রোজ যা করো তা অনেক বেশি গুরুত্বপূর্ণ।",
+"by": ""
+},
+{
+"en": "One day you will wish you had started today.",
+"bn": "একদিন তুমি ভাববে, ইস! আজ যদি শুরু করতাম।",
+"by": ""
+},
+{
+"en": "Compare yourself only with the person you were yesterday.",
+"bn": "নিজেকে শুধু গতকালের নিজের সঙ্গে তুলনা করো।",
+"by": ""
+},
+{
+"en": "A small leak will sink a great ship.",
+"bn": "ছোট একটা ছিদ্রও বড় জাহাজ ডুবিয়ে দিতে পারে।",
+"by": "Benjamin Franklin"
+},
+{
+"en": "Starting is the hardest part; after that, keep the chain unbroken.",
+"bn": "শুরু করাই সবচেয়ে কঠিন; তারপর শুধু ধারাটা ভাঙতে দিও না।",
+"by": ""
+}
+]
+}

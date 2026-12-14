@@ -867,15 +867,27 @@ function addEarning_(b) {
   return { ok: true, added: added, earn: readEarnings_() };
 }
 
-/* ---------------- daily health: walk steps, water, medicine (Health_Daily tab) ---------------- */
+/* ---------------- daily health: walk steps, water, sleep, medicine (Health_Daily tab) ---------------- */
+const SLEEP_COLS = ['Slept at', 'Woke at', 'Sleep (hours)'];   // the night BEFORE the row's date
+function sleepHours_(a, b) {
+  const t = x => { const m = String(x || '').match(/^(\d{1,2}):(\d{2})/); return m ? (+m[1]) * 60 + (+m[2]) : null; };
+  const x = t(a), y = t(b);
+  if (x === null || y === null) return '';
+  return Math.round((((y - x) % 1440 + 1440) % 1440) / 60 * 100) / 100;
+}
+function hhmm_(v) {
+  if (v instanceof Date) return Utilities.formatDate(v, 'Asia/Kolkata', 'HH:mm');
+  const m = String(v || '').match(/^(\d{1,2}):(\d{2})/); return m ? ('0' + m[1]).slice(-2) + ':' + m[2] : '';
+}
 function healthSheet_() {
   const ss = ss_();
   let sh = ss.getSheetByName(HEALTH_TAB);
   if (sh) return sh;
   sh = ss.insertSheet(HEALTH_TAB);
-  sh.getRange(1, 1, 1, 5 + MEDS.length).setValues([['Date', 'Walk steps', 'Water (litres)'].concat(MEDS, ['Note', 'Updated'])])
+  sh.getRange(1, 1, 1, 8 + MEDS.length).setValues([['Date', 'Walk steps', 'Water (litres)'].concat(SLEEP_COLS, MEDS, ['Note', 'Updated'])])
     .setFontWeight('bold').setBackground('#e8eefc');
-  sh.setFrozenRows(1); sh.setColumnWidth(4 + MEDS.length, 300);
+  sh.setFrozenRows(1); sh.setColumnWidth(7 + MEDS.length, 300);
+  sh.getRange('D2:E2000').setNumberFormat('@');
   return sh;
 }
 function readHealth_(n) {
@@ -883,8 +895,10 @@ function readHealth_(n) {
   if (last < 2) return { meds: MEDS, rows: [] };
   const head = sh.getRange(1, 1, 1, w).getDisplayValues()[0];
   const rows = sh.getRange(2, 1, last - 1, w).getValues().map(r => {
-    const o = { date: r[0] instanceof Date ? ymd_(r[0]) : String(r[0]), steps: Number(r[1]) || 0, water: Number(r[2]) || 0, meds: {}, note: '' };
-    head.forEach((h, c) => { if (MEDS.indexOf(h) >= 0) o.meds[h] = r[c] === true || /^(yes|true|✓)/i.test(String(r[c])); if (h === 'Note') o.note = String(r[c] || ''); });
+    const o = { date: r[0] instanceof Date ? ymd_(r[0]) : String(r[0]), steps: Number(r[1]) || 0, water: Number(r[2]) || 0, meds: {}, note: '',
+                slept: '', woke: '', sleep: 0 };
+    head.forEach((h, c) => { if (MEDS.indexOf(h) >= 0) o.meds[h] = r[c] === true || /^(yes|true|✓)/i.test(String(r[c])); if (h === 'Note') o.note = String(r[c] || '');
+      if (h === 'Slept at') o.slept = hhmm_(r[c]); if (h === 'Woke at') o.woke = hhmm_(r[c]); if (h === 'Sleep (hours)') o.sleep = Number(r[c]) || 0; });
     return o;
   }).filter(o => /^\d{4}-\d{2}-\d{2}$/.test(o.date));
   rows.sort((a, b) => a.date < b.date ? 1 : -1);
@@ -893,6 +907,11 @@ function readHealth_(n) {
 function saveHealth_(b) {
   const sh = healthSheet_(), day = String(b.date || ymd_(new Date()));
   let head = sh.getRange(1, 1, 1, sh.getLastColumn()).getDisplayValues()[0];
+  SLEEP_COLS.forEach((h, k) => { if (head.indexOf(h) < 0) {          // older tabs: add the sleep columns after "Water (litres)"
+    const c = 4 + k; if (c <= sh.getLastColumn()) sh.insertColumnBefore(c);
+    sh.getRange(1, c).setValue(h).setFontWeight('bold').setBackground('#e8eefc');
+    if (k < 2) sh.getRange(2, c, Math.max(1, sh.getMaxRows() - 1), 1).setNumberFormat('@');
+    head = sh.getRange(1, 1, 1, sh.getLastColumn()).getDisplayValues()[0]; } });
   MEDS.forEach(m => { if (head.indexOf(m) < 0) { const c = head.indexOf('Note') + 1 || head.length + 1; sh.insertColumnBefore(c); sh.getRange(1, c).setValue(m).setFontWeight('bold').setBackground('#e8eefc'); head = sh.getRange(1, 1, 1, sh.getLastColumn()).getDisplayValues()[0]; } });
   const last = sh.getLastRow();
   let row = 0;
@@ -901,6 +920,12 @@ function saveHealth_(b) {
   const set = (h, v) => { const c = head.indexOf(h); if (c >= 0) sh.getRange(row, c + 1).setValue(v); };
   if (b.steps !== undefined && b.steps !== '') set('Walk steps', Number(b.steps) || 0);
   if (b.water !== undefined && b.water !== '') set('Water (litres)', Number(b.water) || 0);
+  if (b.slept !== undefined || b.woke !== undefined) {
+    const cs = head.indexOf('Slept at') + 1, cw = head.indexOf('Woke at') + 1;
+    if (cs) sh.getRange(row, cs).setNumberFormat('@').setValue(hhmm_(b.slept));
+    if (cw) sh.getRange(row, cw).setNumberFormat('@').setValue(hhmm_(b.woke));
+    set('Sleep (hours)', sleepHours_(b.slept, b.woke));
+  }
   MEDS.forEach(m => { if (b.meds && m in b.meds) { const c = head.indexOf(m) + 1; sh.getRange(row, c).insertCheckboxes().setValue(!!b.meds[m]); } });
   if (b.note !== undefined) set('Note', String(b.note || ''));
   set('Updated', Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyy-MM-dd HH:mm'));
