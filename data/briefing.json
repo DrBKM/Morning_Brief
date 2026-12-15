@@ -2344,33 +2344,33 @@
   "verdict": {
    "nifty": "No trade / stay flat",
    "banknifty": "No trade / stay flat",
-   "confidence": "Low",
-   "why": "A hawkish Fed, a weak GIFT Nifty and a broad selloff argue against BTST, while the Bank Nifty figures do not reconcile and the index data is Thursday's close, so there is no clear edge for STBT either."
+   "confidence": "Medium",
+   "why": "Overnight US futures are up and FII cash was net buyers, but Asia hit a three-week low, the dollar is at a multi-month high, the trade-deal rally faded, and Nifty is pinned between 25,800 support and 26,000 resistance, so the signals conflict."
   },
   "macro": [
-   "The Fed raised its policy rate by 25bp to 4.00-4.25% on Wednesday and signalled more hikes next year, despite Trump's calls for cuts (AP reports).",
-   "US index futures fell about 0.7% in early Thursday trade, and Nasdaq-100 futures were weaker on AI-related jitters. Today's ET headlines describe Asian tech stocks sliding on the same worry, so the Asian tape is also negative this morning.",
-   "The US 10-year yield was near 4.96% after the Fed decision, and ET's headline on a strong dollar points to tighter global liquidity that can pressure EM flows.",
-   "US data is mixed: November CPI dipped monthly but was still 3.7% annually, retail sales growth hit an 18-month low, and the budget deficit widened. Stagflation-style data keeps the Fed hawkish.",
-   "Crude in the script is 88.67 (-1.15%), but AP put US crude at about $82.15 on Dec 10, so the sources conflict. FII net buying of about 4,986 cr and DII net buying of about 3,944 cr on Dec 10 show no forced selling, but the FII pace is slowing in December."
+   "US index futures rebounded about 0.7% after Monday's 1%+ drop, helped by Oracle's cloud revenue beat, but the S&P 500 is still down roughly 3.8% in December.",
+   "Asian equities fell about 1.6% to a three-week low on fears of further global monetary tightening, with tech and financials weak and a flattening US yield curve pressuring lenders' margins.",
+   "The dollar is near its strongest since April 2025 and Brent is around $85, so the currency and crude backdrop is mixed for India.",
+   "India's November retail inflation rose to 6.17%, above forecasts, which limits rate-cut hopes and sits against the easing in bond yields that the headlines describe.",
+   "Today's US PPI (8:30 am ET, roughly 7 pm IST) and Wednesday's US retail sales land after the Indian close, so overnight gap risk is high. The India-US interim trade deal is still awaiting formal signing and implementation, so the tariff benefit is not yet effective."
   ],
   "micro": [
-   "Nifty closed at 25,719.45 (-0.94%) on Thursday, with the sell-off led by IT, metal and oil & gas heavyweights. GIFT Nifty was about 25,650-25,670 pre-open, signalling a gap-down of roughly 50-70 points.",
-   "Bank Nifty: the script shows 63,869.55 (-0.66%), but the latest close I could verify was 64,155.65 on 8-Dec. This does not reconcile, so Bank Nifty levels are unverified and should be rechecked before any trade.",
-   "Nifty 15-Dec options: PCR 0.61, with call OI addition (about 1.43m) far above put OI addition (about 0.31m). This points to call-side resistance near 26,000 and support near 25,000.",
-   "Bank Nifty options show a put wall at 65,000, which is above the script spot of 63,869.55. This is inconsistent with a normal put wall, so the options levels are unreliable.",
-   "Supply in financials: AU Small Finance Bank raised Rs 6,000 cr via QIP at Rs 960 per share, which can weigh on small-finance and banking names. SAIL's OFS retail tranche also opens Friday."
+   "Nifty opened above 26,000 on the trade-deal headline, then slipped below 25,900 (reports show about 25,835-25,885 midday). The script's 25,932.55 spot does not match those reports, so confirm the live print before acting.",
+   "Nifty technical levels from the reports: 26,000-26,100 resistance and 25,800/25,700 support; the script's options data shows call wall 26000, put wall 25800 and max pain 25900 for today's expiry, so expect pinning around 25,900 into the close.",
+   "Breadth was nearly even (24 advancing, 26 declining in Nifty 50); PSU banks were the only major sector firmly green, while metals, realty and IT dragged.",
+   "Bank Nifty was around 64,100-64,300 in morning reports, below the 64,391.65 prior close; the script's put wall and max pain sit at 64,000, and the call wall at 66,000 is far away, so the index is in a range with no clean overnight edge.",
+   "Exporter stocks spiked on the deal (single-day moves up to about 15%), but after that spike the gains faded, so chasing them overnight is not supported by the data."
   ],
   "stocks": [],
   "risks": [
-   "Timing and data: it is 08:22 IST, pre-open, so there is no afternoon close or live news yet. All index figures are Thursday's 10-Dec close, not today's session.",
-   "Source conflicts: Bank Nifty spot and option levels do not reconcile, and crude (88.67 vs about 82) differs by source. Gold (105.57) and silver (148.24) quotes look non-standard, so they were not used.",
-   "Gap-down risk: hawkish Fed signals, US futures weakness and an AI-led tech selloff could widen the Nifty gap-down at the open.",
-   "Rate and yield risk: the US 10-year near 5% and a firm dollar can keep foreign flows cautious, especially with December FII buying slowing.",
-   "Options positioning: heavy call OI build near 26,000 on the 15-Dec Nifty expiry could cap any rebound.",
-   "Event risk: US AI and tech earnings this week and US inflation or Fed-speak can reset sentiment overnight. Any BTST in a gap-down setup carries overnight gap risk, so stay flat unless levels reconcile and a clear trend appears."
+   "Overnight gap risk from US PPI tonight and US retail sales on Wednesday, plus any shift in Fed tightening expectations.",
+   "Possible reversal if Asian weakness and the strong dollar persist, or if FII flows turn negative after one day of net buying.",
+   "Trade-deal fine print or delays in formal signing could unwind the export rally and weigh on sentiment.",
+   "Expiry-day pinning near 25,900 (Nifty) and the 25,800 put wall could make next-morning moves sharp if broken.",
+   "Bank Nifty is near its 64,000 support with weak financials; a break below could extend losses.",
+   "Data inconsistency: the script's 12:30 spot levels differ from the morning reports, so treat price levels as unverified until checked against a live feed."
   ],
-  "time": "2026-12-11 08:22"
+  "time": "2026-12-15 12:30"
  },
  "kept": [
   "events"
