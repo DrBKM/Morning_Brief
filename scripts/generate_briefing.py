@@ -281,32 +281,43 @@ QUANTUM_WORDS = ("quantum", "qubit", "entangl", "coheren", "magnon-photon", "cav
 # Facebook (in Bengali): a burning social problem here that developed countries solved with science & technology,
 # and how the Vedic / ancient Indian way supports the same answer. One issue a day, rotating, no repeat for a month.
 FB_ISSUES = [
-    "road accidents and unsafe driving", "air pollution and stubble / waste burning", "garbage on streets and open dumping",
-    "plastic waste in rivers and ponds", "water scarcity and falling groundwater", "floods and waterlogging in towns",
-    "arsenic and fluoride in drinking water", "food adulteration", "fake medicines and self-medication with antibiotics",
-    "snakebite deaths in villages", "dengue and mosquito-borne disease", "open defecation and poor sanitation",
-    "child marriage and girls leaving school", "dowry and violence against women", "superstition, witch-hunting and black magic",
-    "online fraud and cyber crime", "mobile phone addiction in children", "rising diabetes and lifestyle disease",
-    "malnutrition and anaemia in mothers and children", "heat waves and urban heat", "deforestation and loss of jungles",
-    "elephant-human conflict in Jangalmahal", "farmer distress, crop loss and poor storage", "unemployment and brain drain",
-    "migrant workers' safety", "lack of doctors in rural areas", "exam paper leaks and cheating", "old people living alone",
-    "mental health stigma and loneliness", "noise pollution and loudspeakers", "traffic jams and poor public transport",
-    "corruption and red tape in offices", "drunk driving and alcoholism", "fire safety in markets and hospitals",
-    "stray dogs and rabies", "lightning deaths in the monsoon", "soil degradation from chemical overuse",
+    "The Godfather (1972)", "The Shawshank Redemption (1994)", "Citizen Kane (1941)", "Casablanca (1942)",
+    "Pather Panchali (1955)", "Apur Sansar (1959)", "Aparajito (1956)", "Charulata (1964)", "Jalsaghar (1958)",
+    "Meghe Dhaka Tara (1960)", "Nayak (1966)", "Sholay (1975)", "Mother India (1957)", "Pyaasa (1957)",
+    "Mughal-e-Azam (1960)", "Do Bigha Zamin (1953)", "Awaara (1951)", "Guide (1965)", "Lagaan (2001)",
+    "3 Idiots (2009)", "Dilwale Dulhania Le Jayenge (1995)", "Taare Zameen Par (2007)", "Dangal (2016)",
+    "Schindler's List (1993)", "12 Angry Men (1957)", "Vertigo (1958)", "Psycho (1960)", "Rear Window (1954)",
+    "Sunset Boulevard (1950)", "Singin' in the Rain (1952)", "It's a Wonderful Life (1946)",
+    "Gone with the Wind (1939)", "The Wizard of Oz (1939)", "Modern Times (1936)", "City Lights (1931)",
+    "The Great Dictator (1940)", "Metropolis (1927)", "Battleship Potemkin (1925)", "Seven Samurai (1954)",
+    "Rashomon (1950)", "Ikiru (1952)", "Tokyo Story (1953)", "Spirited Away (2001)", "My Neighbor Totoro (1988)",
+    "Grave of the Fireflies (1988)", "Bicycle Thieves (1948)", "La Dolce Vita (1960)", "8½ (1963)",
+    "Cinema Paradiso (1988)", "Life Is Beautiful (1997)", "The Seventh Seal (1957)", "Wild Strawberries (1957)",
+    "The 400 Blows (1959)", "Breathless (1960)", "Amélie (2001)", "Children of Paradise (1945)",
+    "La Grande Illusion (1937)", "Pan's Labyrinth (2006)", "Parasite (2019)", "Oldboy (2003)",
+    "In the Mood for Love (2000)", "Crouching Tiger, Hidden Dragon (2000)", "Yi Yi (2000)", "A Separation (2011)",
+    "Children of Heaven (1997)", "Taste of Cherry (1997)", "Central Station (1998)", "City of God (2002)",
+    "Roma (2018)", "The Godfather Part II (1974)", "Apocalypse Now (1979)", "Taxi Driver (1976)",
+    "Raging Bull (1980)", "Goodfellas (1990)", "Pulp Fiction (1994)", "Forrest Gump (1994)",
+    "The Silence of the Lambs (1991)", "Star Wars (1977)", "The Empire Strikes Back (1980)", "Jaws (1975)",
+    "E.T. the Extra-Terrestrial (1982)", "Raiders of the Lost Ark (1981)", "Blade Runner (1982)",
+    "2001: A Space Odyssey (1968)", "A Clockwork Orange (1971)", "One Flew Over the Cuckoo's Nest (1975)",
+    "Lawrence of Arabia (1962)", "Ben-Hur (1959)", "The Bridge on the River Kwai (1957)",
+    "Dr. Strangelove (1964)", "To Kill a Mockingbird (1962)", "On the Waterfront (1954)",
+    "Some Like It Hot (1959)", "Roman Holiday (1953)", "The Lord of the Rings: The Return of the King (2003)",
+    "Titanic (1997)", "The Dark Knight (2008)", "Inception (2010)", "Interstellar (2014)", "Gladiator (2000)",
 ]
-FB_SEASON = {"lightning deaths in the monsoon": range(4, 10), "heat waves and urban heat": range(3, 7),
-             "dengue and mosquito-borne disease": range(6, 12), "floods and waterlogging in towns": range(6, 11),
-             "snakebite deaths in villages": range(5, 11)}     # months when these issues are in season
-FB_FLAIR = ("quote", "shayari", "song")      # rotates: a short quote, an original shayari, or a song to add on Facebook
-_key = lambda x: re.sub(r"\W+", " ", str(x or "").lower()).strip()[:90]
+FB_SEASON = {}     # months when these issues are in season
+FB_FLAIR = ("চার লাইনের ছড়া", "দোহা (২ লাইন)", "মুক্তছন্দ কবিতা")      # rotates: a short quote, an original shayari, or a song to add on Facebook
+_key = lambda x: re.sub(r"[^\w\u0980-\u09FF]+", " ", str(x or "").lower()).strip()[:90]
 
 
 def social_posts(papers, headlines, cands=None, history=None):
-    """Daily drafts: one LinkedIn post (quantum-leaning) on his field, one Facebook post on a news problem,
+    """Daily drafts: one LinkedIn post (quantum-leaning) and one Bengali film poem for Facebook,
     with nothing repeated from the last NO_REPEAT_DAYS days."""
     since = (NOW - timedelta(days=NO_REPEAT_DAYS)).strftime("%Y-%m-%d")
     hist = [h for h in (history or []) if h.get("date", "") >= since]
-    used = {_key(v) for h in hist for v in (h.get("li_link"), h.get("li_title"), h.get("fb_link"), h.get("fb_title")) if v}
+    used = {_key(v) for h in hist for v in (h.get("li_link"), h.get("li_title")) if v}
 
     # paper pool: this week's picks + other fresh candidates, minus anything posted in the last month; quantum first
     pool, seen = [], set()
@@ -321,25 +332,18 @@ def social_posts(papers, headlines, cands=None, history=None):
     pblock = "\n".join(f"[{i}] {'(QUANTUM) ' if isq(p) else ''}{p.get('title')} :: {p.get('source')} :: {p.get('why')}"
                        for i, p in enumerate(pool)) or "(no unused papers)"
 
-    kind = ("Bengal", "National", "Rare global")[NOW.toordinal() % 3]      # news pool rotates; the issue list drives the topic
-    flair = FB_FLAIR[(NOW.toordinal() // 3) % 3]
-    used_iss = {h.get("fb_issue", "") for h in hist}
-    season = [x for x in FB_ISSUES if NOW.month in FB_SEASON.get(x, range(1, 13))]
-    left_iss = [x for x in season if x not in used_iss] or season
-    issue = left_iss[NOW.toordinal() % len(left_iss)]
-    news = [n for n in (fetch_social_news(kind) or headlines or [])
-            if isinstance(n, dict) and _key(n.get("link")) not in used and _key(n.get("title")) not in used]
-    hblock = "\n".join(f"[{i}] [{h.get('source', '')}] {h.get('title', '')}" for i, h in enumerate(news[:24])) or "(no headlines)"
+    # film of the day: skip films used in the last NO_REPEAT_DAYS days, then rotate
+    flair = FB_FLAIR[(NOW.toordinal() // 3) % len(FB_FLAIR)]
+    used_movies = {h.get("fb_issue", "") for h in hist}
+    left = [m for m in FB_ISSUES if m not in used_movies] or FB_ISSUES
+    movie = left[NOW.toordinal() % len(left)]
     flair_rule = {
-        "quote": "Open with ONE short, well-known quote that fits (Rabindranath Tagore, Swami Vivekananda, Kazi Nazrul Islam, "
-                 "Sri Ramakrishna, Gandhi, Einstein or similar), in Bengali. Use only a quote you are sure is genuinely theirs; give the name.",
-        "shayari": "Open with an ORIGINAL two-line Bengali kobita / chhora you write yourself on the theme. Mark it '— মৌলিক'. Do not copy any poet.",
-        "song": "Suggest ONE well-known song (Bengali preferred, or Hindi) whose mood fits, to add as Facebook music: only the song title, "
-                "film/album and singer. Do NOT quote any lyrics.",
+        "চার লাইনের ছড়া": "A 4-line rhymed chhora in simple Bengali (AABB or ABAB rhyme).",
+        "দোহা (২ লাইন)": "A 2-line doha-style couplet in Bengali, the two lines rhyming.",
+        "মুক্তছন্দ কবিতা": "A 6-8 line free-verse Bengali kobita, no rhyme needed.",
     }[flair]
     recent_li = "; ".join(h.get("li_topic", "") for h in hist if h.get("li_topic")) or "none"
-    recent_fb = "; ".join(h.get("fb_topic", "") for h in hist if h.get("fb_topic")) or "none"
-    recent_q = "; ".join(h.get("quote", "") for h in hist if h.get("quote")) or "none"
+
     prompt = f"""Today is {TODAY}. Write two social-media drafts for {POST_ME}.
 
 1) LINKEDIN post (professional, first person, AT LEAST 200 words: aim for 220-300 words, not counting hashtags;
@@ -353,39 +357,26 @@ numbers or claims the summary does not give. If the list is empty, write on a qu
 results. End with 4-6 hashtags.
 Do NOT repeat these topics from the last month: {recent_li}
 
-2) FACEBOOK post — WRITE IT ENTIRELY IN BENGALI (Bengali script, simple everyday Bengali, 150-230 words).
-Today's social issue: {issue} (in India / West Bengal; if one of today's news items below is about this issue or a
-closely related one, use it as the hook and give its number; otherwise news = null).
-Structure:
-  a) a strong, attention-grabbing opening line about how serious the problem is here (sensational in tone, but TRUE:
-     no invented numbers; use a figure only if you are sure it is real and widely reported, and say roughly where from);
-  b) how one or two DEVELOPED countries (name them) actually overcame or greatly reduced this problem with science,
-     technology and good systems (real, well-known examples, e.g. Sweden's Vision Zero, Singapore's NEWater, Japan's
-     disaster engineering, Netherlands' flood control; be accurate);
-  c) how the Vedic / ancient Indian way supports the same solution: a real, well-known idea, practice or verse from the
-     Vedas, Upanishads, Ayurveda or Indian tradition (for example the Bhumi Sukta's "Mata Bhumih putro aham prithivyah",
-     respect for water, cleanliness, self-discipline). Quote Sanskrit ONLY if you are certain of the exact words and
-     source; otherwise describe the idea. No pseudo-science, no claims that the Vedas contained modern technology;
-  d) 2-3 practical things we can do here, from families to panchayats, and an encouraging closing line.
-No party politics, no blaming individuals or communities. 2-4 emojis in the text, end with 3-5 hashtags (Bengali or English).
-{flair_rule}
+2) FACEBOOK post: a short ORIGINAL POEM WRITTEN ENTIRELY IN BENGALI (Bengali script, simple emotional everyday
+Bengali), inspired by the classic film "{movie}".
+Form: {flair}. {flair_rule}
+Rules:
+  a) capture the film's central feeling or theme; no spoilers of the ending;
+  b) write your own words: do NOT copy any song lyrics, dialogue or lines from the film or from any poet;
+  c) the post text = a one-line Bengali title, the poem, then the last line "🎬 {movie}", then 3-5 hashtags
+     (Bengali or English, e.g. #বাংলা_কবিতা #ক্লাসিক_সিনেমা), with 1-2 emojis in all.
 Also give a PICTURE idea (one line, in English) and 2-4 English search words to find a free photo.
-Do NOT repeat these topics from the last month: {recent_fb}
-Do NOT reuse these quotes / poems / songs: {recent_q}
 
 Papers (not used in the last month):
 {pblock}
 
-Today's news ({kind}):
-{hblock}
-
 {JSON_ONLY} Schema:
 {{"linkedin": {{"paper": <paper number or null>, "topic": "short topic", "text": "the full post with hashtags"}},
-  "facebook": {{"news": <news number or null>, "topic": "short problem title in Bengali",
-               "countries": "developed countries used as examples", "vedic": "the Vedic / Indian idea used, one line",
-               "flair": {{"type": "{flair}", "text": "the quote / shayari with meaning / song title - film - singer", "by": "author or 'original' or singer"}},
+  "facebook": {{"news": null, "topic": "{movie}",
+               "flair": {{"type": "{flair}", "text": "the poem only", "by": "original"}},
                "picture": "one-line picture idea", "photo_words": "2-4 words",
-               "text": "the full post (starting with the quote or shayari if any) with emojis and hashtags"}}}}"""
+               "text": "the full post: title, poem, film line and hashtags"}}}}"""
+
     tries = []
     def _ok(x):
         tries.append(1)
@@ -398,10 +389,7 @@ Today's news ({kind}):
     i = li.get("paper")
     if isinstance(i, int) and 0 <= i < len(pool):
         li["source"], li["link"], li["paper_title"] = pool[i].get("source", ""), pool[i].get("link", ""), pool[i].get("title", "")
-    fb["scope"], fb["issue"] = kind, issue
-    j = fb.get("news")
-    if isinstance(j, int) and 0 <= j < len(news):
-        fb["source"], fb["link"], fb["news_title"] = news[j].get("source", ""), news[j].get("link", ""), news[j].get("title", "")
+    fb["scope"], fb["issue"], fb["topic"] = "Film poem", movie, movie     # fb_issue / fb_topic feed the no-repeat history
     for x in (li, fb):
         x["date"] = NOW.strftime("%Y-%m-%d")
     return {"linkedin": li if li.get("text") else None, "facebook": fb if fb.get("text") else None}
