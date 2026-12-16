@@ -716,7 +716,7 @@
   <div class="band span12" id="grp-studio" style="background-image:url(assets/band-day.svg)"><h3>Create &amp; share</h3><p>LinkedIn / Facebook drafts, shared YouTube ideas and your video workflow</p></div>
 <section class="card span12" id="sec-posts">
     <h2>S1 · Post Drafts — LinkedIn &amp; Facebook <span class="tag live" id="tagPosts">new each morning</span></h2>
-    <p class="sub">A fresh LinkedIn post on your field, leaning to quantum approaches, and a Facebook post <b>in Bengali</b> on a burning social problem here, how developed countries solved it with science and technology, and how the Vedic way supports it, with a quote / poem / song and a picture idea. No paper, story, topic or quote is repeated within 30 days. Edit here, press <b>Copy</b>, then paste in LinkedIn / Facebook. Press <b>♥ Save to sheet</b> (after Unlock) to keep a draft you like in the <b>Social_Posts</b> tab.</p>
+    <p class="sub">A fresh LinkedIn post on your field, leaning to quantum approaches, and a Facebook post <b>in Bengali</b>: a short original poem inspired by one of the 100 all-time great films, with a picture idea. No paper, film or topic is repeated within 30 days. Edit here, press <b>Copy</b>, then paste in LinkedIn / Facebook. Press <b>♥ Save to sheet</b> (after Unlock) to keep a draft you like in the <b>Social_Posts</b> tab.</p>
     <div class="posts">
       <div class="post">
         <h4><span class="pill" style="background:#0a66c2;color:#fff;border-color:#0a66c2">LinkedIn</span><span id="liTopic">—</span></h4>
@@ -2164,14 +2164,13 @@ function showPosts(p){
     const dd=(d.date||'').slice(8,10)+'/'+(d.date||'').slice(5,7);
     document.getElementById(w+'Src').innerHTML=(k==='linkedin'
       ? (d.link?`Based on: <a href="${esc(d.link)}" target="_blank" rel="noopener">${esc(d.source||'paper')}</a>`:'General post on the field')
-      : (d.link?`${esc(d.scope||'')} news · from <a href="${esc(d.link)}" target="_blank" rel="noopener">${esc(d.source||'news')}</a>`:esc((d.scope||'')+' news')))+` · drafted ${dd}`;
+      : `🎬 ${esc(d.scope||'Film poem')}`)+` · drafted ${dd}`;
     let t=d.text; try{ const e=localStorage.getItem(PKEY(w)); if(e) t=e; }catch(e){}
     const ta=document.getElementById(w+'Text'); ta.value=t;
     if(k==='facebook'){
       const f=d.flair||{}, q=encodeURIComponent(d.photo_words||d.topic||'');
-      const lab={quote:'💬 Quote',shayari:'✍️ মৌলিক কবিতা',song:'🎵 Song to add on Facebook'}[f.type]||'✨';
+      const lab=f.type?'✍️ '+f.type:'✨';
       document.getElementById('fbExtra').innerHTML=(f.text?`<div class="fl"><small>${lab}</small>${esc(f.text)}${f.by?` — <i>${esc(f.by)}</i>`:''}</div>`:'')+
-        (d.countries||d.vedic?`<div>🌍 <b>Solved in:</b> ${esc(d.countries||'—')}${d.vedic?` · 🕉️ <b>Vedic link:</b> ${esc(d.vedic)}`:''}</div>`:'')+
         (d.picture?`<div>🖼️ <b>Picture idea:</b> ${esc(d.picture)}</div>`:'')+
         (q?`<div>Free photos: <a href="https://unsplash.com/s/photos/${q}" target="_blank" rel="noopener">Unsplash ↗</a><a href="https://pixabay.com/images/search/${q}/" target="_blank" rel="noopener">Pixabay ↗</a><a href="https://www.pexels.com/search/${q}/" target="_blank" rel="noopener">Pexels ↗</a></div>`:'');
     }
