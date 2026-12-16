@@ -2298,32 +2298,32 @@
    "nifty": "No trade / stay flat",
    "banknifty": "No trade / stay flat",
    "confidence": "Medium",
-   "why": "Overnight US futures are up and FII cash was net buyers, but Asia hit a three-week low, the dollar is at a multi-month high, the trade-deal rally faded, and Nifty is pinned between 25,800 support and 26,000 resistance, so the signals conflict."
+   "why": "Nifty fell 0.66% with heavy call-side OI build above 26,000 and DII selling, while Bank Nifty fell 1.41% below its 64,000 max pain; the overnight US Fed-hike and dollar backdrop is unresolved, and I could not verify any afternoon or post-close news."
   },
   "macro": [
-   "US index futures rebounded about 0.7% after Monday's 1%+ drop, helped by Oracle's cloud revenue beat, but the S&P 500 is still down roughly 3.8% in December.",
-   "Asian equities fell about 1.6% to a three-week low on fears of further global monetary tightening, with tech and financials weak and a flattening US yield curve pressuring lenders' margins.",
-   "The dollar is near its strongest since April 2025 and Brent is around $85, so the currency and crude backdrop is mixed for India.",
-   "India's November retail inflation rose to 6.17%, above forecasts, which limits rate-cut hopes and sits against the easing in bond yields that the headlines describe.",
-   "Today's US PPI (8:30 am ET, roughly 7 pm IST) and Wednesday's US retail sales land after the Indian close, so overnight gap risk is high. The India-US interim trade deal is still awaiting formal signing and implementation, so the tariff benefit is not yet effective."
+   "Fed rate-hike expectations are firm: the Fed raised rates 25 bps on Dec 9 to 4%-4.25%, and futures reportedly price roughly 80% odds of another hike at the January 27 meeting, which keeps global liquidity and risk appetite under pressure.",
+   "The dollar index was supported by hot November core producer inflation, which pushes against EM equities and foreign-flow appetite in India.",
+   "Gold (-0.01%) and silver (-0.45%) are drifting lower in the script data, consistent with the hawkish Fed backdrop rather than a safe-haven bid.",
+   "Crude fell to 82.56 (-0.73%) after a sharp slide from about 90 earlier this month, which eases India's import-bill and inflation pressure, but the move is not yet decisive.",
+   "Global cues are mixed to weak: China's November activity disappointed, Japan's exports missed estimates, US wholesale prices fell 0.1% while core rose 0.4%, and Nvidia is down about 50% from its high."
   ],
   "micro": [
-   "Nifty opened above 26,000 on the trade-deal headline, then slipped below 25,900 (reports show about 25,835-25,885 midday). The script's 25,932.55 spot does not match those reports, so confirm the live print before acting.",
-   "Nifty technical levels from the reports: 26,000-26,100 resistance and 25,800/25,700 support; the script's options data shows call wall 26000, put wall 25800 and max pain 25900 for today's expiry, so expect pinning around 25,900 into the close.",
-   "Breadth was nearly even (24 advancing, 26 declining in Nifty 50); PSU banks were the only major sector firmly green, while metals, realty and IT dragged.",
-   "Bank Nifty was around 64,100-64,300 in morning reports, below the 64,391.65 prior close; the script's put wall and max pain sit at 64,000, and the call wall at 66,000 is far away, so the index is in a range with no clean overnight edge.",
-   "Exporter stocks spiked on the deal (single-day moves up to about 15%), but after that spike the gains faded, so chasing them overnight is not supported by the data."
+   "Flows were mixed on Dec 15: FII/FPI were net buyers of about Rs 1,068 cr while DIIs were net sellers of about Rs 2,476 cr, so domestic institutions are not cushioning the index.",
+   "Nifty options (22-Dec expiry) show call OI build of about 8.05 lakh against put OI build of about 3.45 lakh, with the call wall at 26,000 capping upside; PCR 0.69 is on the low side.",
+   "Bank Nifty spot (63,483) sits below the 64,000 max pain and the 64,000 to 64,500 zone that earlier acted as support; the 63,700 to 64,000 area is the nearest support cited in the data, and the 65,000 put wall is far above.",
+   "Bank Nifty fell 1.41% against Nifty's 0.66%, so banks are underperforming and dragging the index, which weakens the case for a BTST long on the index.",
+   "No Indian results or policy events were confirmed for Wednesday in the sources I could reach, so tomorrow's opening depends on overnight US and Asian cues rather than a known domestic catalyst."
   ],
   "stocks": [],
   "risks": [
-   "Overnight gap risk from US PPI tonight and US retail sales on Wednesday, plus any shift in Fed tightening expectations.",
-   "Possible reversal if Asian weakness and the strong dollar persist, or if FII flows turn negative after one day of net buying.",
-   "Trade-deal fine print or delays in formal signing could unwind the export rally and weigh on sentiment.",
-   "Expiry-day pinning near 25,900 (Nifty) and the 25,800 put wall could make next-morning moves sharp if broken.",
-   "Bank Nifty is near its 64,000 support with weak financials; a break below could extend losses.",
-   "Data inconsistency: the script's 12:30 spot levels differ from the morning reports, so treat price levels as unverified until checked against a live feed."
+   "US PPI and Fed-speak: a further upside surprise in inflation or a hawkish Fed comment could push US futures and Asian markets lower and hit Indian banks and high-beta names overnight.",
+   "Trump-Xi meeting at the G20 and trade-related headlines could swing risk sentiment in either direction at short notice.",
+   "Crude and rupee: a rebound in crude or further rupee weakness would revive FII selling and inflation worries.",
+   "Bank-specific or private bank news overnight could gap Bank Nifty sharply, and its wide 63,500 to 65,000 range leaves little margin for a BTST or STBT stop.",
+   "Data conflicts: sources disagree on recent closes (for example Nifty prior close of 25,900.60 versus 25,931.5 in the script) and I could not confirm the afternoon session or any US futures move after 3 pm IST, so verify live prices before acting.",
+   "Expiry-related positioning: the 22-Dec Nifty expiry and the 29-Dec Bank Nifty expiry can cause pinning and sharp moves near max pain levels."
   ],
-  "time": "2026-12-15 12:30"
+  "time": "2026-12-16 10:01"
  },
  "kept": []
 }
