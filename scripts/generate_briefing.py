@@ -278,8 +278,7 @@ POST_ME = ("Dr. Bipul Kumar Mahato, experimental physicist (Ph.D., S. N. Bose Na
 NO_REPEAT_DAYS = 30   # a paper, news story, topic or quote is not used again within this many days
 QUANTUM_WORDS = ("quantum", "qubit", "entangl", "coheren", "magnon-photon", "cavity", "superconduct", "topolog",
                  "nv cent", "spin qubit", "quantum sens", "quantum comput", "quantum magnon")
-# Facebook (in Bengali): a burning social problem here that developed countries solved with science & technology,
-# and how the Vedic / ancient Indian way supports the same answer. One issue a day, rotating, no repeat for a month.
+# Facebook (in Bengali): one short original Bengali poem a day, inspired by one of the 100 great films.
 FB_ISSUES = [
     "The Godfather (1972)", "The Shawshank Redemption (1994)", "Citizen Kane (1941)", "Casablanca (1942)",
     "Pather Panchali (1955)", "Apur Sansar (1959)", "Aparajito (1956)", "Charulata (1964)", "Jalsaghar (1958)",
