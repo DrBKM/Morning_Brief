@@ -631,7 +631,16 @@ function saveApplied_(b) {
   sh.insertRowAfter(3);
   if (sh.getLastRow() >= 5) sh.getRange(5, 1, 1, width).copyTo(sh.getRange(4, 1, 1, width), SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
   sh.getRange(4, 1, 1, width).setValues([row]);
+  linkJobCell_(sh, m, val);
   return { ok: true, row: 4 };
+}
+// the job title cell (your "Job applications" column) becomes a clickable link to the advertisement
+function linkJobCell_(sh, m, val) {
+  const url = String(val.url || '').trim(); if (!/^https?:\/\//i.test(url)) return;
+  const col = m.post !== undefined ? m.post : m.url; if (col === undefined) return;
+  const text = String((col === m.post ? val.post : '') || url);
+  try { sh.getRange(4, col + 1).setRichTextValue(SpreadsheetApp.newRichTextValue().setText(text).setLinkUrl(url).build()); }
+  catch (e) { sh.getRange(4, col + 1).setFormula('=HYPERLINK("' + url.replace(/"/g, '%22') + '","' + text.replace(/"/g, "'") + '")'); }
 }
 function readApplied_() {
   const sh = ss_().getSheetByName(JOB_TAB);

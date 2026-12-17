@@ -842,38 +842,93 @@ Aggregators to discover adverts (always give the OFFICIAL notice link if the sea
   sarkariresult.com, employment news."""
 
 
-def gov_jobs():
-    prompt = f"""Today is {TODAY}. Use web search to find currently OPEN government job adverts in India (last date not
-passed) for a candidate who is OVER 40 YEARS OF AGE and holds an M.Sc. and Ph.D. in Physics with long research
-experience (nanomagnetism, spintronics; also AI and quantum computing).
+GOV_CANDIDATE = """the candidate is an OBC-NCL (Other Backward Class, non-creamy layer) Indian citizen, AGED UP TO 43,
+with B.Sc., M.Sc. and Ph.D. in Physics and 10+ years of research experience (experimental nanomagnetism, spintronics,
+magnetic thin films, lab instruments, micromagnetic simulation; also AI and quantum computing)"""
 
-Rules:
-- Age: include only posts where a candidate above 40 can apply: upper age limit 40 or more, no upper limit,
-  or an age relaxation for experienced / Ph.D. / in-service candidates that reaches above 40. State the age limit.
-- Pay: at least INR 50,000 per month (7th CPC Level 9 or higher, WB ROPA 2019 Level 15 or higher, or a stated
-  consolidated pay of 50,000+). Give the advertised pay and an INR per-month estimate.
-- Any post a physics Ph.D. qualifies for: Assistant / Associate Professor, Lecturer, Scientist / Scientific Officer,
-  Research Officer, Technical Officer, Senior Scientific Assistant, Principal, Education Officer, Examiner of Patents,
-  administrative posts open to any graduate with an age limit above 40, etc.
-- Priority: West Bengal first, then central government, then other states.
-- Up to 15 posts, newest first.
+GOV_RULES = """Rules:
+- Age: include a post ONLY if a 43-year-old OBC-NCL candidate can apply: the general upper age limit is 40 or more
+  (OBC gets +3 years, so 40 becomes 43), or there is no upper limit, or the advert gives a Ph.D. / experience
+  relaxation that reaches 43. Exclude posts whose OBC limit stays below 43 (e.g. general 35 -> OBC 38).
+  Write the age as e.g. "40 (OBC 43)".
+- Pay: NO minimum salary. Include every Group A, Group B and Group C post (and PSU officer, supervisor or
+  technician grades) of any pay; leave out only Group D / Multi-Tasking Staff (MTS), peon, attendant, helper and
+  similar posts (7th CPC Level 1). Give the advertised level/scale and the INR per-month figure if known.
+- Posts a physics M.Sc./Ph.D. qualifies for, for example: Laboratory Assistant, Technician, Junior Assistant / clerk,
+  Technical Assistant, Senior Technical Assistant,
+  Junior / Senior Technical Superintendent, Technical Officer, Senior / Principal Technical Officer,
+  Scientific Assistant, Scientific Officer, Scientist B/C/D, Research Officer, Instrumentation / Laboratory Officer,
+  Assistant / Associate Professor, Lecturer, Education Officer, Examiner of Patents, Assistant Registrar and
+  other administrative posts open to any graduate or postgraduate, PSU Executive / Officer / Engineer / Manager
+  posts open to M.Sc. Physics (R&D, quality, instrumentation, nuclear, electronics).
+- Only adverts that are OPEN today (last date not passed). Newest first. Use only facts from your search
+  results; give the OFFICIAL advert or apply page URL when the search shows it, else the page where you found it.
+  Do not invent deadlines, salaries or age limits: write "see advert" if unknown."""
+
+GOV_SCHEMA = """{"gov_jobs": [{"scope": "West Bengal" | "Central" | "Other state", "state": "...", "post": "...",
+   "organisation": "...", "qualification": "short", "age": "...", "pay": "...", "deadline": "...", "url": "..."}]}"""
+
+GOV_SEARCHES = [
+    ("institutes", """Search the career / recruitment pages and recent adverts of: all IITs including IIT (ISM) Dhanbad,
+NITs, IISERs, IISc, IIITs, central universities (curec.samarth.ac.in), CSIR labs, DAE (BARC, VECC Kolkata, SINP, IOP,
+RRCAT, IPR, UGC-DAE CSR), DRDO, ISRO centres, IMD, IUAC, S. N. Bose Centre, IACS, Bose Institute and other
+government research institutes, especially NON-TEACHING TECHNICAL and SCIENTIFIC posts (Technical Assistant,
+Technical Superintendent, Technical Officer, Scientific Officer, Scientist). Also employmentnews.gov.in.
+Aggregators to discover them: freejobalert.com, linkingsky.com, mysarkarinaukri.com, karmasandhan.com, biotecnika.org."""),
+    ("psc-psu", """Search government commissions and PSUs: West Bengal first (psc.wb.gov.in WBPSC, wbcsc.org.in
+WB College Service Commission, westbengalssc.com, wbhealth.gov.in, WB state labs and universities), then UPSC
+(upsc.gov.in/advertisements), SSC, state PSCs nearby (Jharkhand jpsc.gov.in, Odisha opsc.gov.in, Bihar, Assam) and others,
+and PSUs (BEL, BHEL, NTPC, ONGC, SAIL, NPCIL, BHAVINI, ECIL, HAL, IOCL, GAIL, NLC, Coal India, SECI, ...) recruiting
+experienced M.Sc. Physics / Ph.D. candidates. Aggregators: freejobalert.com, linkingsky.com, sarkariresult.com,
+psuconnect.in, employment news."""),
+]
+
+
+def gov_jobs():
+    """Two separate web searches (institutes; commissions and PSUs), merged."""
+    out, seen = [], set()
+    for name, where in GOV_SEARCHES:
+        prompt = f"""Today is {TODAY}. Use web search to find currently OPEN government and PSU job adverts in India for
+which {GOV_CANDIDATE} can apply.
+
+{GOV_RULES}
+- Up to 25 posts.
 
 Where to look:
-{GOV_SITES}
-
-Use only facts from your search results; give the page URL where you found each post. Do not invent
-deadlines, salaries or age limits: write "see advert" if unknown.
+{where}
 
 {JSON_ONLY} Schema:
-{{"gov_jobs": [{{"scope": "West Bengal" | "Central" | "Other state", "state": "...", "post": "...",
-   "organisation": "...", "qualification": "short", "age": "...", "pay": "...", "deadline": "...", "url": "..."}}]}}"""
-    text, urls = claude(prompt, SEARCH_MODEL, 5000, search=True, max_uses=8)
-    d = parse_json(text)
-    for it in d.get("gov_jobs", []):
-        if it.get("url") and it["url"] not in urls:
-            it["url"] = ""
-        it.setdefault("institution", it.get("organisation", ""))     # so merge_jobs can key posts without a link
-    return d.get("gov_jobs") or []
+{GOV_SCHEMA}"""
+        try:
+            text, urls = claude(prompt, SEARCH_MODEL, 6000, search=True, max_uses=10)
+            d = parse_json(text)
+        except Exception as ex:
+            log(f"[warn] government jobs ({name}): {ex}")
+            continue
+        for it in d.get("gov_jobs", []) or []:
+            if not isinstance(it, dict):
+                continue
+            if it.get("url") and it["url"] not in urls:
+                it["url"] = ""
+            it.setdefault("institution", it.get("organisation", ""))     # so merge_jobs can key posts without a link
+            k = (it.get("url") or "").rstrip("/").lower() or (it.get("post", "") + "|" + it.get("organisation", "")).lower()
+            if k and k not in seen:
+                seen.add(k); out.append(it)
+        log(f"[info] government jobs ({name}): {len(d.get('gov_jobs') or [])} found")
+    return out
+
+
+def manual_jobs():
+    """Adverts added by hand in data/manual_jobs.json ({"gov_jobs": [...], "jobs": [...]}): shown until their last date."""
+    try:
+        with open("data/manual_jobs.json", encoding="utf-8") as f:
+            d = json.load(f)
+        return d.get("gov_jobs") or [], d.get("jobs") or []
+    except FileNotFoundError:
+        return [], []
+    except Exception as ex:
+        log(f"[warn] data/manual_jobs.json: {ex}")
+        return [], []
 
 
 def mail_new_jobs(new_gov, new_jobs):
@@ -1733,7 +1788,8 @@ def main():
     else:
         log("[info] jobs/events: reusing the last search (searched on Mon, Wed and Fri)")
         je = {}
-    out["jobs"] = merge_jobs(je.get("jobs"), prev.get("jobs", []))
+    man_gov, man_jobs = manual_jobs()
+    out["jobs"] = merge_jobs(list(je.get("jobs") or []) + man_jobs, prev.get("jobs", []))
     log(f"[info] jobs: {len(je.get('jobs') or [])} new, {len(out['jobs'])} on the page")
     out["events"] = keep("events", je.get("events"), prev.get("events"))
 
@@ -1742,7 +1798,7 @@ def main():
     else:
         log("[info] government jobs: reusing the last search (searched on Mon, Wed and Fri)")
         gj = []
-    out["gov_jobs"] = merge_jobs(gj, prev.get("gov_jobs", []))
+    out["gov_jobs"] = merge_jobs(list(gj) + man_gov, prev.get("gov_jobs", []))
     log(f"[info] government jobs: {len(gj)} found, {len(out['gov_jobs'])} on the page")
     today = NOW.strftime("%Y-%m-%d")
     old_keys = {(j.get("url") or j.get("post", "")).lower() for j in prev.get("jobs", []) + prev.get("gov_jobs", [])}

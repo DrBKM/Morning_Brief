@@ -79,3 +79,23 @@ function readEarn20_(days) {
     const t = earn20Table_(), dcol = earnDateCol_(t);
     if (dcol >= 0 && dcol !== EARN_AMT_COL - 1 && dcol !== EARN_MEANS_COL - 1) { const p = day.split('-').map(Number); sh.getRange(EARN_ROW, dcol + 1).setValue(new Date(p[0], p[1] - 1, p[2])); }
   } catch (e) {}
+
+/* ---- STEP 7 (job link). In function saveApplied_(b), REPLACE these two lines:
+ *
+ *   sh.getRange(4, 1, 1, width).setValues([row]);
+ *   return { ok: true, row: 4 };
+ *
+ * with: */
+  sh.getRange(4, 1, 1, width).setValues([row]);
+  linkJobCell_(sh, m, val);
+  return { ok: true, row: 4 };
+
+/* ---- and add this NEW function (e.g. just above function readApplied_): */
+// the job title cell (your "Job applications" column) becomes a clickable link to the advertisement
+function linkJobCell_(sh, m, val) {
+  const url = String(val.url || '').trim(); if (!/^https?:\/\//i.test(url)) return;
+  const col = m.post !== undefined ? m.post : m.url; if (col === undefined) return;
+  const text = String((col === m.post ? val.post : '') || url);
+  try { sh.getRange(4, col + 1).setRichTextValue(SpreadsheetApp.newRichTextValue().setText(text).setLinkUrl(url).build()); }
+  catch (e) { sh.getRange(4, col + 1).setFormula('=HYPERLINK("' + url.replace(/"/g, '%22') + '","' + text.replace(/"/g, "'") + '")'); }
+}
