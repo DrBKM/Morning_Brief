@@ -3297,34 +3297,32 @@
   "verdict": {
    "nifty": "No trade / stay flat",
    "banknifty": "No trade / stay flat",
-   "confidence": "Low",
-   "why": "The script's index series does not match the latest official closes I could find (Nifty 25,666.70 on 16 Dec per Business Standard, against the script's 25,900.6), Gift Nifty points to a gap-down open, Bank Nifty and PSU banks were weak, and foreign flows were positive, so the signals conflict."
+   "confidence": "Medium",
+   "why": "Global cues are mixed: US futures are firm, but crude is rising, the Fed and ECB are tightening, and Nifty closed flat, so the signals conflict."
   },
   "macro": [
-   "Gift Nifty quotes from 16 Dec evening sources (about 25,605 to 25,645) point to a negative gap-down open of roughly 0.3 to 0.5%, which weighs on a BTST long.",
-   "US equities were weak into the 15 Dec close (S&P 500 down 1.3%, Dow down 1.6%), then Wednesday's session saw only a modest tech-led recovery, so the overnight US cue is mixed rather than clearly positive.",
-   "The dollar index hit a roughly 21-month high near 106 after hawkish Fed projections, and US 10-year yields sit near 4.84 to 4.9%, a combination that tends to pressure EM equities and foreign flows.",
-   "Oil bounced (US crude near $78, Brent near $85 on 16 Dec) after hitting four-month lows, so crude is not a clean tailwind or headwind for India tonight.",
-   "Global data was soft: Japan exports missed badly, China's November indicators disappointed, and US wholesale prices were flat headline with core up 0.4%."
+   "US equity futures pointed higher after a strong tech-led rally on Wall Street, which supports risk sentiment for the Indian open.",
+   "Brent crude rose about 2% to roughly $88 a barrel on Middle East tanker attacks, a headwind for India's oil import bill and inflation.",
+   "Central banks are turning hawkish: the ECB followed the Fed with a rate hike, while the Bank of England held at 4%. This weighs on global risk appetite and rate-sensitive sectors.",
+   "FII/FPI net buying of about Rs 1,473 cr and DII buying of about Rs 1,350 cr on 17-Dec give domestic flows some support, but they did not lift the Nifty.",
+   "India-EU trade deal headlines and Modi's export push are a medium-term positive, but they are not a single-session catalyst for tomorrow."
   ],
   "micro": [
-   "The script shows FII/FPI net buying of about Rs 1,984 cr on 16 Dec while DIIs sold about Rs 426 cr, a supportive flow signal that conflicts with the gap-down and weak banks.",
-   "Bank Nifty was weak on 16 Dec: PSU Bank fell nearly 4% and Bank Nifty traded down about 1.3% intraday to around 63,261, while the script's 64,081.75 figure looks like the prior close.",
-   "Bank Nifty options show a PCR of 0.75 and a put-side OI change that is negative, so put writers are not adding support below 63,000 to 64,000, which is not a bullish setup for a BTST.",
-   "Nifty options show a PCR of 0.6 and max pain at 25,800, above the 25,666.70 spot used in the chain, which hints at mild upside pull but not enough to override the gap-down cue.",
-   "Supply and event risks are heavy: Carlsberg India's Rs 3,673 cr IPO opens soon, Veritas Finance fell about 11% on debut, and HSBC booked an $8.5 billion equity hit on its BoCom stake, which may weigh on bank sentiment."
+   "Nifty closed at 25,660.25 (-0.03%) after Wednesday's sharp fall, with IT the top laggard, so the index shows no clear direction.",
+   "Bank Nifty outperformed, closing around 63,580 (+0.52%), but sources differ on the exact close, so confirm the level before acting.",
+   "Nifty options show a max pain near 25,700 and a put wall at 25,500, with the call wall at 27,000. PCR of 0.68 is on the defensive side and put OI additions are heavy, so the range looks wide and skewed.",
+   "Bank Nifty options show PCR 0.8, max pain 64,000 and a put wall at 60,000. Call OI unwinding is mildly constructive, but the index is still below max pain.",
+   "No company-specific earnings or events scheduled for tonight or tomorrow morning are confirmed in the sources reviewed, so stock-specific gap risk is unclear."
   ],
   "stocks": [],
   "risks": [
-   "Data integrity: the script's Nifty, Sensex and Bank Nifty closes conflict with 16 Dec official closes, so entry levels and stop-loss references could be wrong until the feed is fixed.",
-   "Timing: the request says it is 01:07 AM IST yet also says near the close of the Indian market; I found no 17 Dec afternoon market report, so today's final closing move and tomorrow's open are unverified.",
-   "Gap risk: Gift Nifty indicates a negative open, and a BTST long could gap down past any stop-loss, while a STBT could face a sharp gap-up if US or oil news turns.",
-   "Global event risk: hawkish Fed signals, a strong dollar, rising long-end yields and oil swings could move Asian and Indian markets overnight.",
-   "Event supply: IPO allotments and listings (Carlsberg India, recent debuts) can pull liquidity from large caps and add volatility in mid-caps.",
-   "Policy and sentiment: the reported GST change making cars, phones and essentials dearer may hit consumption names and sentiment, and political headlines (for example, the Punjab election) can move sentiment.",
-   "Options expiry: the 22-Dec Nifty and 29-Dec Bank Nifty expiries can create pinning and sharp moves near strikes such as 25,800, 25,200, 64,000 and 65,000."
+   "Crude could rise further on Middle East supply disruption, which would hit oil-sensitive and rate-sensitive Indian stocks at the open.",
+   "Hawkish Fed and ECB signals may spill into emerging-market flows, reversing the FII buying seen on 17-Dec.",
+   "A US futures rally may fade at the Indian open if tech momentum reverses, leaving the gap-up or gap-down unpredictable.",
+   "Nifty weekly expiry on 22-Dec and the Bank Nifty series expiry on 29-Dec can cause pinning and sharp moves near max pain levels.",
+   "Bank Nifty data differs across sources, so price-level stop-losses could be triggered by an incorrect reference level."
   ],
-  "time": "2026-12-17 01:07"
+  "time": "2026-12-17 21:30"
  },
  "kept": [
   "events"
