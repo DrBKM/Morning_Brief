@@ -923,7 +923,8 @@ def _deadline_passed(text):
 
 
 JOB_MAX = 40
-APPLIED = set()       # links / posts you marked "I applied" (Job_Appl tab): kept, and removed first only when the list is full
+APPLIED = set()       # links / posts you marked "I applied" (Job_Appl tab): taken off the page
+HIDDEN = set()        # posts you marked "Not suitable" on the page: taken off and never shown again
 
 
 def merge_jobs(new, old):
@@ -936,8 +937,11 @@ def merge_jobs(new, old):
         j["seen"] = first.get(key(j)) or today
     for j in list(new or []) + list(old or []):
         k = key(j)
+        u, p = (j.get("url") or "").strip().rstrip("/").lower(), (j.get("post") or "").strip().lower()
         if not k or k in seen or _deadline_passed(j.get("deadline")):
             continue
+        if (u and (u in APPLIED or u in HIDDEN)) or (not u and p and (p in APPLIED or p in HIDDEN)):
+            continue                                                   # applied or "not suitable": off the page for good
         try:
             if (NOW.date() - datetime.strptime(j.get("seen", today)[:10], "%Y-%m-%d").date()).days > JOB_KEEP_DAYS:
                 continue
@@ -945,11 +949,6 @@ def merge_jobs(new, old):
             pass
         seen.add(k)
         out.append(j)
-    applied = lambda j: (j.get("url") or "").rstrip("/").lower() in APPLIED or (j.get("post") or "").lower() in APPLIED
-    while len(out) > JOB_MAX and any(applied(j) for j in out):      # no space: drop the oldest applied post first
-        for i in range(len(out) - 1, -1, -1):
-            if applied(out[i]):
-                out.pop(i); break
     return out[:JOB_MAX]
 
 
@@ -1011,8 +1010,10 @@ def yahoo(sym, hist=False):
                          params={"range": "3mo" if hist else "5d", "interval": "1d"}, timeout=20, headers=UA)
         r.raise_for_status()
         res = r.json()["chart"]["result"][0]
-        closes = [c for c in res["indicators"]["quote"][0]["close"] if c]
-        ts = [t for t, c in zip(res["timestamp"], res["indicators"]["quote"][0]["close"]) if c]
+        qd = res["indicators"]["quote"][0]
+        closes = [c for c in qd["close"] if c]
+        ts = [t for t, c in zip(res["timestamp"], qd["close"]) if c]
+        ohl = [(o, h, l) for o, h, l, c in zip(qd.get("open") or [], qd.get("high") or [], qd.get("low") or [], qd["close"]) if c]
         if not closes:
             return None
         last = closes[-1]
@@ -1024,6 +1025,10 @@ def yahoo(sym, hist=False):
         if hist:
             out["hist"] = [round(c, 2) for c in closes]
             out["dates"] = [datetime.fromtimestamp(t, IST).strftime("%d %b") for t in ts]
+            if len(ohl) == len(closes):                                   # open / high / low for candlesticks
+                out["o"] = [round(o or c, 2) for (o, h, l), c in zip(ohl, closes)]
+                out["h"] = [round(max(h or c, o or c, c), 2) for (o, h, l), c in zip(ohl, closes)]
+                out["l"] = [round(min(l or c, o or c, c), 2) for (o, h, l), c in zip(ohl, closes)]
         return out
     except Exception as ex:
         log(f"[warn] price {sym}: {ex}")
@@ -1639,7 +1644,10 @@ def main():
     P_EARLY = fetch_private()
     for a in (P_EARLY or {}).get("applied") or []:
         for v in (a.get("url"), a.get("post")):
-            if v: APPLIED.add(str(v).rstrip("/").lower())
+            if v: APPLIED.add(str(v).strip().rstrip("/").lower())
+    for v in ((P_EARLY or {}).get("jobmarks") or {}).get("h") or []:
+        if v: HIDDEN.add(str(v).strip().rstrip("/").lower())
+    log(f"[info] jobs: {len(APPLIED)} applied and {len(HIDDEN)} 'not suitable' marks will be kept off the page")
     market_keys = ("global_events", "central_banks", "policy_sentiment", "stocks_to_watch", "regime_hint")
     idx, pidx = fetch_indices(), prev.get("indices") or {}
     out["indices"] = {k: keep(f"index {k}", v, pidx.get(k)) for k, v in idx.items()}

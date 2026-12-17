@@ -323,6 +323,11 @@
   .bt-cols{display:grid; grid-template-columns:1fr 1fr; gap:16px;} @media(max-width:800px){.bt-cols{grid-template-columns:1fr;}}
   .bt-cols ul{margin:4px 0; padding-left:18px; font-size:13.5px; line-height:1.5;}
   li.appl{opacity:.42;} li.appl:hover{opacity:.8;}
+  .jact{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+  .jact .apb{margin-top:0}
+  .nsb{background:transparent!important;color:var(--red,#FF5F5F)!important;border:1px solid rgba(255,95,95,.45)!important;padding:3px 10px!important}
+  .jread{font-size:12px;opacity:.8;display:inline-flex;gap:4px;align-items:center;cursor:pointer}
+  li.jdone .t, li.jdone .m{text-decoration:line-through;opacity:.55}
   .earn td.neg{color:#ff8a8a;} .earn td.pos{color:var(--green);} .earn tr.tot td{font-weight:700; border-top:2px solid var(--border);}
   .calc .ctabs{display:inline-flex; gap:4px; border:1px solid var(--border); border-radius:8px; padding:4px; margin-bottom:12px; flex-wrap:wrap;}
   .calc .ctabs button{background:none; border:none; color:var(--ink); padding:7px 14px; border-radius:6px; cursor:pointer; font-size:13px;} .calc .ctabs button.on{background:#2f6fe0; color:#fff;}
@@ -478,14 +483,14 @@
 <main>
 <div class="span12" id="homeExtra" data-page="home">
     <section class="card" id="sec-quote">
-      <h2>আজকের ভাবনা · Thought for the day <span class="tag live" id="tagQuote">স্বামী প্রণবানন্দ</span></h2>
+      <h2>আজকের ভাবনা · Thought for the day <span class="tag live" id="tagQuote">স্বামী প্রণবানন্দ · স্বামী বিবেকানন্দ</span></h2>
       <div class="qcard" id="quoteBox">Loading…</div>
-      <p class="sub" style="margin-top:8px">সকাল ৬টায় একটি ও বিকেল ৩:৩০-এ আর একটি উপদেশ — “অভীপ্সুদের প্রতি স্বামী প্রণবানন্দের উপদেশ” (ভারত সেবাশ্রম সংঘ)। Tap “English” for the translation.</p>
+      <p class="sub" style="margin-top:8px">সকাল ৬টায় একটি ও বিকেল ৩:৩০-এ আর একটি উপদেশ — “অভীপ্সুদের প্রতি স্বামী প্রণবানন্দের উপদেশ” (ভারত সেবাশ্রম সংঘ) ও স্বামী বিবেকানন্দের বাণী। Tap “English” for the translation.</p>
     </section>
     <section class="card" id="sec-hard">
       <h2>জীবনের কঠিন সত্য · Hard truth of life <span class="tag live" id="tagHard">6:00 AM · 3:30 PM</span></h2>
       <div class="qcard" id="hardBox">Loading…</div>
-      <p class="sub" style="margin-top:8px">সকাল ৬টায় একটি ও বিকেল ৩:৩০-এ আর একটি — English and বাংলা. Lines written for this page, plus a few short quotes by classic thinkers (named).</p>
+      <p class="sub" style="margin-top:8px">সকাল ৬টায় একটি ও বিকেল ৩:৩০-এ আর একটি — English and বাংলা. ৫৯৮টি উক্তি: চাণক্য নীতির ৫০টি শ্লোক, কর্মজীবনের কৌশল, গীতা · চীনা প্রজ্ঞা · কুরআন-হাদিস · বাইবেল, বিখ্যাত উক্তি, ব্যবস্থাপনা, বিক্রয় ও বিশ্বের প্রবাদ — প্রতিটি একবার করে ঘুরে আসে।</p>
     </section>
   </div>
 <section class="card span12 homegrid" id="homeGrid" data-page="home" aria-label="Pages"></section>
@@ -607,7 +612,7 @@
     </div>
   </section>
 <section class="card span12" id="sec-etf">
-    <h2>G3 · Gold, Silver &amp; Crude — 3-month charts <span class="tag live" id="tagEtf">daily close</span></h2>
+    <h2>G3 · Gold, Silver &amp; Crude — 3-month charts <span class="tag live" id="tagEtf">daily candles</span></h2>
     <div class="cgrid">
       <div class="cbox"><h4>Gold ETF · GOLDBEES (NSE)</h4><div class="pv" id="pvGold">—</div><div class="spark" id="sparkGold"></div></div>
       <div class="cbox"><h4>Silver ETF · SILVERBEES (NSE)</h4><div class="pv" id="pvSilver">—</div><div class="spark" id="sparkSilver"></div></div>
@@ -1130,7 +1135,7 @@ function fill(id, arr, row, emptyMsg){
 function renderPublic(b){
   fill('jobList', b.jobs, j=>`<li data-type="${esc(j.type||'Faculty')}" data-region="${esc(j.region||'India')}"><span class="pill ${j.type==='Industry'?'go':j.type==='Postdoc'?'amb':''}">${esc(j.type||'Faculty')}</span><span class="pill">${esc(j.region||'India')}</span>${link(j.url, j.post||'Assistant Professor (Physics)')}
     <div class="m">${esc(j.institution)}${j.location?' · '+esc(j.location):''}</div>
-    <div class="w"><span class="pill go">${esc(j.pay||'see advert')}</span><span class="pill hot">last date: ${esc(j.deadline||'see advert')}</span>${j.seen?`<span class="pill">found ${esc(j.seen.slice(8,10)+'/'+j.seen.slice(5,7))}</span>`:''}</div>${apBtn(j)}</li>`,
+    <div class="w"><span class="pill go">${esc(j.pay||'see advert')}</span><span class="pill hot">last date: ${esc(j.deadline||'see advert')}</span>${j.seen?`<span class="pill">found ${esc(j.seen.slice(8,10)+'/'+j.seen.slice(5,7))}</span>`:''}</div>${apBtn(j,true)}</li>`,
     'No open posts in the list yet.');
   showPosts(b.posts||{});
   drawBtst(b.btst); drawEnglish(b.english); drawCharm(b.charm); drawGrammar(b.grammar);
@@ -1207,6 +1212,7 @@ document.getElementById('todayDate').textContent=new Date().toLocaleDateString('
 // ---------- 3-month index charts (data from the morning run) ----------
 function spark(id,q){
   const box=document.getElementById(id); if(!box||!q||!q.hist||q.hist.length<2) return;
+  if(q.o&&q.h&&q.l&&q.o.length===q.hist.length) return candles(box,id,q);
   const v=q.hist, W=600, H=150, P=6, lo=Math.min(...v), hi=Math.max(...v), r=(hi-lo)||1;
   const X=i=>P+i*(W-2*P)/(v.length-1), Y=x=>H-P-(x-lo)/r*(H-2*P);
   const d=v.map((x,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(x).toFixed(1)).join(' ');
@@ -1217,6 +1223,20 @@ function spark(id,q){
     <path d="${d} L${X(v.length-1)} ${H} L${X(0)} ${H} Z" fill="url(#f${id})"/>
     <path d="${d}" fill="none" stroke="${col}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
     <div class="spark-lbl"><span>${esc(q.dates[0])}</span><span>low ${fmt(lo)} · high ${fmt(hi)}</span><span>${esc(q.dates[q.dates.length-1])}</span></div>`;
+}
+
+function candles(box,id,q){              // 3-month daily candlesticks (green: close ≥ open, red: close < open)
+  const c=q.hist, o=q.o, h=q.h, l=q.l, n=c.length, W=600, H=170, P=8;
+  const lo=Math.min(...l), hi=Math.max(...h), r=(hi-lo)||1, step=(W-2*P)/n, bw=Math.max(1.5,step*0.62);
+  const Y=x=>H-P-(x-lo)/r*(H-2*P), fmt=x=>Number(x).toLocaleString('en-IN',{maximumFractionDigits:2});
+  let g='';
+  for(let i=0;i<n;i++){ const x=P+step*(i+0.5), up=c[i]>=o[i], col=up?'#3ED18C':'#FF5F5F';
+    const yt=Y(Math.max(o[i],c[i])), yb=Y(Math.min(o[i],c[i]));
+    g+=`<g><title>${esc(q.dates[i]||'')} · O ${fmt(o[i])} H ${fmt(h[i])} L ${fmt(l[i])} C ${fmt(c[i])}</title>`+
+       `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${Y(h[i]).toFixed(1)}" y2="${Y(l[i]).toFixed(1)}" stroke="${col}" stroke-width="1" vector-effect="non-scaling-stroke"/>`+
+       `<rect x="${(x-bw/2).toFixed(1)}" y="${yt.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1,yb-yt).toFixed(1)}" fill="${col}"/></g>`; }
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="3-month candlestick chart">${g}</svg>
+    <div class="spark-lbl"><span>${esc(q.dates[0])}</span><span>low ${fmt(lo)} · high ${fmt(hi)}</span><span>${esc(q.dates[n-1])}</span></div>`;
 }
 
 // ---------- watchlist table ----------
@@ -1265,7 +1285,7 @@ async function loadJournal(){
     drawSavedPosts(d.posts, d.postError);
     VIDS=d.videos||null; VIDERR=d.videoError||''; drawVideos();
     YTF=d.ytflow||null; YTERR=d.ytflowError||''; drawYt();
-    APPLIED=d.applied||[]; APPERR=d.appliedError||''; markApplied();
+    APPLIED=d.applied||[]; APPERR=d.appliedError||''; if(d.jobmarks){ JMARK={h:d.jobmarks.h||[],r:d.jobmarks.r||[]}; saveMarks(); } markApplied();
     EXP=d.expenses||null; EXPERR=d.expError||''; drawExp();
     HEALTH=d.health||null; HERR=d.healthError||''; loadHealthDay();
     drawEarn(d.earn, d.earnError);
@@ -1544,20 +1564,26 @@ function drawQuote(){
   const i=((day*2+slot)%QUOTES.length+QUOTES.length)%QUOTES.length;
   const q=QUOTES[i], bn=typeof q==='string'?'':(q.bn||''), en=typeof q==='string'?q:(q.en||'');
   box.innerHTML=(bn?`<div class="bn">${esc(bn)}</div>`:'')+(en?(bn?`<details class="qen"${QEN?' open':''}><summary>English</summary>${esc(en)}</details>`:esc(en)):'')+
-    `<small>— স্বামী প্রণবানন্দ · ${slot?'বিকেল (৩:৩০ থেকে)':'সকাল (৬:০০ থেকে)'}</small>`;
+    `<small>— ${esc(q.by||'স্বামী প্রণবানন্দ')} · ${slot?'বিকেল (৩:৩০ থেকে)':'সকাল (৬:০০ থেকে)'}</small>`;
+  const tg=document.getElementById('tagQuote'); if(tg) tg.textContent=q.by||'স্বামী প্রণবানন্দ';
   const d=box.querySelector('details'); if(d) d.ontoggle=()=>{ QEN=d.open; try{localStorage.setItem('qen',QEN?'1':'');}catch(e){} };
 }
 // ---------- hard truth of life: 6:00 AM and 3:30 PM, English + Bengali ----------
 let HARD=null;
 function drawHard(){
   const box=document.getElementById('hardBox'); if(!HARD||!HARD.length) return;
-  const n=istNow(), mins=n.getHours()*60+n.getMinutes();
+  const n=istNow(), mins=n.getHours()*60+n.getMinutes(), L=HARD.length;
   let day=Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5), slot;
   if(mins<360){ day-=1; slot=1; } else slot = mins>=930 ? 1 : 0;
-  const i=(((day*2+slot)*37)%HARD.length+HARD.length)%HARD.length;        // a different walk than the other card
-  const q=HARD[i];
-  box.innerHTML=`<div style="font-size:17px">“${esc(q.en)}”</div><div class="bn" style="margin-top:6px">${esc(q.bn||'')}</div>`+
-    `<small>${q.by?'— '+esc(q.by)+' · ':''}${slot?'বিকেল (৩:৩০ থেকে)':'সকাল (৬:০০ থেকে)'}</small>`;
+  const gcd=(a,b)=>b?gcd(b,a%b):a; let st=97; while(gcd(st,L)!==1) st++;      // a step that visits every quote once per cycle
+  const q=HARD[(((day*2+slot)*st)%L+L)%L];
+  const lab={chanakya:'চাণক্য নীতি',corporate:'কর্মজীবনের কৌশল · Corporate life',tradition:'চার ঐতিহ্য · Four traditions',management:'ব্যবস্থাপনা · Management',sales:'বিক্রয় ও সাফল্য · Sales',proverb:'প্রবাদ · Proverb',truth:'কঠিন সত্য · Hard truth'}[q.cat]||'';
+  const when=slot?'বিকেল (৩:৩০ থেকে)':'সকাল (৬:০০ থেকে)';
+  let h=lab?`<div class="sub" style="font-size:11px;letter-spacing:.4px;margin-bottom:4px">${esc(lab)}</div>`:'';
+  if(q.sk) h+=`<div class="bn" style="font-size:17px;font-weight:600">${esc(q.sk).replace(' । ','।<br>')}</div><div class="bn" style="margin-top:6px">${esc(q.bn||'')}</div><div style="margin-top:6px;font-size:14px;opacity:.85">${esc(q.en||'')}</div>`;
+  else if(q.cat==='corporate') h+=`<div class="bn" style="font-size:17px">${esc(q.bn)}</div><div style="margin-top:6px;font-size:14px;opacity:.85">${esc(q.en||'')}</div>`;
+  else h+=`<div style="font-size:17px">“${esc(q.en)}”</div><div class="bn" style="margin-top:6px">${esc(q.bn||'')}</div>`;
+  box.innerHTML=h+`<small>${q.by&&!q.sk&&q.cat!=='corporate'?'— '+esc(q.by)+' · ':''}${when}</small>`;
 }
 fetch('assets/hard_truths.json').then(r=>r.json()).then(d=>{ HARD=d.quotes||[]; drawHard(); setInterval(drawHard,60000); }).catch(()=>{ document.getElementById('hardBox').textContent='Quote file not found (assets/hard_truths.json).'; });
 fetch('assets/pranabananda.json').then(r=>r.json()).then(d=>{ QUOTES=d.quotes||[]; drawQuote(); setInterval(drawQuote,60000); }).catch(()=>{ document.getElementById('quoteBox').textContent='Quote file not found (assets/pranabananda.json).'; });
@@ -1948,23 +1974,41 @@ function drawCal(){
 document.getElementById('calTabs').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; CALT=b.dataset.t;
   document.querySelectorAll('#calTabs button').forEach(x=>x.classList.toggle('on',x===b)); drawCal(); });
 
-// ---------- jobs: mark "applied" (Job_Appl tab) ----------
-let APPLIED=[], APPERR='', JOBMAP={};
-const jkeyOf=j=>(j.url||j.post||'').toLowerCase();
-function apBtn(j){ const k=jkeyOf(j); if(!k) return ''; JOBMAP[k]=j; return `<div><button class="btnsm apb" data-k="${esc(k)}" onclick="applyJob(this)">✓ I applied</button></div>`; }
+// ---------- jobs: "I applied" (saved to Job_Appl, then removed) · "Not suitable" (removed, never saved) · C1 "read" tick ----------
+let APPLIED=[], APPERR='', JOBMAP={}, JMARK={h:[],r:[]};
+try{ const m=JSON.parse(localStorage.getItem('jobmarks')||'{}'); JMARK={h:m.h||[],r:m.r||[]}; }catch(e){}
+function saveMarks(){ try{ localStorage.setItem('jobmarks',JSON.stringify(JMARK)); }catch(e){} }
+const jkeyOf=j=>((j.url||'').trim().replace(/\/+$/,'')||(j.post||'').trim()).toLowerCase();
+function apBtn(j, c1){ const k=jkeyOf(j); if(!k) return ''; JOBMAP[k]=j;
+  return `<div class="jact"><button class="btnsm apb" data-k="${esc(k)}" onclick="applyJob(this)">✓ I applied</button><button class="btnsm nsb" data-k="${esc(k)}" onclick="hideJob(this)">✗ Not suitable</button>`+
+    (c1?`<label class="jread"><input type="checkbox" data-k="${esc(k)}" onchange="readJob(this)"> read</label>`:'')+`</div>`; }
+function dropLi(li){ if(!li) return; li.style.transition='opacity .35s'; li.style.opacity='0'; setTimeout(()=>{ const L=li.parentNode; li.remove();
+  if(L&&!L.querySelector('li')) L.innerHTML='<li class="empty">Nothing left in this list — new finds come with the next search (Mon, Wed, Fri).</li>'; },350); }
 function markApplied(){
-  const got={}; (APPLIED||[]).forEach(a=>{ if(a.url) got[a.url.toLowerCase()]=a.date; if(a.post) got[a.post.toLowerCase()]=got[a.post.toLowerCase()]||a.date; });
-  document.querySelectorAll('.apb').forEach(b=>{ const j=JOBMAP[b.dataset.k]||{}, d=got[b.dataset.k]||got[(j.post||'').toLowerCase()];
-    if(d!==undefined){ b.classList.add('done'); b.textContent='Applied ✓'+(d?' '+d.slice(8,10)+'/'+d.slice(5,7):''); b.disabled=true; const li=b.closest('li'); if(li) li.classList.add('appl'); } });
+  const got={}; (APPLIED||[]).forEach(a=>{ const u=String(a.url||'').trim().replace(/\/+$/,'').toLowerCase(), p=String(a.post||'').trim().toLowerCase(); if(u) got[u]=1; if(p) got[p]=1; });
+  const hid=new Set(JMARK.h), rd=new Set(JMARK.r);
+  document.querySelectorAll('.apb').forEach(b=>{ const k=b.dataset.k, j=JOBMAP[k]||{}, li=b.closest('li');
+    if(got[k]||got[(j.post||'').trim().toLowerCase()]||hid.has(k)){ if(li) li.remove(); return; }
+    if(li){ li.classList.toggle('jdone',rd.has(k)); const c=li.querySelector('.jread input'); if(c) c.checked=rd.has(k); } });
+  ['jobList','govList'].forEach(id=>{ const L=document.getElementById(id); if(L&&!L.querySelector('li')) L.innerHTML='<li class="empty">Nothing left in this list — new finds come with the next search (Mon, Wed, Fri).</li>'; });
+}
+async function jobMark(k, mark){
+  if(mark==='hide'){ if(!JMARK.h.includes(k)) JMARK.h.unshift(k); }
+  else if(mark==='read'){ if(!JMARK.r.includes(k)) JMARK.r.unshift(k); }
+  else JMARK.r=JMARK.r.filter(x=>x!==k);
+  JMARK.h=JMARK.h.slice(0,500); JMARK.r=JMARK.r.slice(0,500); saveMarks();
+  if(JR.url){ try{ const r=await jcall({action:'jobmark',key:k,mark}); if(r.ok&&r.marks) { JMARK=r.marks; saveMarks(); } }catch(e){} }
 }
 async function applyJob(b){
   if(!JR.url){ b.textContent='Unlock first'; return; }
   const j=JOBMAP[b.dataset.k]; if(!j) return;
   b.disabled=true; b.textContent='Saving…';
   try{ const r=await jcall({action:'applied',job:j}); if(!r.ok) throw new Error(r.error);
-    APPLIED.unshift({url:j.url||'',post:j.post||'',date:istToday()}); markApplied();
+    APPLIED.unshift({url:j.url||'',post:j.post||'',date:istToday()}); b.textContent='Saved ✓'; dropLi(b.closest('li'));
   }catch(e){ b.disabled=false; b.textContent='Not saved: '+e.message; }
 }
+function hideJob(b){ const k=b.dataset.k; jobMark(k,'hide'); dropLi(b.closest('li')); }
+function readJob(c){ const li=c.closest('li'); li.classList.toggle('jdone',c.checked); jobMark(c.dataset.k, c.checked?'read':'unread'); }
 
 // ---------- YouTube making workflow ----------
 let YTF=null, YTERR='';
