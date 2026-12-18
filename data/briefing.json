@@ -3285,31 +3285,32 @@
    "nifty": "No trade / stay flat",
    "banknifty": "No trade / stay flat",
    "confidence": "Medium",
-   "why": "Global cues are mixed: US futures are firm, but crude is rising, the Fed and ECB are tightening, and Nifty closed flat, so the signals conflict."
+   "why": "Overnight risk leans negative (Micron guidance hit US futures, Brent near $89 after a 5%+ weekly gain, rupee at a one-week low), Nifty ended the week red, and the Sensex figure in the script does not match the reported close, so there is no clean edge for BTST or STBT."
   },
   "macro": [
-   "US equity futures pointed higher after a strong tech-led rally on Wall Street, which supports risk sentiment for the Indian open.",
-   "Brent crude rose about 2% to roughly $88 a barrel on Middle East tanker attacks, a headwind for India's oil import bill and inflation.",
-   "Central banks are turning hawkish: the ECB followed the Fed with a rate hike, while the Bank of England held at 4%. This weighs on global risk appetite and rate-sensitive sectors.",
-   "FII/FPI net buying of about Rs 1,473 cr and DII buying of about Rs 1,350 cr on 17-Dec give domestic flows some support, but they did not lift the Nifty.",
-   "India-EU trade deal headlines and Modi's export push are a medium-term positive, but they are not a single-session catalyst for tomorrow."
+   "US futures opened lower on Friday after Micron's forward revenue guidance disappointed and AI-related chip stocks slid, so the Asian open on Monday carries gap-down risk after Thursday's 4.1% Nasdaq jump.",
+   "Oil is the main global worry: Brent was reported near $89.5 on Friday, up more than 5% for the week on Iranian attacks on tankers, which is a direct headwind for India's import bill and inflation. The script's crude print of 88.44 is lower than these reports, so treat the level as unverified.",
+   "The rupee slipped to a one-week low on a firmer dollar and debt outflows, and Indian bonds ended the week flat as the oil spike unsettled bulls.",
+   "Global central banks are tightening: Japan raised rates to a fresh 31-year high and the ECB hiked after the Fed, which keeps global liquidity less friendly for risk assets.",
+   "Flows were supportive: FPIs bought Rs 4,126 cr in cash while DIIs sold Rs 150 cr, but domestic institutions turning net sellers reduces the cushion for a dip."
   ],
   "micro": [
-   "Nifty closed at 25,660.25 (-0.03%) after Wednesday's sharp fall, with IT the top laggard, so the index shows no clear direction.",
-   "Bank Nifty outperformed, closing around 63,580 (+0.52%), but sources differ on the exact close, so confirm the level before acting.",
-   "Nifty options show a max pain near 25,700 and a put wall at 25,500, with the call wall at 27,000. PCR of 0.68 is on the defensive side and put OI additions are heavy, so the range looks wide and skewed.",
-   "Bank Nifty options show PCR 0.8, max pain 64,000 and a put wall at 60,000. Call OI unwinding is mildly constructive, but the index is still below max pain.",
-   "No company-specific earnings or events scheduled for tonight or tomorrow morning are confirmed in the sources reviewed, so stock-specific gap risk is unclear."
+   "Nifty closed at 25,728.55 (+0.27%), but both benchmarks finished the week lower after a volatile session in which the index traded below 25,600 in early trade.",
+   "Leadership was narrow and mixed: PSU banks, pharma, healthcare and IT led, while realty lagged. Midcap (+0.57%) and smallcap (+0.83%) finished higher.",
+   "Bank Nifty is split: PSU banks rallied (SBI about +2.3%), while private heavyweights ICICI (about -1.4%), HDFC Bank and Axis were weak. The script's Bank Nifty close of 63,909.6 could not be confirmed in news, so the level is unverified.",
+   "Nifty options (22-Dec expiry) show max pain at 25,750 near spot, call wall at 26,000 and put wall at 25,000; PCR 0.92 and put OI added while call OI unwound. That points to a wide, range-bound setup with expiry-driven pinning rather than a clear directional bias.",
+   "Data check: the script's Sensex close of 83,912.12 conflicts with the reported close of 83,654.40 (previous close 83,586.55 matches), so verify the feed before relying on any index-level signal."
   ],
   "stocks": [],
   "risks": [
-   "Crude could rise further on Middle East supply disruption, which would hit oil-sensitive and rate-sensitive Indian stocks at the open.",
-   "Hawkish Fed and ECB signals may spill into emerging-market flows, reversing the FII buying seen on 17-Dec.",
-   "A US futures rally may fade at the Indian open if tech momentum reverses, leaving the gap-up or gap-down unpredictable.",
-   "Nifty weekly expiry on 22-Dec and the Bank Nifty series expiry on 29-Dec can cause pinning and sharp moves near max pain levels.",
-   "Bank Nifty data differs across sources, so price-level stop-losses could be triggered by an incorrect reference level."
+   "A deeper AI/semiconductor sell-off after Micron's guidance could spread to Asian and Indian tech and broader risk sentiment on Monday's open.",
+   "Oil spikes from Middle East tanker attacks could pressure the rupee, bond yields and inflation expectations, and reverse the FPI inflow.",
+   "Nifty expiry on 22 Dec can cause pinning near 25,750 or sharp moves through the 25,000 put wall or 26,000 call wall.",
+   "Private bank weakness versus PSU bank strength makes Bank Nifty direction unclear, and a further fall in heavyweights could drag the index overnight.",
+   "Gap risk on any BTST or STBT position is significant given the mixed global cues; stop-losses may not execute at the stated level during an overnight gap.",
+   "The conflicting Sensex and crude figures in the script mean the input data should be checked against the exchange close before acting."
   ],
-  "time": "2026-12-17 21:30"
+  "time": "2026-12-18 21:26"
  },
  "kept": [
   "events",
