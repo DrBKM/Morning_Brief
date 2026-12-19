@@ -237,6 +237,13 @@
     padding:6px 10px; border-radius:4px; width:220px;}
   .lockbox button,.btnsm{background:var(--amber); border:none; color:#181205; font-weight:600; padding:7px 14px; border-radius:4px; cursor:pointer; font-size:12px;}
   .empty{color:var(--faint); font-size:13px;}
+  /* Knowledge & tools is locked until the passphrase is entered */
+  body.kn-locked [data-page="knowledge"]:not(#knLock){display:none !important;}
+  #knLock{grid-column:1/-1; width:100%; max-width:520px; margin:40px auto; text-align:center; background:var(--card,#161b22); border:1px solid var(--border); border-radius:12px; padding:28px 22px;}
+  #knLock h2{margin:0 0 8px; font-size:20px;} #knLock p{color:var(--muted); margin:0 0 16px; font-size:14px;}
+  #knLock input{background:var(--bg); border:1px solid var(--border); color:var(--ink); padding:8px 12px; border-radius:4px; width:220px; max-width:100%;}
+  #knLock button{background:var(--amber); border:none; color:#181205; font-weight:600; padding:9px 16px; border-radius:4px; cursor:pointer; margin-left:6px;}
+  body:not(.kn-locked) #knLock{display:none;}
   .unlockbar{gap:10px; flex-wrap:wrap;}
   .unlockbar input[type=password]{background:var(--bg); border:1px solid var(--border); color:var(--ink); padding:6px 10px; border-radius:4px; width:200px;}
   .unlockbar button{background:var(--amber); border:none; color:#181205; font-weight:600; padding:7px 14px; border-radius:4px; cursor:pointer; font-size:12px;}
@@ -414,7 +421,7 @@
   @media (max-width:760px){ .jform{grid-template-columns:1fr 1fr;} }
 </style>
 </head>
-<body>
+<body class="kn-locked">
 
 <header>
   <div class="brand">
@@ -437,7 +444,7 @@
 </header>
 
 <div class="keybar unlockbar" id="lockbox">
-  <span>🔒 Watchlist, trade journal, writing, projects, PI list and emails are locked. Passphrase:</span>
+  <span>🔒 Watchlist, trade journal, writing, projects, PI list, emails and Knowledge &amp; tools are locked. Passphrase:</span>
   <input type="password" id="pp" autocomplete="current-password">
   <label><input type="checkbox" id="ppKeep" checked> remember on this device</label>
   <button onclick="unlock()">Unlock</button><span id="ppMsg"></span>
@@ -893,6 +900,13 @@
     </div>
   </section>
   <div class="band span12" id="grp-know" style="background-image:url(assets/band-science.svg)"><h3>Knowledge &amp; tools</h3><p>Physical constants, formula books, mind maps, YouTube channels and calculators</p></div>
+  <div id="knLock" data-page="knowledge">
+    <h2>🔒 Knowledge &amp; tools is locked</h2>
+    <p>Enter your passphrase to open the constants, formula books, mind maps, YouTube channels and calculators.</p>
+    <input type="password" id="knpp" autocomplete="current-password" placeholder="Passphrase" onkeydown="if(event.key==='Enter')knUnlock()">
+    <button type="button" onclick="knUnlock()">Unlock</button>
+    <p id="knMsg" style="margin:10px 0 0"></p>
+  </div>
 <section class="card span12" id="sec-const">
     <h2>K1 · Table of physical constants &amp; data <span class="tag manual">26 constants + data sheet</span></h2>
     <p class="sub">The standard exam table of physical constants (same list as the University of Sussex table), with values updated to CODATA 2018. Rows marked “—” under # are handy combinations, not separate constants.</p>
@@ -1167,6 +1181,7 @@ async function decryptPrivate(blob, pass){
 }
 function renderPrivate(p){
   document.getElementById('lockbox').style.display='none';
+  document.body.classList.remove('kn-locked');
   renderWatch(p.watch||[]);
   JR=p.journal||{}; loadJournal();
   PIS=p.pis||null; drawPis(); drawGov();
@@ -1180,10 +1195,19 @@ async function unlock(saved){
   try{
     renderPrivate(await decryptPrivate(BRIEF.private, pass));
     try{ if(!saved && document.getElementById('ppKeep').checked) localStorage.setItem('brief_pp', pass); }catch(e){}
+    return true;
   }catch(e){
     document.getElementById('ppMsg').textContent = saved ? '' : 'Wrong passphrase.';
     if(saved){ try{ localStorage.removeItem('brief_pp'); }catch(e){} }
+    return false;
   }
+}
+async function knUnlock(){
+  const v=document.getElementById('knpp').value, m=document.getElementById('knMsg');
+  if(!v){ m.textContent='Type the passphrase first.'; return; }
+  if(!BRIEF||!BRIEF.private){ m.textContent='Locked sections are not set up yet.'; return; }
+  document.getElementById('pp').value=v; m.textContent='Checking…';
+  m.textContent=(await unlock())?'':'Wrong passphrase.';
 }
 function lockAgain(){ try{ localStorage.removeItem('brief_pp'); }catch(e){} location.reload(); }
 document.getElementById('pp').addEventListener('keydown', e=>{ if(e.key==='Enter') unlock(); });
