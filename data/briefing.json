@@ -3308,32 +3308,32 @@
    "nifty": "No trade / stay flat",
    "banknifty": "No trade / stay flat",
    "confidence": "Medium",
-   "why": "Overnight risk leans negative (Micron guidance hit US futures, Brent near $89 after a 5%+ weekly gain, rupee at a one-week low), Nifty ended the week red, and the Sensex figure in the script does not match the reported close, so there is no clean edge for BTST or STBT."
+   "why": "Overnight US strength and a weaker crude tape favour BTST, but Bank Nifty's broad selloff, PSU-bank weakness, a 22-Dec expiry and an unclear oil/Fed backdrop offset it, so neither index shows a clean edge."
   },
   "macro": [
-   "US futures opened lower on Friday after Micron's forward revenue guidance disappointed and AI-related chip stocks slid, so the Asian open on Monday carries gap-down risk after Thursday's 4.1% Nasdaq jump.",
-   "Oil is the main global worry: Brent was reported near $89.5 on Friday, up more than 5% for the week on Iranian attacks on tankers, which is a direct headwind for India's import bill and inflation. The script's crude print of 88.44 is lower than these reports, so treat the level as unverified.",
-   "The rupee slipped to a one-week low on a firmer dollar and debt outflows, and Indian bonds ended the week flat as the oil spike unsettled bulls.",
-   "Global central banks are tightening: Japan raised rates to a fresh 31-year high and the ECB hiked after the Fed, which keeps global liquidity less friendly for risk assets.",
-   "Flows were supportive: FPIs bought Rs 4,126 cr in cash while DIIs sold Rs 150 cr, but domestic institutions turning net sellers reduces the cushion for a dip."
+   "US indices closed higher overnight, led by the Nasdaq, but early Monday US futures were only modestly positive, so the external lift is small.",
+   "Oil is the main swing factor: Reuters wires reported Brent near $90.5 on Iranian tanker attacks and a Houthi strike in Saudi Arabia, while the script shows crude at 87.64 (-2.6%). These sources conflict on the level, so treat the direction as unclear and a rise would hurt India.",
+   "US 10-year yields are around 4.97-4.99%, the dollar has been strong, and markets still price a hawkish Fed with a key US inflation report due this week, which keeps global rate risk alive.",
+   "Global tightening is spreading: Japan raised rates to a 31-year high and the ECB hiked after a surprise UK hold. This adds to the pressure on risk assets.",
+   "The rupee is weak at about 92.24 per dollar in early trade, and India bonds are flat, which argues against chasing a rebound. FII cash was net buyers (+4,126 cr) on 18-Dec while DIIs sold (-151 cr), so local support is mixed."
   ],
   "micro": [
-   "Nifty closed at 25,728.55 (+0.27%), but both benchmarks finished the week lower after a volatile session in which the index traded below 25,600 in early trade.",
-   "Leadership was narrow and mixed: PSU banks, pharma, healthcare and IT led, while realty lagged. Midcap (+0.57%) and smallcap (+0.83%) finished higher.",
-   "Bank Nifty is split: PSU banks rallied (SBI about +2.3%), while private heavyweights ICICI (about -1.4%), HDFC Bank and Axis were weak. The script's Bank Nifty close of 63,909.6 could not be confirmed in news, so the level is unverified.",
-   "Nifty options (22-Dec expiry) show max pain at 25,750 near spot, call wall at 26,000 and put wall at 25,000; PCR 0.92 and put OI added while call OI unwound. That points to a wide, range-bound setup with expiry-driven pinning rather than a clear directional bias.",
-   "Data check: the script's Sensex close of 83,912.12 conflicts with the reported close of 83,654.40 (previous close 83,586.55 matches), so verify the feed before relying on any index-level signal."
+   "Bank Nifty is down about 1.6% at the script's close, with PSU banks the worst hit (intraday PSU bank index about -3.3% at midday), so banks are the drag on the index.",
+   "Nifty options (22-Dec expiry, tomorrow) show PCR 0.58, max pain at 25600 above spot and a call wall at 25600 with heavy call OI additions, which points to overhead resistance and expiry pinning rather than a clear directional signal.",
+   "Bank Nifty options (29-Dec expiry) show PCR 0.77, max pain 63500 and call wall 66000 with put support at 63000. The spot is sitting near the put wall, so the setup is not decisive either way.",
+   "I found no reliable Indian company results or stock-specific catalysts due tonight or tomorrow morning. The Indian-market headlines are mostly 2027 stock-pick articles, which are not useful for a one-day trade.",
+   "Trend and breadth turned weaker from the pre-market positive reading into the afternoon, so the day's momentum is negative."
   ],
   "stocks": [],
   "risks": [
-   "A deeper AI/semiconductor sell-off after Micron's guidance could spread to Asian and Indian tech and broader risk sentiment on Monday's open.",
-   "Oil spikes from Middle East tanker attacks could pressure the rupee, bond yields and inflation expectations, and reverse the FPI inflow.",
-   "Nifty expiry on 22 Dec can cause pinning near 25,750 or sharp moves through the 25,000 put wall or 26,000 call wall.",
-   "Private bank weakness versus PSU bank strength makes Bank Nifty direction unclear, and a further fall in heavyweights could drag the index overnight.",
-   "Gap risk on any BTST or STBT position is significant given the mixed global cues; stop-losses may not execute at the stated level during an overnight gap.",
-   "The conflicting Sensex and crude figures in the script mean the input data should be checked against the exchange close before acting."
+   "Tuesday is Nifty expiry, so pinning near 25600 and sharp moves around expiry can invalidate an overnight position.",
+   "A spike in crude or further shipping attacks in the Gulf could hit India's rupee, bonds and the broader market at the open.",
+   "The US inflation report this week could push yields and the dollar higher, which would pressure Indian equities and foreign flows.",
+   "Bank Nifty weakness led by PSU banks may continue; a gap-down open in banks would hit any long BTST position.",
+   "Source conflicts: the script's crude and Bank Nifty levels differ from some wire and news figures, so verify the levels on your broker terminal before trading.",
+   "Thin liquidity into the year-end holiday period can amplify moves on any overnight headline."
   ],
-  "time": "2026-12-18 21:26"
+  "time": "2026-12-21 15:16"
  },
  "kept": []
 }
