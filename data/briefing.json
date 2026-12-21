@@ -3307,33 +3307,33 @@
   "verdict": {
    "nifty": "No trade / stay flat",
    "banknifty": "No trade / stay flat",
-   "confidence": "Medium",
-   "why": "Overnight US strength and a weaker crude tape favour BTST, but Bank Nifty's broad selloff, PSU-bank weakness, a 22-Dec expiry and an unclear oil/Fed backdrop offset it, so neither index shows a clean edge."
+   "confidence": "Low",
+   "why": "Reported closes (Nifty 25,562.55, -0.65%; Bank Nifty 62,906.95, -1.57%) conflict with the script's spot levels, FPIs sold Rs 9,430 cr, PSU banks fell 4.3%, and Tuesday is Nifty expiry, so signals conflict."
   },
   "macro": [
-   "US indices closed higher overnight, led by the Nasdaq, but early Monday US futures were only modestly positive, so the external lift is small.",
-   "Oil is the main swing factor: Reuters wires reported Brent near $90.5 on Iranian tanker attacks and a Houthi strike in Saudi Arabia, while the script shows crude at 87.64 (-2.6%). These sources conflict on the level, so treat the direction as unclear and a rise would hurt India.",
-   "US 10-year yields are around 4.97-4.99%, the dollar has been strong, and markets still price a hawkish Fed with a key US inflation report due this week, which keeps global rate risk alive.",
-   "Global tightening is spreading: Japan raised rates to a 31-year high and the ECB hiked after a surprise UK hold. This adds to the pressure on risk assets.",
-   "The rupee is weak at about 92.24 per dollar in early trade, and India bonds are flat, which argues against chasing a rebound. FII cash was net buyers (+4,126 cr) on 18-Dec while DIIs sold (-151 cr), so local support is mixed."
+   "US equities were firm: the S&P 500 rose 1.5% on Friday for its best three-day run since April 2025, and US futures were higher on Monday, which gives a mild positive global cue.",
+   "Oil is elevated: Brent was about $90 on Monday on West Asia supply-disruption fears, and the script shows crude down 1.81% to 88.39, so the crude direction is unclear.",
+   "Central banks are tightening: Japan raised rates to a 31-year high of 1.5% and the ECB followed the Fed with a hike, which adds rate-sensitive pressure on risk assets.",
+   "Domestic flows and currency are weak: FPIs were net sellers of about Rs 9,430 cr on 21-Dec, the rupee closed near 92.42 per dollar, and Indian bonds are treading water with traders wary of oil.",
+   "Broader Indian market weakness on Monday: Nifty Next 50 fell about 1.0% and Midcap 50 about 1.2%, and Nifty Metal fell 1.6%."
   ],
   "micro": [
-   "Bank Nifty is down about 1.6% at the script's close, with PSU banks the worst hit (intraday PSU bank index about -3.3% at midday), so banks are the drag on the index.",
-   "Nifty options (22-Dec expiry, tomorrow) show PCR 0.58, max pain at 25600 above spot and a call wall at 25600 with heavy call OI additions, which points to overhead resistance and expiry pinning rather than a clear directional signal.",
-   "Bank Nifty options (29-Dec expiry) show PCR 0.77, max pain 63500 and call wall 66000 with put support at 63000. The spot is sitting near the put wall, so the setup is not decisive either way.",
-   "I found no reliable Indian company results or stock-specific catalysts due tonight or tomorrow morning. The Indian-market headlines are mostly 2027 stock-pick articles, which are not useful for a one-day trade.",
-   "Trend and breadth turned weaker from the pre-market positive reading into the afternoon, so the day's momentum is negative."
+   "Reported Monday closes: Nifty 25,562.55 (-0.65%), Sensex 83,277.82 (-0.45%), Bank Nifty 62,906.95 (-1.57%). The script's spot values (Nifty 25,728.55, Bank Nifty 63,909.6, Sensex 83,654.4) do not match these, so the script's index feed looks stale or wrong and should not be used for levels.",
+   "Bank Nifty's rout was led by PSU banks (Nifty PSU Bank -4.3%), and HDFC Bank-type private names held up better, so the weakness is concentrated rather than broad.",
+   "Nifty weekly expiry is Tuesday 22-Dec, which pins price near max pain (25,600) and the put wall (25,500); the script's PCR of 0.56 leans bearish but expiry-day gamma can reverse this quickly.",
+   "Bank Nifty monthly expiry is 29-Dec; its max pain (63,500) sits above the reported close, and the script's put wall (63,000) sits just above it, so a break below 63,000 would weaken the setup.",
+   "Supply overhang: six IPOs opening this week will raise about Rs 4,089 cr, and seven stocks hit 52-week lows in the last month, including Patanjali Foods."
   ],
   "stocks": [],
   "risks": [
-   "Tuesday is Nifty expiry, so pinning near 25600 and sharp moves around expiry can invalidate an overnight position.",
-   "A spike in crude or further shipping attacks in the Gulf could hit India's rupee, bonds and the broader market at the open.",
-   "The US inflation report this week could push yields and the dollar higher, which would pressure Indian equities and foreign flows.",
-   "Bank Nifty weakness led by PSU banks may continue; a gap-down open in banks would hit any long BTST position.",
-   "Source conflicts: the script's crude and Bank Nifty levels differ from some wire and news figures, so verify the levels on your broker terminal before trading.",
-   "Thin liquidity into the year-end holiday period can amplify moves on any overnight headline."
+   "Data integrity: the script's index, Sensex and commodity figures (gold ~103 and silver ~142 with unclear units) do not reconcile with reported closes; verify the live feed before any order.",
+   "Expiry-day volatility: Nifty weekly expiry on Tuesday can produce sharp pinning or whipsaws around 25,500 to 25,600.",
+   "PSU bank momentum: a continued PSU bank selloff could drag Bank Nifty below 63,000 and toward the 62,500 level that analysts flag as a weakening point.",
+   "FPI outflows and a weak rupee near 92.42 could keep foreign selling going into the new session.",
+   "Oil and central-bank shocks: a renewed crude spike from West Asia supply fears or a hawkish global rate tone could hit the market overnight.",
+   "Holiday gap risk: Friday 25-Dec is a market holiday, and US markets are also closed for Christmas, so overseas moves may be thin around the holiday."
   ],
-  "time": "2026-12-21 15:16"
+  "time": "2026-12-22 00:54"
  },
  "kept": []
 }
