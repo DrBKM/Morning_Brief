@@ -2082,7 +2082,7 @@ const hsCfg=()=>{ try{return JSON.parse(localStorage.getItem('hs_cfg')||'{}');}c
 function hsToggle(){ const on=document.getElementById('exShared').checked; document.getElementById('hsBox').style.display=on?'block':'none';
   if(on){ const c=hsCfg(); document.getElementById('hsApi').value=c.api||''; document.getElementById('hsLink').value=c.link||''; if(c.api&&c.link&&!HS) hsLoad(false); } }
 async function hsLoad(manual){
-  const m=document.getElementById('hsMsg'), api=document.getElementById('hsApi').value.trim(), link=document.getElementById('hsLink').value.trim(), mt=link.match(/join=(\w+)\.(\w+)/);
+  const m=document.getElementById('hsMsg'), api=document.getElementById('hsApi').value.trim(), link=document.getElementById('hsLink').value.trim(), mt=link.match(/(?:join=)?([A-Za-z0-9]{4,})\.([A-Za-z0-9]{4,})\s*$/);
   if(!/^https:\/\/script\.google\.com\//.test(api)||!mt){ m.textContent='Paste the Hisab /exec URL and the group link.'; return; }
   m.textContent='Loading group…';
   try{ const r=await (await fetch(api,{method:'POST',body:JSON.stringify({action:'get',g:mt[1],k:mt[2]})})).json(); if(!r.ok) throw new Error(r.error);
