@@ -3317,33 +3317,34 @@
   "verdict": {
    "nifty": "No trade / stay flat",
    "banknifty": "No trade / stay flat",
-   "confidence": "Low",
-   "why": "Reported closes (Nifty 25,562.55, -0.65%; Bank Nifty 62,906.95, -1.57%) conflict with the script's spot levels, FPIs sold Rs 9,430 cr, PSU banks fell 4.3%, and Tuesday is Nifty expiry, so signals conflict."
+   "confidence": "Medium",
+   "why": "Overnight global and crude/rupee risks point down, while DII buying and put-side OI offer support, so the signals conflict and the conservative call is no trade."
   },
   "macro": [
-   "US equities were firm: the S&P 500 rose 1.5% on Friday for its best three-day run since April 2025, and US futures were higher on Monday, which gives a mild positive global cue.",
-   "Oil is elevated: Brent was about $90 on Monday on West Asia supply-disruption fears, and the script shows crude down 1.81% to 88.39, so the crude direction is unclear.",
-   "Central banks are tightening: Japan raised rates to a 31-year high of 1.5% and the ECB followed the Fed with a hike, which adds rate-sensitive pressure on risk assets.",
-   "Domestic flows and currency are weak: FPIs were net sellers of about Rs 9,430 cr on 21-Dec, the rupee closed near 92.42 per dollar, and Indian bonds are treading water with traders wary of oil.",
-   "Broader Indian market weakness on Monday: Nifty Next 50 fell about 1.0% and Midcap 50 about 1.2%, and Nifty Metal fell 1.6%."
+   "The US House passed a chip export-control package that now heads to the President, and Nasdaq and chip stocks fell on Tuesday; the Nasdaq 100 futures were about 1.4% lower, which is a negative cue for IT and tech-linked sentiment in India.",
+   "Brent crude stayed near $90 to $92 on Hormuz shipping concerns, with reports differing on the exact level, so the import-bill and inflation pressure on India is still live.",
+   "The rupee weakened to roughly 92.6 to 92.8 per dollar and was reported as Asia's worst-performing currency this month, which adds imported inflation and FII-outflow pressure.",
+   "Global rate tightening is in focus: Japan raised rates to a 31-year high, the ECB hiked after a surprise UK hold, the US 10-year is around 5%, and India's 10-year yield is near 7.26%, a two-week high.",
+   "Flows were mixed: FII/FPI net sold about Rs 2,534 cr while DII net bought about Rs 3,331 cr, so domestic institutions are absorbing the foreign selling."
   ],
   "micro": [
-   "Reported Monday closes: Nifty 25,562.55 (-0.65%), Sensex 83,277.82 (-0.45%), Bank Nifty 62,906.95 (-1.57%). The script's spot values (Nifty 25,728.55, Bank Nifty 63,909.6, Sensex 83,654.4) do not match these, so the script's index feed looks stale or wrong and should not be used for levels.",
-   "Bank Nifty's rout was led by PSU banks (Nifty PSU Bank -4.3%), and HDFC Bank-type private names held up better, so the weakness is concentrated rather than broad.",
-   "Nifty weekly expiry is Tuesday 22-Dec, which pins price near max pain (25,600) and the put wall (25,500); the script's PCR of 0.56 leans bearish but expiry-day gamma can reverse this quickly.",
-   "Bank Nifty monthly expiry is 29-Dec; its max pain (63,500) sits above the reported close, and the script's put wall (63,000) sits just above it, so a break below 63,000 would weaken the setup.",
-   "Supply overhang: six IPOs opening this week will raise about Rs 4,089 cr, and seven stocks hit 52-week lows in the last month, including Patanjali Foods."
+   "Nifty closed at 25,465.20, below 25,500 for a second straight session, and midcaps and smallcaps fell more sharply than the frontline index.",
+   "Nifty options: max pain and call wall are both at 25,450, just below spot, so calls may cap rallies, while the 25,400 put wall and large put OI build suggest support near that level; PCR of 0.7 is weak, and today's expiry adds noise to tonight's OI data.",
+   "Bank Nifty closed at 62,739, down 0.27%, after a midday selloff led by banks; the 63,200 max pain sits above spot, the 65,000 call wall is far above, and the 60,000 put wall is far below, so the range is wide with no clear direction.",
+   "Sector tone was weak: chemicals and media were the worst performers and financials and Bharti Airtel dragged, while pharma and healthcare gained.",
+   "Data check: the script's Sensex (82,756.25) does not match the closes reported by several sources (about 82,807 to 82,832), while the Nifty and Bank Nifty levels match, so verify the Sensex before acting on it.",
+   "No major Nifty or Bank Nifty heavyweight results were found for tonight or tomorrow morning; the Vedanta Aluminium buyback record date is December 29, which is not an overnight catalyst."
   ],
   "stocks": [],
   "risks": [
-   "Data integrity: the script's index, Sensex and commodity figures (gold ~103 and silver ~142 with unclear units) do not reconcile with reported closes; verify the live feed before any order.",
-   "Expiry-day volatility: Nifty weekly expiry on Tuesday can produce sharp pinning or whipsaws around 25,500 to 25,600.",
-   "PSU bank momentum: a continued PSU bank selloff could drag Bank Nifty below 63,000 and toward the 62,500 level that analysts flag as a weakening point.",
-   "FPI outflows and a weak rupee near 92.42 could keep foreign selling going into the new session.",
-   "Oil and central-bank shocks: a renewed crude spike from West Asia supply fears or a hawkish global rate tone could hit the market overnight.",
-   "Holiday gap risk: Friday 25-Dec is a market holiday, and US markets are also closed for Christmas, so overseas moves may be thin around the holiday."
+   "Trump signing the chip export bill, and any China retaliation, could extend the overnight tech selloff and drag Asian and Indian sentiment at the open.",
+   "Brent moving back above $90 or further on Strait of Hormuz disruption would add to India's import bill, inflation worries and rupee pressure.",
+   "A weaker rupee or rising bond yields could keep FII selling going, and the DII cushion may not hold if selling persists.",
+   "US inflation data due Wednesday could move global yields and risk appetite before or during Indian trade.",
+   "Options positioning is near spot (25,450 max pain and call wall), and expiry-related OI shifts can create sharp gap moves on BTST or STBT positions.",
+   "Conflicting closing figures across sources raise the risk of acting on a wrong reference level, so confirm the official close before placing a trade."
   ],
-  "time": "2026-12-22 00:54"
+  "time": "2026-12-22 22:41"
  },
  "kept": [
   "events"
