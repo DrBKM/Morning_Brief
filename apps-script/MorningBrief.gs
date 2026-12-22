@@ -34,7 +34,8 @@ const VIDEO_TAB = 'Saved_Videos';    // the links you tick go here, with your no
 const OLD_VIDEO_TAB = 'Videos';      // your tab with "Workflow to make YT video"; old ★ saves are moved out of it once
 const YT_LOG_TAB = 'YT_Workflow_Log';// one row per finished video (created automatically)
 const JOB_TAB = 'Job_Appl';          // jobs you applied for: a new row is added below row 3
-const EXP_TAB = 'Transactions_19';   // daily expenses (Amount / Description / Category columns)
+const EXP_TAB = 'Transactions_20';   // daily expenses: amount goes in "Money spent" (column E), new row inserted above EXP_ROW
+const EXP_ROW = 5, EXP_AMT_COL = 5;
 const EXP_CAT_TAB = 'Sum_May25_Onward', EXP_CAT_COL = 2;   // expense categories: column B of this tab
 const EARN_TAB = '1st_Jan_2026_Onward';
 const EARN_IN_TAB = 'Transactions_20';   // daily earnings: each new one is a new row inserted above EARN_ROW
@@ -100,7 +101,7 @@ function doGet(e) {
     try { out.earn = readEarn20_(45); } catch (err) { out.earnError = String(err.message || err); }
     try { out.ytflow = readYtFlow_(); } catch (err) { out.ytflowError = String(err.message || err); }
     try { out.applied = readApplied_(); } catch (err) { out.appliedError = String(err.message || err); }
-    try { out.expenses = readExpenses_(62); } catch (err) { out.expError = String(err.message || err); }
+    try { out.expenses = readExpenses_(); } catch (err) { out.expError = String(err.message || err); }
     try { out.health = readHealth_(120); } catch (err) { out.healthError = String(err.message || err); }
     try { out.posts = readPosts_(30); } catch (err) { out.postError = String(err); }
     try { out.ritual = readRitual_(10); } catch (err) { out.ritualError = String(err.message || err); }
@@ -639,29 +640,21 @@ function readApplied_() {
     .filter(x => x.url || x.post);
 }
 
-/* ---------------- expenses (Transactions_19) ----------------
- * Header row = the row with "Amount" (also "Description", "Category"). Dates sit in one column on the first row
- * of each day's block; the rows under it (without a date) belong to that day. */
+/* ---------------- daily expenses into Transactions_20 ("Money spent", column E) ----------------
+ * Same method as the earnings: a new row is inserted above row 5 (format + dropdowns copied from the row below),
+ * the amount goes in the "Money spent" column (found by its heading, else column E). If the tab also has
+ * Description / Category / Date headings in that header row, those are filled too. Past expenses are not read back. */
 const ymd_ = d => Utilities.formatDate(d, 'Asia/Kolkata', 'yyyy-MM-dd');
-function expTable_() {
-  const sh = ss_().getSheetByName(EXP_TAB);
-  if (!sh) throw new Error('no "' + EXP_TAB + '" tab');
-  const v = sh.getDataRange().getValues();
-  let h = -1;
-  for (let r = 0; r < Math.min(10, v.length) && h < 0; r++) if (v[r].some(x => /^amount/i.test(String(x).trim()))) h = r;
-  if (h < 0) throw new Error('no "Amount" heading in the first rows of ' + EXP_TAB);
-  const col = re => v[h].findIndex(x => re.test(String(x).trim()));
-  const amt = col(/^amount/i), desc = col(/^desc|^particular|^detail|^item/i), cat = col(/^categ|^head|^type/i);
-  const counts = v[0].map(() => 0);
-  for (let r = h + 1; r < Math.min(v.length, h + 400); r++) v[r].forEach((x, c) => { if (x instanceof Date) counts[c]++; });
-  const dc = counts.indexOf(Math.max.apply(null, counts));
-  if (counts[dc] === 0) throw new Error('no date column found in ' + EXP_TAB);
-  const blocks = [];                                   // [{date, start, end}] (0-based rows, end inclusive)
-  for (let r = h + 1; r < v.length; r++) {
-    if (v[r][dc] instanceof Date) { if (blocks.length) blocks[blocks.length - 1].end = r - 1; blocks.push({ date: ymd_(v[r][dc]), start: r, end: r }); }
-  }
-  if (blocks.length) blocks[blocks.length - 1].end = Math.max(blocks[blocks.length - 1].start, v.length - 1);
-  return { sh: sh, v: v, h: h, amt: amt, desc: desc, cat: cat, dc: dc, blocks: blocks };
+function expCols_(sh) {
+  const v = sh.getRange(1, 1, Math.min(15, Math.max(1, sh.getLastRow())), Math.max(1, sh.getLastColumn())).getDisplayValues();
+  let h = -1, amt = -1;
+  for (let r = 0; r < v.length && h < 0; r++) { const a = v[r].findIndex(x => /^money\s*spent/i.test(String(x).trim())); if (a >= 0) { h = r; amt = a; } }
+  if (h < 0) { h = EXP_ROW - 2; amt = EXP_AMT_COL - 1; }
+  const col = re => (v[h] || []).findIndex((x, c) => c !== amt && re.test(String(x).trim()));
+  return { amt: amt, desc: col(/^(desc|particular|detail|item|remark|note|spent\s*on)/i), cat: col(/^(categ|head|type|purpose)/i), date: col(/^date/i) };
+}
+function readExpenses_() {                              // no past expenses any more: only the category list for the dropdown
+  return { entries: [], cats: expCategories_() };
 }
 function expCategories_() {
   const sh = ss_().getSheetByName(EXP_CAT_TAB);
@@ -670,51 +663,22 @@ function expCategories_() {
   const seen = {};
   return v.filter(x => x && !/^(categor|total|sum|grand|head)/i.test(x) && !/^[-\d.,₹ ]+$/.test(x) && !seen[x] && (seen[x] = 1));
 }
-function readExpenses_(days) {
-  const t = expTable_(), from = ymd_(new Date(Date.now() - days * 864e5)), today = ymd_(new Date()), out = [];
-  t.blocks.forEach(b => {
-    if (b.date < from || b.date > today) return;
-    for (let r = b.start; r <= b.end; r++) {
-      const a = t.v[r][t.amt];
-      if (a === '' || a === null) continue;
-      out.push({ date: b.date, amount: Number(a) || 0, desc: t.desc >= 0 ? String(t.v[r][t.desc]) : '', cat: t.cat >= 0 ? String(t.v[r][t.cat]) : '' });
-    }
-  });
-  return { entries: out, cats: expCategories_() };
-}
 function addExpense_(b) {
   const amount = Number(b.amount);
   if (!amount) return { ok: false, error: 'amount missing' };
-  const day = String(b.date || ymd_(new Date())), t = expTable_(), sh = t.sh, W = t.v[0].length;
-  let blk = t.blocks.find(x => x.date === day), row;
-  if (blk) {
-    for (let r = blk.start; r <= blk.end; r++) if (t.v[r][t.amt] === '' || t.v[r][t.amt] === null) { row = r + 1; break; }
-    if (!row) {                                         // day's rows are full: add one under them
-      sh.insertRowAfter(blk.end + 1);
-      sh.getRange(blk.end + 1, 1, 1, W).copyTo(sh.getRange(blk.end + 2, 1, 1, W), SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
-      sh.getRange(blk.end + 1, 1, 1, W).copyTo(sh.getRange(blk.end + 2, 1, 1, W), SpreadsheetApp.CopyPasteType.PASTE_DATA_VALIDATION, false);
-      row = blk.end + 2;
-    }
-  } else {                                              // no block for that day yet: make one like the others
-    const desc = t.blocks.length > 1 && t.blocks[0].date > t.blocks[t.blocks.length - 1].date;
-    const tpl = t.blocks[0] || { start: t.h + 1, end: t.h + 3 }, size = tpl.end - tpl.start + 1;
-    let at;                                             // 1-based row the new block starts at
-    if (desc) { const nx = t.blocks.find(x => x.date < day); at = nx ? nx.start + 1 : t.v.length + 1; }
-    else { const nx = t.blocks.find(x => x.date > day); at = nx ? nx.start + 1 : t.v.length + 1; }
-    if (at <= t.v.length) sh.insertRowsBefore(at, size); else sh.insertRowsAfter(t.v.length, size);
-    const src = tpl.start + 1 + (at <= tpl.start + 1 ? size : 0);
-    sh.getRange(src, 1, size, W).copyTo(sh.getRange(at, 1, size, W), SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
-    sh.getRange(src, 1, size, W).copyTo(sh.getRange(at, 1, size, W), SpreadsheetApp.CopyPasteType.PASTE_DATA_VALIDATION, false);
-    const p = day.split('-').map(Number), dt = new Date(p[0], p[1] - 1, p[2]);
-    sh.getRange(at, t.dc + 1).setValue(dt);
-    if (t.dc > 0 && /^(mon|tue|wed|thu|fri|sat|sun)/i.test(String(t.v[tpl.start][t.dc - 1])))
-      sh.getRange(at, t.dc).setValue(Utilities.formatDate(dt, 'Asia/Kolkata', 'EEE'));
-    row = at;
-  }
-  sh.getRange(row, t.amt + 1).setValue(amount);
-  if (t.desc >= 0) sh.getRange(row, t.desc + 1).setValue(String(b.desc || ''));
-  if (t.cat >= 0 && b.cat) sh.getRange(row, t.cat + 1).setValue(String(b.cat));
-  return { ok: true, row: row };
+  const sh = ss_().getSheetByName(EXP_TAB);
+  if (!sh) return { ok: false, error: 'no "' + EXP_TAB + '" tab' };
+  const c = expCols_(sh), W = sh.getMaxColumns();
+  sh.insertRowBefore(EXP_ROW);
+  const below = sh.getRange(EXP_ROW + 1, 1, 1, W), row = sh.getRange(EXP_ROW, 1, 1, W);
+  below.copyTo(row, SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
+  below.copyTo(row, SpreadsheetApp.CopyPasteType.PASTE_DATA_VALIDATION, false);
+  sh.getRange(EXP_ROW, c.amt + 1).setValue(amount);
+  if (c.desc >= 0 && b.desc) sh.getRange(EXP_ROW, c.desc + 1).setValue(String(b.desc));
+  if (c.cat >= 0 && b.cat) sh.getRange(EXP_ROW, c.cat + 1).setValue(String(b.cat));
+  if (c.date >= 0) { const p = String(b.date || ymd_(new Date())).split('-').map(Number); sh.getRange(EXP_ROW, c.date + 1).setValue(new Date(p[0], p[1] - 1, p[2])); }
+  SpreadsheetApp.flush();
+  return { ok: true, row: EXP_ROW, col: c.amt + 1 };
 }
 
 /* ---------------- daily earnings into Transactions_20 ----------------
