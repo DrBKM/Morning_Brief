@@ -681,6 +681,13 @@
     <h2>T4 · Daily Expenses <span class="tag manual" id="tagExp">private · Transactions_20 → Money spent (col E)</span></h2>
     <div class="exform"><input type="date" id="exDate"><input id="exAmt" placeholder="Amount ₹" inputmode="decimal"><input id="exDesc" placeholder="Description" maxlength="200">
       <select id="exCat"><option value="">Category…</option></select><button class="btnsm" id="exSave" onclick="addExpense()">Add expense</button></div>
+    <label class="sub" style="display:block;margin:6px 0"><input type="checkbox" id="exShared" onchange="hsToggle()"> Shared with a group → also save in Hisab</label>
+    <div id="hsBox" style="display:none;border:1px solid var(--line,#ddd);border-radius:10px;padding:8px;margin:4px 0">
+      <div class="exform"><input id="hsApi" placeholder="Hisab Apps Script /exec URL (one time)"><input id="hsLink" placeholder="Hisab group link (…#join=abc.xyz)"><button class="btnsm" onclick="hsLoad(true)">Load group</button></div>
+      <div class="exform" id="hsPick" style="display:none"><label class="sub">I am <select id="hsMe"></select></label><label class="sub">Paid by <select id="hsPaid"></select></label></div>
+      <div id="hsWho" class="sub" style="display:none;margin-top:4px"></div>
+      <span class="sub" id="hsMsg"></span>
+    </div>
     <span class="sub" id="exMsg"></span>
     <p class="sub" style="margin-top:6px">Each expense is a new row above row 5 of <b>Transactions_20</b>, amount in <b>Money spent</b> (column E). Past expenses are not shown here.
       Shared with friends? Split it in <a href="hisab/" target="_blank" rel="noopener"><b>Hisab ↗</b></a> (shared-expense tracker).</p>
@@ -2069,14 +2076,49 @@ function drawExp(){
   const cs=document.getElementById('exCat'), cur=cs.value;
   cs.innerHTML='<option value="">Category…</option>'+(EXP.cats||[]).map(c=>`<option${c===cur?' selected':''}>${esc(c)}</option>`).join('');
 }
+// ---------- Hisab (shared expenses) ----------
+let HS=null;                                   // {api,g,k,members:[{id,name}],cur}
+const hsCfg=()=>{ try{return JSON.parse(localStorage.getItem('hs_cfg')||'{}');}catch(e){return {};} };
+function hsToggle(){ const on=document.getElementById('exShared').checked; document.getElementById('hsBox').style.display=on?'block':'none';
+  if(on){ const c=hsCfg(); document.getElementById('hsApi').value=c.api||''; document.getElementById('hsLink').value=c.link||''; if(c.api&&c.link&&!HS) hsLoad(false); } }
+async function hsLoad(manual){
+  const m=document.getElementById('hsMsg'), api=document.getElementById('hsApi').value.trim(), link=document.getElementById('hsLink').value.trim(), mt=link.match(/join=(\w+)\.(\w+)/);
+  if(!/^https:\/\/script\.google\.com\//.test(api)||!mt){ m.textContent='Paste the Hisab /exec URL and the group link.'; return; }
+  m.textContent='Loading group…';
+  try{ const r=await (await fetch(api,{method:'POST',body:JSON.stringify({action:'get',g:mt[1],k:mt[2]})})).json(); if(!r.ok) throw new Error(r.error);
+    const c=hsCfg(); HS={api:api,g:mt[1],k:mt[2],members:r.members,name:r.group.name};
+    localStorage.setItem('hs_cfg',JSON.stringify({api:api,link:link,paid:c.paid||'',me:c.me||''}));
+    const sel=document.getElementById('hsPaid'); sel.innerHTML=r.members.map(x=>`<option value="${esc(x.id)}"${x.id===c.paid?' selected':''}>${esc(x.name)}</option>`).join('');
+    document.getElementById('hsMe').innerHTML=r.members.map(x=>`<option value="${esc(x.id)}"${x.id===c.me?' selected':''}>${esc(x.name)}</option>`).join('');
+    document.getElementById('hsPick').style.display='flex';
+    const w=document.getElementById('hsWho'); w.style.display='block';
+    w.innerHTML='Split equally between: '+r.members.map(x=>`<label style="margin-right:10px"><input type="checkbox" class="hsMem" value="${esc(x.id)}" checked> ${esc(x.name)}</label>`).join('');
+    m.textContent='Group: '+r.group.name+' ✓ · Money spent gets the full amount if you paid, else only your share';
+  }catch(e){ HS=null; m.textContent='Could not load: '+e.message; } }
+function hsSplit(total,ids){ const c=Math.round(total*100), n=ids.length, base=Math.floor(c/n), extra=c-base*n, o={}; ids.forEach((id,i)=>o[id]=(base+(i<extra?1:0))/100); return o; }
 async function addExpense(){
   const m=document.getElementById('exMsg'), b=document.getElementById('exSave');
   if(!JR.url){ m.textContent='Unlock first.'; return; }
   const a=parseFloat(document.getElementById('exAmt').value); if(!a){ m.textContent='Enter the amount.'; return; }
+  const shared=document.getElementById('exShared').checked;
   const body={action:'expense',date:document.getElementById('exDate').value||istToday(),amount:a,desc:document.getElementById('exDesc').value.trim(),cat:document.getElementById('exCat').value};
+  let hsReq=null;
+  if(shared){
+    if(!HS){ m.textContent='Load the Hisab group first.'; return; }
+    const ids=[...document.querySelectorAll('.hsMem:checked')].map(x=>x.value), paid=document.getElementById('hsPaid').value;
+    if(!ids.length){ m.textContent='Tick who shares this expense.'; return; }
+    const sp=hsSplit(a,ids);
+    hsReq={action:'saveExpense',g:HS.g,k:HS.k,exp:{kind:'expense',date:body.date,desc:body.desc||'Expense',category:(body.cat||'Other').slice(0,20),amount:a,paidBy:paid,splits:sp,by:'Morning Brief'}};
+    const me=document.getElementById('hsMe').value, c=hsCfg(); c.paid=paid; c.me=me; localStorage.setItem('hs_cfg',JSON.stringify(c));
+    body.amount = paid===me ? a : (sp[me]||0);   // I paid: the full amount left my pocket; someone else paid: only my share
+  }
   b.disabled=true; m.textContent='Saving…';
-  try{ const r=await jcall(body); if(!r.ok) throw new Error(r.error);
-    document.getElementById('exAmt').value=''; document.getElementById('exDesc').value=''; m.textContent='Saved ✓ (row '+r.row+')'; }
+  try{
+    let hsOk='';
+    if(hsReq){ const r2=await (await fetch(HS.api,{method:'POST',body:JSON.stringify(hsReq)})).json(); if(!r2.ok) throw new Error('Hisab: '+r2.error); hsOk=' · Hisab ✓'; }
+    if(body.amount>0){ const r=await jcall(body); if(!r.ok) throw new Error(r.error); m.textContent='Saved ✓ (row '+r.row+')'+hsOk; }
+    else m.textContent='Saved in Hisab only'+hsOk;
+    document.getElementById('exAmt').value=''; document.getElementById('exDesc').value=''; }
   catch(e){ m.textContent='Not saved: '+e.message; }
   b.disabled=false;
 }
