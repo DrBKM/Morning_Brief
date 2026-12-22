@@ -1,5 +1,5 @@
 /* Hisab service worker: the app opens offline; group data always comes fresh from the server when online. */
-const VERSION = 'hisab-v1';   // change after editing index.html so installed apps update
+const VERSION = 'hisab-v2';   // change after editing index.html so installed apps update
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'assets/logo.svg', 'assets/hero.svg', 'assets/empty.svg', 'assets/icon-192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== VERSION).map(x => caches.delete(x)))).then(() => self.clients.claim())));
