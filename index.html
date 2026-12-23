@@ -201,6 +201,17 @@
   .thc{background:var(--panel2); border:1px solid var(--border); border-radius:8px; padding:10px;} .thc h4{margin:0 0 6px; font-size:13px; display:flex; justify-content:space-between;} .thc h4 span{font-family:'IBM Plex Mono',monospace; color:var(--muted);}
   .thc p{font-size:12.5px; color:var(--ink); margin:6px 0 0; padding-top:6px; border-top:1px solid var(--border);} .thc p small{display:block; color:var(--muted); font-size:11px;}
   .thc.sw h4{color:var(--amber);} .thc.ik h4{color:var(--green);}
+  .sw4{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0;} @media(max-width:700px){.sw4{grid-template-columns:1fr;}}
+  .sq{border-radius:12px; padding:10px 12px; color:#fff; min-height:160px;} .sq h4{margin:0 0 6px; font-size:15px; display:flex; justify-content:space-between;}
+  .sq.S{background:#2d7d6a;} .sq.W{background:#9a3f4a;} .sq.O{background:#35538f;} .sq.T{background:#a8782a;}
+  .sq ul{list-style:none; margin:0 0 8px; padding:0;} .sq li{background:rgba(0,0,0,.28); border-radius:8px; padding:6px 9px; margin-top:5px; font-size:13px; display:flex; gap:8px; justify-content:space-between; align-items:flex-start;}
+  .sq li button{border:0; background:transparent; color:#fff; opacity:.7; cursor:pointer; font-size:16px; line-height:1;} .sq li button:hover{opacity:1;}
+  .sq select.pt{background:#fff; color:#111; border:0; border-radius:6px; font-weight:700; font-size:12px; padding:2px;}
+  .sq form{display:flex; gap:6px;} .sq form input{flex:1; min-width:0; padding:7px 9px; border:0; border-radius:7px; font:13px inherit; background:#fff; color:#111;} .sq form select{border:0; border-radius:7px; width:60px; background:#fff; color:#111;} .sq form button{border:0; border-radius:7px; background:#fff; color:#111; font-weight:600; padding:0 12px; cursor:pointer;}
+  .sq .tot{border-top:1px solid rgba(255,255,255,.4); padding-top:6px; margin-top:6px; font-weight:700; display:flex; justify-content:space-between; font-size:13.5px;}
+  .swsum{border:2px solid var(--amber); border-radius:12px; padding:12px 14px; margin:10px 0; background:var(--panel2);} .swsum .row{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:8px 0;} @media(max-width:700px){.swsum .row{grid-template-columns:1fr 1fr;}}
+  .swsum .row div{border-radius:8px; padding:6px 10px; color:#fff; font-size:12.5px;} .swsum .row b{display:block; font-size:1.25rem;}
+  .swbar{height:14px; border-radius:7px; background:#9a3f4a; overflow:hidden; margin:8px 0;} .swbar i{display:block; height:100%; background:#2d7d6a;} .swv{font-weight:700; font-size:1.05rem;}
   .span4{grid-column:span 4;} .span6{grid-column:span 6;} .span8{grid-column:span 8;} .span12{grid-column:span 12;}
   @media(max-width:900px){.span4,.span6,.span8,.span12{grid-column:span 12;}}
 
@@ -856,6 +867,14 @@
     <span class="sub" id="thMsg"></span>
     <div class="sub" id="thStat"></div>
     <div class="thgrid" id="thGrid"><p class="empty">Unlock with your passphrase (bar at the top).</p></div>
+    <h3 style="margin:18px 0 4px;font-size:16px">SWOT decision maker</h3>
+    <p class="sub">Pick or start a topic. In each box add a <b>logic</b> (your reason) and <b>points</b> 1 (minor) to 10 (decisive). Each box shows its total and the final score at the end helps you decide. Saved in the <b>SWOT_Decisions</b> tab.</p>
+    <div class="jform" style="grid-template-columns:1fr 1fr"><select id="swPick"></select><input id="swNew" placeholder="New topic name, then press Enter" maxlength="100" hidden></div>
+    <div class="sw4" id="sw4"></div>
+    <div class="swsum" id="swSum"></div>
+    <div class="sub" id="swHint"></div>
+    <div class="jform" style="grid-template-columns:1fr"><textarea id="swC" placeholder="My conclusion and decision… (after weighing the four boxes, I decide…)" maxlength="1500"></textarea><button class="btnsm" onclick="saveSwC()">Save conclusion</button></div>
+    <span class="sub" id="swMsg"></span><div class="sub" id="swPrev"></div>
   </section>
 <section class="card span12" id="sec-mail">
     <h2>D2 · Important Emails <span class="tag manual">private · last 24 h</span></h2>
@@ -1350,6 +1369,7 @@ async function loadJournal(){
     DIET=d.diet||null; DIETERR=d.dietError||''; drawDiet();
     PROWS=d.projects||[]; fillProjects(); drawProjects();
     THTS=d.thoughts||[]; THTERR=d.thoughtError||''; drawThoughts();
+    SWOTR=d.swot||[]; SWOTERR=d.swotError||''; drawSwot();
     if(d.pis){ PIS=d.pis; drawPis(); drawGov(); }
     drawRitual(d.ritual, d.ritualError);
     drawSavedPosts(d.posts, d.postError);
@@ -2451,6 +2471,48 @@ async function saveThought(){
   catch(e){ m.textContent='Not saved: '+e.message; }
   b.disabled=false;
 }
+
+// ---------- SWOT decision maker ----------
+let SWOTR=[], SWOTERR='', SWT='', SW_NET=0;
+const SWK=[['S','Strengths','inside, helps'],['W','Weaknesses','inside, hurts'],['O','Opportunities','outside, helps'],['T','Threats','outside, hurts']];
+function drawSwot(){
+  const R=SWOTR, topics=[...new Set(R.map(r=>r.topic).concat(SWT?[SWT]:[]))], sel=document.getElementById('swPick');
+  if(!SWT&&topics.length) SWT=topics[topics.length-1];
+  sel.innerHTML='<option value="">Choose a SWOT topic…</option>'+topics.map(t=>`<option${t===SWT?' selected':''}>${esc(t)}</option>`).join('')+'<option value="__new">+ New topic</option>';
+  if(SWT&&topics.includes(SWT)) sel.value=SWT;
+  const mine=R.filter(r=>r.topic===SWT);
+  const tot={}; SWK.forEach(([k])=>tot[k]=mine.filter(r=>r.kind===k).reduce((a,r)=>a+(Number(r.points)||0),0));
+  const opts=v=>[1,2,3,4,5,6,7,8,9,10].map(n=>`<option${n===v?' selected':''}>${n}</option>`).join('');
+  document.getElementById('sw4').innerHTML=SWK.map(([k,n,h])=>{ const L=mine.filter(r=>r.kind===k);
+    return `<div class="sq ${k}"><h4>${n} <small style="font-weight:400;opacity:.8">${h}</small></h4><ul>${L.map(r=>`<li><span>${esc(r.text)}</span><span style="display:flex;gap:6px;align-items:center"><select class="pt" data-sc="${esc(r.id)}" title="Points">${opts(Number(r.points)||1)}</select><button type="button" title="Delete" data-del="${esc(r.id)}">×</button></span></li>`).join('')}</ul>
+      <form data-k="${k}"><input placeholder="Logic / reason…" maxlength="1500" required><select title="Points 1-10">${opts(5)}</select><button>Add</button></form>
+      <div class="tot"><span>Total ${n.toLowerCase()}</span><span>${tot[k]} pts · ${L.length} point${L.length===1?'':'s'}</span></div></div>`; }).join('');
+  const pos=tot.S+tot.O, neg=tot.W+tot.T, all=pos+neg, fav=all?Math.round(100*pos/all):0, net=pos-neg; SW_NET=net;
+  const verdict=!all?'Add scored points to see the result.':fav>=65?'Go ahead: strongly favourable':fav>=55?'Go, but fix the weaknesses and guard against the threats first':fav>=45?'Balanced: do not decide yet, gather more facts or reduce the risks':fav>=35?'Lean against: rework the plan before going ahead':'Do not go ahead as planned';
+  const sg=n=>(n>0?'+':'')+n;
+  document.getElementById('swSum').innerHTML=`<b>Final score</b> <span class="sub">(Strengths + Opportunities) − (Weaknesses + Threats)</span>
+    <div class="row"><div style="background:#2d7d6a">Strengths<b>${tot.S}</b></div><div style="background:#9a3f4a">Weaknesses<b>${tot.W}</b></div><div style="background:#35538f">Opportunities<b>${tot.O}</b></div><div style="background:#a8782a">Threats<b>${tot.T}</b></div></div>
+    <div>Helpful ${pos} pts vs harmful ${neg} pts → <b>net ${sg(net)}</b> · internal (S−W) ${sg(tot.S-tot.W)} · external (O−T) ${sg(tot.O-tot.T)}</div>
+    <div class="swbar"><i style="width:${fav}%"></i></div><div class="swv">${all?fav+'% favourable: ':''}${verdict}</div>
+    <div class="sub" style="margin:4px 0 0">A guide, not a rule: one decisive 10-point threat can outweigh many small strengths. Read the logic, then write your conclusion.</div>`;
+  const c=mine.filter(r=>r.kind==='C'), last=c[c.length-1];
+  document.getElementById('swC').value=last?last.text:'';
+  document.getElementById('swPrev').textContent=c.length>1?'Earlier conclusions: '+c.slice(0,-1).map(x=>x.date+(x.points!==''?' (net '+x.points+')':'')+': '+x.text).join('  ·  '):'';
+  document.getElementById('swHint').textContent=SWT?(mine.length&&SWK.some(([k])=>!mine.some(r=>r.kind===k))?'Some boxes are still empty: add at least one point to each before concluding.':''):(SWOTERR?'SWOT: '+SWOTERR:'Choose a topic or start a new one to begin.');
+}
+async function swCall(b){ if(!JR.url){ alert('Unlock first.'); return false; }
+  try{ const r=await jcall(b); if(!r.ok) throw new Error(r.error); SWOTR=r.swot||SWOTR; drawSwot(); return true; }catch(e){ alert('Not saved: '+e.message); drawSwot(); return false; } }
+document.getElementById('swPick').addEventListener('change',e=>{ const n=document.getElementById('swNew');
+  if(e.target.value==='__new'){ n.hidden=false; n.focus(); } else { n.hidden=true; SWT=e.target.value; drawSwot(); } });
+document.getElementById('swNew').addEventListener('keydown',e=>{ if(e.key!=='Enter') return; e.preventDefault(); const v=e.target.value.trim(); if(v){ SWT=v; e.target.value=''; e.target.hidden=true; drawSwot(); } });
+document.getElementById('sw4').addEventListener('submit',async e=>{ e.preventDefault(); if(!SWT){ alert('Choose a topic first (or type a new one and press Enter).'); return; }
+  const f=e.target, v=f.querySelector('input').value.trim(); if(!v) return; f.querySelector('button').disabled=true;
+  await swCall({action:'swotadd',topic:SWT,kind:f.dataset.k,text:v,points:f.querySelector('select').value}); });
+document.getElementById('sw4').addEventListener('change',e=>{ const s=e.target.closest('select[data-sc]'); if(s) swCall({action:'swotscore',id:s.dataset.sc,points:s.value}); });
+document.getElementById('sw4').addEventListener('click',e=>{ const b=e.target.closest('button[data-del]'); if(b&&confirm('Delete this point?')) swCall({action:'swotdel',id:b.dataset.del}); });
+async function saveSwC(){ const t=document.getElementById('swC').value.trim(), m=document.getElementById('swMsg');
+  if(!SWT){ m.textContent='Choose a topic first.'; return; } if(!t){ m.textContent='Write the conclusion.'; return; }
+  m.textContent='Saving…'; const ok=await swCall({action:'swotadd',topic:SWT,kind:'C',text:t,points:SW_NET}); m.textContent=ok?'Saved ✓':''; }
 
 document.getElementById('habDate').value=isoToday(); document.getElementById('sgDate').value=isoToday();
 habButtons();

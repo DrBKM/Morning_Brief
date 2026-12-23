@@ -97,6 +97,7 @@ function doGet(e) {
     try { out.sugar = readSugar_(400); } catch (err) { out.sugarError = String(err); }
     try { out.diet = readDiet_(); } catch (err) { out.dietError = String(err.message || err); }
     try { out.projects = readProjects_(); } catch (err) { out.projectError = String(err); }
+    try { out.swot = readSwot_(); } catch (err) { out.swotError = String(err.message || err); }
     try { out.thoughts = readThoughts_(400); } catch (err) { out.thoughtError = String(err.message || err); }
     try { out.pis = readPis_(); } catch (err) { out.piError = String(err); }
     try { out.videos = readVideos_(); } catch (err) { out.videoError = String(err.message || err); }
@@ -134,6 +135,9 @@ function doPost(e) {
     if (b.action === 'project') return json_(updateProject_(b));
     if (b.action === 'projprio') return json_(setProjectPrio_(b));
     if (b.action === 'thought') return json_(addThought_(b));
+    if (b.action === 'swotadd') return json_(swdAdd_(b));
+    if (b.action === 'swotscore') return json_(swdScore_(b));
+    if (b.action === 'swotdel') return json_(swdDel_(b));
     if (b.action === 'ritual') return json_(writeRitual_(b));
     if (b.action === 'post') return json_(savePost_(b));
     if (b.action === 'diet') return json_(saveDiet_(b));
@@ -1331,6 +1335,45 @@ function setProjectPrio_(b) {
   sh.getRange(row, 11).setValue(b.priority);
   return { ok: true };
 }
+/* ---------------- SWOT decision maker (tab SWOT_Decisions) ----------------
+ * kind S/W/O/T = a point (logic + points 1-10); C = conclusion (points = net score at that moment). */
+const SWD_TAB = 'SWOT_Decisions', SWD_HEAD = ['id', 'topic', 'kind', 'logic', 'date', 'points'];
+function swdSheet_() {
+  const ss = ss_(); let sh = ss.getSheetByName(SWD_TAB);
+  if (sh) return sh;
+  sh = ss.insertSheet(SWD_TAB);
+  sh.getRange(1, 1, 1, SWD_HEAD.length).setValues([SWD_HEAD]).setFontWeight('bold').setBackground('#e8eefc');
+  sh.setFrozenRows(1); sh.setColumnWidth(4, 520); sh.getRange('D2:D5000').setWrap(true);
+  return sh;
+}
+function readSwot_() {
+  const sh = swdSheet_(), last = sh.getLastRow(); if (last < 2) return [];
+  return sh.getRange(2, 1, last - 1, SWD_HEAD.length).getValues().map(r => ({ id: String(r[0]), topic: String(r[1]), kind: String(r[2]), text: String(r[3]),
+    date: r[4] instanceof Date ? Utilities.formatDate(r[4], 'Asia/Kolkata', 'yyyy-MM-dd') : String(r[4]), points: r[5] === '' ? '' : Number(r[5]) })).filter(r => r.id);
+}
+function swdAdd_(b) {
+  const topic = String(b.topic || '').trim().slice(0, 100), kind = String(b.kind || ''), text = String(b.text || '').trim().slice(0, 1500);
+  if (!topic) return { ok: false, error: 'give the analysis a topic' };
+  if (['S', 'W', 'O', 'T', 'C'].indexOf(kind) < 0) return { ok: false, error: 'bad kind' };
+  if (!text) return { ok: false, error: 'write the point' };
+  const pts = b.points === '' || b.points == null ? '' : Math.max(-1000, Math.min(1000, Math.round(Number(b.points)) || 0));
+  if (kind !== 'C' && pts === '') return { ok: false, error: 'give the point a score' };
+  swdSheet_().appendRow([Utilities.getUuid().slice(0, 8), topic, kind, text, new Date(), pts]);
+  return { ok: true, swot: readSwot_() };
+}
+function swdScore_(b) {
+  const sh = swdSheet_(), last = sh.getLastRow(), v = Math.max(1, Math.min(10, Math.round(Number(b.points)) || 1));
+  if (last >= 2) { const ids = sh.getRange(2, 1, last - 1, 1).getValues();
+    for (let i = 0; i < ids.length; i++) if (String(ids[i][0]) === String(b.id)) { sh.getRange(i + 2, 6).setValue(v); break; } }
+  return { ok: true, swot: readSwot_() };
+}
+function swdDel_(b) {
+  const sh = swdSheet_(), last = sh.getLastRow();
+  if (last >= 2) { const ids = sh.getRange(2, 1, last - 1, 1).getValues();
+    for (let i = ids.length - 1; i >= 0; i--) if (String(ids[i][0]) === String(b.id)) { sh.deleteRow(i + 2); break; } }
+  return { ok: true, swot: readSwot_() };
+}
+
 /* ---------------- Ikigai / SWOT thoughts ---------------- */
 const THT_TAB = 'Ikigai_SWOT', THT_HEAD = ['Date', 'Time', 'Lens', 'Group', 'Thought'];
 const THT_LENS = { 'Love': 'Ikigai', 'Good at': 'Ikigai', 'World needs': 'Ikigai', 'Paid for': 'Ikigai', 'Strength': 'SWOT', 'Weakness': 'SWOT', 'Opportunity': 'SWOT', 'Threat': 'SWOT', 'Decision / insight': 'Note' };
