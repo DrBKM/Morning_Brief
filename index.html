@@ -187,6 +187,20 @@
   .homeflex{display:flex; gap:16px; align-items:flex-start;} .homeL{flex:1 1 0; min-width:0; display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start;} @media(max-width:1300px){.homeL{grid-template-columns:1fr;}}
   .homeR{flex:0 0 430px; width:430px; max-width:100%;} .homeR img{width:100%; height:auto; display:block; border-radius:10px; border:1px solid var(--border);}
   @media(max-width:900px){.homeflex{flex-direction:column;} .homeR{flex:none; width:100%; max-width:430px; margin:0 auto;}}
+  .eis{display:grid; grid-template-columns:22px 1fr 1fr; gap:8px; margin:6px 0 14px;} .eis .ax{font-size:11px; color:var(--muted); text-align:center; align-self:center;}
+  .eis .axv{writing-mode:vertical-rl; transform:rotate(180deg);} .eis .axh{grid-row:1;} .eis .corner{grid-column:1;}
+  .eq{border-radius:12px; padding:10px 12px; min-height:150px; border:1px solid rgba(255,255,255,.12);} .eq h4{margin:0 0 2px; font-size:15px; color:#fff;} .eq .h{font-size:11px; color:rgba(255,255,255,.75); margin-bottom:8px;}
+  .eq.q1{background:#35538f;} .eq.q2{background:#2d7d6a;} .eq.q3{background:#a8782a;} .eq.q4{background:#9a3f4a;}
+  .eq .it{background:rgba(0,0,0,.25); border-radius:8px; padding:6px 8px; margin-top:6px; cursor:pointer; font-size:13px; color:#fff;} .eq .it:hover{background:rgba(0,0,0,.4);}
+  .eq .it small{display:block; font-size:11px; color:rgba(255,255,255,.75);} .eq .it i{display:block; height:4px; border-radius:3px; background:rgba(255,255,255,.2); margin-top:4px;} .eq .it i b{display:block; height:100%; border-radius:3px; background:#fff;}
+  .eq .none{font-size:12px; color:rgba(255,255,255,.6); margin-top:8px;}
+  .pjask{background:var(--panel2); border:1px solid var(--amber); border-radius:8px; padding:12px; margin:8px 0 12px;} .pjask b{color:var(--amber);} .pjask .bt{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;}
+  .pjask .bt button{padding:8px 12px; border-radius:6px; border:0; font-weight:600; cursor:pointer; color:#fff;} .pjask .q1{background:#35538f;} .pjask .q2{background:#2d7d6a;} .pjask .q3{background:#a8782a;} .pjask .q4{background:#9a3f4a;} .pjask .sk{background:transparent; color:var(--muted); border:1px solid var(--border);}
+  .pj-pr{font-size:10.5px; padding:1px 6px; border-radius:10px; margin-left:6px; color:#fff;} .pj-pr.p1{background:#35538f;} .pj-pr.p2{background:#2d7d6a;} .pj-pr.p3{background:#a8782a;} .pj-pr.p4{background:#9a3f4a;}
+  .thgrid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:10px;} @media(max-width:900px){.thgrid{grid-template-columns:1fr 1fr;}} @media(max-width:560px){.thgrid{grid-template-columns:1fr;}}
+  .thc{background:var(--panel2); border:1px solid var(--border); border-radius:8px; padding:10px;} .thc h4{margin:0 0 6px; font-size:13px; display:flex; justify-content:space-between;} .thc h4 span{font-family:'IBM Plex Mono',monospace; color:var(--muted);}
+  .thc p{font-size:12.5px; color:var(--ink); margin:6px 0 0; padding-top:6px; border-top:1px solid var(--border);} .thc p small{display:block; color:var(--muted); font-size:11px;}
+  .thc.sw h4{color:var(--amber);} .thc.ik h4{color:var(--green);}
   .span4{grid-column:span 4;} .span6{grid-column:span 6;} .span8{grid-column:span 8;} .span12{grid-column:span 12;}
   @media(max-width:900px){.span4,.span6,.span8,.span12{grid-column:span 12;}}
 
@@ -391,7 +405,7 @@
   .wr-list{margin-top:14px;} .wr-list details{border-top:1px solid var(--border); padding:9px 2px;}
   .wr-list summary{cursor:pointer; font-weight:600;} .wr-list summary small{color:var(--muted); font-weight:400; margin-left:8px;}
   .wr-list .wr-t{white-space:pre-wrap; color:var(--muted); font-size:14.5px; line-height:1.6; margin-top:6px;}
-  .jform.pj{grid-template-columns:2fr 1fr 1fr 1.4fr 1fr;} .jform.pj #pjNote{grid-column:1/-1;}
+  .jform.pj{grid-template-columns:2fr 1fr 1fr 1fr 1.4fr 1fr;} .jform.pj #pjNote{grid-column:1/-1;}
   @media (max-width:760px){ .jform.pj{grid-template-columns:1fr 1fr;} .jform.pj #pjName,.jform.pj #pjNew,.jform.pj .pj-range{grid-column:1/-1;} }
   .pj-range{display:flex; align-items:center; gap:8px;} .pj-range input{flex:1; accent-color:var(--amber);} .pj-range b{font-family:'IBM Plex Mono',monospace; min-width:42px;}
   .pj-sum{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;}
@@ -815,14 +829,33 @@
       <select id="pjName"></select>
       <input id="pjNew" placeholder="New project or task name" maxlength="120" hidden>
       <select id="pjType"><option>Project</option><option>Small task</option></select>
+      <select id="pjPrio" title="Priority (Eisenhower matrix)"><option value="">Priority…</option><option>Do First</option><option>Schedule</option><option>Delegate</option><option>Don't Do</option></select>
       <select id="pjStatus"><option>Not started</option><option selected>In progress</option><option>On hold</option><option>Completed</option><option>Failed-Rejected</option></select>
       <div class="pj-range"><input type="range" id="pjProg" min="0" max="100" step="5" value="0"><b id="pjProgV">0%</b></div>
       <input type="date" id="pjDue" title="Due date (optional)">
       <input id="pjNote" placeholder="Today's update (what you did / next step)" maxlength="500">
       <button class="btnsm" id="pjSave" onclick="saveProject()">Save update</button><span id="pjMsg" class="sub"></span>
     </div>
+    <div id="pjAsk"></div>
+    <div class="eis" id="eis"><span class="corner"></span><span class="ax axh" style="grid-column:2">Urgent</span><span class="ax axh" style="grid-column:3">Not urgent</span>
+      <span class="ax axv" style="grid-row:2/4">Important</span><div class="eq q1" id="eq1"></div><div class="eq q2" id="eq2"></div><div class="eq q3" id="eq3"></div><div class="eq q4" id="eq4"></div></div>
     <div class="jobfilter" id="pjFilter"><button class="on" data-f="active">Active</button><button data-f="Project">Projects</button><button data-f="Small task">Small tasks</button><button data-f="Completed">Completed</button><button data-f="Failed-Rejected">Failed / rejected</button><button data-f="all">All</button></div>
     <div class="pj-list" id="pjList"><p class="empty">Unlock with your passphrase (bar at the top).</p></div>
+  </section>
+<section class="card span12" id="sec-ikigai">
+    <h2>D1b · Ikigai &amp; SWOT thoughts <span class="tag manual">private · saved to Google Sheet (Ikigai_SWOT)</span></h2>
+    <p class="sub">Write a line or two each day. Ikigai: what you love, what you are good at, what the world needs, what you can be paid for. SWOT: your strengths, weaknesses, opportunities and threats. After enough entries, read the patterns below and decide with confidence.</p>
+    <div class="jform" style="grid-template-columns:1fr 1fr">
+      <select id="thLens"><option value="">Choose a lens…</option>
+        <optgroup label="Ikigai"><option>Love</option><option>Good at</option><option>World needs</option><option>Paid for</option></optgroup>
+        <optgroup label="SWOT"><option>Strength</option><option>Weakness</option><option>Opportunity</option><option>Threat</option></optgroup>
+        <optgroup label="Other"><option>Decision / insight</option></optgroup></select>
+      <button class="btnsm" id="thSave" onclick="saveThought()">Save thought</button>
+      <textarea id="thText" placeholder="Today I noticed…" maxlength="2000"></textarea>
+    </div>
+    <span class="sub" id="thMsg"></span>
+    <div class="sub" id="thStat"></div>
+    <div class="thgrid" id="thGrid"><p class="empty">Unlock with your passphrase (bar at the top).</p></div>
   </section>
 <section class="card span12" id="sec-mail">
     <h2>D2 · Important Emails <span class="tag manual">private · last 24 h</span></h2>
@@ -1316,6 +1349,7 @@ async function loadJournal(){
     SROWS=d.sugar||[]; drawSugar();
     DIET=d.diet||null; DIETERR=d.dietError||''; drawDiet();
     PROWS=d.projects||[]; fillProjects(); drawProjects();
+    THTS=d.thoughts||[]; THTERR=d.thoughtError||''; drawThoughts();
     if(d.pis){ PIS=d.pis; drawPis(); drawGov(); }
     drawRitual(d.ritual, d.ritualError);
     drawSavedPosts(d.posts, d.postError);
@@ -2313,7 +2347,27 @@ function drawSavedPosts(rows, err){
 }
 
 // ---------- projects & small tasks ----------
-let PROWS=[], PJF='active';
+let PROWS=[], PJF='active', PSKIP={};
+const PRIOS=['Do First','Schedule','Delegate',"Don't Do"], PHINT=['Urgent + important: do it now','Important, not urgent: plan a time','Urgent, not important: hand it over','Neither: drop or limit'];
+function drawEis(){
+  const today=isoToday();
+  PRIOS.forEach((p,i)=>{ const L=PROWS.filter(r=>!pjDone(r)&&r.priority===p).sort((a,b)=>(a.dueIso||'9999').localeCompare(b.dueIso||'9999')||((pjPct(a)||0)-(pjPct(b)||0)));
+    document.getElementById('eq'+(i+1)).innerHTML=`<h4>${i+1}. ${esc(p)} (${L.length})</h4><div class="h">${PHINT[i]}</div>`+
+      (L.map(r=>`<div class="it" data-row="${r.row}">${esc(r.name)}<small>${esc(r.type||'Project')}${r.dueIso?' · due '+esc(r.due)+(r.dueIso<today?' · overdue':''):''} · ${pjPct(r)==null?'no progress set':pjPct(r)+'%'}</small><i><b style="width:${pjPct(r)||0}%"></b></i></div>`).join('')||'<div class="none">Nothing here.</div>'); });
+  const todo=PROWS.filter(r=>!pjDone(r)&&!r.priority&&!PSKIP[r.row]), ask=document.getElementById('pjAsk');
+  if(!JR.url||!todo.length){ ask.innerHTML=''; return; }
+  const r=todo[0];
+  ask.innerHTML=`<div class="pjask"><b>Set priority (${todo.length} left)</b><div style="margin:4px 0;font-size:15px">${esc(r.name)} <span class="sub">· ${esc(r.type||'Project')}${r.progress!==''?' · '+esc(String(r.progress))+'%':''}</span></div>
+    <div class="sub">Is it urgent? Is it important?</div><div class="bt">${PRIOS.map((p,i)=>`<button class="q${i+1}" data-p="${i}" data-row="${r.row}" data-n="${esc(r.name)}">${i+1}. ${esc(p)}</button>`).join('')}<button class="sk" data-skip="${r.row}">Skip for now</button></div></div>`;
+}
+document.getElementById('pjAsk').addEventListener('click',async e=>{ const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.skip){ PSKIP[b.dataset.skip]=1; return drawEis(); }
+  const row=+b.dataset.row, p=PRIOS[+b.dataset.p]; b.disabled=true;
+  try{ const res=await jcall({action:'projprio',row,name:b.dataset.n,priority:p}); if(!res.ok) throw new Error(res.error);
+    const r=PROWS.find(x=>x.row===row); if(r) r.priority=p; drawProjects(); }
+  catch(err){ document.getElementById('pjMsg').textContent='Not saved: '+err.message; b.disabled=false; } });
+document.getElementById('eis').addEventListener('click',e=>{ const it=e.target.closest('.it'); if(!it) return;
+  document.getElementById('pjName').value=it.dataset.row; pickProject(); document.getElementById('pjNote').focus(); });
 const pjDone=r=>r.status==='Completed'||r.status==='Failed-Rejected';
 function pjPct(r){ return r.status==='Completed'?100:(r.progress===''||r.progress==null?null:Math.max(0,Math.min(100,+r.progress))); }
 function fillProjects(){
@@ -2327,8 +2381,8 @@ function pickProject(){
   const v=document.getElementById('pjName').value, nw=document.getElementById('pjNew');
   nw.hidden=v!=='new'; const r=PROWS.find(x=>String(x.row)===v);
   if(r){ document.getElementById('pjType').value=r.type==='Small task'?'Small task':'Project';
-    document.getElementById('pjStatus').value=r.status||'In progress'; setProg(pjPct(r)||0); document.getElementById('pjNote').value=''; }
-  if(v==='new'){ setProg(0); document.getElementById('pjStatus').value='In progress'; nw.focus(); }
+    document.getElementById('pjStatus').value=r.status||'In progress'; document.getElementById('pjPrio').value=r.priority||''; setProg(pjPct(r)||0); document.getElementById('pjNote').value=''; }
+  if(v==='new'){ document.getElementById('pjPrio').value=''; setProg(0); document.getElementById('pjStatus').value='In progress'; nw.focus(); }
 }
 function setProg(v){ document.getElementById('pjProg').value=v; document.getElementById('pjProgV').textContent=v+'%'; }
 document.getElementById('pjName').addEventListener('change',pickProject);
@@ -2351,25 +2405,50 @@ function drawProjects(){
   document.getElementById('pjList').innerHTML=L.map(r=>{
     const p=pjPct(r), col=r.status==='Completed'?'var(--green)':r.status==='Failed-Rejected'?'var(--red)':'var(--amber)';
     const isLate=!pjDone(r)&&r.dueIso&&r.dueIso<today;
-    return `<div class="pj-row" data-row="${r.row}"><div class="nm">${esc(r.name)}<small>${esc(r.type||'Project')}${r.files?' · '+lk(r.files,r.filesUrl):''}</small></div>
+    return `<div class="pj-row" data-row="${r.row}"><div class="nm">${esc(r.name)}${r.priority?`<span class="pj-pr p${PRIOS.indexOf(r.priority)+1}">${esc(r.priority)}</span>`:''}<small>${esc(r.type||'Project')}${r.files?' · '+lk(r.files,r.filesUrl):''}</small></div>
       <div><span class="pj-st s-${esc(String(r.status||'Not started').split(' ')[0])}">${esc(r.status||'Not started')}</span></div>
       <div class="pj-pb"><div class="pj-bar"><i style="width:${p||0}%;background:${col}"></i></div><div class="pj-pct">${p==null?'progress not set':p+'%'}</div></div>
       <div class="pj-dt">${r.on?esc(r.on):''}${r.due?`<br><span class="${isLate?'late':''}">due ${esc(r.due)}</span>`:''}</div>
       <div class="pj-nt">${lk(r.notes,r.notesUrl)}</div></div>`;
   }).join('')||'<p class="empty">Nothing here.</p>';
+  drawEis();
 }
 async function saveProject(){
   const v=id=>document.getElementById(id).value.trim(), msg=document.getElementById('pjMsg');
   if(!JR.url){ msg.textContent='Unlock first.'; return; }
   const sel=v('pjName'), isNew=sel==='new', r=PROWS.find(x=>String(x.row)===sel);
   const name=isNew?v('pjNew'):(r&&r.name); if(!name){ msg.textContent=isNew?'Type the new name.':'Choose a project.'; return; }
+  if(isNew&&!v('pjPrio')){ msg.textContent='Choose a priority for the new item.'; return; }
   const b=document.getElementById('pjSave'); b.disabled=true; msg.textContent='Saving…';
   try{
-    const res=await jcall({action:'project',row:isNew?0:sel,name,type:v('pjType'),status:v('pjStatus'),progress:v('pjProg'),due:v('pjDue'),note:v('pjNote')});
+    const res=await jcall({action:'project',row:isNew?0:sel,name,priority:v('pjPrio'),type:v('pjType'),status:v('pjStatus'),progress:v('pjProg'),due:v('pjDue'),note:v('pjNote')});
     if(!res.ok) throw new Error(res.error);
-    msg.textContent='Saved ✓'; document.getElementById('pjNote').value=''; document.getElementById('pjNew').value=''; document.getElementById('pjDue').value='';
+    msg.textContent='Saved ✓'; document.getElementById('pjNote').value=''; document.getElementById('pjNew').value=''; document.getElementById('pjDue').value=''; document.getElementById('pjPrio').value='';
     await loadJournal(); document.getElementById('pjName').value=String(res.row); pickProject();
   }catch(e){ msg.textContent='Not saved: '+e.message; }
+  b.disabled=false;
+}
+
+// ---------- Ikigai / SWOT thoughts ----------
+let THTS=[], THTERR='';
+const IK=['Love','Good at','World needs','Paid for'], SW=['Strength','Weakness','Opportunity','Threat'];
+function drawThoughts(){
+  const g=document.getElementById('thGrid'), st=document.getElementById('thStat');
+  if(THTERR){ g.innerHTML='<p class="empty">Thoughts: '+esc(THTERR)+'</p>'; return; }
+  const days=new Set(THTS.map(x=>x.date)).size;
+  st.textContent=THTS.length?THTS.length+' thoughts on '+days+' day'+(days>1?'s':'')+' so far. Aim for a few from every lens before deciding.':'No thoughts yet. Start with the lens that feels clearest today.';
+  const card=(l,cls)=>{ const L=THTS.filter(x=>x.lens===l); return `<div class="thc ${cls}"><h4>${esc(l)} <span>${L.length}</span></h4>`+(L.slice(0,3).map(x=>`<p>${esc(x.text)}<small>${esc(x.date)}</small></p>`).join('')||'<p class="sub">—</p>')+'</div>'; };
+  const notes=THTS.filter(x=>x.lens==='Decision / insight');
+  g.innerHTML=IK.map(l=>card(l,'ik')).join('')+SW.map(l=>card(l,'sw')).join('')+(notes.length?'<div class="thc" style="grid-column:1/-1"><h4>Decisions / insights <span>'+notes.length+'</span></h4>'+notes.slice(0,5).map(x=>`<p>${esc(x.text)}<small>${esc(x.date)}</small></p>`).join('')+'</div>':'');
+}
+async function saveThought(){
+  const m=document.getElementById('thMsg'), b=document.getElementById('thSave'), lens=document.getElementById('thLens').value, text=document.getElementById('thText').value.trim();
+  if(!JR.url){ m.textContent='Unlock first.'; return; } if(!lens){ m.textContent='Choose a lens.'; return; } if(!text){ m.textContent='Write your thought.'; return; }
+  b.disabled=true; m.textContent='Saving…';
+  try{ const r=await jcall({action:'thought',lens,text}); if(!r.ok) throw new Error(r.error);
+    const d=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'}); THTS.unshift({date:d,lens,text}); drawThoughts();
+    document.getElementById('thText').value=''; m.textContent='Saved ✓'; }
+  catch(e){ m.textContent='Not saved: '+e.message; }
   b.disabled=false;
 }
 

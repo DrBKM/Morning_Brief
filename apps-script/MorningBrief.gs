@@ -96,6 +96,7 @@ function doGet(e) {
     try { out.sugar = readSugar_(400); } catch (err) { out.sugarError = String(err); }
     try { out.diet = readDiet_(); } catch (err) { out.dietError = String(err.message || err); }
     try { out.projects = readProjects_(); } catch (err) { out.projectError = String(err); }
+    try { out.thoughts = readThoughts_(400); } catch (err) { out.thoughtError = String(err.message || err); }
     try { out.pis = readPis_(); } catch (err) { out.piError = String(err); }
     try { out.videos = readVideos_(); } catch (err) { out.videoError = String(err.message || err); }
     try { out.earn = readEarn20_(45); } catch (err) { out.earnError = String(err.message || err); }
@@ -129,6 +130,8 @@ function doPost(e) {
     if (b.action === 'habit') return json_(saveHabit_(b));
     if (b.action === 'sugar') return json_(addSugar_(b));
     if (b.action === 'project') return json_(updateProject_(b));
+    if (b.action === 'projprio') return json_(setProjectPrio_(b));
+    if (b.action === 'thought') return json_(addThought_(b));
     if (b.action === 'ritual') return json_(writeRitual_(b));
     if (b.action === 'post') return json_(savePost_(b));
     if (b.action === 'diet') return json_(saveDiet_(b));
@@ -1166,13 +1169,20 @@ function testRitual() { Logger.log(JSON.stringify(readRitual_(3)).slice(0, 3000)
 
 /* ---------------- projects & small tasks (with progress bars) ---------------- */
 const PROJ_TAB = 'Projects', PLOG_TAB = 'Project_Log';
-const P_HEAD = ['Project / task', 'Type', 'Status', 'Progress %', 'Progress', 'Status on', 'Due date', 'Related files', 'Notes', 'Last update'];
+const P_HEAD = ['Project / task', 'Type', 'Status', 'Progress %', 'Progress', 'Status on', 'Due date', 'Related files', 'Notes', 'Last update', 'Priority'];
+const P_PRIO = ['Do First', 'Schedule', 'Delegate', "Don't Do"];   // Eisenhower: urgent+important / important / urgent / neither
 const P_STATUS = ['Not started', 'In progress', 'On hold', 'Completed', 'Failed-Rejected'];
 const P_TYPES = ['Project', 'Small task'];
 function projectSheet_() {
   const ss = ss_();
   let sh = ss.getSheetByName(PROJ_TAB);
-  if (sh) return sh;
+  if (sh) {
+    if (!String(sh.getRange(1, 11).getValue()).trim()) {   // older sheet: add the Priority column (K)
+      sh.getRange(1, 11).setValue('Priority').setFontWeight('bold').setBackground('#e8eefc');
+      sh.getRange('K2:K1000').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(P_PRIO, true).setAllowInvalid(true).build());
+    }
+    return sh;
+  }
   sh = ss.insertSheet(PROJ_TAB);
   sh.getRange(1, 1, 1, P_HEAD.length).setValues([P_HEAD]).setFontWeight('bold').setBackground('#e8eefc');
   sh.setFrozenRows(1);
@@ -1180,6 +1190,7 @@ function projectSheet_() {
   sh.getRange('B2:B1000').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(P_TYPES, true).build());
   sh.getRange('C2:C1000').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(P_STATUS, true).build());
   sh.getRange('D2:D1000').setDataValidation(SpreadsheetApp.newDataValidation().requireNumberBetween(0, 100).setAllowInvalid(false).build());
+  sh.getRange('K2:K1000').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(P_PRIO, true).setAllowInvalid(true).build());
   sh.getRange('F2:G1000').setNumberFormat('dd mmm yyyy');
   sh.getRange('E2:E1000').setFontFamily('Roboto Mono');
   const col = (rg, f, bg, fc) => SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied(f).setBackground(bg).setFontColor(fc).setRanges([sh.getRange(rg)]).build();
@@ -1235,7 +1246,7 @@ function readProjects_() {
   const out = [];
   v.forEach((r, i) => { if (!String(r[0]).trim()) return;
     out.push({ row: i + 2, name: r[0], type: r[1] || 'Project', status: r[2], progress: r[3], on: r[5], due: r[6],
-      dueIso: raw[i][6] instanceof Date ? Utilities.formatDate(raw[i][6], 'Asia/Kolkata', 'yyyy-MM-dd') : '', files: r[7], filesUrl: link(rt[i][7]), notes: r[8], notesUrl: link(rt[i][8]), updated: r[9] }); });
+      dueIso: raw[i][6] instanceof Date ? Utilities.formatDate(raw[i][6], 'Asia/Kolkata', 'yyyy-MM-dd') : '', files: r[7], filesUrl: link(rt[i][7]), notes: r[8], notesUrl: link(rt[i][8]), updated: r[9], priority: P_PRIO.indexOf(r[10]) >= 0 ? r[10] : '' }); });
   return out;
 }
 // one daily update (from the web page): sets status / progress / note and writes a line in Project_Log
@@ -1246,6 +1257,7 @@ function updateProject_(b) {
   const status = P_STATUS.indexOf(b.status) >= 0 ? b.status : 'In progress';
   let prog = b.progress === '' || b.progress == null ? '' : Math.max(0, Math.min(100, Math.round(Number(b.progress))));
   if (status === 'Completed') prog = 100;
+  const prio = P_PRIO.indexOf(b.priority) >= 0 ? b.priority : '';
   const note = String(b.note || '').slice(0, 500), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const stamp = Utilities.formatDate(now, tz, 'yyyy-MM-dd HH:mm');
   let row = Number(b.row) || 0;
@@ -1253,7 +1265,8 @@ function updateProject_(b) {
   if (!row) { const names = sh.getRange(1, 1, sh.getLastRow(), 1).getValues();
     for (let i = 1; i < names.length; i++) if (String(names[i][0]).trim().toLowerCase() === name.toLowerCase()) { row = i + 1; break; } }
   if (!row) {
-    sh.appendRow([name, P_TYPES.indexOf(b.type) >= 0 ? b.type : 'Project', status, prog, '', today, b.due ? new Date(b.due + 'T00:00:00') : '', '', note, stamp]);
+    if (!prio) return { ok: false, error: 'choose a priority (Do First / Schedule / Delegate / Don\'t Do)' };
+    sh.appendRow([name, P_TYPES.indexOf(b.type) >= 0 ? b.type : 'Project', status, prog, '', today, b.due ? new Date(b.due + 'T00:00:00') : '', '', note, stamp, prio]);
     row = sh.getLastRow(); sh.getRange(row, 5).clearContent();
   } else {
     sh.getRange(row, 3, 1, 2).setValues([[status, prog]]);
@@ -1262,9 +1275,42 @@ function updateProject_(b) {
     if (P_TYPES.indexOf(b.type) >= 0) sh.getRange(row, 2).setValue(b.type);
     if (note) sh.getRange(row, 9).setValue(note);
     sh.getRange(row, 10).setValue(stamp);
+    if (prio) sh.getRange(row, 11).setValue(prio);
   }
   plogSheet_().appendRow([today, Utilities.formatDate(now, tz, 'HH:mm'), name, status, prog, note]);
   return { ok: true, row: row };
+}
+// priority only (used by the "sort them one by one" prompt on the page)
+function setProjectPrio_(b) {
+  const sh = projectSheet_(), row = Number(b.row) || 0;
+  if (P_PRIO.indexOf(b.priority) < 0) return { ok: false, error: 'bad priority' };
+  if (row < 2 || String(sh.getRange(row, 1).getValue()).trim() !== String(b.name || '').trim()) return { ok: false, error: 'project not found: reload the page' };
+  sh.getRange(row, 11).setValue(b.priority);
+  return { ok: true };
+}
+/* ---------------- Ikigai / SWOT thoughts ---------------- */
+const THT_TAB = 'Ikigai_SWOT', THT_HEAD = ['Date', 'Time', 'Lens', 'Group', 'Thought'];
+const THT_LENS = { 'Love': 'Ikigai', 'Good at': 'Ikigai', 'World needs': 'Ikigai', 'Paid for': 'Ikigai', 'Strength': 'SWOT', 'Weakness': 'SWOT', 'Opportunity': 'SWOT', 'Threat': 'SWOT', 'Decision / insight': 'Note' };
+function thoughtSheet_() {
+  const ss = ss_(); let sh = ss.getSheetByName(THT_TAB);
+  if (sh) return sh;
+  sh = ss.insertSheet(THT_TAB);
+  sh.getRange(1, 1, 1, THT_HEAD.length).setValues([THT_HEAD]).setFontWeight('bold').setBackground('#e8eefc');
+  sh.setFrozenRows(1); sh.setColumnWidth(5, 600); sh.getRange('E2:E5000').setWrap(true);
+  return sh;
+}
+function addThought_(b) {
+  const lens = String(b.lens || ''), text = String(b.text || '').trim().slice(0, 2000);
+  if (!THT_LENS[lens]) return { ok: false, error: 'choose a lens' };
+  if (!text) return { ok: false, error: 'write your thought' };
+  const now = new Date(), sh = thoughtSheet_();
+  sh.appendRow([Utilities.formatDate(now, 'Asia/Kolkata', 'yyyy-MM-dd'), Utilities.formatDate(now, 'Asia/Kolkata', 'HH:mm'), lens, THT_LENS[lens], text]);
+  return { ok: true };
+}
+function readThoughts_(n) {
+  const sh = thoughtSheet_(), last = sh.getLastRow(); if (last < 2) return [];
+  const from = Math.max(2, last - n + 1), v = sh.getRange(from, 1, last - from + 1, 5).getDisplayValues();
+  return v.map((r, i) => ({ date: r[0], time: r[1], lens: r[2], group: r[3], text: r[4] })).reverse();
 }
 // edits typed straight into the Projects tab: stamp the date, 100% on Completed, and log it
 function onProjectEdit(e) {
