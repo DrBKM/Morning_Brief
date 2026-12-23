@@ -184,6 +184,9 @@
   .tag.live{background:rgba(62,209,140,0.12); color:var(--green); border:1px solid rgba(62,209,140,0.3);}
   .tag.manual{background:rgba(232,163,61,0.12); color:var(--amber); border:1px solid rgba(232,163,61,0.3);}
 
+  .homeflex{display:flex; gap:16px; align-items:flex-start;} .homeL{flex:1 1 0; min-width:0; display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start;} @media(max-width:1300px){.homeL{grid-template-columns:1fr;}}
+  .homeR{flex:0 0 430px; width:430px; max-width:100%;} .homeR img{width:100%; height:auto; display:block; border-radius:10px; border:1px solid var(--border);}
+  @media(max-width:900px){.homeflex{flex-direction:column;} .homeR{flex:none; width:100%; max-width:430px; margin:0 auto;}}
   .span4{grid-column:span 4;} .span6{grid-column:span 6;} .span8{grid-column:span 8;} .span12{grid-column:span 12;}
   @media(max-width:900px){.span4,.span6,.span8,.span12{grid-column:span 12;}}
 
@@ -317,7 +320,7 @@
   .fbx{font-size:13px; margin-top:8px; display:flex; flex-direction:column; gap:6px;}
   .fbx .fl{border-left:3px solid var(--amber); padding:4px 10px; background:var(--panel2); white-space:pre-wrap;} .fbx .fl small{display:block; color:var(--muted);}
   .fbx a{color:var(--amber); margin-right:12px;}
-  #homeExtra{display:grid; grid-template-columns:1fr 1fr; gap:18px;} @media(max-width:900px){#homeExtra{grid-template-columns:1fr;}}
+  #homeExtra{display:block;}
   #sec-hard .qcard{border-left-color:#e2574c;}
   .qcard{border-left:4px solid var(--amber); padding:10px 16px; background:var(--panel2); border-radius:4px; font-size:16px; line-height:1.55;}
   .qcard .bn{font-family:"Noto Serif Bengali",serif; font-size:19px; line-height:1.75;}
@@ -489,6 +492,7 @@
 
 <main>
 <div class="span12" id="homeExtra" data-page="home">
+    <div class="homeflex"><div class="homeL">
     <section class="card" id="sec-quote">
       <h2>আজকের ভাবনা · Thought for the day <span class="tag live" id="tagQuote">স্বামী প্রণবানন্দ · স্বামী বিবেকানন্দ</span></h2>
       <div class="qcard" id="quoteBox">Loading…</div>
@@ -499,6 +503,8 @@
       <div class="qcard" id="hardBox">Loading…</div>
       <p class="sub" style="margin-top:8px">সকাল ৬টায় একটি ও বিকেল ৩:৩০-এ আর একটি — English and বাংলা. ৫৯৮টি উক্তি: চাণক্য নীতির ৫০টি শ্লোক, কর্মজীবনের কৌশল, গীতা · চীনা প্রজ্ঞা · কুরআন-হাদিস · বাইবেল, বিখ্যাত উক্তি, ব্যবস্থাপনা, বিক্রয় ও বিশ্বের প্রবাদ — প্রতিটি একবার করে ঘুরে আসে।</p>
     </section>
+    </div>
+    <aside class="homeR"><img src="assets/life-chart.webp" alt="Life chart: Ikigai, Eisenhower matrix, karma and the ladder from body to self" width="430" height="811" loading="eager"></aside></div>
   </div>
 <section class="card span12 homegrid" id="homeGrid" data-page="home" aria-label="Pages"></section>
   <div class="band span12" id="grp-markets" style="background-image:url(assets/band-markets.svg)"><h3>Markets today</h3><p>Overnight news, Sensex &amp; Nifty, option chain, FII/DII, event calendar and the 3:15 PM BTST check</p></div>
