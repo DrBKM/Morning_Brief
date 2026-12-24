@@ -385,6 +385,24 @@
   .dlg div{padding:3px 0; font-size:14px;} .dlg b{display:inline-block; width:22px; color:var(--amber);}
   .shrow{border:1px solid var(--border); border-radius:6px; padding:10px 12px; margin-bottom:8px; background:var(--panel2);}
   .shrow .t{font-size:15px; margin-bottom:6px;} .shrow .res{font-size:13px; margin-top:6px;} .shrow .res .miss{color:#ff8a8a;} .shrow .res .hit{color:var(--green);}
+  /* P2 v2: 15-minute course + vocabulary */
+  .eng .btnsm.ghost{background:transparent; color:var(--amber); border:1px solid var(--amber);}
+  .wotd{display:grid; grid-template-columns:auto 1fr; gap:6px 16px; align-items:center; border:1px solid var(--border); border-left:4px solid var(--amber); background:var(--panel2); border-radius:8px; padding:12px 16px; margin:4px 0 12px;}
+  .wotd .k{font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--amber); grid-column:1/-1;}
+  .wotd .w{font-family:'Barlow Condensed',sans-serif; font-size:34px; font-weight:700; line-height:1;} .wotd .m{font-size:15px;} .wotd small{display:block; color:var(--muted); font-size:12.5px; margin-top:3px;} .wotd .ex{font-style:italic; font-size:14px; grid-column:1/-1;}
+  .wotd a{color:var(--amber); cursor:pointer; font-size:12.5px;}
+  .plan-top{display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; margin-bottom:8px;} .plan-top b{font-size:17px;}
+  .bar{height:7px; background:var(--panel2); border:1px solid var(--border); border-radius:6px; overflow:hidden; flex:1; min-width:140px;} .bar i{display:block; height:100%; background:var(--amber);}
+  .blk{display:grid; grid-template-columns:auto 1fr auto; gap:4px 12px; align-items:start; border:1px solid var(--border); border-radius:8px; padding:10px 12px; margin-bottom:8px; background:var(--panel2);}
+  .blk.on{opacity:.65;} .blk input{margin-top:4px; width:18px; height:18px;} .blk .min{font-family:'IBM Plex Mono',monospace; color:var(--amber); font-size:13px; white-space:nowrap;} .blk h4{margin:0; font-size:15px;} .blk p{margin:3px 0 0; font-size:13.5px; color:var(--muted);}
+  .blk .btnsm{align-self:center;}
+  .nav2{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:8px 0;}
+  .scs{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:6px; margin:8px 0;} .scs label{font-size:12.5px; display:flex; justify-content:space-between; gap:6px; align-items:center;} .scs input{width:56px; background:var(--bg); border:1px solid var(--border); color:var(--ink); padding:4px; border-radius:4px;}
+  .vstory p{font-size:16px; line-height:1.85; margin:0 0 10px;} .vw{background:rgba(245,176,65,.13); border-bottom:2px solid var(--amber); border-radius:3px; padding:0 2px; cursor:pointer; font-weight:600; color:var(--ink);} .vw.td{background:rgba(47,111,224,.3); border-color:#2f6fe0;} .vw.lr{border-color:var(--green);}
+  #vwTip{position:sticky; top:0; z-index:3; background:var(--panel2); border:1px solid var(--amber); border-radius:6px; padding:8px 12px; margin:6px 0; font-size:14px; min-height:20px;}
+  .vq{border:1px solid var(--border); border-radius:8px; padding:12px; background:var(--panel2); margin:8px 0;} .vq .opt{display:block; width:100%; text-align:left; background:var(--bg); border:1px solid var(--border); color:var(--ink); padding:9px 12px; border-radius:6px; margin:6px 0; cursor:pointer; font-size:14px;} .vq .opt.ok{border-color:var(--green); background:rgba(60,180,110,.18);} .vq .opt.no{border-color:#e2574c; background:rgba(226,87,76,.18);}
+  .vrow{display:grid; grid-template-columns:auto 1fr; gap:2px 8px; border-bottom:1px solid var(--border); padding:8px 0; font-size:14px;} .vrow small{color:var(--muted);}
+  table.vt{width:100%; border-collapse:collapse; font-size:13px;} table.vt td,table.vt th{border-bottom:1px solid var(--border); padding:4px 6px; text-align:left; vertical-align:top;}
   .charm .cgrid{display:grid; grid-template-columns:1.15fr .85fr; gap:20px;} @media(max-width:900px){.charm .cgrid{grid-template-columns:1fr;}}
   .charm h3{font-size:15px; color:var(--amber); margin:14px 0 6px;} .charm h3:first-child{margin-top:0;}
   .charm .tech{border-left:4px solid var(--amber); background:var(--panel2); border-radius:4px; padding:10px 16px; margin-bottom:12px;}
@@ -808,10 +826,13 @@
   </section>
 <section class="card span12 eng" id="sec-eng">
     <h2>P2 · Speak English with confidence <span class="tag live" id="tagEng">daily lesson</span> <span class="tag manual" id="engStreak"></span></h2>
-    <div class="ctabs" id="engTabs"><button class="on" data-e="learn">1 · Today's lesson</button><button data-e="shadow">2 · Listen &amp; repeat</button><button data-e="talk">3 · 1-minute talk</button><button data-e="gram">4 · Grammar <span id="gramTabN"></span></button></div>
+    <div id="wotd" class="wotd"><div class="k">Word of the day</div><span class="sub">Loading…</span></div>
+    <div class="ctabs" id="engTabs"><button class="on" data-e="plan">1 · Today's 15 minutes</button><button data-e="words">2 · Words &amp; stories</button><button data-e="learn">3 · AI lesson</button><button data-e="shadow">4 · Listen &amp; repeat</button><button data-e="talk">5 · Speak</button><button data-e="gram">6 · Grammar <span id="gramTabN"></span></button></div>
     <div class="row eng-voice"><label>Voice <select id="engVoice"></select></label><label>Speed <input type="range" id="engRate" min="0.6" max="1.2" step="0.05" value="0.9"> <span id="engRateV">0.9</span></label>
       <span class="sub" id="engSupport"></span></div>
-    <div data-ep="learn"><div id="engLesson"><p class="empty">The first lesson appears after the next morning run.</p></div></div>
+    <div data-ep="plan"><div id="engPlan"></div></div>
+    <div data-ep="words" hidden><div id="engWords"><p class="empty">Loading words…</p></div></div>
+    <div data-ep="learn" hidden><div id="engLesson"><p class="empty">The first lesson appears after the next morning run.</p></div></div>
     <div data-ep="shadow" hidden>
       <p class="sub">Press <b>▶ Listen</b>, then <b>🎙 Repeat</b> and say the same sentence. The words you said are matched; missed words are shown in red. Copy the rhythm and feeling, not just the words.</p>
       <div id="engShadow"></div>
@@ -822,8 +843,10 @@
       <div id="gramBox"><p class="empty">The first grammar lesson appears after the next morning run.</p></div>
     </div>
     <div data-ep="talk" hidden>
-      <div id="engQ" class="qcard" style="font-size:15px"></div>
-      <div class="row" style="margin-top:10px"><button class="btnsm" id="engGo" type="button">🎙 Start 1-minute talk</button><span class="out" id="engTimer" style="font-size:22px">1:00</span>
+      <div id="engCourseQ" class="qcard" style="font-size:15px;margin-bottom:8px"></div>
+      <label class="sub">Talk length <select id="engDur"><option value="60">1 min</option><option value="120">2 min</option><option value="180" selected>3 min</option></select></label>
+      <details style="margin:6px 0"><summary class="sub" style="cursor:pointer">Or answer today's AI-lesson question</summary><div id="engQ" class="qcard" style="font-size:15px;margin-top:6px"></div></details>
+      <div class="row" style="margin-top:10px"><button class="btnsm" id="engGo" type="button">🎙 Start talk</button><span class="out" id="engTimer" style="font-size:22px">1:00</span>
         <button class="btnsm" id="engPlay" type="button" hidden>▶ Hear my recording</button><button class="btnsm" id="engCopy" type="button" hidden>📋 Copy for Claude feedback</button></div>
       <div id="engLive" class="kmath" style="min-height:60px; font-family:Inter,sans-serif"></div>
       <div id="engStats" class="bt-v"></div>
@@ -1705,7 +1728,7 @@ function drawEnglish(L){
   const S=L.sound||{};
   document.getElementById('engLesson').innerHTML=`${L.confidence?`<p class="qcard" style="font-size:15px">💬 ${esc(L.confidence)}</p>`:''}
    <div class="egrid"><div><h3>Say it like this</h3>${P}<h3 style="margin-top:14px">Sound natural, not translated</h3>${F}</div>
-   <div><h3>Words of the day</h3>${W}<h3 style="margin-top:14px">Conversation ${sayBtn((L.dialogue||[]).map(x=>x.line).join(' … '))}</h3><div class="dlg">${D}</div>
+   <div><h3>Extra words from today\'s lesson</h3>${W}<h3 style="margin-top:14px">Conversation ${sayBtn((L.dialogue||[]).map(x=>x.line).join(' … '))}</h3><div class="dlg">${D}</div>
    ${S.focus?`<h3 style="margin-top:14px">Sound &amp; tone: ${esc(S.focus)}</h3><p style="font-size:14px">${esc(S.tip||'')}</p><p>${sayBtn(S.practice||'')}<b>${esc(S.practice||'')}</b></p>`:''}</div></div>`;
   // shadowing list
   const lines=[...(L.phrases||[]).map(x=>x.en),...(L.fix||[]).map(x=>x.better),...(L.dialogue||[]).filter(x=>x.who==='A').map(x=>x.line),S.practice].filter(Boolean);
@@ -1732,17 +1755,18 @@ document.getElementById('engShadow').addEventListener('click',e=>{
   let rec=null, media=null, chunks=[], url='', timer=null, left=60, final='', started=0;
   const go=document.getElementById('engGo'), T=document.getElementById('engTimer'), LV=document.getElementById('engLive');
   const FILL=['um','uh','umm','er','actually','basically','like','you know','means','so so','i mean','na'];
-  function stop(){ clearInterval(timer); timer=null; try{rec&&rec.stop();}catch(e){} try{media&&media.state!=='inactive'&&media.stop();}catch(e){} go.textContent='🎙 Start 1-minute talk'; }
+  const fmt=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+  function stop(){ clearInterval(timer); timer=null; try{rec&&rec.stop();}catch(e){} try{media&&media.state!=='inactive'&&media.stop();}catch(e){} go.textContent='🎙 Start talk'; }
   function stats(){ const secs=Math.max(1,Math.round((Date.now()-started)/1000)), words=normW(final), low=' '+words.join(' ')+' ';
     const f=FILL.map(w=>[w,(low.match(new RegExp(' '+w+' ','g'))||[]).length]).filter(x=>x[1]);
     const wpm=Math.round(words.length*60/secs);
     document.getElementById('engStats').innerHTML=`<div><small>Words</small><b>${words.length}</b></div><div><small>Speed</small><b>${wpm} wpm</b><small>${wpm<90?'a little slow — keep going':wpm>160?'slow down a little':'good pace (100–150)'}</small></div>
-      <div><small>Filler words</small><b>${f.reduce((a,x)=>a+x[1],0)}</b><small>${f.map(x=>x[0]+' ×'+x[1]).join(', ')||'none — great'}</small></div><div><small>Different words</small><b>${new Set(words).size}</b></div>`;
+      <div><small>Filler words</small><b>${f.reduce((a,x)=>a+x[1],0)}</b><small>${f.map(x=>x[0]+' ×'+x[1]).join(', ')||'none — great'}</small></div><div><small>Different words</small><b>${new Set(words).size}</b></div>`+(()=>{ const tw=(window.vocabToday?window.vocabToday():[]); if(!tw.length) return ''; const sp=new Set(words); const u=tw.map(w=>{ const k=w.toLowerCase(), st=k.slice(0,Math.max(4,k.length-3)); return [w,words.some(x=>x===k||x.startsWith(st))]; }); return `<div><small>Today's words used</small><b>${u.filter(x=>x[1]).length} / ${u.length}</b><small>${u.map(x=>(x[1]?'✓ ':'· ')+x[0]).join(', ')}</small></div>`; })();
     document.getElementById('engCopy').hidden=!words.length; }
   go.onclick=async()=>{
     if(timer){ stop(); return; }
     if(!SR){ LV.textContent='Speech-to-text needs Chrome, Edge or Safari. You can still record and listen.'; }
-    final=''; LV.textContent=''; left=60; T.textContent='1:00'; document.getElementById('engStats').innerHTML=''; document.getElementById('engPlay').hidden=true;
+    final=''; LV.textContent=''; left=+document.getElementById('engDur').value||60; T.textContent=fmt(left); document.getElementById('engStats').innerHTML=''; document.getElementById('engPlay').hidden=true;
     try{ const st=await navigator.mediaDevices.getUserMedia({audio:true}); chunks=[]; media=new MediaRecorder(st);
       media.ondataavailable=e=>chunks.push(e.data); media.onstop=()=>{ st.getTracks().forEach(t=>t.stop()); if(url) URL.revokeObjectURL(url); url=URL.createObjectURL(new Blob(chunks,{type:media.mimeType})); document.getElementById('engPlay').hidden=false; };
       media.start(); }catch(e){ LV.textContent='Microphone not allowed: '+e.message; return; }
@@ -1752,12 +1776,12 @@ document.getElementById('engShadow').addEventListener('click',e=>{
       rec.onend=()=>{ if(timer) try{rec.start();}catch(e){} else stats(); };
       try{ rec.start(); }catch(e){} }
     started=Date.now(); go.textContent='⏹ Stop';
-    timer=setInterval(()=>{ left--; T.textContent='0:'+String(Math.max(0,left)).padStart(2,'0'); if(left<=0){ stop(); engMark(); setTimeout(stats,600); } },1000);
+    timer=setInterval(()=>{ left--; T.textContent=fmt(Math.max(0,left)); if(left<=0){ stop(); engMark(); setTimeout(stats,600); } },1000);
   };
   document.getElementById('engPlay').onclick=()=>{ if(url) new Audio(url).play(); };
   document.getElementById('engCopy').onclick=function(){
-    const q=(ENG&&ENG.speak&&ENG.speak.question)||'a one-minute talk';
-    const txt=`I am a Bengali speaker practising spoken English. Below is the speech-to-text of my one-minute answer to: "${q}"\n\n"${final.trim()}"\n\nPlease: (1) rewrite it in natural, simple, polite spoken English keeping my meaning; (2) list my grammar or word-choice mistakes with the correct form; (3) point out where I sounded translated from Bengali; (4) give 3 short tips for my next try. Be encouraging and brief.`;
+    const q=window.COURSE_Q||(ENG&&ENG.speak&&ENG.speak.question)||'a short talk', tw=(window.vocabToday?window.vocabToday():[]).join(', ');
+    const txt=`I am a Bengali speaker practising spoken English. Below is the speech-to-text of my short spoken answer to: "${q}"${tw?`. I tried to use these words: ${tw}`:''}\n\n"${final.trim()}"\n\nPlease: (1) rewrite it in natural, simple, polite spoken English keeping my meaning; (2) list my grammar or word-choice mistakes with the correct form; (3) point out where I sounded translated from Bengali; (4) give 3 short tips for my next try. Use this 4-step method: Original, Corrected, Natural, Advanced. Score me 0–10 on Clarity, Naturalness, Grammar, Vocabulary, Fluency, Structure, Persuasiveness and Delivery. Check whether I used my words correctly. Be encouraging and brief.`;
     navigator.clipboard.writeText(txt).then(()=>{ this.textContent='Copied ✓ — paste into Claude'; });
   };
 })();
@@ -1769,6 +1793,106 @@ document.getElementById('engVoice').onchange=e=>{ const v=ENG_VOICES[+e.target.v
 if(window.speechSynthesis){ engVoices(); speechSynthesis.onvoiceschanged=engVoices; }
 document.getElementById('engSupport').textContent=(window.speechSynthesis?'':'Listening needs a newer browser. ')+(SR?'':'Speech-to-text works in Chrome / Edge / Safari.');
 engStreak();
+// ===== P2 v2: Art of Communication (15 min a day, 84 days) + 1000 words through stories =====
+const ART_WEEKS=[
+ ['I · Refinement','Precision of expression',['Expressing opinions precisely','Replacing vague expressions','Building sophisticated but natural sentences','Explaining complex ideas simply','Eliminating filler words and repetition','Speaking spontaneously on unfamiliar topics','Assessment: a 3-minute talk']],
+ ['I · Refinement','Naturalness and fluency',['Collocations and phrasal verbs','Natural sentence openings','Linking ideas smoothly','Expressing uncertainty and probability','Using pauses, emphasis and rhythm','Thinking and responding without translating','Assessment: unscripted conversation']],
+ ['I · Refinement','Voice, pronunciation and delivery',['Word stress','Sentence stress','Intonation and emotional expression','Connected speech and articulation','Strategic pauses','Reading aloud and shadowing','Assessment: recorded speech']],
+ ['II · Conversation mastery','Conversation mastery',['Starting conversations naturally','Asking engaging questions','Keeping conversations alive','Active listening and responding','Entering and leaving group conversations','Handling unexpected questions','Assessment: simulated social conversation']],
+ ['II · Conversation mastery','Storytelling',['Structuring a story','Describing people and experiences','Creating curiosity and suspense','Using analogies and metaphors','Humour, wit and conversational timing','Telling personal and professional stories','Assessment: a 3-minute story']],
+ ['II · Conversation mastery','Emotional intelligence and disagreement',['Agreeing and disagreeing diplomatically','Expressing criticism constructively','Handling difficult conversations','Responding to criticism','Negotiating and finding common ground','Managing misunderstandings','Assessment: a difficult-conversation simulation']],
+ ['III · Intellectual and professional','Academic and intellectual communication',['Explaining scientific concepts simply','Presenting research findings','Discussing hypotheses and evidence','Defending scientific arguments','Answering challenging academic questions','Explaining abstract ideas using analogies','Assessment: a mock academic discussion']],
+ ['III · Intellectual and professional','Professional communication',['Introducing yourself professionally','Job interviews','Professional meetings','Giving constructive feedback','Explaining decisions and recommendations','Handling professional conflicts','Assessment: mock interview and meeting']],
+ ['III · Intellectual and professional','Persuasion',['Constructing persuasive arguments','Evidence-based persuasion','Rhetorical questions and emphasis','Anticipating objections','Making recommendations convincingly','Delivering a persuasive speech','Assessment: persuasive communication']],
+ ['IV · Communication excellence','Public speaking',['Powerful speech openings','Organising a presentation','Developing a compelling narrative','Voice modulation and stage presence','Handling audience questions','Delivering a five-minute speech','Assessment: presentation evaluation']],
+ ['IV · Communication excellence','Spontaneous speaking',['Impromptu speaking','Thinking under pressure','Responding to challenging questions','Handling interruptions','Communicating nuanced opinions','Speaking on unfamiliar subjects','Assessment: a five-minute impromptu talk']],
+ ['IV · Communication excellence','Integration',['Natural conversation','Academic explanation','Professional interview','Diplomatic disagreement','Persuasive storytelling','Final keynote speech','Comprehensive final assessment']]
+];
+const ART_DIMS=['Clarity','Naturalness','Grammar','Vocabulary','Fluency','Structure','Persuasiveness','Delivery'];
+const ART_NB=[['Elegant expressions','e.g. “I see it a little differently.”'],['Conversational','e.g. “That reminds me of…”'],['Intellectual','e.g. “The evidence suggests…”'],['Diplomatic','e.g. “I may be wrong, but…”'],['Persuasive','e.g. “Consider what happens if…”']];
+const ldj=(k,d)=>{ try{ return JSON.parse(localStorage.getItem(k))||d; }catch(e){ return d; } };
+const svj=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} };
+let VOC=null, VOCP=null;
+const VINT=[1,3,7,21,60];
+function vSt(){ const v=ldj('vocabP2',{pos:0,srs:{}}); if(!v.srs) v.srs={}; return v; }
+function vBatch(){ const v=vSt(), t=istToday(); if(v.day!==t){ v.day=t; v.start=v.pos; svj('vocabP2',v); } return {v, ids:Array.from({length:5},(_,i)=>v.start+i).filter(i=>i<1000)}; }
+const vWord=i=>VOC&&VOC.words[i];
+function vDue(){ const v=vSt(), t=istToday(); return Object.keys(v.srs).filter(n=>v.srs[n].due<=t).map(n=>+n-1).slice(0,3); }
+function vPlain(s){ return s.replace(/\{\{([^|]+)\|[^}]+\}\}/g,'$1'); }
+function vSentence(w){ const S=VOC.stories[w.s-1], k=w.w.toLowerCase(), stem=k.slice(0,Math.max(4,k.length-3));
+  for(const p of S.text){ for(const s of p.split(/(?<=[.!?”"])\s+/)){ const m=[...s.matchAll(/\{\{([^|]+)\|/g)].map(x=>x[1].toLowerCase()); if(m.some(x=>x===k||x.startsWith(stem))) return vPlain(s); } } return ''; }
+window.vocabToday=()=>VOC?vBatch().ids.map(i=>vWord(i).w):[];
+function artSt(){ const a=ldj('artP2',{done:{},blk:{},sc:{}}); a.done=a.done||{}; a.blk=a.blk||{}; a.sc=a.sc||{}; return a; }
+function artDay(a){ if(a.view) return a.view; for(let d=1;d<=84;d++) if(!a.done[d]) return d; return 84; }
+function artInfo(d){ const w=Math.ceil(d/7), W=ART_WEEKS[w-1]; return {w, stage:W[0], theme:W[1], topic:W[2][(d-1)%7], assess:d%7===0}; }
+function engGoTab(t){ const b=document.querySelector('#engTabs [data-e="'+t+'"]'); if(b) b.click(); document.getElementById('sec-eng').scrollIntoView({behavior:'smooth',block:'start'}); }
+function drawWotd(){ const el=document.getElementById('wotd'); if(!el||!VOC) return; const {ids}=vBatch(); if(!ids.length){ el.innerHTML='<div class="k">Word of the day</div><b>All 1000 words completed. Congratulations!</b>'; return; }
+  const w=vWord(ids[0]), ex=vSentence(w);
+  el.innerHTML=`<div class="k">Word of the day · No. ${w.n} of 1000 · story ${w.s}</div><div class="w">${sayBtn(w.w)}${esc(w.w)}</div><div class="m"><b>${esc(w.m)}</b><small>💡 ${esc(w.h)}</small></div>${ex?`<div class="ex">${sayBtn(ex)}“${esc(ex)}”</div>`:''}<div class="k" style="margin-top:2px"><a data-go="words">+ ${ids.length-1} more words today, story &amp; quiz →</a></div>`; }
+function drawPlan(){ const el=document.getElementById('engPlan'); if(!el) return; const a=artSt(), d=artDay(a), I=artInfo(d), t=istToday(), bk=a.blk[d]||{}, nd=Object.keys(a.done).length, isDone=!!a.done[d];
+  const words=VOC?vBatch().ids.map(i=>vWord(i)):[], dim=ART_DIMS[(d-1)%8];
+  const B=[
+   ['warm',2,'Mental warm-up',`Breathe slowly once. Say today’s words aloud, then one calm sentence about your day, thinking in English, not translating. ${words.map(w=>sayBtn(w.w)+'<b>'+esc(w.w)+'</b>').join(' ')}`,'',''],
+   ['listen',3,'Listen &amp; repeat','Shadow 3 lines from today’s lesson: listen, repeat, copy the rhythm and tone.','shadow','Open'],
+   ['speak',6,'Main speaking challenge',`<b>${esc(I.topic)}.</b> 1 min: outline silently · 3 min: speak (set the timer to 3 min) · 2 min: listen to yourself. Try to use today’s words.`,'talk','Open'],
+   ['fb',2,'Feedback &amp; refinement',`Today’s focus: <b>${dim}</b>. Press “Copy for Claude feedback” and paste it in Claude: original → corrected → natural → advanced.`,'talk','Open'],
+   ['vocab',2,'Vocabulary',`Quiz today’s 5 words (+ revision words). Then add one new expression to your notebook.`,'words','Open']];
+  const total=B.reduce((s,b)=>s+b[1],0);
+  const sc=a.sc[d]||[];
+  el.innerHTML=`<div class="plan-top"><b>Day ${d} of 84</b><span class="tag live">Week ${I.w} · ${esc(I.theme)}</span><span class="sub">Stage ${esc(I.stage)}</span><div class="bar" title="${nd}/84 days"><i style="width:${Math.round(nd/84*100)}%"></i></div><span class="sub">${nd} days done</span></div>
+   <p class="qcard" style="font-size:15px"><b>Today: ${esc(I.topic)}</b><small>${I.assess?'Assessment day: speak 3 minutes without notes, then score yourself below.':'Maximum '+total+' minutes. Stop when the blocks are ticked; do not do more today.'}</small></p>
+   ${B.map(b=>`<div class="blk${bk[b[0]]?' on':''}"><input type="checkbox" data-blk="${b[0]}"${bk[b[0]]?' checked':''}><div><h4>${b[2]}</h4><p>${b[3]}</p></div><div style="text-align:right"><div class="min">${b[1]} min</div>${b[4]?`<button class="btnsm" type="button" data-go="${b[4]}" style="margin-top:6px">${b[5]} →</button>`:''}</div></div>`).join('')}
+   ${I.assess?`<h3 style="font-size:15px;color:var(--amber)">Scorecard (0–10)</h3><div class="scs">${ART_DIMS.map((x,i)=>`<label>${x}<input type="number" min="0" max="10" data-sc="${i}" value="${sc[i]??''}"></label>`).join('')}</div>`:''}
+   <div class="nav2"><button class="btnsm ghost" type="button" data-dn="-1">‹ Day ${Math.max(1,d-1)}</button><button class="btnsm" type="button" id="artDoneBtn">${isDone?'✓ Day '+d+' complete (undo)':'✓ Mark Day '+d+' complete'}</button><button class="btnsm ghost" type="button" data-dn="1">Day ${Math.min(84,d+1)} ›</button><span class="sub">${isDone?'Done on '+a.done[d]+'.':''}</span></div>
+   <details><summary class="sub" style="cursor:pointer">Expression notebook: add one new line each day</summary><div class="scs" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr))">${ART_NB.map(x=>`<div class="eitem"><b>${x[0]}</b><small>${x[1]}</small></div>`).join('')}</div><p class="sub">Write: “Instead of saying … I will say …”. Replace one stiff phrase a day.</p></details>
+   <p class="sub">Course: <i>The Art of Communicating in English</i> (12 weeks, 84 days), cut to 15 minutes: 2 + 3 + 6 + 2 + 2. Progress is kept in this browser.</p>`;
+  const Q=document.getElementById('engCourseQ'); if(Q){ window.COURSE_Q=I.topic; Q.innerHTML=`<b>Day ${d} · ${esc(I.topic)}</b><br><small>Speak on this topic. Words to use: ${words.map(w=>'<b>'+esc(w.w)+'</b>').join(', ')||'—'}</small>`; } }
+function drawEngWords(){ const el=document.getElementById('engWords'); if(!el) return; if(!VOC){ el.innerHTML='<p class="empty">Loading words…</p>'; return; }
+  const {v,ids}=vBatch(), t=istToday(), got=v.gotDay===t, learnt=v.pos, due=vDue(), sid=ids.length?vWord(ids[0]).s:38, sel=+(el.dataset.story||sid);
+  const rows=ids.map(i=>{ const w=vWord(i), ex=vSentence(w); return `<div class="vrow"><div>${sayBtn(w.w)}</div><div><b>${esc(w.w)}</b> — ${esc(w.m)}<small style="display:block">💡 ${esc(w.h)} · No. ${w.n}</small>${ex?`<small style="display:block;font-style:italic">${esc(ex)}</small>`:''}</div></div>`; }).join('');
+  el.innerHTML=`<div class="plan-top"><b>Today’s 5 words</b><div class="bar"><i style="width:${learnt/10}%"></i></div><span class="sub">${learnt} / 1000 learnt · ${due.length} to revise</span></div>
+   ${rows||'<p class="empty">All 1000 words done.</p>'}
+   <div class="nav2"><button class="btnsm" type="button" id="vQuiz">📝 Quiz me</button><button class="btnsm" type="button" id="vLearnt">${got?'✓ Learnt today (next 5 tomorrow)':'✓ I learnt these 5, give me new ones tomorrow'}</button>
+    <button class="btnsm ghost" type="button" id="vCopy">Copy progress</button><button class="btnsm ghost" type="button" id="vPaste">Restore progress</button></div>
+   <div id="vQuizBox"></div>
+   <h3 style="font-size:15px;color:var(--amber);margin-top:14px">Story <select id="vStory">${VOC.stories.map(s=>`<option value="${s.id}"${s.id===sel?' selected':''}>${s.id}. ${esc(s.title)} (words ${s.from}–${s.to})</option>`).join('')}</select></h3>
+   <div id="vwTip" class="sub">Tap a highlighted word to see its meaning. Blue = today’s words.</div>
+   <div class="vstory" id="vStoryBox"></div>
+   <details style="margin-top:8px"><summary class="sub" style="cursor:pointer">Revision list for this story (cover the meaning and test yourself)</summary><div id="vTable"></div></details>
+   <p class="sub">Read the story once for the plot, once for the words, then retell it in your own words. Words come back for revision after 1, 3, 7, 21 and 60 days.</p>`;
+  drawStory(sel); }
+function drawStory(id){ const S=VOC.stories[id-1], today=new Set(vBatch().ids.map(i=>vWord(i).w.toLowerCase())), srs=vSt().srs, box=document.getElementById('vStoryBox'); if(!S||!box) return;
+  const byName={}; VOC.words.filter(w=>w.s===id).forEach(w=>byName[w.w.toLowerCase()]=w);
+  box.innerHTML=S.text.map(p=>`<p>${sayBtn(vPlain(p))}${esc(p).replace(/\{\{([^|]+)\|([^}]+)\}\}/g,(m,w,mean)=>{ const k=w.toLowerCase(), W=byName[k]; return `<span class="vw${today.has(k)?' td':''}${W&&srs[W.n]?' lr':''}" data-vw="${esc(w)}" data-vm="${mean}">${w}</span>`; })}</p>`).join('');
+  document.getElementById('vTable').innerHTML=`<table class="vt"><tr><th>No.</th><th>Word</th><th>Meaning</th><th>Memory hook</th></tr>${VOC.words.filter(w=>w.s===id).map(w=>`<tr><td>${w.n}</td><td><b>${esc(w.w)}</b></td><td>${esc(w.m)}</td><td>${esc(w.h)}</td></tr>`).join('')}</table>`; }
+function vQuiz(){ const box=document.getElementById('vQuizBox'), {ids}=vBatch(), due=vDue(), items=[...ids.map(i=>({i,r:false})),...due.filter(i=>!ids.includes(i)).map(i=>({i,r:true}))];
+  if(!items.length){ box.innerHTML='<p class="sub">Nothing to quiz.</p>'; return; }
+  let q=0, ok=0; const v=vSt();
+  const show=()=>{ if(q>=items.length){ box.innerHTML=`<div class="vq"><b>Score: ${ok} / ${items.length}</b><p class="sub">${ok===items.length?'Perfect. Now use two of these words in a real sentence today.':'Words you missed will come back tomorrow.'}</p></div>`; const a=artSt(), d=artDay(a); a.blk[d]=a.blk[d]||{}; a.blk[d].vocab=1; svj('artP2',a); drawPlan(); return; }
+    const {i,r}=items[q], w=vWord(i), opts=new Set([w.m]); let g=0; while(opts.size<4&&g++<60){ opts.add(vWord(Math.floor(Math.random()*1000)).m); }
+    const O=[...opts].sort(()=>Math.random()-.5);
+    box.innerHTML=`<div class="vq"><span class="sub">Question ${q+1} / ${items.length}${r?' · revision':''}</span><h3 style="margin:6px 0">${sayBtn(w.w)}${esc(w.w)}</h3>${O.map(o=>`<button class="opt" type="button" data-o="${esc(o)}">${esc(o)}</button>`).join('')}<div id="vFb" class="sub"></div></div>`;
+    box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ if(box.dataset.lock==='1') return; box.dataset.lock='1'; const right=b.dataset.o===w.m; if(right) ok++;
+      box.querySelectorAll('.opt').forEach(x=>{ if(x.dataset.o===w.m) x.classList.add('ok'); else if(x===b) x.classList.add('no'); });
+      const s=v.srs[w.n]; if(s){ if(right){ s.box=Math.min(s.box+1,4); s.due=addDays(istToday(),VINT[s.box]); } else { s.box=0; s.due=addDays(istToday(),1); } svj('vocabP2',v); }
+      document.getElementById('vFb').innerHTML=`${right?'✓ Correct.':'✗ It means:'} <b>${esc(w.m)}</b> · 💡 ${esc(w.h)}<br><button class="btnsm" type="button" id="vNext" style="margin-top:6px">Next →</button>`;
+      document.getElementById('vNext').onclick=()=>{ box.dataset.lock='0'; q++; show(); }; }); };
+  show(); }
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]'); if(g){ engGoTab(g.dataset.go); return; }
+  const bk=e.target.closest('[data-blk]'); if(bk){ const a=artSt(), d=artDay(a); a.blk[d]=a.blk[d]||{}; a.blk[d][bk.dataset.blk]=bk.checked?1:0; svj('artP2',a); drawPlan(); return; }
+  const dn=e.target.closest('[data-dn]'); if(dn){ const a=artSt(); a.view=Math.min(84,Math.max(1,artDay(a)+(+dn.dataset.dn))); svj('artP2',a); drawPlan(); return; }
+  if(e.target.id==='artDoneBtn'){ const a=artSt(), d=artDay(a); if(a.done[d]) delete a.done[d]; else { a.done[d]=istToday(); engMark(); delete a.view; } svj('artP2',a); drawPlan(); return; }
+  const vw=e.target.closest('.vw'); if(vw){ document.getElementById('vwTip').innerHTML=`${sayBtn(vw.dataset.vw)}<b>${esc(vw.dataset.vw)}</b>: ${esc(vw.dataset.vm)}`; say(vw.dataset.vw); return; }
+  if(e.target.id==='vQuiz'){ vQuiz(); return; }
+  if(e.target.id==='vLearnt'){ const {v,ids}=vBatch(); if(v.gotDay!==istToday()){ v.gotDay=istToday(); v.pos=Math.max(v.pos,v.start+5); ids.forEach(i=>{ const n=vWord(i).n; if(!v.srs[n]) v.srs[n]={box:0,due:addDays(istToday(),1)}; }); svj('vocabP2',v); engMark(); const a=artSt(), d=artDay(a); a.blk[d]=a.blk[d]||{}; a.blk[d].vocab=1; svj('artP2',a); } drawEngWords(); drawPlan(); return; }
+  if(e.target.id==='vCopy'){ navigator.clipboard.writeText(JSON.stringify({v:vSt(),a:artSt()})).then(()=>{ e.target.textContent='Copied ✓'; }); return; }
+  if(e.target.id==='vPaste'){ const s=prompt('Paste the progress text you copied earlier:'); if(!s) return; try{ const o=JSON.parse(s); if(o.v) svj('vocabP2',o.v); if(o.a) svj('artP2',o.a); drawEngWords(); drawPlan(); drawWotd(); }catch(x){ alert('That text is not valid progress data.'); } return; }
+});
+document.addEventListener('input',e=>{ const s=e.target.closest('[data-sc]'); if(s){ const a=artSt(), d=artDay(a); a.sc[d]=a.sc[d]||[]; a.sc[d][+s.dataset.sc]=s.value; svj('artP2',a); } });
+document.addEventListener('change',e=>{ if(e.target.id==='vStory'){ const el=document.getElementById('engWords'); el.dataset.story=e.target.value; drawStory(+e.target.value); } });
+drawPlan();
+fetch('data/vocab1000.json').then(r=>r.json()).then(j=>{ VOC=j; drawWotd(); drawEngWords(); drawPlan(); }).catch(()=>{ const e=document.getElementById('wotd'); if(e) e.innerHTML='<div class="k">Word of the day</div><span class="sub">Could not load data/vocab1000.json</span>'; });
 
 // ---------- charisma & storytelling (daily) ----------
 let CHARM=null;
