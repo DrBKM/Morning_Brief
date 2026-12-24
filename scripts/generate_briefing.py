@@ -272,9 +272,24 @@ Headlines:
 
 POST_ME = ("Dr. Bipul Kumar Mahato, experimental physicist (Ph.D., S. N. Bose National Centre, Kolkata; postdocs at "
            "UC Santa Cruz, NUS and NIE-NTU Singapore) working on spintronics, nanomagnetism, magnonics and 2-D magnets, "
-           "and building skills in AI and quantum computing; he also teaches physics in Purulia, West Bengal")
+           "and building skills in AI and quantum computing")
 
 
+LI_MODES = ("paper", "career", "paper", "startup")      # LinkedIn rotation: research, career reality, research, deep-tech startups
+LI_CAREER = [
+    "why a researcher with years of postdoc experience in India struggles to get a permanent job: few posts, slow recruitment, narrow fits",
+    "gatekeeping and concentrated power in higher education: how a few senior people can decide hiring and funding, and what a fair, transparent process would look like",
+    "what a researcher can do when no academic offer comes: industry R&D, national labs, deep-tech and AI roles, consulting, science writing, teaching-focused roles, going abroad",
+    "how to convert research skills (modelling, data, instruments, writing) into roles outside academia, with concrete examples of roles and how to position yourself",
+    "the long postdoc trap: when to stop waiting, how to set a decision deadline, and how to build a plan B while still publishing",
+    "how to network and find mentors without a powerful sponsor: collaborations, open-source work, conferences, cold emails that get replies",
+]
+LI_STARTUP = [
+    "turning a research result in spintronics, magnetics, sensors or quantum into a deep-tech startup: from lab prototype to first customer",
+    "deep-tech startup basics for scientists: IP and patents, grants (DST, BIRAC, Startup India), incubators, co-founders, and the valley of death between lab and market",
+    "why Indian research rarely becomes products, and what scientist-founders can do about it",
+    "quantum and AI startups in India: what problems are real, what is hype, and how a physicist can contribute",
+]
 NO_REPEAT_DAYS = 30   # a paper, news story, topic or quote is not used again within this many days
 QUANTUM_WORDS = ("quantum", "qubit", "entangl", "coheren", "magnon-photon", "cavity", "superconduct", "topolog",
                  "nv cent", "spin qubit", "quantum sens", "quantum comput", "quantum magnon")
@@ -345,12 +360,26 @@ def social_posts(papers, headlines, cands=None, history=None):
     kind = FB_KINDS[NOW.toordinal() % len(FB_KINDS)]
     used_fb = "; ".join(h.get("fb_issue", "") for h in hist if h.get("fb_issue")) or "none"
     movie = ""
+    li_mode = LI_MODES[NOW.toordinal() % len(LI_MODES)]
+    if li_mode == "paper":
+        li_mode_txt = "RESEARCH PAPER post (see the paper rules below)."
+    else:
+        pick = (LI_CAREER if li_mode == "career" else LI_STARTUP)
+        li_mode_txt = f"{li_mode.upper()} post on: {pick[(NOW.toordinal() // len(LI_MODES)) % len(pick)]}."
     recent_li = "; ".join(h.get("li_topic", "") for h in hist if h.get("li_topic")) or "none"
 
     prompt = f"""Today is {TODAY}. Write two social-media drafts for {POST_ME}.
 
 1) LINKEDIN post (professional, first person, AT LEAST 200 words: aim for 220-300 words, not counting hashtags;
-use 4-5 short paragraphs). FOCUS ON QUANTUM APPROACHES: quantum
+use 4-5 short paragraphs). Today's mode: {li_mode_txt}
+Stay strictly PROFESSIONAL and SCIENTIFIC: his research field, research careers and deep-tech startups. Do NOT mention
+his hometown, coaching or teaching of school students, YouTube, family or any non-scientific work.
+For the career / startup modes: write honestly and constructively, from the view of a researcher who has spent years in
+research; name problems clearly but never attack named people or institutions, no bitterness; give practical,
+specific options the reader can act on; do not invent statistics, schemes or deadlines (mention a scheme only if you are
+sure it exists, and say "check the latest call"). Open with a strong first line, end with a question that invites
+comments. Put "paper": null in that case and use no paper from the list.
+For the paper mode: FOCUS ON QUANTUM APPROACHES: quantum
 magnonics, spin qubits, quantum sensing with spins / NV centres, magnon-photon coupling, quantum materials,
 quantum computing hardware and algorithms, and how spintronics / magnonics feed quantum technology. Prefer a
 paper marked (QUANTUM); otherwise take a spintronics / AI paper and draw out its quantum angle where it is real.
