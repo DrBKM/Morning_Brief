@@ -306,6 +306,16 @@ FB_ISSUES = [
     "Some Like It Hot (1959)", "Roman Holiday (1953)", "The Lord of the Rings: The Return of the King (2003)",
     "Titanic (1997)", "The Dark Knight (2008)", "Inception (2010)", "Interstellar (2014)", "Gladiator (2000)",
 ]
+FB_KINDS = [
+    "a famous person (scientist, writer, leader, sportsperson, artist, entrepreneur) and the hardest years before they succeeded",
+    "a Nobel Prize winner (any field) and the struggle, rejection or doubt behind the prize",
+    "an Abel, Fields or other great-prize winner in mathematics or science and the long, lonely road to the result",
+    "an Indian or Bengali achiever who rose from poverty or failure",
+    "an organisation or company (e.g. ISRO, Amul, Infosys, Grameen Bank, a famous startup) and how it survived near-collapse",
+    "a state or region that rebuilt itself after disaster, famine, war or neglect",
+    "a country that rose after devastation or against the odds (e.g. Japan, South Korea, Rwanda, Singapore, Vietnam)",
+    "a woman who broke a barrier in science, sports, politics or business and what it cost her",
+]
 FB_SEASON = {}     # months when these issues are in season
 FB_FLAIR = ("চার লাইনের ছড়া", "দোহা (২ লাইন)", "মুক্তছন্দ কবিতা")      # rotates: a short quote, an original shayari, or a song to add on Facebook
 _key = lambda x: re.sub(r"[^\w\u0980-\u09FF]+", " ", str(x or "").lower()).strip()[:90]
@@ -331,16 +341,10 @@ def social_posts(papers, headlines, cands=None, history=None):
     pblock = "\n".join(f"[{i}] {'(QUANTUM) ' if isq(p) else ''}{p.get('title')} :: {p.get('source')} :: {p.get('why')}"
                        for i, p in enumerate(pool)) or "(no unused papers)"
 
-    # film of the day: skip films used in the last NO_REPEAT_DAYS days, then rotate
-    flair = FB_FLAIR[(NOW.toordinal() // 3) % len(FB_FLAIR)]
-    used_movies = {h.get("fb_issue", "") for h in hist}
-    left = [m for m in FB_ISSUES if m not in used_movies] or FB_ISSUES
-    movie = left[NOW.toordinal() % len(left)]
-    flair_rule = {
-        "চার লাইনের ছড়া": "A 4-line rhymed chhora in simple Bengali (AABB or ABAB rhyme).",
-        "দোহা (২ লাইন)": "A 2-line doha-style couplet in Bengali, the two lines rhyming.",
-        "মুক্তছন্দ কবিতা": "A 6-8 line free-verse Bengali kobita, no rhyme needed.",
-    }[flair]
+    # Facebook: a true struggle-behind-success story; the kind of subject rotates daily, the AI picks a fresh one
+    kind = FB_KINDS[NOW.toordinal() % len(FB_KINDS)]
+    used_fb = "; ".join(h.get("fb_issue", "") for h in hist if h.get("fb_issue")) or "none"
+    movie = ""
     recent_li = "; ".join(h.get("li_topic", "") for h in hist if h.get("li_topic")) or "none"
 
     prompt = f"""Today is {TODAY}. Write two social-media drafts for {POST_ME}.
@@ -356,25 +360,31 @@ numbers or claims the summary does not give. If the list is empty, write on a qu
 results. End with 4-6 hashtags.
 Do NOT repeat these topics from the last month: {recent_li}
 
-2) FACEBOOK post: a short ORIGINAL POEM WRITTEN ENTIRELY IN BENGALI (Bengali script, simple emotional everyday
-Bengali), inspired by the classic film "{movie}".
-Form: {flair}. {flair_rule}
+2) FACEBOOK post: a short INSPIRATIONAL STORY WRITTEN ENTIRELY IN BENGALI (Bengali script, simple, warm, spoken Bengali)
+about the STRUGGLE BEHIND THE SUCCESS of: {kind}.
+Choose a fresh, specific subject yourself, preferably one that most Bengali readers do not already know in detail.
+Not one of these used in the last month: {used_fb}
 Rules:
-  a) capture the film's central feeling or theme; no spoilers of the ending;
-  b) write your own words: do NOT copy any song lyrics, dialogue or lines from the film or from any poet;
-  c) the post text = a one-line Bengali title, the poem, then the last line "🎬 {movie}", then 3-5 hashtags
-     (Bengali or English, e.g. #বাংলা_কবিতা #ক্লাসিক_সিনেমা), with 1-2 emojis in all.
-Also give a PICTURE idea (one line, in English) and 2-4 English search words to find a free photo.
+  a) TRUE and accurate only: real people, organisations, states or countries and facts you are sure of. Never invent
+     quotes, numbers, dates or dialogue; if something is disputed or uncertain, leave it out or say "বলা হয়".
+  b) first line = a scroll-stopping hook (a surprising fact, a painful moment or a question), under 15 words, no clickbait lies;
+  c) 170-240 words, short lines and short paragraphs for a phone screen: the dream or situation, the hardest part
+     (rejection, poverty, failure, war, illness, doubt; be specific), the turning point, the result, then ONE sharp
+     lesson the reader can use today;
+  d) end with a question that invites comments (e.g. "আপনার জীবনের সবচেয়ে কঠিন মোড় কোনটা?");
+  e) 3-5 hashtags (Bengali or English) and 1-3 emojis in all; respectful, no politics or religion bashing, no
+     exaggeration of the person; write in your own words.
+Also give a PICTURE idea (one line, English; do not require a photo of a real person) and 2-4 English search words for a free photo.
 
 Papers (not used in the last month):
 {pblock}
 
 {JSON_ONLY} Schema:
 {{"linkedin": {{"paper": <paper number or null>, "topic": "short topic", "text": "the full post with hashtags"}},
-  "facebook": {{"news": null, "topic": "{movie}",
-               "flair": {{"type": "{flair}", "text": "the poem only", "by": "original"}},
+  "facebook": {{"news": null, "topic": "who/what the story is about (English, short)",
+               "basis": "the book, event or record the facts rest on (one line)",
                "picture": "one-line picture idea", "photo_words": "2-4 words",
-               "text": "the full post: title, poem, film line and hashtags"}}}}"""
+               "text": "the full Bengali post with hashtags"}}}}"""
 
     tries = []
     def _ok(x):
@@ -388,7 +398,7 @@ Papers (not used in the last month):
     i = li.get("paper")
     if isinstance(i, int) and 0 <= i < len(pool):
         li["source"], li["link"], li["paper_title"] = pool[i].get("source", ""), pool[i].get("link", ""), pool[i].get("title", "")
-    fb["scope"], fb["issue"], fb["topic"] = "Film poem", movie, movie     # fb_issue / fb_topic feed the no-repeat history
+    fb["scope"], fb["issue"] = kind.split(" (")[0], fb.get("topic", "")     # fb_issue feeds the no-repeat history
     for x in (li, fb):
         x["date"] = NOW.strftime("%Y-%m-%d")
     return {"linkedin": li if li.get("text") else None, "facebook": fb if fb.get("text") else None}
