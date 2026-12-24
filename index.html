@@ -822,7 +822,7 @@
   <section class="card span12 charm" id="sec-charm">
     <h2>P1 · ব্যক্তিত্ব ও গল্প বলার জাদু · Charisma &amp; storytelling <span class="tag live" id="tagCharm">daily</span> <span class="tag manual" id="charmDone"></span></h2>
     <div id="charmBox"><p class="empty">The first lesson appears after the next morning run.</p></div>
-    <p class="sub" style="margin-top:8px">One technique at a time, in Bengali, inspired by Robert Greene's <i>The Art of Seduction</i>, used for honest charm: with students, audiences, viewers, colleagues and at home. Tick what you did (kept in this browser). When you have practised it, press <b>✓ পাঠ সম্পন্ন</b> (after Unlock): it is saved in the <b>Charisma_Log</b> tab and the <b>next morning run brings a new lesson</b>. Until then the same lesson stays, so you can practise it for more days.</p>
+    <p class="sub" style="margin-top:8px">One technique at a time, in Bengali, each with a true, curiosity-driven story for adults (great people, historic events, success stories, hidden meanings in Hindu texts), inspired by Robert Greene's <i>The Art of Seduction</i>, used for honest charm: with students, audiences, viewers, colleagues and at home. Tick what you did (kept in this browser). When you have practised it, press <b>✓ পাঠ সম্পন্ন</b> (after Unlock): it is saved in the <b>Charisma_Log</b> tab and the <b>next morning run brings a new lesson</b>. Until then the same lesson stays, so you can practise it for more days.</p>
   </section>
 <section class="card span12 eng" id="sec-eng">
     <h2>P2 · Speak English with confidence <span class="tag live" id="tagEng">daily lesson</span> <span class="tag manual" id="engStreak"></span></h2>
@@ -1911,7 +1911,7 @@ function drawCharm(L){
    <div class="cgrid">
     <div class="story">
       <h3>আজকের গল্প — ${esc(S.title||'')} ${typeof sayBtn==='function'?sayBtn([S.hook,...paras].filter(Boolean).join(' ')):''}</h3>
-      ${S.hook?`<p class="hook">“${esc(S.hook)}”</p>`:''}${paras.map(p=>`<p>${esc(p)}</p>`).join('')}
+      ${S.genre?`<p class="sub" style="margin:0 0 6px">📖 ${esc(S.genre)}${S.source?' · সূত্র: '+esc(S.source):''}</p>`:''}${S.hook?`<p class="hook">“${esc(S.hook)}”</p>`:''}${paras.map(p=>`<p>${esc(p)}</p>`).join('')}
       ${S.takeaway?`<p><b>শিক্ষা:</b> ${esc(S.takeaway)}</p>`:''}
       ${(S.beats||[]).length?`<h3>গল্পের ধাপ (শব্দ নয়, এই ধাপগুলো অনুশীলন করুন)</h3><div class="beats">${S.beats.map((b,i)=>`<span>${i+1}. ${esc(b)}</span>`).join('')}</div>`:''}
       <div class="pbar"><button class="btnsm" type="button" id="charmCopy">গল্প কপি করুন</button></div>

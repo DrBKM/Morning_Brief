@@ -702,6 +702,17 @@ CHARM_TOPICS = [
 ]
 
 
+CHARM_GENRES = [
+    "the turning point in the life of a great or famous person (scientist, leader, artist, thinker), told as a puzzle",
+    "the hidden meaning of a passage from the Bhagavad Gita, Upanishads, Mahabharata or Ramayana",
+    "an interesting historic event and the surprising decision or accident behind it",
+    "a success story of an entrepreneur, sportsperson or reformer who won against the odds, and what really made the difference",
+    "a scientific discovery and the human drama, rivalry or mistake behind it",
+    "a lesser-known episode from the Puranas, Yoga Sutras, Buddhist or Jain texts, or the lives of saints (Ramakrishna, Vivekananda, Kabir, Chaitanya), with its symbolic meaning",
+    "an unsolved or strange historical mystery that makes people curious, told honestly with what is known and not known",
+]
+
+
 def charm_lesson(history=None):
     """One technique a day: the idea, behaviours, get-up, a story to tell, and step-by-step actions."""
     since = (NOW - timedelta(days=NO_REPEAT_DAYS)).strftime("%Y-%m-%d")
@@ -710,6 +721,7 @@ def charm_lesson(history=None):
     used_st = "; ".join(h.get("story", "") for h in recent if h.get("story")) or "none"
     left = [t for t in CHARM_TOPICS if t[0] not in used] or CHARM_TOPICS
     name, kind, idea = left[NOW.toordinal() % len(left)]
+    genre = CHARM_GENRES[NOW.toordinal() % len(CHARM_GENRES)]
     prompt = f"""You are a charisma and storytelling coach for Dr Bipul: Bengali physicist, teacher, YouTuber (Self-love world love),
 postdoc in Singapore, from Purulia. He wants to become magnetic and persuasive through storytelling: in classes, talks,
 interviews, videos, with colleagues and at home with his family.
@@ -726,11 +738,15 @@ Give:
 - greene_example: one short historical figure or example Greene uses for it, in your own words (1-2 sentences, accurate).
 - behaviour: 4 concrete behaviours to practise TODAY (observable actions).
 - getup: what to wear / grooming, voice (pace, pitch, pauses), body (posture, eyes, hands, smile) for today.
-- story: an ORIGINAL story he can tell aloud in 2-3 minutes (220-320 words) that uses the technique, built with a
-  storytelling method (told in Bengali): hook line, a curious character, tension or puzzle, turning point, resolution and a takeaway.
-  Mix science, technology, teaching or spiritual life; Indian/Bengali settings are welcome. If a real person is in it,
-  keep facts accurate and well known; otherwise make it clearly a parable. Not one of these recent stories: {used_st}.
-  Also list the story beats and mark where to pause.
+- story: a story for MATURE ADULTS (18+), never a children's tale, fable or simple moral parable. It must be driven by CURIOSITY:
+  open with a surprising hook or an unanswered question, and let the listener lean in. He tells it aloud in 2-3 minutes
+  (260-340 words, Bengali), using the technique, with: hook, a real person in a real dilemma, tension or mystery, a turning
+  point, and an insight that changes how the listener sees something. TODAY'S STORY TYPE: {genre}.
+  Rules: it must be TRUE and accurate (real people, real events, dates only if you are sure); never invent quotes or
+  verses; if a detail is uncertain or disputed, say so inside the story ("কথিত আছে", "ঐতিহাসিকরা একমত নন"). Prefer less-told
+  angles over the most famous retelling. For Hindu spiritual texts give the exact source (text, chapter/section), explain the
+  hidden or symbolic meaning respectfully, and separate what the text says from later interpretation; no sectarian claims.
+  Not one of these recent stories: {used_st}. Also list the story beats and mark where to pause.
 - steps: 5 step-by-step actions to use the technique and tell the story today (where, to whom, what to say, how).
 - script: 3 short lines he can actually say (opening, bridge, close).
 - avoid: one line on how this technique turns manipulative or off-putting if overdone.
@@ -740,7 +756,7 @@ Return JSON:
 {{"technique": {{"name": "Bengali name ({name})", "kind": "{kind}", "idea": "", "greene_example": ""}},
  "behaviour": ["", "", "", ""],
  "getup": {{"look": "", "voice": "", "body": ""}},
- "story": {{"title": "", "hook": "", "text": "paragraphs separated by blank lines", "beats": [""], "takeaway": ""}},
+ "story": {{"title": "", "genre": "", "source": "book/text/event the story rests on", "hook": "", "text": "paragraphs separated by blank lines", "beats": [""], "takeaway": ""}},
  "steps": [{{"step": "", "how": ""}}],
  "script": ["", "", ""],
  "avoid": "", "reflect": ""}}
