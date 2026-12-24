@@ -3498,32 +3498,31 @@
    "nifty": "No trade / stay flat",
    "banknifty": "No trade / stay flat",
    "confidence": "Low",
-   "why": "Crude relief and a Nifty close above 25,500 are offset by hot US core inflation, rate-hike risk, a weak rupee, Middle East tanker headlines, and a script feed that conflicts with published closes."
+   "why": "Nifty closed below its 25,400 support on Fed rate-hike fears, FII selling and oil risk, and the market reopens only on Monday 28 Dec after a 3-day holiday, so a BTST or STBT would carry a weekend gap with conflicting signals."
   },
   "macro": [
-   "Crude eased after US President Trump said there were no immediate plans for further strikes on Iran, with Brent around 90-92 dollars, but Iran's navy claims another tanker hit a mine near the Strait of Hormuz, so the oil relief could reverse overnight.",
-   "US core PCE inflation came in at 3.4%, which keeps Fed rate-hike bets alive and holds the US 10-year near 5%, a headwind for emerging-market equities and the rupee.",
-   "US futures were roughly flat to slightly higher before the open, with Nasdaq flat after a chip-stock selloff tied to new AI chip export restrictions, so there is no strong US lead for Thursday.",
-   "Asia was mixed: Taiwan's Taiex fell about 3.6% on chip weakness, Japan's Nikkei dropped about 1.3% after the BoJ lifted rates to a 31-year high, while Hong Kong and Korea gained.",
-   "The rupee was sliding toward 93 per dollar on oil and foreign-investor outflows, while domestic institutions were net buyers (about 160 crore) against a small FII net inflow of about 14 crore, so flows are not a clear tailwind."
+   "US-China trade truce was extended six months to July 10, a mild positive, but US markets close early Thursday and stay shut Friday, so overnight cues are thin.",
+   "A hot core inflation reading revived Fed rate-hike fears, and the US 10-year yield near 5% keeps pressure on global equities and EM flows.",
+   "Crude eased on Trump downplaying immediate Iran action (WTI around 81, Brent around 88-90), but Brent is still up roughly 49% in 2026 and tanker attacks near Hormuz remain a live risk.",
+   "The rupee had its sharpest weekly fall in about sixteen weeks and Indian bonds logged their first weekly loss in three on the oil spike, which points to imported inflation and currency stress.",
+   "FII/FPI cash was net sold about Rs 1,855 cr while DIIs bought about Rs 2,211 cr, so domestic institutions are cushioning the fall rather than driving a trend."
   ],
   "micro": [
-   "Published closes show Nifty at 25,526, up about 60 points (0.24%), recovering from an intraday low near 25,390, while the script's -36.55 change does not match; the difference should be resolved before any entry.",
-   "Nifty Bank rose about 0.40% in the published close, and the script's Bank Nifty level of 62,990 sits just below the 63,000 max pain, so expiry-linked pinning is possible in the near term.",
-   "Nifty options show a 25,500 max pain and put wall with a 26,000 call wall, a PCR of 0.83 and put OI additions larger than call additions, which suggests a support-defined range rather than a clear directional breakout.",
-   "Bank Nifty options show call OI unwinding and put additions with a 60,000 put wall and 65,000 call wall, a skew that is supportive but not a strong enough signal for an overnight bet.",
-   "Sector action was split: IT dragged the market, while realty, banks, autos and FMCG supported it; the holiday-shortened week means thin liquidity and a higher chance of gap moves on Thursday."
+   "Nifty closed at 25,280.40 (-0.96%), below the 25,400 support, with all sectoral indices negative and FMCG, IT and Realty leading losses; Midcap fell about 0.9%.",
+   "Nifty options (29-Dec expiry): PCR 0.64, max pain 25,400 sits above spot, call wall 26,000, put wall 25,000, and call OI additions far outweigh put additions, which caps upside and leans bearish into expiry.",
+   "Bank Nifty was roughly flat (-0.02%) with PCR 0.84, and max pain and put wall both at 63,000, right at spot; one report said banks held firm, so bank-sector signals are mixed rather than clearly directional.",
+   "NSE and BSE are closed on Friday 25 Dec and reopen Monday 28 Dec, so BTST here means holding through a 3-day break and STBT means a weekend gap bet; the 1 PM US close also means thin volumes.",
+   "Data check: the script's Sensex 82,141.19 differs from the reported 82,179.20 close (the script figure matches BSE's CTS VWAP), so verify the feed before acting. A BSE calendar listing two minor results dated 25 Dec conflicts with the exchange holiday and should be ignored."
   ],
   "stocks": [],
   "risks": [
-   "A reversal in oil on Middle East escalation or a confirmed tanker incident could hit the Thursday open and reignite India's energy-import concerns.",
-   "Hot US inflation data and Fed hike talk could push US yields and the dollar higher, pressuring Indian banks and the rupee.",
-   "Chip-sector weakness from US export curbs and the Taiwan selloff could spread to Asian tech and drag Indian IT or the broader index.",
-   "Rupee weakness near 93 per dollar and continued foreign outflows could weigh on large caps and banks at the open.",
-   "The script's gold (101.66) and silver (137.34) figures and its Sensex and Nifty daily changes differ from published sources (gold near 3,600 in the news), so the data feed needs checking before acting.",
-   "Christmas Day holiday in the following days and a holiday-shortened week mean thin participation and possible gap risk into the next open."
+   "Middle East escalation: attacks on tankers near the Strait of Hormuz and an Oman tanker attack that left two Indian sailors missing could spike crude over the weekend and hit India's oil-importing macro.",
+   "Monday US reopening after the holiday: any Fed-hike repricing or hot data could gap Nifty and Bank Nifty lower at the Monday open.",
+   "Continued FII selling and rupee weakness could extend the outflow trend despite DII support.",
+   "Thin holiday liquidity and a 29-Dec expiry week may amplify option-driven swings and widen bid-ask spreads on F&O names.",
+   "Unconfirmed overnight news and data mismatches (Sensex level, Bank Nifty direction) mean the signal quality is weaker than the headlines suggest."
   ],
-  "time": "2026-12-23 22:20"
+  "time": "2026-12-24 22:19"
  },
  "kept": [
   "events",
