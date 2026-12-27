@@ -154,7 +154,7 @@
     header .clockbar .item:nth-child(n+3){display:none;}
     .tabbar{display:flex; position:fixed; left:0; right:0; bottom:0; z-index:20; background:rgba(10,14,19,.97); backdrop-filter:blur(8px);
       border-top:1px solid var(--border); padding:6px 4px calc(6px + env(safe-area-inset-bottom));}
-    .tabbar a{flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; gap:3px; color:var(--muted); text-decoration:none; font-size:9.5px; padding:4px 0; white-space:nowrap;}
+    .tabbar a{flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; gap:3px; color:var(--muted); text-decoration:none; font-size:9px; padding:4px 0; white-space:nowrap;}
     .tabbar a:active,.tabbar a.on{color:var(--amber);}
     .tabbar svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;}
     .card,.band{scroll-margin-top:12px;}
@@ -178,6 +178,28 @@
   .spark svg{width:100%; height:122px; display:block;}
   .spark-lbl{white-space:nowrap; gap:8px; display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--faint); margin-top:6px;}
   .card{background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:18px 20px;}
+
+  /* WBCS GK page + My Next Chapter */
+  .gkchips{display:flex; flex-wrap:wrap; gap:8px; margin:4px 0 2px;} .gkchips a{background:var(--panel2); border:1px solid var(--border); color:var(--ink); text-decoration:none; padding:6px 12px; border-radius:16px; font-size:13px;}
+  .gkchips a b{color:var(--amber);}
+  .ptimg{display:block; width:100%; max-width:1100px; margin:6px auto 0; border-radius:6px; background:#fff;}
+  .gklinks{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px;} .gklinks h3{font-size:16px; color:var(--amber); margin-bottom:6px;}
+  .gklinks a{display:block; color:#6fa8ff; text-decoration:none; font-size:13.5px; padding:4px 0; border-bottom:1px dashed var(--border);} .gklinks a small{display:block; color:var(--muted); font-size:11.5px;}
+  .gkbar{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:8px 0 12px; font-size:13px; color:var(--muted);}
+  .gkbtn{background:var(--panel2); border:1px solid var(--border); color:var(--ink); border-radius:5px; padding:5px 12px; font-size:12.5px; cursor:pointer;} .gkbtn:hover{border-color:var(--green); color:var(--green);}
+  .gkpart{margin:14px 0 6px; font-size:15px; color:var(--amber); font-family:'Barlow Condensed',sans-serif; letter-spacing:.03em;}
+  .gkcard{display:flex; gap:12px; align-items:flex-start; border:1px solid var(--border); background:var(--panel2); border-radius:8px; padding:10px 12px; margin:7px 0;}
+  .gkcard .gkb{flex:1; min-width:0; font-size:14px;} .gkcard .gkt{font-weight:600; color:var(--ink);} .gkcard .gkh{color:var(--amber); margin:3px 0;} .gkcard .gkm{color:var(--muted); font-size:13px;}
+  .gkcard .gkh,.gkcard .gkm,.gkcard .gkt{overflow-wrap:anywhere;} .gkcard small{color:var(--faint); display:block; margin-top:3px;} .gkcard small a{color:#6fa8ff;}
+  .gkcard .gkok{flex:none; background:transparent; border:1px solid var(--border); color:var(--muted); border-radius:5px; padding:5px 9px; font-size:12px; cursor:pointer;} .gkcard .gkok:hover{border-color:var(--green); color:var(--green);}
+  .gkempty{color:var(--muted); padding:10px 0; font-size:13.5px;}
+  .nc .ncrow{display:flex; gap:10px; align-items:flex-start; padding:7px 0; border-bottom:1px solid var(--border); font-size:14px;} .nc .ncrow input{margin-top:4px; width:18px; height:18px;}
+  .nc .ncrow small{display:block; color:var(--muted); font-size:12px;} .nc .ncrow.done b{text-decoration:line-through; color:var(--muted);}
+  .nc .ncbar{height:6px; background:var(--border); border-radius:3px; overflow:hidden; margin:6px 0;} .nc .ncbar i{display:block; height:100%; background:var(--green);}
+  .nc input[type=text],.nc textarea{width:100%; background:var(--bg); color:var(--ink); border:1px solid var(--border); border-radius:5px; padding:7px 9px; font:inherit; margin:4px 0;}
+  .nc details{border:1px solid var(--border); border-radius:8px; padding:8px 12px; margin:8px 0; background:var(--panel2);} .nc summary{cursor:pointer; font-weight:600;}
+  .nc .ncg{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:10px; margin-top:8px;} .nc .ncg div{border:1px solid var(--border); border-radius:6px; padding:8px 10px; font-size:13px; background:var(--bg);} .nc .ncg b{display:block; color:var(--amber);} .nc .ncg span{color:var(--muted);}
+  .nc blockquote{border-left:3px solid var(--amber); padding:4px 12px; color:var(--muted); font-size:13.5px; margin:8px 0;}
   .card h2{font-size:19px; font-weight:600; margin-bottom:4px; display:flex; align-items:center; gap:8px;}
   .card .sub{color:var(--muted); font-size:12.5px; margin-bottom:14px;}
   .tag{font-size:10px; padding:2px 7px; border-radius:3px; font-family:'IBM Plex Mono',monospace; letter-spacing:0.3px;}
@@ -385,24 +407,6 @@
   .dlg div{padding:3px 0; font-size:14px;} .dlg b{display:inline-block; width:22px; color:var(--amber);}
   .shrow{border:1px solid var(--border); border-radius:6px; padding:10px 12px; margin-bottom:8px; background:var(--panel2);}
   .shrow .t{font-size:15px; margin-bottom:6px;} .shrow .res{font-size:13px; margin-top:6px;} .shrow .res .miss{color:#ff8a8a;} .shrow .res .hit{color:var(--green);}
-  /* P2 v2: 15-minute course + vocabulary */
-  .eng .btnsm.ghost{background:transparent; color:var(--amber); border:1px solid var(--amber);}
-  .wotd{display:grid; grid-template-columns:auto 1fr; gap:6px 16px; align-items:center; border:1px solid var(--border); border-left:4px solid var(--amber); background:var(--panel2); border-radius:8px; padding:12px 16px; margin:4px 0 12px;}
-  .wotd .k{font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--amber); grid-column:1/-1;}
-  .wotd .w{font-family:'Barlow Condensed',sans-serif; font-size:34px; font-weight:700; line-height:1;} .wotd .m{font-size:15px;} .wotd small{display:block; color:var(--muted); font-size:12.5px; margin-top:3px;} .wotd .ex{font-style:italic; font-size:14px; grid-column:1/-1;}
-  .wotd a{color:var(--amber); cursor:pointer; font-size:12.5px;}
-  .plan-top{display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; margin-bottom:8px;} .plan-top b{font-size:17px;}
-  .bar{height:7px; background:var(--panel2); border:1px solid var(--border); border-radius:6px; overflow:hidden; flex:1; min-width:140px;} .bar i{display:block; height:100%; background:var(--amber);}
-  .blk{display:grid; grid-template-columns:auto 1fr auto; gap:4px 12px; align-items:start; border:1px solid var(--border); border-radius:8px; padding:10px 12px; margin-bottom:8px; background:var(--panel2);}
-  .blk.on{opacity:.65;} .blk input{margin-top:4px; width:18px; height:18px;} .blk .min{font-family:'IBM Plex Mono',monospace; color:var(--amber); font-size:13px; white-space:nowrap;} .blk h4{margin:0; font-size:15px;} .blk p{margin:3px 0 0; font-size:13.5px; color:var(--muted);}
-  .blk .btnsm{align-self:center;}
-  .nav2{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:8px 0;}
-  .scs{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:6px; margin:8px 0;} .scs label{font-size:12.5px; display:flex; justify-content:space-between; gap:6px; align-items:center;} .scs input{width:56px; background:var(--bg); border:1px solid var(--border); color:var(--ink); padding:4px; border-radius:4px;}
-  .vstory p{font-size:16px; line-height:1.85; margin:0 0 10px;} .vw{background:rgba(245,176,65,.13); border-bottom:2px solid var(--amber); border-radius:3px; padding:0 2px; cursor:pointer; font-weight:600; color:var(--ink);} .vw.td{background:rgba(47,111,224,.3); border-color:#2f6fe0;} .vw.lr{border-color:var(--green);}
-  #vwTip{position:sticky; top:0; z-index:3; background:var(--panel2); border:1px solid var(--amber); border-radius:6px; padding:8px 12px; margin:6px 0; font-size:14px; min-height:20px;}
-  .vq{border:1px solid var(--border); border-radius:8px; padding:12px; background:var(--panel2); margin:8px 0;} .vq .opt{display:block; width:100%; text-align:left; background:var(--bg); border:1px solid var(--border); color:var(--ink); padding:9px 12px; border-radius:6px; margin:6px 0; cursor:pointer; font-size:14px;} .vq .opt.ok{border-color:var(--green); background:rgba(60,180,110,.18);} .vq .opt.no{border-color:#e2574c; background:rgba(226,87,76,.18);}
-  .vrow{display:grid; grid-template-columns:auto 1fr; gap:2px 8px; border-bottom:1px solid var(--border); padding:8px 0; font-size:14px;} .vrow small{color:var(--muted);}
-  table.vt{width:100%; border-collapse:collapse; font-size:13px;} table.vt td,table.vt th{border-bottom:1px solid var(--border); padding:4px 6px; text-align:left; vertical-align:top;}
   .charm .cgrid{display:grid; grid-template-columns:1.15fr .85fr; gap:20px;} @media(max-width:900px){.charm .cgrid{grid-template-columns:1fr;}}
   .charm h3{font-size:15px; color:var(--amber); margin:14px 0 6px;} .charm h3:first-child{margin-top:0;}
   .charm .tech{border-left:4px solid var(--amber); background:var(--panel2); border-radius:4px; padding:10px 16px; margin-bottom:12px;}
@@ -485,7 +489,7 @@
     <div class="item"><span class="lbl">BRIEF PREPARED</span><span class="val" id="briefTime">--</span></div>
   </div>
   <nav class="pagenav" id="pageNav" aria-label="Pages">
-    <a href="#home">Home</a><a href="#markets">Markets</a><a href="#global">Global</a><a href="#trading">Trading &amp; money</a><a href="#science">Career</a><a href="#studio">Create</a><a href="#grow">Grow</a><a href="#myday">My day</a><a href="#knowledge">Knowledge</a>
+    <a href="#home">Home</a><a href="#markets">Markets</a><a href="#global">Global</a><a href="#trading">Trading &amp; money</a><a href="#science">Career</a><a href="#studio">Create</a><a href="#grow">Grow</a><a href="#myday">My day</a><a href="#wbcs">WBCS GK</a><a href="#knowledge">Knowledge</a>
   </nav>
 </header>
 
@@ -783,7 +787,7 @@
   <div class="band span12" id="grp-studio" style="background-image:url(assets/band-day.svg)"><h3>Create &amp; share</h3><p>LinkedIn / Facebook drafts, shared YouTube ideas and your video workflow</p></div>
 <section class="card span12" id="sec-posts">
     <h2>S1 · Post Drafts — LinkedIn &amp; Facebook <span class="tag live" id="tagPosts">new each morning</span></h2>
-    <p class="sub">A fresh LinkedIn post, strictly professional: research papers (quantum-leaning), and in rotation research-career realities in India (jobs after years of research, gatekeeping in higher education, what to do without an offer) and deep-tech startups; and a Facebook post <b>in Bengali</b>: an inspirational true story of the struggle behind someone's success (great people, Nobel/Abel winners, organisations, states, countries), with a picture idea. No paper or subject is repeated within 30 days. Edit here, press <b>Copy</b>, then paste in LinkedIn / Facebook. Press <b>♥ Save to sheet</b> (after Unlock) to keep a draft you like in the <b>Social_Posts</b> tab.</p>
+    <p class="sub">A fresh LinkedIn post on your field, leaning to quantum approaches, and a Facebook post <b>in Bengali</b>: a short original poem inspired by one of the 100 all-time great films, with a picture idea. No paper, film or topic is repeated within 30 days. Edit here, press <b>Copy</b>, then paste in LinkedIn / Facebook. Press <b>♥ Save to sheet</b> (after Unlock) to keep a draft you like in the <b>Social_Posts</b> tab.</p>
     <div class="posts">
       <div class="post">
         <h4><span class="pill" style="background:#0a66c2;color:#fff;border-color:#0a66c2">LinkedIn</span><span id="liTopic">—</span></h4>
@@ -822,17 +826,14 @@
   <section class="card span12 charm" id="sec-charm">
     <h2>P1 · ব্যক্তিত্ব ও গল্প বলার জাদু · Charisma &amp; storytelling <span class="tag live" id="tagCharm">daily</span> <span class="tag manual" id="charmDone"></span></h2>
     <div id="charmBox"><p class="empty">The first lesson appears after the next morning run.</p></div>
-    <p class="sub" style="margin-top:8px">One technique at a time, in Bengali, each with a true, curiosity-driven story for adults (great people, historic events, success stories, hidden meanings in Hindu texts), inspired by Robert Greene's <i>The Art of Seduction</i>, used for honest charm: with students, audiences, viewers, colleagues and at home. Tick what you did (kept in this browser). When you have practised it, press <b>✓ পাঠ সম্পন্ন</b> (after Unlock): it is saved in the <b>Charisma_Log</b> tab and the <b>next morning run brings a new lesson</b>. Until then the same lesson stays, so you can practise it for more days.</p>
+    <p class="sub" style="margin-top:8px">One technique at a time, in Bengali, inspired by Robert Greene's <i>The Art of Seduction</i>, used for honest charm: with students, audiences, viewers, colleagues and at home. Tick what you did (kept in this browser). When you have practised it, press <b>✓ পাঠ সম্পন্ন</b> (after Unlock): it is saved in the <b>Charisma_Log</b> tab and the <b>next morning run brings a new lesson</b>. Until then the same lesson stays, so you can practise it for more days.</p>
   </section>
 <section class="card span12 eng" id="sec-eng">
     <h2>P2 · Speak English with confidence <span class="tag live" id="tagEng">daily lesson</span> <span class="tag manual" id="engStreak"></span></h2>
-    <div id="wotd" class="wotd"><div class="k">Word of the day</div><span class="sub">Loading…</span></div>
-    <div class="ctabs" id="engTabs"><button class="on" data-e="plan">1 · Today's 15 minutes</button><button data-e="words">2 · Words &amp; stories</button><button data-e="learn">3 · AI lesson</button><button data-e="shadow">4 · Listen &amp; repeat</button><button data-e="talk">5 · Speak</button><button data-e="gram">6 · Grammar <span id="gramTabN"></span></button></div>
+    <div class="ctabs" id="engTabs"><button class="on" data-e="learn">1 · Today's lesson</button><button data-e="shadow">2 · Listen &amp; repeat</button><button data-e="talk">3 · 1-minute talk</button><button data-e="gram">4 · Grammar <span id="gramTabN"></span></button></div>
     <div class="row eng-voice"><label>Voice <select id="engVoice"></select></label><label>Speed <input type="range" id="engRate" min="0.6" max="1.2" step="0.05" value="0.9"> <span id="engRateV">0.9</span></label>
       <span class="sub" id="engSupport"></span></div>
-    <div data-ep="plan"><div id="engPlan"></div></div>
-    <div data-ep="words" hidden><div id="engWords"><p class="empty">Loading words…</p></div></div>
-    <div data-ep="learn" hidden><div id="engLesson"><p class="empty">The first lesson appears after the next morning run.</p></div></div>
+    <div data-ep="learn"><div id="engLesson"><p class="empty">The first lesson appears after the next morning run.</p></div></div>
     <div data-ep="shadow" hidden>
       <p class="sub">Press <b>▶ Listen</b>, then <b>🎙 Repeat</b> and say the same sentence. The words you said are matched; missed words are shown in red. Copy the rhythm and feeling, not just the words.</p>
       <div id="engShadow"></div>
@@ -843,10 +844,8 @@
       <div id="gramBox"><p class="empty">The first grammar lesson appears after the next morning run.</p></div>
     </div>
     <div data-ep="talk" hidden>
-      <div id="engCourseQ" class="qcard" style="font-size:15px;margin-bottom:8px"></div>
-      <label class="sub">Talk length <select id="engDur"><option value="60">1 min</option><option value="120">2 min</option><option value="180" selected>3 min</option></select></label>
-      <details style="margin:6px 0"><summary class="sub" style="cursor:pointer">Or answer today's AI-lesson question</summary><div id="engQ" class="qcard" style="font-size:15px;margin-top:6px"></div></details>
-      <div class="row" style="margin-top:10px"><button class="btnsm" id="engGo" type="button">🎙 Start talk</button><span class="out" id="engTimer" style="font-size:22px">1:00</span>
+      <div id="engQ" class="qcard" style="font-size:15px"></div>
+      <div class="row" style="margin-top:10px"><button class="btnsm" id="engGo" type="button">🎙 Start 1-minute talk</button><span class="out" id="engTimer" style="font-size:22px">1:00</span>
         <button class="btnsm" id="engPlay" type="button" hidden>▶ Hear my recording</button><button class="btnsm" id="engCopy" type="button" hidden>📋 Copy for Claude feedback</button></div>
       <div id="engLive" class="kmath" style="min-height:60px; font-family:Inter,sans-serif"></div>
       <div id="engStats" class="bt-v"></div>
@@ -855,6 +854,47 @@
     </div>
   </section>
   <div class="band span12" id="grp-day" style="background-image:url(assets/band-day.svg)"><h3>My day</h3><p>Tasks, emails, habits, health, evening writing and local events</p></div>
+<section class="card span12 nc" id="sec-nc">
+    <h2>D0 · My Next Chapter <span class="tag manual" id="ncDay">90-day guide</span></h2>
+    <p class="sub">24 Dec 2026 – 24 Mar 2027 · identity: <b>Computational Physicist &amp; Scientific Computing Specialist</b> · <span id="ncPhase"></span></p>
+    <div class="ncbar"><i id="ncDayBar" style="width:0"></i></div>
+    <h3 style="margin:10px 0 4px;font-size:16px">Today's 6 actions <span class="mono" id="ncPct" style="color:var(--green);font-size:13px"></span></h3>
+    <div id="ncDaily"></div><div class="ncbar"><i id="ncDoneBar" style="width:0"></i></div>
+    <p style="margin-top:10px"><b>Today's one priority</b> <small style="color:var(--muted)">small enough to finish</small></p>
+    <input type="text" id="ncPrio" maxlength="140" placeholder="One outcome that would make today meaningful">
+    <details><summary>Weekly minimums <span class="mono" id="ncWkN" style="color:var(--green);font-size:12px"></span></summary><div id="ncWeekly"></div>
+      <p class="sub" style="margin:6px 0 0">Score the inputs, not the outcome. Ticks reset every Monday.</p></details>
+    <details id="ncRev"><summary>Sunday weekly review · 15 minutes <span id="ncRevHint" class="tag manual"></span></summary>
+      <p class="sub" style="margin:6px 0">Saved to the <b>Weekly_Review</b> tab of your Google Sheet (one row per week).</p>
+      <label>1 · Biggest achievement this week</label><textarea id="ncR1" rows="2"></textarea>
+      <label>2 · What distracted me or held me back?</label><textarea id="ncR2" rows="2"></textarea>
+      <label>3 · Most important task next week</label><textarea id="ncR3" rows="2"></textarea>
+      <button class="gkbtn" id="ncRevSave" type="button">Save weekly review</button> <span id="ncRevMsg" class="sub"></span>
+      <div id="ncRevHist" class="sub" style="margin-top:8px"></div></details>
+    <details><summary>The 90-day plan &amp; guardrails</summary>
+      <div class="ncg">
+        <div><b>Days 1–15 · Reposition</b><span>Narrative, CV versions, profiles, 25–30 target organisations, choose first project.</span></div>
+        <div><b>Days 16–45 · Build evidence</b><span>Python data-analysis project, selective applications, contact researchers, publish a technical report.</span></div>
+        <div><b>Days 46–70 · Build visibility</b><span>Computational magnetism work, a useful public contribution, one small income test.</span></div>
+        <div><b>Days 71–90 · Consolidate</b><span>Review feedback, refine portfolio, shortlist routes, decide on the secondary activity.</span></div>
+      </div>
+      <p style="margin-top:10px"><b>Portfolio order:</b> 1 · signal &amp; data analysis (baseline, peaks, Gaussian fit, uncertainty) → 2 · computational magnetism (Python, OOMMF/MuMax3, GitHub + report) → 3 · materials/ML only if optional time remains. Never all three at once.</p>
+      <p><b>The one rule:</b> ideas welcome, new commitments not. No new major project in these 90 days unless it replaces an existing one.</p>
+      <p><b>Priorities of development time:</b> Professional career 60% · Financial independence 20% · Reputation 10% · Personal development 10%.</p>
+      <p><b>Stop</b> exploring a new career every few weeks · learning unrelated tech in parallel · starting several sites/apps/businesses · applying randomly or endlessly rewriting the CV. <b>Start</b> producing measurable work with a stopping time.</p>
+      <p><b>Income layers:</b> 1 professional income (stability) · 2 one skill-based offer to test (tutoring, scientific Python, data analysis) · 3 long-term asset (your Expert Physics platform). No big upfront spend.</p>
+      <p><b>Career routes:</b> High: university faculty · scientific officer / technical roles · research scientist / scientific computing. Medium: industry R&amp;D / consulting · <a href="#wbcs" style="color:#6fa8ff">government / PSC exams (WBCS)</a>, kept as a bounded daily revision, not a new project. Low: pure software development.</p>
+      <p><b>Milestones:</b> master CV + academic and scientific-computing versions · target-organisation list · one documented GitHub project · 8–12 applications by Day 45 · five professional conversations · two technical projects by Day 70 · six-month plan by Day 90.</p>
+      <blockquote>“A physicist with extensive experimental research experience who is transitioning towards computational modelling, scientific computing and data-driven research, bringing an understanding of both physical systems and scientific data.” Do not frame it as leaving experimental physics; say what the combination lets you contribute next.</blockquote>
+      <p><b>Day-90 checkpoint:</b> position secured → consolidate · interviews but no offer → improve interview prep and positioning · few responses → reassess roles, CV, market fit · portfolio attracts collaboration → develop it · independent project shows demand → expand gently.</p>
+      <p><b>Technical stack:</b> Python · NumPy · SciPy · Matplotlib · numerical methods · optimisation · HPC · uncertainty analysis · magnetism, spin dynamics, condensed matter. ML / quantum computing only later, when a project needs them.</p>
+    </details>
+    <details><summary>My commitment to myself · read every morning</summary>
+      <ul style="margin:8px 0 0 18px;font-size:14px">
+        <li>I will not allow uncertainty to make me inactive.</li><li>I will use my previous experience as an asset, not an identity that limits me.</li>
+        <li>I will pursue meaningful scientific and intellectual work.</li><li>I will build financial independence through professional excellence and responsible independent initiatives.</li>
+        <li>I will create things that are useful to other people.</li><li>I will not sacrifice my peace or family for recognition.</li><li>I will work consistently, even when motivation is absent.</li></ul></details>
+  </section>
 <section class="card span12" id="sec-proj">
     <h2>D1 · Projects &amp; Small Tasks <span class="tag manual">private · saved to Google Sheet</span></h2>
     <p class="sub">From the <b>Projects</b> tab. Give a quick update each day here, or change Status / Progress % in the sheet. Every update is kept in <b>Project_Log</b>.</p>
@@ -986,6 +1026,53 @@
       <a href="https://www.nseindia.com/" target="_blank">NSE India →</a>
     </div>
   </section>
+  <div class="band span12" id="grp-wbcs" style="background-image:url(assets/band-science.svg)"><h3>WBCS GK</h3><p>Periodic table, maps and diagrams, daily 15 mnemonics and fortnightly current affairs</p></div>
+<section class="card span12" id="sec-pt">
+    <h2>W1 · Periodic table <span class="tag manual">NIST SP 966 · July 2019</span></h2>
+    <div class="gkchips" id="gkChips"></div>
+    <a href="assets/periodic_table_nist.png" target="_blank" rel="noopener"><img class="ptimg" src="assets/periodic_table_nist.png" alt="Periodic table of the elements, NIST SP 966 (July 2019)" loading="lazy"></a>
+    <p class="sub" style="margin-top:8px">Tap the table to open it full size. Source: NIST, a U.S. government publication.</p>
+  </section>
+<section class="card span12" id="sec-gkmaps">
+    <h2>W2 · Maps &amp; diagrams <span class="tag manual">links</span></h2>
+    <div class="gklinks">
+      <div><h3>Political map of India</h3>
+        <a href="https://surveyofindia.gov.in/pages/publications" target="_blank" rel="noopener">Survey of India · official maps<small>surveyofindia.gov.in</small></a>
+        <a href="https://onlinemaps.surveyofindia.gov.in/AboutPortal.aspx" target="_blank" rel="noopener">Survey of India · Online Maps portal<small>onlinemaps.surveyofindia.gov.in</small></a>
+        <a href="https://www.mapsofindia.com/maps/india/india-political-map.htm" target="_blank" rel="noopener">India political map (states and capitals)<small>mapsofindia.com</small></a>
+        <a href="https://www.mapsofindia.com/maps/westbengal/westbengal-district.htm" target="_blank" rel="noopener">West Bengal district map<small>mapsofindia.com</small></a>
+        <a href="https://maps.lib.utexas.edu/maps/india.html" target="_blank" rel="noopener">India maps · UT Austin library<small>maps.lib.utexas.edu</small></a></div>
+      <div><h3>Political map of the world</h3>
+        <a href="https://www.un.org/geospatial/en/content/map-world" target="_blank" rel="noopener">UN Geospatial · Map of the World<small>un.org/geospatial</small></a>
+        <a href="https://www.un.org/geospatial/node/2699" target="_blank" rel="noopener">UN world map, 2025 edition (PDF / JPG)<small>un.org/geospatial</small></a>
+        <a href="https://www.un.org/geospatial/node/2700" target="_blank" rel="noopener">UN stylized world map<small>un.org/geospatial</small></a>
+        <a href="https://www.un.org/geospatial/maps" target="_blank" rel="noopener">UN current maps (regions and peace operations)<small>un.org/geospatial</small></a></div>
+      <div><h3>Biology · anatomy &amp; diagrams</h3>
+        <a href="https://commons.wikimedia.org/wiki/Category:Human_anatomy" target="_blank" rel="noopener">Human anatomy diagrams<small>Wikimedia Commons</small></a>
+        <a href="https://commons.wikimedia.org/wiki/Human_body_diagrams/Organs" target="_blank" rel="noopener">Human organ diagrams<small>Wikimedia Commons</small></a>
+        <a href="https://openstax.org/details/books/biology-2e" target="_blank" rel="noopener">OpenStax Biology 2e (free textbook, figures)<small>openstax.org</small></a>
+        <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener">NCERT textbooks (Biology figures)<small>ncert.nic.in</small></a>
+        <span id="gkBio"></span></div>
+      <div><h3>Environment · cycles &amp; diagrams</h3>
+        <a href="https://www.earthobservatory.nasa.gov/features/CarbonCycle" target="_blank" rel="noopener">The carbon cycle<small>NASA Earth Observatory</small></a>
+        <a href="https://scied.ucar.edu/image/carbon-cycle-diagram-nasa" target="_blank" rel="noopener">Carbon cycle diagram<small>UCAR SciEd</small></a>
+        <a href="https://science.nasa.gov/kids/earth/what-is-the-carbon-cycle/" target="_blank" rel="noopener">What is the carbon cycle? (simple)<small>NASA Science</small></a>
+        <span id="gkEnv"></span></div>
+    </div>
+    <p class="sub" style="margin-top:10px">The diagram shortcuts search Wikimedia Commons directly (heart, digestive system, nephron, neuron, eye, ear, cell, mitosis, meiosis, DNA, photosynthesis, nitrogen cycle, food web, greenhouse effect, ozone layer).</p>
+  </section>
+<section class="card span12" id="sec-gkmn">
+    <h2>W3 · Today's mnemonics <span class="tag manual" id="gkMnTag">15 a day</span></h2>
+    <p class="sub">Two from every part (plus one extra that rotates). They stay here until you press <b>✓ Read</b>; nothing is saved elsewhere once read. Unread ones carry over and the list tops up to 15 each new day.</p>
+    <div class="gkbar"><span id="gkMnCount"></span><button type="button" class="gkbtn" id="gkMnAll">✓ Mark all read</button></div>
+    <div id="gkMn"></div>
+  </section>
+<section class="card span12" id="sec-gkca">
+    <h2>W4 · Current affairs <span class="tag manual" id="gkCaTag">fortnightly scan · Sundays</span></h2>
+    <p class="sub">Scanned on Sundays every 14 days (first batch 27 Dec 2026, next due 10 Jan 2027). Items stay until you press <b>✓ Read</b>; read items are saved to the <b>Current_Affairs</b> tab of your Google Sheet with the date. Your long-form notes are in the Drive link under Knowledge &amp; tools (K2).</p>
+    <div class="gkbar"><span id="gkCaCount"></span><button type="button" class="gkbtn" id="gkCaAll">✓ Mark all read</button></div>
+    <div id="gkCa"></div>
+  </section>
   <div class="band span12" id="grp-know" style="background-image:url(assets/band-science.svg)"><h3>Knowledge &amp; tools</h3><p>Physical constants, formula books, mind maps, YouTube channels and calculators</p></div>
   <div id="knLock" data-page="knowledge">
     <h2>🔒 Knowledge &amp; tools is locked</h2>
@@ -1019,13 +1106,12 @@
       <a href="https://drive.google.com/file/d/1qAf3joEfXoIdyUdV44-33WygL9DZFCBq/view?usp=sharing" target="_blank" rel="noopener"><b>📗 Classical to Quantum Mechanics BKM</b><span>Google Drive · PDF</span></a>
       <a href="https://drive.google.com/file/d/11q8TwCBYsPKKfdHhn84Q-vSithty9zzY/view?usp=sharing" target="_blank" rel="noopener"><b>📗 Solid State Physics BKM</b><span>Google Drive · PDF</span></a>
       <a href="https://drive.google.com/file/d/1GjKY5OG0L7YW7vVtfWACePDVLDtqF2jg/view?usp=sharing" target="_blank" rel="noopener"><b>📗 Electronics BKM</b><span>Google Drive · PDF</span></a>
-      <a href="https://drive.google.com/file/d/1h0f5wF0kAxjfjrWfWiygBobj5OBAUpOB/view?usp=sharing" target="_blank" rel="noopener"><b>📗 Mechanics Osc EM Relativity BKM</b><span>Google Drive · PDF</span></a>
+      
       <a href="https://drive.google.com/drive/folders/1LLOXVKn-WCEB1dXN4coU5fDRhYvghb-5?usp=sharing" target="_blank" rel="noopener"><b>🧠 Mind maps</b><span>Google Drive folder</span></a>
       
       <a href="https://drive.google.com/file/d/19lsDGH-z9hlTiJRvTrUyehGSoSml4iRZ/view?usp=sharing" target="_blank" rel="noopener"><b>📗 Bhugol Darpan-WBCS</b><span>Google Drive · PDF</span></a>
       <a href="https://drive.google.com/file/d/1keEYTqTGJDGUPnJKeDlOxEAScqx60uAA/view?usp=sharing" target="_blank" rel="noopener"><b>📗 Itihas Darpan-WBCS</b><span>Google Drive · PDF</span></a>
       <a href="https://drive.google.com/file/d/1fEWkSLB7Wtvu0MW_hNOlwnCgK4GCnGKx/view?usp=sharing" target="_blank" rel="noopener"><b>📗 Current Affairs Dec2025-Dec26</b><span>Google Drive · PDF</span></a>
-      <a href="https://drive.google.com/file/d/182AiJWJkVEpx1TFJeIQX4H5G0JraVfHG/view?usp=sharing" target="_blank" rel="noopener"><b>🧠 GK Mnemonics Dec2025-Dec26</b><span>Google Drive · PDF</span></a>
 
     </div>
   </section>
@@ -1304,7 +1390,7 @@ async function loadExtras(){
     const res = await fetch('data/briefing.json', {cache:'no-store'});
     if(!res.ok) return;
     BRIEF = await res.json();
-    renderPublic(BRIEF);
+    renderPublic(BRIEF); if(window.gkBrief) gkBrief(BRIEF);
     let saved=null; try{ saved=localStorage.getItem('brief_pp'); }catch(e){}
     if(saved && BRIEF.private) unlock(saved);
   }catch(e){ console.warn('extras', e); }
@@ -1405,6 +1491,7 @@ async function loadJournal(){
     drawEarn(d.earn, d.earnError);
     if(Array.isArray(d.grammar)){ GRAM_ST=d.grammar; drawGrammar(GRAM); }
     if(Array.isArray(d.charmDone)){ CHARM_DONE=d.charmDone; charmDoneBar(); }
+    if(window.gkSync) gkSync(d);
   }catch(e){ tb.innerHTML='<tr><td colspan="6" class="empty">Could not reach the Google Sheet ('+esc(e.message)+').</td></tr>'; }
 }
 function drawJournal(){
@@ -1466,8 +1553,8 @@ if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.s
   window.addEventListener('appinstalled',()=>{ bar.hidden=true; });
 })();
 // ---------- pages: #home #markets #trading #global #science #myday ----------
-const PAGES={home:'Home',markets:'Markets',global:'Global markets',trading:'Trading & money',science:'Career & research',studio:'Create & share',grow:'Grow',myday:'My day',knowledge:'Knowledge & tools'};
-const BAND2PAGE={'grp-markets':'markets','grp-trading':'trading','grp-global':'global','grp-science':'science','grp-studio':'studio','grp-grow':'grow','grp-day':'myday','grp-know':'knowledge'};
+const PAGES={home:'Home',markets:'Markets',global:'Global markets',trading:'Trading & money',science:'Career & research',studio:'Create & share',grow:'Grow',myday:'My day',wbcs:'WBCS GK',knowledge:'Knowledge & tools'};
+const BAND2PAGE={'grp-markets':'markets','grp-trading':'trading','grp-global':'global','grp-science':'science','grp-studio':'studio','grp-grow':'grow','grp-day':'myday','grp-wbcs':'wbcs','grp-know':'knowledge'};
 let CURPAGE='';
 function pageSetup(){
   let cur='markets';
@@ -1498,6 +1585,140 @@ function route(){
   if(host) return showPage(BAND2PAGE[h]||host.dataset.page, BAND2PAGE[h]?null:el);
   showPage('home');
 }
+// ---------- WBCS GK: mnemonics, current affairs, My Next Chapter ----------
+const GK={mn:null, bank:null, ca:[], caRead:new Set(), q:[], synced:false};
+const istDay=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
+const lsGet=(k,d)=>{ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } };
+const lsSet=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} };
+function gkSave(key,val){ lsSet('gk_'+key,val); if(JR&&JR.url&&JR.key){ jcall({action:'state',patch:{[key]:val}}).catch(()=>{}); } }
+const SEC_NAMES={A:'Polity',B:'Geography',C:'History',D:'Economics',E:'Chemistry',F:'Biology',G:'Environment'};
+
+// --- diagram shortcuts
+(function(){
+  const c=q=>`https://commons.wikimedia.org/w/index.php?search=${encodeURIComponent(q)}&ns6=1&ns14=1`;
+  const mk=(L)=>L.map(x=>`<a href="${c(x[1])}" target="_blank" rel="noopener">${x[0]}<small>Wikimedia Commons search</small></a>`).join('');
+  document.getElementById('gkBio').innerHTML=mk([['Heart','human heart diagram'],['Digestive system','human digestive system diagram'],['Nephron / kidney','nephron diagram'],['Neuron','neuron diagram'],['Eye','human eye diagram'],['Ear','human ear diagram'],['Cell','animal cell diagram'],['Mitosis & meiosis','mitosis meiosis diagram'],['DNA structure','DNA structure diagram']]);
+  document.getElementById('gkEnv').innerHTML=mk([['Photosynthesis','photosynthesis diagram'],['Nitrogen cycle','nitrogen cycle diagram'],['Food web','food web diagram'],['Greenhouse effect','greenhouse effect diagram'],['Ozone layer','ozone layer diagram']]);
+})();
+
+// --- mnemonics
+function mnState(){ return GK.mn||(GK.mn=lsGet('gk_mn',{day:'',pend:[],cur:{}})); }
+function mnTopUp(){
+  const st=mnState(), bank=GK.bank; if(!bank) return;
+  const today=istDay(); if(st.day===today) return;
+  st.day=today; st.cur=st.cur||{}; st.pend=(st.pend||[]).filter(id=>bank.byId[id]);
+  let need=15-st.pend.length; if(need>0){
+    const ord=Math.floor(new Date(today+'T00:00:00Z')/86400000), n=bank.sections.length, order=[];
+    for(let i=0;i<n;i++) order.push(bank.sections[(ord+i)%n]);
+    let guard=0; while(need>0&&guard++<40){
+      for(const sec of order){ if(need<=0) break;
+        const L=sec.items; if(!L.length) continue; let k=st.cur[sec.id]||0, tries=0;
+        while(tries++<L.length && st.pend.includes(L[k%L.length].id)) k++;
+        const it=L[k%L.length]; if(!st.pend.includes(it.id)){ st.pend.push(it.id); need--; }
+        st.cur[sec.id]=(k+1)%L.length; }
+    }
+  }
+  gkSave('mn',st);
+}
+function drawMn(){
+  const host=document.getElementById('gkMn'), bank=GK.bank; if(!bank) return;
+  const st=mnState(), P=st.pend||[];
+  document.getElementById('gkMnCount').textContent=P.length?`${P.length} to read`:'All read for now';
+  document.getElementById('gkMnTag').textContent=P.length+' pending';
+  if(!P.length){ host.innerHTML='<div class="gkempty">✓ Everything is marked read. A new set of 15 appears tomorrow.</div>'; updChips(); return; }
+  let h='';
+  for(const sec of bank.sections){
+    const L=P.filter(id=>id[0]===sec.id).map(id=>bank.byId[id]); if(!L.length) continue;
+    h+=`<div class="gkpart">Part ${sec.id} · ${esc(sec.name)}</div>`+L.map(it=>`<div class="gkcard"><div class="gkb"><div class="gkt">${it.topic}</div><div class="gkh">${it.hook}</div><div class="gkm">${it.meaning}</div></div><button class="gkok" data-mn="${it.id}" type="button">✓ Read</button></div>`).join('');
+  }
+  host.innerHTML=h; updChips();
+}
+function mnRead(ids){ const st=mnState(); st.pend=st.pend.filter(i=>!ids.includes(i)); gkSave('mn',st); drawMn(); }
+document.getElementById('gkMn').addEventListener('click',e=>{ const b=e.target.closest('[data-mn]'); if(b) mnRead([b.dataset.mn]); });
+document.getElementById('gkMnAll').onclick=()=>{ const n=mnState().pend.length; if(n&&confirm(`Mark all ${n} as read?`)) mnRead(mnState().pend.slice()); };
+fetch('assets/gk_mnemonics.json').then(r=>r.json()).then(j=>{ j.byId={}; j.sections.forEach(s=>s.items.forEach(i=>j.byId[i.id]=i)); GK.bank=j; mnTopUp(); drawMn(); }).catch(()=>{ document.getElementById('gkMn').innerHTML='<div class="gkempty">Mnemonic bank could not be loaded.</div>'; });
+
+// --- current affairs
+function caQueue(){ return lsGet('gk_caq',[]); }
+function caVisible(){ const q=new Set(caQueue().map(x=>x.id)); return GK.ca.filter(i=>!GK.caRead.has(i.id)&&!q.has(i.id)); }
+function drawCa(){
+  const host=document.getElementById('gkCa'), L=caVisible();
+  document.getElementById('gkCaCount').textContent=L.length?`${L.length} to read`:'All read';
+  document.getElementById('gkCaTag').textContent=L.length+' pending';
+  if(!L.length){ host.innerHTML='<div class="gkempty">✓ No unread current affairs. The next scan runs on the first Sunday 14 or more days after the last one.</div>'; updChips(); return; }
+  const cats=[...new Set(L.map(i=>i.cat))];
+  host.innerHTML=cats.map(c=>`<div class="gkpart">${esc(c)} · ${L.filter(i=>i.cat===c).length}</div>`+L.filter(i=>i.cat===c).map(it=>`<div class="gkcard"><div class="gkb"><div class="gkt">${esc(it.headline)}</div><div class="gkm" style="color:var(--ink)">${esc(it.fact)}</div>${it.hook?`<div class="gkh">${esc(it.hook)}</div>`:''}<small>${esc(it.date||'')} · batch ${esc(it.batch||'')}${it.src?` · <a href="${esc(it.src)}" target="_blank" rel="noopener">source</a>`:''}</small></div><button class="gkok" data-ca="${esc(it.id)}" type="button">✓ Read</button></div>`).join('')).join('');
+  updChips();
+}
+function caRead(ids){
+  const items=GK.ca.filter(i=>ids.includes(i.id)).map(i=>({id:i.id,batch:i.batch,cat:i.cat,date:i.date,headline:i.headline,fact:i.fact,src:i.src}));
+  if(!items.length) return;
+  const q=caQueue().concat(items); lsSet('gk_caq',q); drawCa(); caFlush();
+}
+async function caFlush(){
+  const q=caQueue(); if(!q.length||!(JR&&JR.url&&JR.key)) return;
+  try{ const r=await jcall({action:'ca_read',items:q}); if(r.ok){ q.forEach(i=>GK.caRead.add(i.id)); lsSet('gk_caq',[]); drawCa(); } }catch(e){}
+}
+document.getElementById('gkCa').addEventListener('click',e=>{ const b=e.target.closest('[data-ca]'); if(b) caRead([b.dataset.ca]); });
+document.getElementById('gkCaAll').onclick=()=>{ const L=caVisible(); if(L.length&&confirm(`Mark all ${L.length} as read and save them to the sheet?`)) caRead(L.map(i=>i.id)); };
+function updChips(){
+  const m=(GK.mn&&GK.mn.pend||[]).length, c=caVisible().length;
+  document.getElementById('gkChips').innerHTML=`<a href="#sec-gkmaps">Maps &amp; diagrams</a><a href="#sec-gkmn">Mnemonics <b>${m}</b></a><a href="#sec-gkca">Current affairs <b>${c}</b></a>`;
+}
+window.gkBrief=function(B){ GK.ca=((B.gk||{}).ca||{}).items||[]; drawCa(); };
+window.gkSync=function(d){
+  if(Array.isArray(d.ca_read)){ d.ca_read.forEach(i=>GK.caRead.add(i)); }
+  const S=d.gkstate||{};
+  if(S.mn&&S.mn.day&&(S.mn.day>=mnState().day||!mnState().day)){ GK.mn=S.mn; lsSet('gk_mn',S.mn); GK.mn.day=S.mn.day; }
+  if(GK.bank){ mnTopUp(); drawMn(); }
+  caFlush(); drawCa();
+  if(S.nc) NC=Object.assign(NC,S.nc);
+  ncRoll(); ncDraw(); ncReview(d.weekly||[]);
+};
+
+// --- My Next Chapter
+const NC_START=Date.UTC(2026,11,24), NC_DAILY=[
+ ['Protect the main work block','First strong focus period on the main career or portfolio project.'],
+ ['Move the technical project forward','Write code, analyse data, model a system or document a result.'],
+ ['Take one career action','A suitable vacancy, a tailored application, a researcher contact or interview prep.'],
+ ['Learn with a purpose','One learning session tied to the current project.'],
+ ['Protect energy and relationships','Movement, breaks, family and recovery.'],
+ ['Close the day deliberately','Record what moved forward and choose tomorrow\u2019s first task.']];
+const NC_WEEK=['10+ hours of meaningful project or research work','3\u20135 suitable applications or career actions','Three structured technical-learning sessions','One visible improvement to the portfolio','One bounded independent-income session','Movement, rest and family time protected','Weekly reflection completed'];
+let NC=lsGet('gk_nc',{day:'',t:[0,0,0,0,0,0],pr:'',wk:'',w:[0,0,0,0,0,0,0]});
+function ncMonday(iso){ const d=new Date(iso+'T00:00:00Z'), k=(d.getUTCDay()+6)%7; d.setUTCDate(d.getUTCDate()-k); return d.toISOString().slice(0,10); }
+function ncSunday(iso){ const d=new Date(ncMonday(iso)+'T00:00:00Z'); d.setUTCDate(d.getUTCDate()+6); return d.toISOString().slice(0,10); }
+function ncRoll(){ const t=istDay(); if(NC.day!==t){ NC.day=t; NC.t=[0,0,0,0,0,0]; NC.pr=''; } const m=ncMonday(t); if(NC.wk!==m){ NC.wk=m; NC.w=[0,0,0,0,0,0,0]; } }
+function ncSave(){ gkSave('nc',NC); }
+function ncDraw(){
+  const t=istDay(), n=Math.floor((Date.UTC(...t.split('-').map((x,i)=>i==1?x-1:+x))-NC_START)/86400000)+1;
+  const dn=Math.max(1,Math.min(90,n)), ph=dn<=15?'Phase 1 · Reposition':dn<=45?'Phase 2 · Build evidence':dn<=70?'Phase 3 · Build visibility':'Phase 4 · Consolidate';
+  document.getElementById('ncDay').textContent=n>90?'Day 90+ · run the checkpoint':`Day ${dn} of 90`;
+  document.getElementById('ncPhase').textContent=ph; document.getElementById('ncDayBar').style.width=(dn/90*100)+'%';
+  document.getElementById('ncDaily').innerHTML=NC_DAILY.map((x,i)=>`<label class="ncrow${NC.t[i]?' done':''}"><input type="checkbox" data-nt="${i}"${NC.t[i]?' checked':''}><span><b>${x[0]}</b><small>${x[1]}</small></span></label>`).join('');
+  const k=NC.t.reduce((a,b)=>a+b,0); document.getElementById('ncPct').textContent=`${k}/6`; document.getElementById('ncDoneBar').style.width=(k/6*100)+'%';
+  document.getElementById('ncWeekly').innerHTML=NC_WEEK.map((x,i)=>`<label class="ncrow${NC.w[i]?' done':''}"><input type="checkbox" data-nw="${i}"${NC.w[i]?' checked':''}><span><b>${x}</b></span></label>`).join('');
+  document.getElementById('ncWkN').textContent=`${NC.w.reduce((a,b)=>a+b,0)}/7`;
+  const pr=document.getElementById('ncPrio'); if(document.activeElement!==pr) pr.value=NC.pr||'';
+  document.getElementById('ncRevHint').textContent=new Date(t+'T00:00:00Z').getUTCDay()===0?'today is review day':'due Sunday';
+}
+document.getElementById('sec-nc').addEventListener('change',e=>{ const a=e.target.dataset; if(a.nt!==undefined) NC.t[+a.nt]=e.target.checked?1:0; else if(a.nw!==undefined) NC.w[+a.nw]=e.target.checked?1:0; else return; ncSave(); ncDraw(); });
+document.getElementById('ncPrio').addEventListener('change',e=>{ NC.pr=e.target.value.trim(); ncSave(); });
+function ncReview(rows){
+  const wk=ncSunday(istDay()), cur=(rows||[]).find(r=>r.week===wk), L=lsGet('gk_wk',null);
+  const src=cur||(L&&L.week===wk?L:null);
+  if(src&&!document.getElementById('ncR1').value&&!document.getElementById('ncR2').value&&!document.getElementById('ncR3').value){ ncR1.value=src.well||''; ncR2.value=src.stuck||''; ncR3.value=src.focus||''; }
+  document.getElementById('ncRevHist').innerHTML=(rows||[]).slice(-4).reverse().map(r=>`<div><b>${esc(r.week)}</b> · ${esc(r.well||'')} <i>/ next:</i> ${esc(r.focus||'')}</div>`).join('');
+}
+document.getElementById('ncRevSave').onclick=async()=>{
+  const t=istDay(), n=Math.floor((Date.UTC(...t.split('-').map((x,i)=>i==1?x-1:+x))-NC_START)/86400000)+1;
+  const rec={week:ncSunday(t),day:Math.max(1,Math.min(90,n)),well:ncR1.value.trim(),stuck:ncR2.value.trim(),focus:ncR3.value.trim()}, m=document.getElementById('ncRevMsg');
+  lsSet('gk_wk',rec);
+  if(!(JR&&JR.url&&JR.key)){ m.textContent='Saved on this device. Unlock to save to the sheet.'; return; }
+  try{ const r=await jcall(Object.assign({action:'weekly'},rec)); m.textContent=r.ok?'Saved to Weekly_Review ✓':'Not saved: '+(r.error||'error'); }catch(e){ m.textContent='Could not reach the sheet.'; }
+};
+ncRoll(); ncDraw(); ncReview([]); updChips();
+
 pageSetup(); addEventListener('hashchange',route); route();
 
 // ---------- job filter ----------
@@ -1729,7 +1950,7 @@ function drawEnglish(L){
   const S=L.sound||{};
   document.getElementById('engLesson').innerHTML=`${L.confidence?`<p class="qcard" style="font-size:15px">💬 ${esc(L.confidence)}</p>`:''}
    <div class="egrid"><div><h3>Say it like this</h3>${P}<h3 style="margin-top:14px">Sound natural, not translated</h3>${F}</div>
-   <div><h3>Extra words from today\'s lesson</h3>${W}<h3 style="margin-top:14px">Conversation ${sayBtn((L.dialogue||[]).map(x=>x.line).join(' … '))}</h3><div class="dlg">${D}</div>
+   <div><h3>Words of the day</h3>${W}<h3 style="margin-top:14px">Conversation ${sayBtn((L.dialogue||[]).map(x=>x.line).join(' … '))}</h3><div class="dlg">${D}</div>
    ${S.focus?`<h3 style="margin-top:14px">Sound &amp; tone: ${esc(S.focus)}</h3><p style="font-size:14px">${esc(S.tip||'')}</p><p>${sayBtn(S.practice||'')}<b>${esc(S.practice||'')}</b></p>`:''}</div></div>`;
   // shadowing list
   const lines=[...(L.phrases||[]).map(x=>x.en),...(L.fix||[]).map(x=>x.better),...(L.dialogue||[]).filter(x=>x.who==='A').map(x=>x.line),S.practice].filter(Boolean);
@@ -1756,18 +1977,17 @@ document.getElementById('engShadow').addEventListener('click',e=>{
   let rec=null, media=null, chunks=[], url='', timer=null, left=60, final='', started=0;
   const go=document.getElementById('engGo'), T=document.getElementById('engTimer'), LV=document.getElementById('engLive');
   const FILL=['um','uh','umm','er','actually','basically','like','you know','means','so so','i mean','na'];
-  const fmt=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
-  function stop(){ clearInterval(timer); timer=null; try{rec&&rec.stop();}catch(e){} try{media&&media.state!=='inactive'&&media.stop();}catch(e){} go.textContent='🎙 Start talk'; }
+  function stop(){ clearInterval(timer); timer=null; try{rec&&rec.stop();}catch(e){} try{media&&media.state!=='inactive'&&media.stop();}catch(e){} go.textContent='🎙 Start 1-minute talk'; }
   function stats(){ const secs=Math.max(1,Math.round((Date.now()-started)/1000)), words=normW(final), low=' '+words.join(' ')+' ';
     const f=FILL.map(w=>[w,(low.match(new RegExp(' '+w+' ','g'))||[]).length]).filter(x=>x[1]);
     const wpm=Math.round(words.length*60/secs);
     document.getElementById('engStats').innerHTML=`<div><small>Words</small><b>${words.length}</b></div><div><small>Speed</small><b>${wpm} wpm</b><small>${wpm<90?'a little slow — keep going':wpm>160?'slow down a little':'good pace (100–150)'}</small></div>
-      <div><small>Filler words</small><b>${f.reduce((a,x)=>a+x[1],0)}</b><small>${f.map(x=>x[0]+' ×'+x[1]).join(', ')||'none — great'}</small></div><div><small>Different words</small><b>${new Set(words).size}</b></div>`+(()=>{ const tw=(window.vocabToday?window.vocabToday():[]); if(!tw.length) return ''; const sp=new Set(words); const u=tw.map(w=>{ const k=w.toLowerCase(), st=k.slice(0,Math.max(4,k.length-3)); return [w,words.some(x=>x===k||x.startsWith(st))]; }); return `<div><small>Today's words used</small><b>${u.filter(x=>x[1]).length} / ${u.length}</b><small>${u.map(x=>(x[1]?'✓ ':'· ')+x[0]).join(', ')}</small></div>`; })();
+      <div><small>Filler words</small><b>${f.reduce((a,x)=>a+x[1],0)}</b><small>${f.map(x=>x[0]+' ×'+x[1]).join(', ')||'none — great'}</small></div><div><small>Different words</small><b>${new Set(words).size}</b></div>`;
     document.getElementById('engCopy').hidden=!words.length; }
   go.onclick=async()=>{
     if(timer){ stop(); return; }
     if(!SR){ LV.textContent='Speech-to-text needs Chrome, Edge or Safari. You can still record and listen.'; }
-    final=''; LV.textContent=''; left=+document.getElementById('engDur').value||60; T.textContent=fmt(left); document.getElementById('engStats').innerHTML=''; document.getElementById('engPlay').hidden=true;
+    final=''; LV.textContent=''; left=60; T.textContent='1:00'; document.getElementById('engStats').innerHTML=''; document.getElementById('engPlay').hidden=true;
     try{ const st=await navigator.mediaDevices.getUserMedia({audio:true}); chunks=[]; media=new MediaRecorder(st);
       media.ondataavailable=e=>chunks.push(e.data); media.onstop=()=>{ st.getTracks().forEach(t=>t.stop()); if(url) URL.revokeObjectURL(url); url=URL.createObjectURL(new Blob(chunks,{type:media.mimeType})); document.getElementById('engPlay').hidden=false; };
       media.start(); }catch(e){ LV.textContent='Microphone not allowed: '+e.message; return; }
@@ -1777,12 +1997,12 @@ document.getElementById('engShadow').addEventListener('click',e=>{
       rec.onend=()=>{ if(timer) try{rec.start();}catch(e){} else stats(); };
       try{ rec.start(); }catch(e){} }
     started=Date.now(); go.textContent='⏹ Stop';
-    timer=setInterval(()=>{ left--; T.textContent=fmt(Math.max(0,left)); if(left<=0){ stop(); engMark(); setTimeout(stats,600); } },1000);
+    timer=setInterval(()=>{ left--; T.textContent='0:'+String(Math.max(0,left)).padStart(2,'0'); if(left<=0){ stop(); engMark(); setTimeout(stats,600); } },1000);
   };
   document.getElementById('engPlay').onclick=()=>{ if(url) new Audio(url).play(); };
   document.getElementById('engCopy').onclick=function(){
-    const q=window.COURSE_Q||(ENG&&ENG.speak&&ENG.speak.question)||'a short talk', tw=(window.vocabToday?window.vocabToday():[]).join(', ');
-    const txt=`I am a Bengali speaker practising spoken English. Below is the speech-to-text of my short spoken answer to: "${q}"${tw?`. I tried to use these words: ${tw}`:''}\n\n"${final.trim()}"\n\nPlease: (1) rewrite it in natural, simple, polite spoken English keeping my meaning; (2) list my grammar or word-choice mistakes with the correct form; (3) point out where I sounded translated from Bengali; (4) give 3 short tips for my next try. Use this 4-step method: Original, Corrected, Natural, Advanced. Score me 0–10 on Clarity, Naturalness, Grammar, Vocabulary, Fluency, Structure, Persuasiveness and Delivery. Check whether I used my words correctly. Be encouraging and brief.`;
+    const q=(ENG&&ENG.speak&&ENG.speak.question)||'a one-minute talk';
+    const txt=`I am a Bengali speaker practising spoken English. Below is the speech-to-text of my one-minute answer to: "${q}"\n\n"${final.trim()}"\n\nPlease: (1) rewrite it in natural, simple, polite spoken English keeping my meaning; (2) list my grammar or word-choice mistakes with the correct form; (3) point out where I sounded translated from Bengali; (4) give 3 short tips for my next try. Be encouraging and brief.`;
     navigator.clipboard.writeText(txt).then(()=>{ this.textContent='Copied ✓ — paste into Claude'; });
   };
 })();
@@ -1794,106 +2014,6 @@ document.getElementById('engVoice').onchange=e=>{ const v=ENG_VOICES[+e.target.v
 if(window.speechSynthesis){ engVoices(); speechSynthesis.onvoiceschanged=engVoices; }
 document.getElementById('engSupport').textContent=(window.speechSynthesis?'':'Listening needs a newer browser. ')+(SR?'':'Speech-to-text works in Chrome / Edge / Safari.');
 engStreak();
-// ===== P2 v2: Art of Communication (15 min a day, 84 days) + 1000 words through stories =====
-const ART_WEEKS=[
- ['I · Refinement','Precision of expression',['Expressing opinions precisely','Replacing vague expressions','Building sophisticated but natural sentences','Explaining complex ideas simply','Eliminating filler words and repetition','Speaking spontaneously on unfamiliar topics','Assessment: a 3-minute talk']],
- ['I · Refinement','Naturalness and fluency',['Collocations and phrasal verbs','Natural sentence openings','Linking ideas smoothly','Expressing uncertainty and probability','Using pauses, emphasis and rhythm','Thinking and responding without translating','Assessment: unscripted conversation']],
- ['I · Refinement','Voice, pronunciation and delivery',['Word stress','Sentence stress','Intonation and emotional expression','Connected speech and articulation','Strategic pauses','Reading aloud and shadowing','Assessment: recorded speech']],
- ['II · Conversation mastery','Conversation mastery',['Starting conversations naturally','Asking engaging questions','Keeping conversations alive','Active listening and responding','Entering and leaving group conversations','Handling unexpected questions','Assessment: simulated social conversation']],
- ['II · Conversation mastery','Storytelling',['Structuring a story','Describing people and experiences','Creating curiosity and suspense','Using analogies and metaphors','Humour, wit and conversational timing','Telling personal and professional stories','Assessment: a 3-minute story']],
- ['II · Conversation mastery','Emotional intelligence and disagreement',['Agreeing and disagreeing diplomatically','Expressing criticism constructively','Handling difficult conversations','Responding to criticism','Negotiating and finding common ground','Managing misunderstandings','Assessment: a difficult-conversation simulation']],
- ['III · Intellectual and professional','Academic and intellectual communication',['Explaining scientific concepts simply','Presenting research findings','Discussing hypotheses and evidence','Defending scientific arguments','Answering challenging academic questions','Explaining abstract ideas using analogies','Assessment: a mock academic discussion']],
- ['III · Intellectual and professional','Professional communication',['Introducing yourself professionally','Job interviews','Professional meetings','Giving constructive feedback','Explaining decisions and recommendations','Handling professional conflicts','Assessment: mock interview and meeting']],
- ['III · Intellectual and professional','Persuasion',['Constructing persuasive arguments','Evidence-based persuasion','Rhetorical questions and emphasis','Anticipating objections','Making recommendations convincingly','Delivering a persuasive speech','Assessment: persuasive communication']],
- ['IV · Communication excellence','Public speaking',['Powerful speech openings','Organising a presentation','Developing a compelling narrative','Voice modulation and stage presence','Handling audience questions','Delivering a five-minute speech','Assessment: presentation evaluation']],
- ['IV · Communication excellence','Spontaneous speaking',['Impromptu speaking','Thinking under pressure','Responding to challenging questions','Handling interruptions','Communicating nuanced opinions','Speaking on unfamiliar subjects','Assessment: a five-minute impromptu talk']],
- ['IV · Communication excellence','Integration',['Natural conversation','Academic explanation','Professional interview','Diplomatic disagreement','Persuasive storytelling','Final keynote speech','Comprehensive final assessment']]
-];
-const ART_DIMS=['Clarity','Naturalness','Grammar','Vocabulary','Fluency','Structure','Persuasiveness','Delivery'];
-const ART_NB=[['Elegant expressions','e.g. “I see it a little differently.”'],['Conversational','e.g. “That reminds me of…”'],['Intellectual','e.g. “The evidence suggests…”'],['Diplomatic','e.g. “I may be wrong, but…”'],['Persuasive','e.g. “Consider what happens if…”']];
-const ldj=(k,d)=>{ try{ return JSON.parse(localStorage.getItem(k))||d; }catch(e){ return d; } };
-const svj=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} };
-let VOC=null, VOCP=null;
-const VINT=[1,3,7,21,60];
-function vSt(){ const v=ldj('vocabP2',{pos:0,srs:{}}); if(!v.srs) v.srs={}; return v; }
-function vBatch(){ const v=vSt(), t=istToday(); if(v.day!==t){ v.day=t; v.start=v.pos; svj('vocabP2',v); } return {v, ids:Array.from({length:5},(_,i)=>v.start+i).filter(i=>i<1000)}; }
-const vWord=i=>VOC&&VOC.words[i];
-function vDue(){ const v=vSt(), t=istToday(); return Object.keys(v.srs).filter(n=>v.srs[n].due<=t).map(n=>+n-1).slice(0,3); }
-function vPlain(s){ return s.replace(/\{\{([^|]+)\|[^}]+\}\}/g,'$1'); }
-function vSentence(w){ const S=VOC.stories[w.s-1], k=w.w.toLowerCase(), stem=k.slice(0,Math.max(4,k.length-3));
-  for(const p of S.text){ for(const s of p.split(/(?<=[.!?”"])\s+/)){ const m=[...s.matchAll(/\{\{([^|]+)\|/g)].map(x=>x[1].toLowerCase()); if(m.some(x=>x===k||x.startsWith(stem))) return vPlain(s); } } return ''; }
-window.vocabToday=()=>VOC?vBatch().ids.map(i=>vWord(i).w):[];
-function artSt(){ const a=ldj('artP2',{done:{},blk:{},sc:{}}); a.done=a.done||{}; a.blk=a.blk||{}; a.sc=a.sc||{}; return a; }
-function artDay(a){ if(a.view) return a.view; for(let d=1;d<=84;d++) if(!a.done[d]) return d; return 84; }
-function artInfo(d){ const w=Math.ceil(d/7), W=ART_WEEKS[w-1]; return {w, stage:W[0], theme:W[1], topic:W[2][(d-1)%7], assess:d%7===0}; }
-function engGoTab(t){ const b=document.querySelector('#engTabs [data-e="'+t+'"]'); if(b) b.click(); document.getElementById('sec-eng').scrollIntoView({behavior:'smooth',block:'start'}); }
-function drawWotd(){ const el=document.getElementById('wotd'); if(!el||!VOC) return; const {ids}=vBatch(); if(!ids.length){ el.innerHTML='<div class="k">Word of the day</div><b>All 1000 words completed. Congratulations!</b>'; return; }
-  const w=vWord(ids[0]), ex=vSentence(w);
-  el.innerHTML=`<div class="k">Word of the day · No. ${w.n} of 1000 · story ${w.s}</div><div class="w">${sayBtn(w.w)}${esc(w.w)}</div><div class="m"><b>${esc(w.m)}</b><small>💡 ${esc(w.h)}</small></div>${ex?`<div class="ex">${sayBtn(ex)}“${esc(ex)}”</div>`:''}<div class="k" style="margin-top:2px"><a data-go="words">+ ${ids.length-1} more words today, story &amp; quiz →</a></div>`; }
-function drawPlan(){ const el=document.getElementById('engPlan'); if(!el) return; const a=artSt(), d=artDay(a), I=artInfo(d), t=istToday(), bk=a.blk[d]||{}, nd=Object.keys(a.done).length, isDone=!!a.done[d];
-  const words=VOC?vBatch().ids.map(i=>vWord(i)):[], dim=ART_DIMS[(d-1)%8];
-  const B=[
-   ['warm',2,'Mental warm-up',`Breathe slowly once. Say today’s words aloud, then one calm sentence about your day, thinking in English, not translating. ${words.map(w=>sayBtn(w.w)+'<b>'+esc(w.w)+'</b>').join(' ')}`,'',''],
-   ['listen',3,'Listen &amp; repeat','Shadow 3 lines from today’s lesson: listen, repeat, copy the rhythm and tone.','shadow','Open'],
-   ['speak',6,'Main speaking challenge',`<b>${esc(I.topic)}.</b> 1 min: outline silently · 3 min: speak (set the timer to 3 min) · 2 min: listen to yourself. Try to use today’s words.`,'talk','Open'],
-   ['fb',2,'Feedback &amp; refinement',`Today’s focus: <b>${dim}</b>. Press “Copy for Claude feedback” and paste it in Claude: original → corrected → natural → advanced.`,'talk','Open'],
-   ['vocab',2,'Vocabulary',`Quiz today’s 5 words (+ revision words). Then add one new expression to your notebook.`,'words','Open']];
-  const total=B.reduce((s,b)=>s+b[1],0);
-  const sc=a.sc[d]||[];
-  el.innerHTML=`<div class="plan-top"><b>Day ${d} of 84</b><span class="tag live">Week ${I.w} · ${esc(I.theme)}</span><span class="sub">Stage ${esc(I.stage)}</span><div class="bar" title="${nd}/84 days"><i style="width:${Math.round(nd/84*100)}%"></i></div><span class="sub">${nd} days done</span></div>
-   <p class="qcard" style="font-size:15px"><b>Today: ${esc(I.topic)}</b><small>${I.assess?'Assessment day: speak 3 minutes without notes, then score yourself below.':'Maximum '+total+' minutes. Stop when the blocks are ticked; do not do more today.'}</small></p>
-   ${B.map(b=>`<div class="blk${bk[b[0]]?' on':''}"><input type="checkbox" data-blk="${b[0]}"${bk[b[0]]?' checked':''}><div><h4>${b[2]}</h4><p>${b[3]}</p></div><div style="text-align:right"><div class="min">${b[1]} min</div>${b[4]?`<button class="btnsm" type="button" data-go="${b[4]}" style="margin-top:6px">${b[5]} →</button>`:''}</div></div>`).join('')}
-   ${I.assess?`<h3 style="font-size:15px;color:var(--amber)">Scorecard (0–10)</h3><div class="scs">${ART_DIMS.map((x,i)=>`<label>${x}<input type="number" min="0" max="10" data-sc="${i}" value="${sc[i]??''}"></label>`).join('')}</div>`:''}
-   <div class="nav2"><button class="btnsm ghost" type="button" data-dn="-1">‹ Day ${Math.max(1,d-1)}</button><button class="btnsm" type="button" id="artDoneBtn">${isDone?'✓ Day '+d+' complete (undo)':'✓ Mark Day '+d+' complete'}</button><button class="btnsm ghost" type="button" data-dn="1">Day ${Math.min(84,d+1)} ›</button><span class="sub">${isDone?'Done on '+a.done[d]+'.':''}</span></div>
-   <details><summary class="sub" style="cursor:pointer">Expression notebook: add one new line each day</summary><div class="scs" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr))">${ART_NB.map(x=>`<div class="eitem"><b>${x[0]}</b><small>${x[1]}</small></div>`).join('')}</div><p class="sub">Write: “Instead of saying … I will say …”. Replace one stiff phrase a day.</p></details>
-   <p class="sub">Course: <i>The Art of Communicating in English</i> (12 weeks, 84 days), cut to 15 minutes: 2 + 3 + 6 + 2 + 2. Progress is kept in this browser.</p>`;
-  const Q=document.getElementById('engCourseQ'); if(Q){ window.COURSE_Q=I.topic; Q.innerHTML=`<b>Day ${d} · ${esc(I.topic)}</b><br><small>Speak on this topic. Words to use: ${words.map(w=>'<b>'+esc(w.w)+'</b>').join(', ')||'—'}</small>`; } }
-function drawEngWords(){ const el=document.getElementById('engWords'); if(!el) return; if(!VOC){ el.innerHTML='<p class="empty">Loading words…</p>'; return; }
-  const {v,ids}=vBatch(), t=istToday(), got=v.gotDay===t, learnt=v.pos, due=vDue(), sid=ids.length?vWord(ids[0]).s:38, sel=+(el.dataset.story||sid);
-  const rows=ids.map(i=>{ const w=vWord(i), ex=vSentence(w); return `<div class="vrow"><div>${sayBtn(w.w)}</div><div><b>${esc(w.w)}</b> — ${esc(w.m)}<small style="display:block">💡 ${esc(w.h)} · No. ${w.n}</small>${ex?`<small style="display:block;font-style:italic">${esc(ex)}</small>`:''}</div></div>`; }).join('');
-  el.innerHTML=`<div class="plan-top"><b>Today’s 5 words</b><div class="bar"><i style="width:${learnt/10}%"></i></div><span class="sub">${learnt} / 1000 learnt · ${due.length} to revise</span></div>
-   ${rows||'<p class="empty">All 1000 words done.</p>'}
-   <div class="nav2"><button class="btnsm" type="button" id="vQuiz">📝 Quiz me</button><button class="btnsm" type="button" id="vLearnt">${got?'✓ Learnt today (next 5 tomorrow)':'✓ I learnt these 5, give me new ones tomorrow'}</button>
-    <button class="btnsm ghost" type="button" id="vCopy">Copy progress</button><button class="btnsm ghost" type="button" id="vPaste">Restore progress</button></div>
-   <div id="vQuizBox"></div>
-   <h3 style="font-size:15px;color:var(--amber);margin-top:14px">Story <select id="vStory">${VOC.stories.map(s=>`<option value="${s.id}"${s.id===sel?' selected':''}>${s.id}. ${esc(s.title)} (words ${s.from}–${s.to})</option>`).join('')}</select></h3>
-   <div id="vwTip" class="sub">Tap a highlighted word to see its meaning. Blue = today’s words.</div>
-   <div class="vstory" id="vStoryBox"></div>
-   <details style="margin-top:8px"><summary class="sub" style="cursor:pointer">Revision list for this story (cover the meaning and test yourself)</summary><div id="vTable"></div></details>
-   <p class="sub">Read the story once for the plot, once for the words, then retell it in your own words. Words come back for revision after 1, 3, 7, 21 and 60 days.</p>`;
-  drawStory(sel); }
-function drawStory(id){ const S=VOC.stories[id-1], today=new Set(vBatch().ids.map(i=>vWord(i).w.toLowerCase())), srs=vSt().srs, box=document.getElementById('vStoryBox'); if(!S||!box) return;
-  const byName={}; VOC.words.filter(w=>w.s===id).forEach(w=>byName[w.w.toLowerCase()]=w);
-  box.innerHTML=S.text.map(p=>`<p>${sayBtn(vPlain(p))}${esc(p).replace(/\{\{([^|]+)\|([^}]+)\}\}/g,(m,w,mean)=>{ const k=w.toLowerCase(), W=byName[k]; return `<span class="vw${today.has(k)?' td':''}${W&&srs[W.n]?' lr':''}" data-vw="${esc(w)}" data-vm="${mean}">${w}</span>`; })}</p>`).join('');
-  document.getElementById('vTable').innerHTML=`<table class="vt"><tr><th>No.</th><th>Word</th><th>Meaning</th><th>Memory hook</th></tr>${VOC.words.filter(w=>w.s===id).map(w=>`<tr><td>${w.n}</td><td><b>${esc(w.w)}</b></td><td>${esc(w.m)}</td><td>${esc(w.h)}</td></tr>`).join('')}</table>`; }
-function vQuiz(){ const box=document.getElementById('vQuizBox'), {ids}=vBatch(), due=vDue(), items=[...ids.map(i=>({i,r:false})),...due.filter(i=>!ids.includes(i)).map(i=>({i,r:true}))];
-  if(!items.length){ box.innerHTML='<p class="sub">Nothing to quiz.</p>'; return; }
-  let q=0, ok=0; const v=vSt();
-  const show=()=>{ if(q>=items.length){ box.innerHTML=`<div class="vq"><b>Score: ${ok} / ${items.length}</b><p class="sub">${ok===items.length?'Perfect. Now use two of these words in a real sentence today.':'Words you missed will come back tomorrow.'}</p></div>`; const a=artSt(), d=artDay(a); a.blk[d]=a.blk[d]||{}; a.blk[d].vocab=1; svj('artP2',a); drawPlan(); return; }
-    const {i,r}=items[q], w=vWord(i), opts=new Set([w.m]); let g=0; while(opts.size<4&&g++<60){ opts.add(vWord(Math.floor(Math.random()*1000)).m); }
-    const O=[...opts].sort(()=>Math.random()-.5);
-    box.innerHTML=`<div class="vq"><span class="sub">Question ${q+1} / ${items.length}${r?' · revision':''}</span><h3 style="margin:6px 0">${sayBtn(w.w)}${esc(w.w)}</h3>${O.map(o=>`<button class="opt" type="button" data-o="${esc(o)}">${esc(o)}</button>`).join('')}<div id="vFb" class="sub"></div></div>`;
-    box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ if(box.dataset.lock==='1') return; box.dataset.lock='1'; const right=b.dataset.o===w.m; if(right) ok++;
-      box.querySelectorAll('.opt').forEach(x=>{ if(x.dataset.o===w.m) x.classList.add('ok'); else if(x===b) x.classList.add('no'); });
-      const s=v.srs[w.n]; if(s){ if(right){ s.box=Math.min(s.box+1,4); s.due=addDays(istToday(),VINT[s.box]); } else { s.box=0; s.due=addDays(istToday(),1); } svj('vocabP2',v); }
-      document.getElementById('vFb').innerHTML=`${right?'✓ Correct.':'✗ It means:'} <b>${esc(w.m)}</b> · 💡 ${esc(w.h)}<br><button class="btnsm" type="button" id="vNext" style="margin-top:6px">Next →</button>`;
-      document.getElementById('vNext').onclick=()=>{ box.dataset.lock='0'; q++; show(); }; }); };
-  show(); }
-document.addEventListener('click',e=>{
-  const g=e.target.closest('[data-go]'); if(g){ engGoTab(g.dataset.go); return; }
-  const bk=e.target.closest('[data-blk]'); if(bk){ const a=artSt(), d=artDay(a); a.blk[d]=a.blk[d]||{}; a.blk[d][bk.dataset.blk]=bk.checked?1:0; svj('artP2',a); drawPlan(); return; }
-  const dn=e.target.closest('[data-dn]'); if(dn){ const a=artSt(); a.view=Math.min(84,Math.max(1,artDay(a)+(+dn.dataset.dn))); svj('artP2',a); drawPlan(); return; }
-  if(e.target.id==='artDoneBtn'){ const a=artSt(), d=artDay(a); if(a.done[d]) delete a.done[d]; else { a.done[d]=istToday(); engMark(); delete a.view; } svj('artP2',a); drawPlan(); return; }
-  const vw=e.target.closest('.vw'); if(vw){ document.getElementById('vwTip').innerHTML=`${sayBtn(vw.dataset.vw)}<b>${esc(vw.dataset.vw)}</b>: ${esc(vw.dataset.vm)}`; say(vw.dataset.vw); return; }
-  if(e.target.id==='vQuiz'){ vQuiz(); return; }
-  if(e.target.id==='vLearnt'){ const {v,ids}=vBatch(); if(v.gotDay!==istToday()){ v.gotDay=istToday(); v.pos=Math.max(v.pos,v.start+5); ids.forEach(i=>{ const n=vWord(i).n; if(!v.srs[n]) v.srs[n]={box:0,due:addDays(istToday(),1)}; }); svj('vocabP2',v); engMark(); const a=artSt(), d=artDay(a); a.blk[d]=a.blk[d]||{}; a.blk[d].vocab=1; svj('artP2',a); } drawEngWords(); drawPlan(); return; }
-  if(e.target.id==='vCopy'){ navigator.clipboard.writeText(JSON.stringify({v:vSt(),a:artSt()})).then(()=>{ e.target.textContent='Copied ✓'; }); return; }
-  if(e.target.id==='vPaste'){ const s=prompt('Paste the progress text you copied earlier:'); if(!s) return; try{ const o=JSON.parse(s); if(o.v) svj('vocabP2',o.v); if(o.a) svj('artP2',o.a); drawEngWords(); drawPlan(); drawWotd(); }catch(x){ alert('That text is not valid progress data.'); } return; }
-});
-document.addEventListener('input',e=>{ const s=e.target.closest('[data-sc]'); if(s){ const a=artSt(), d=artDay(a); a.sc[d]=a.sc[d]||[]; a.sc[d][+s.dataset.sc]=s.value; svj('artP2',a); } });
-document.addEventListener('change',e=>{ if(e.target.id==='vStory'){ const el=document.getElementById('engWords'); el.dataset.story=e.target.value; drawStory(+e.target.value); } });
-drawPlan();
-fetch('data/vocab1000.json').then(r=>r.json()).then(j=>{ VOC=j; drawWotd(); drawEngWords(); drawPlan(); }).catch(()=>{ const e=document.getElementById('wotd'); if(e) e.innerHTML='<div class="k">Word of the day</div><span class="sub">Could not load data/vocab1000.json</span>'; });
 
 // ---------- charisma & storytelling (daily) ----------
 let CHARM=null;
@@ -1912,7 +2032,7 @@ function drawCharm(L){
    <div class="cgrid">
     <div class="story">
       <h3>আজকের গল্প — ${esc(S.title||'')} ${typeof sayBtn==='function'?sayBtn([S.hook,...paras].filter(Boolean).join(' ')):''}</h3>
-      ${S.genre?`<p class="sub" style="margin:0 0 6px">📖 ${esc(S.genre)}${S.source?' · সূত্র: '+esc(S.source):''}</p>`:''}${S.hook?`<p class="hook">“${esc(S.hook)}”</p>`:''}${paras.map(p=>`<p>${esc(p)}</p>`).join('')}
+      ${S.hook?`<p class="hook">“${esc(S.hook)}”</p>`:''}${paras.map(p=>`<p>${esc(p)}</p>`).join('')}
       ${S.takeaway?`<p><b>শিক্ষা:</b> ${esc(S.takeaway)}</p>`:''}
       ${(S.beats||[]).length?`<h3>গল্পের ধাপ (শব্দ নয়, এই ধাপগুলো অনুশীলন করুন)</h3><div class="beats">${S.beats.map((b,i)=>`<span>${i+1}. ${esc(b)}</span>`).join('')}</div>`:''}
       <div class="pbar"><button class="btnsm" type="button" id="charmCopy">গল্প কপি করুন</button></div>
@@ -2447,7 +2567,7 @@ function showPosts(p){
     const dd=(d.date||'').slice(8,10)+'/'+(d.date||'').slice(5,7);
     document.getElementById(w+'Src').innerHTML=(k==='linkedin'
       ? (d.link?`Based on: <a href="${esc(d.link)}" target="_blank" rel="noopener">${esc(d.source||'paper')}</a>`:'General post on the field')
-      : `🌟 ${esc(d.scope||'Inspiring story')}${d.basis?' · '+esc(d.basis):''}`)+` · drafted ${dd}`;
+      : `🎬 ${esc(d.scope||'Film poem')}`)+` · drafted ${dd}`;
     let t=d.text; try{ const e=localStorage.getItem(PKEY(w)); if(e) t=e; }catch(e){}
     const ta=document.getElementById(w+'Text'); ta.value=t;
     if(k==='facebook'){
@@ -2700,6 +2820,7 @@ document.getElementById('ocMode').addEventListener('click',e=>{ const b=e.target
   <a href="#studio"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>Create</a>
   <a href="#grow"><svg viewBox="0 0 24 24"><path d="M12 21V11M12 11c0-4 3-7 8-7 0 4-3 7-8 7zM12 14c0-3-2-6-7-6 0 3 2 6 7 6z"/></svg>Grow</a>
   <a href="#myday"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>My day</a>
+  <a href="#wbcs"><svg viewBox="0 0 24 24"><path d="M12 3l9 4-9 4-9-4zM7 9.5V14c0 1.5 2.2 3 5 3s5-1.500 5-3V9.5M21 7v6"/></svg>GK</a>
   <a href="#knowledge"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 5v16M8 7h7"/></svg>Learn</a>
 </nav>
 </body>

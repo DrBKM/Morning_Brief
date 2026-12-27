@@ -88,6 +88,7 @@ function doGet(e) {
     try { res.applied = readApplied_(); } catch (err) { res.applied = []; }
     try { res.grammar = readGrammar_(true); } catch (err) { res.grammarError = String(err); }
     try { res.charm_done = readCharmDone_(); } catch (err) { res.charmError = String(err); }
+    try { res.ca_read = readCaIds_(); } catch (err) { res.caError = String(err); }
     return json_(res);
   }
   if (p.jkey && p.jkey === journalKey_()) {               // web page: journal, habits, sugar log
@@ -109,6 +110,9 @@ function doGet(e) {
     try { out.ritual = readRitual_(10); } catch (err) { out.ritualError = String(err.message || err); }
     try { out.grammar = readGrammar_(false); } catch (err) { out.grammarError = String(err.message || err); }
     try { out.charmDone = readCharmDone_(); } catch (err) { out.charmError = String(err.message || err); }
+    try { out.ca_read = readCaIds_(); } catch (err) { out.caError = String(err.message || err); }
+    try { out.gkstate = readState_(); } catch (err) { out.stateError = String(err.message || err); }
+    try { out.weekly = readWeekly_(12); } catch (err) { out.weeklyError = String(err.message || err); }
     return json_(out);
   }
   return json_({ ok: false, error: 'unauthorised' });
@@ -147,6 +151,9 @@ function doPost(e) {
     if (b.action === 'health') return json_(saveHealth_(b));
     if (b.action === 'earn') return json_(addEarn20_(b));
     if (b.action === 'grammar') return json_(markGrammar_(b));
+    if (b.action === 'ca_read') return json_(caRead_(b));
+    if (b.action === 'state') return json_(saveState_(b));
+    if (b.action === 'weekly') return json_(saveWeekly_(b));
     if (b.action === 'charmdone') return json_(charmDone_(b));
     return json_({ ok: false, error: 'unknown action' });
   } catch (err) {
@@ -1534,3 +1541,72 @@ function charmDone_(b) {
   return { ok: true, charmDone: readCharmDone_() };
 }
 
+
+
+/* ---------------- WBCS GK: current affairs read-log, light page state, weekly review ----------------
+   Current_Affairs tab: one row per item you mark as read (date read, batch, category, headline, fact, source, id).
+   State (mnemonic queue, Next Chapter ticks) lives in Script Properties, not in a sheet: small JSON, no clutter. */
+const CA_TAB = 'Current_Affairs', WK_TAB = 'Weekly_Review';
+const CA_HEAD = ['Date read', 'Batch', 'Category', 'Event date', 'Headline', 'Fact', 'Source', 'Id'];
+function today_() { return Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyy-MM-dd'); }
+function caSheet_() {
+  const ss = ss_(); let sh = ss.getSheetByName(CA_TAB);
+  if (sh) return sh;
+  sh = ss.insertSheet(CA_TAB);
+  sh.getRange(1, 1, 1, CA_HEAD.length).setValues([CA_HEAD]).setFontWeight('bold').setBackground('#e8eefc');
+  sh.setFrozenRows(1); sh.setColumnWidth(5, 320); sh.setColumnWidth(6, 520); sh.setColumnWidth(7, 220);
+  sh.getRange('A2:A5000').setNumberFormat('@');
+  return sh;
+}
+function readCaIds_() {
+  const sh = caSheet_(), last = sh.getLastRow();
+  if (last < 2) return [];
+  return sh.getRange(2, 8, last - 1, 1).getValues().map(r => String(r[0])).filter(Boolean);
+}
+function caRead_(b) {                    // b.items = [{id,batch,cat,date,headline,fact,src}]
+  const sh = caSheet_(), have = {};
+  readCaIds_().forEach(i => have[i] = 1);
+  const rows = [], d = today_();
+  (b.items || []).forEach(it => {
+    if (!it || !it.id || have[it.id]) return;
+    rows.push([d, it.batch || '', it.cat || '', it.date || '', it.headline || '', it.fact || '', it.src || '', String(it.id)]);
+  });
+  if (rows.length) sh.getRange(sh.getLastRow() + 1, 1, rows.length, CA_HEAD.length).setValues(rows);
+  return { ok: true, saved: rows.length, date: d };
+}
+function readState_() {
+  try { return JSON.parse(props_().getProperty('GK_STATE') || '{}'); } catch (e) { return {}; }
+}
+function saveState_(b) {                 // merges top-level keys: {action:'state', patch:{mn:{...}, nc:{...}}}
+  const cur = readState_(), patch = b.patch || {};
+  Object.keys(patch).forEach(k => cur[k] = patch[k]);
+  const str = JSON.stringify(cur);
+  if (str.length > 8000) return { ok: false, error: 'state too large' };
+  props_().setProperty('GK_STATE', str);
+  return { ok: true };
+}
+const WK_HEAD = ['Week ending (Sun)', 'Day of 90', 'Went well', 'Stuck / avoided', 'Next week: one focus', 'Saved at'];
+function weeklySheet_() {
+  const ss = ss_(); let sh = ss.getSheetByName(WK_TAB);
+  if (sh) return sh;
+  sh = ss.insertSheet(WK_TAB);
+  sh.getRange(1, 1, 1, WK_HEAD.length).setValues([WK_HEAD]).setFontWeight('bold').setBackground('#e8eefc');
+  sh.setFrozenRows(1); sh.getRange('A2:A500').setNumberFormat('@');
+  [3, 4, 5].forEach(c => sh.setColumnWidth(c, 320));
+  return sh;
+}
+function readWeekly_(n) {
+  const sh = weeklySheet_(), last = sh.getLastRow();
+  if (last < 2) return [];
+  const from = Math.max(2, last - n + 1);
+  return sh.getRange(from, 1, last - from + 1, WK_HEAD.length).getValues()
+    .map(r => ({ week: String(r[0]), day: r[1], well: r[2], stuck: r[3], focus: r[4] }));
+}
+function saveWeekly_(b) {                // one row per week: overwrite if same week
+  const sh = weeklySheet_(), last = sh.getLastRow(), wk = String(b.week || today_());
+  const row = [wk, b.day || '', b.well || '', b.stuck || '', b.focus || '', Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyy-MM-dd HH:mm')];
+  let r = 0;
+  if (last >= 2) { const w = sh.getRange(2, 1, last - 1, 1).getValues(); for (let i = 0; i < w.length; i++) if (String(w[i][0]) === wk) { r = i + 2; break; } }
+  sh.getRange(r || last + 1, 1, 1, WK_HEAD.length).setValues([row]);
+  return { ok: true };
+}

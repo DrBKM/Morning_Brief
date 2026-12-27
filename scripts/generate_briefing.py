@@ -272,24 +272,9 @@ Headlines:
 
 POST_ME = ("Dr. Bipul Kumar Mahato, experimental physicist (Ph.D., S. N. Bose National Centre, Kolkata; postdocs at "
            "UC Santa Cruz, NUS and NIE-NTU Singapore) working on spintronics, nanomagnetism, magnonics and 2-D magnets, "
-           "and building skills in AI and quantum computing")
+           "and building skills in AI and quantum computing; he also teaches physics in Purulia, West Bengal")
 
 
-LI_MODES = ("paper", "career", "paper", "startup")      # LinkedIn rotation: research, career reality, research, deep-tech startups
-LI_CAREER = [
-    "why a researcher with years of postdoc experience in India struggles to get a permanent job: few posts, slow recruitment, narrow fits",
-    "gatekeeping and concentrated power in higher education: how a few senior people can decide hiring and funding, and what a fair, transparent process would look like",
-    "what a researcher can do when no academic offer comes: industry R&D, national labs, deep-tech and AI roles, consulting, science writing, teaching-focused roles, going abroad",
-    "how to convert research skills (modelling, data, instruments, writing) into roles outside academia, with concrete examples of roles and how to position yourself",
-    "the long postdoc trap: when to stop waiting, how to set a decision deadline, and how to build a plan B while still publishing",
-    "how to network and find mentors without a powerful sponsor: collaborations, open-source work, conferences, cold emails that get replies",
-]
-LI_STARTUP = [
-    "turning a research result in spintronics, magnetics, sensors or quantum into a deep-tech startup: from lab prototype to first customer",
-    "deep-tech startup basics for scientists: IP and patents, grants (DST, BIRAC, Startup India), incubators, co-founders, and the valley of death between lab and market",
-    "why Indian research rarely becomes products, and what scientist-founders can do about it",
-    "quantum and AI startups in India: what problems are real, what is hype, and how a physicist can contribute",
-]
 NO_REPEAT_DAYS = 30   # a paper, news story, topic or quote is not used again within this many days
 QUANTUM_WORDS = ("quantum", "qubit", "entangl", "coheren", "magnon-photon", "cavity", "superconduct", "topolog",
                  "nv cent", "spin qubit", "quantum sens", "quantum comput", "quantum magnon")
@@ -321,16 +306,6 @@ FB_ISSUES = [
     "Some Like It Hot (1959)", "Roman Holiday (1953)", "The Lord of the Rings: The Return of the King (2003)",
     "Titanic (1997)", "The Dark Knight (2008)", "Inception (2010)", "Interstellar (2014)", "Gladiator (2000)",
 ]
-FB_KINDS = [
-    "a famous person (scientist, writer, leader, sportsperson, artist, entrepreneur) and the hardest years before they succeeded",
-    "a Nobel Prize winner (any field) and the struggle, rejection or doubt behind the prize",
-    "an Abel, Fields or other great-prize winner in mathematics or science and the long, lonely road to the result",
-    "an Indian or Bengali achiever who rose from poverty or failure",
-    "an organisation or company (e.g. ISRO, Amul, Infosys, Grameen Bank, a famous startup) and how it survived near-collapse",
-    "a state or region that rebuilt itself after disaster, famine, war or neglect",
-    "a country that rose after devastation or against the odds (e.g. Japan, South Korea, Rwanda, Singapore, Vietnam)",
-    "a woman who broke a barrier in science, sports, politics or business and what it cost her",
-]
 FB_SEASON = {}     # months when these issues are in season
 FB_FLAIR = ("চার লাইনের ছড়া", "দোহা (২ লাইন)", "মুক্তছন্দ কবিতা")      # rotates: a short quote, an original shayari, or a song to add on Facebook
 _key = lambda x: re.sub(r"[^\w\u0980-\u09FF]+", " ", str(x or "").lower()).strip()[:90]
@@ -356,30 +331,22 @@ def social_posts(papers, headlines, cands=None, history=None):
     pblock = "\n".join(f"[{i}] {'(QUANTUM) ' if isq(p) else ''}{p.get('title')} :: {p.get('source')} :: {p.get('why')}"
                        for i, p in enumerate(pool)) or "(no unused papers)"
 
-    # Facebook: a true struggle-behind-success story; the kind of subject rotates daily, the AI picks a fresh one
-    kind = FB_KINDS[NOW.toordinal() % len(FB_KINDS)]
-    used_fb = "; ".join(h.get("fb_issue", "") for h in hist if h.get("fb_issue")) or "none"
-    movie = ""
-    li_mode = LI_MODES[NOW.toordinal() % len(LI_MODES)]
-    if li_mode == "paper":
-        li_mode_txt = "RESEARCH PAPER post (see the paper rules below)."
-    else:
-        pick = (LI_CAREER if li_mode == "career" else LI_STARTUP)
-        li_mode_txt = f"{li_mode.upper()} post on: {pick[(NOW.toordinal() // len(LI_MODES)) % len(pick)]}."
+    # film of the day: skip films used in the last NO_REPEAT_DAYS days, then rotate
+    flair = FB_FLAIR[(NOW.toordinal() // 3) % len(FB_FLAIR)]
+    used_movies = {h.get("fb_issue", "") for h in hist}
+    left = [m for m in FB_ISSUES if m not in used_movies] or FB_ISSUES
+    movie = left[NOW.toordinal() % len(left)]
+    flair_rule = {
+        "চার লাইনের ছড়া": "A 4-line rhymed chhora in simple Bengali (AABB or ABAB rhyme).",
+        "দোহা (২ লাইন)": "A 2-line doha-style couplet in Bengali, the two lines rhyming.",
+        "মুক্তছন্দ কবিতা": "A 6-8 line free-verse Bengali kobita, no rhyme needed.",
+    }[flair]
     recent_li = "; ".join(h.get("li_topic", "") for h in hist if h.get("li_topic")) or "none"
 
     prompt = f"""Today is {TODAY}. Write two social-media drafts for {POST_ME}.
 
 1) LINKEDIN post (professional, first person, AT LEAST 200 words: aim for 220-300 words, not counting hashtags;
-use 4-5 short paragraphs). Today's mode: {li_mode_txt}
-Stay strictly PROFESSIONAL and SCIENTIFIC: his research field, research careers and deep-tech startups. Do NOT mention
-his hometown, coaching or teaching of school students, YouTube, family or any non-scientific work.
-For the career / startup modes: write honestly and constructively, from the view of a researcher who has spent years in
-research; name problems clearly but never attack named people or institutions, no bitterness; give practical,
-specific options the reader can act on; do not invent statistics, schemes or deadlines (mention a scheme only if you are
-sure it exists, and say "check the latest call"). Open with a strong first line, end with a question that invites
-comments. Put "paper": null in that case and use no paper from the list.
-For the paper mode: FOCUS ON QUANTUM APPROACHES: quantum
+use 4-5 short paragraphs). FOCUS ON QUANTUM APPROACHES: quantum
 magnonics, spin qubits, quantum sensing with spins / NV centres, magnon-photon coupling, quantum materials,
 quantum computing hardware and algorithms, and how spintronics / magnonics feed quantum technology. Prefer a
 paper marked (QUANTUM); otherwise take a spintronics / AI paper and draw out its quantum angle where it is real.
@@ -389,31 +356,25 @@ numbers or claims the summary does not give. If the list is empty, write on a qu
 results. End with 4-6 hashtags.
 Do NOT repeat these topics from the last month: {recent_li}
 
-2) FACEBOOK post: a short INSPIRATIONAL STORY WRITTEN ENTIRELY IN BENGALI (Bengali script, simple, warm, spoken Bengali)
-about the STRUGGLE BEHIND THE SUCCESS of: {kind}.
-Choose a fresh, specific subject yourself, preferably one that most Bengali readers do not already know in detail.
-Not one of these used in the last month: {used_fb}
+2) FACEBOOK post: a short ORIGINAL POEM WRITTEN ENTIRELY IN BENGALI (Bengali script, simple emotional everyday
+Bengali), inspired by the classic film "{movie}".
+Form: {flair}. {flair_rule}
 Rules:
-  a) TRUE and accurate only: real people, organisations, states or countries and facts you are sure of. Never invent
-     quotes, numbers, dates or dialogue; if something is disputed or uncertain, leave it out or say "বলা হয়".
-  b) first line = a scroll-stopping hook (a surprising fact, a painful moment or a question), under 15 words, no clickbait lies;
-  c) 170-240 words, short lines and short paragraphs for a phone screen: the dream or situation, the hardest part
-     (rejection, poverty, failure, war, illness, doubt; be specific), the turning point, the result, then ONE sharp
-     lesson the reader can use today;
-  d) end with a question that invites comments (e.g. "আপনার জীবনের সবচেয়ে কঠিন মোড় কোনটা?");
-  e) 3-5 hashtags (Bengali or English) and 1-3 emojis in all; respectful, no politics or religion bashing, no
-     exaggeration of the person; write in your own words.
-Also give a PICTURE idea (one line, English; do not require a photo of a real person) and 2-4 English search words for a free photo.
+  a) capture the film's central feeling or theme; no spoilers of the ending;
+  b) write your own words: do NOT copy any song lyrics, dialogue or lines from the film or from any poet;
+  c) the post text = a one-line Bengali title, the poem, then the last line "🎬 {movie}", then 3-5 hashtags
+     (Bengali or English, e.g. #বাংলা_কবিতা #ক্লাসিক_সিনেমা), with 1-2 emojis in all.
+Also give a PICTURE idea (one line, in English) and 2-4 English search words to find a free photo.
 
 Papers (not used in the last month):
 {pblock}
 
 {JSON_ONLY} Schema:
 {{"linkedin": {{"paper": <paper number or null>, "topic": "short topic", "text": "the full post with hashtags"}},
-  "facebook": {{"news": null, "topic": "who/what the story is about (English, short)",
-               "basis": "the book, event or record the facts rest on (one line)",
+  "facebook": {{"news": null, "topic": "{movie}",
+               "flair": {{"type": "{flair}", "text": "the poem only", "by": "original"}},
                "picture": "one-line picture idea", "photo_words": "2-4 words",
-               "text": "the full Bengali post with hashtags"}}}}"""
+               "text": "the full post: title, poem, film line and hashtags"}}}}"""
 
     tries = []
     def _ok(x):
@@ -427,7 +388,7 @@ Papers (not used in the last month):
     i = li.get("paper")
     if isinstance(i, int) and 0 <= i < len(pool):
         li["source"], li["link"], li["paper_title"] = pool[i].get("source", ""), pool[i].get("link", ""), pool[i].get("title", "")
-    fb["scope"], fb["issue"] = kind.split(" (")[0], fb.get("topic", "")     # fb_issue feeds the no-repeat history
+    fb["scope"], fb["issue"], fb["topic"] = "Film poem", movie, movie     # fb_issue / fb_topic feed the no-repeat history
     for x in (li, fb):
         x["date"] = NOW.strftime("%Y-%m-%d")
     return {"linkedin": li if li.get("text") else None, "facebook": fb if fb.get("text") else None}
@@ -741,17 +702,6 @@ CHARM_TOPICS = [
 ]
 
 
-CHARM_GENRES = [
-    "the turning point in the life of a great or famous person (scientist, leader, artist, thinker), told as a puzzle",
-    "the hidden meaning of a passage from the Bhagavad Gita, Upanishads, Mahabharata or Ramayana",
-    "an interesting historic event and the surprising decision or accident behind it",
-    "a success story of an entrepreneur, sportsperson or reformer who won against the odds, and what really made the difference",
-    "a scientific discovery and the human drama, rivalry or mistake behind it",
-    "a lesser-known episode from the Puranas, Yoga Sutras, Buddhist or Jain texts, or the lives of saints (Ramakrishna, Vivekananda, Kabir, Chaitanya), with its symbolic meaning",
-    "an unsolved or strange historical mystery that makes people curious, told honestly with what is known and not known",
-]
-
-
 def charm_lesson(history=None):
     """One technique a day: the idea, behaviours, get-up, a story to tell, and step-by-step actions."""
     since = (NOW - timedelta(days=NO_REPEAT_DAYS)).strftime("%Y-%m-%d")
@@ -760,7 +710,6 @@ def charm_lesson(history=None):
     used_st = "; ".join(h.get("story", "") for h in recent if h.get("story")) or "none"
     left = [t for t in CHARM_TOPICS if t[0] not in used] or CHARM_TOPICS
     name, kind, idea = left[NOW.toordinal() % len(left)]
-    genre = CHARM_GENRES[NOW.toordinal() % len(CHARM_GENRES)]
     prompt = f"""You are a charisma and storytelling coach for Dr Bipul: Bengali physicist, teacher, YouTuber (Self-love world love),
 postdoc in Singapore, from Purulia. He wants to become magnetic and persuasive through storytelling: in classes, talks,
 interviews, videos, with colleagues and at home with his family.
@@ -777,15 +726,11 @@ Give:
 - greene_example: one short historical figure or example Greene uses for it, in your own words (1-2 sentences, accurate).
 - behaviour: 4 concrete behaviours to practise TODAY (observable actions).
 - getup: what to wear / grooming, voice (pace, pitch, pauses), body (posture, eyes, hands, smile) for today.
-- story: a story for MATURE ADULTS (18+), never a children's tale, fable or simple moral parable. It must be driven by CURIOSITY:
-  open with a surprising hook or an unanswered question, and let the listener lean in. He tells it aloud in 2-3 minutes
-  (260-340 words, Bengali), using the technique, with: hook, a real person in a real dilemma, tension or mystery, a turning
-  point, and an insight that changes how the listener sees something. TODAY'S STORY TYPE: {genre}.
-  Rules: it must be TRUE and accurate (real people, real events, dates only if you are sure); never invent quotes or
-  verses; if a detail is uncertain or disputed, say so inside the story ("কথিত আছে", "ঐতিহাসিকরা একমত নন"). Prefer less-told
-  angles over the most famous retelling. For Hindu spiritual texts give the exact source (text, chapter/section), explain the
-  hidden or symbolic meaning respectfully, and separate what the text says from later interpretation; no sectarian claims.
-  Not one of these recent stories: {used_st}. Also list the story beats and mark where to pause.
+- story: an ORIGINAL story he can tell aloud in 2-3 minutes (220-320 words) that uses the technique, built with a
+  storytelling method (told in Bengali): hook line, a curious character, tension or puzzle, turning point, resolution and a takeaway.
+  Mix science, technology, teaching or spiritual life; Indian/Bengali settings are welcome. If a real person is in it,
+  keep facts accurate and well known; otherwise make it clearly a parable. Not one of these recent stories: {used_st}.
+  Also list the story beats and mark where to pause.
 - steps: 5 step-by-step actions to use the technique and tell the story today (where, to whom, what to say, how).
 - script: 3 short lines he can actually say (opening, bridge, close).
 - avoid: one line on how this technique turns manipulative or off-putting if overdone.
@@ -795,7 +740,7 @@ Return JSON:
 {{"technique": {{"name": "Bengali name ({name})", "kind": "{kind}", "idea": "", "greene_example": ""}},
  "behaviour": ["", "", "", ""],
  "getup": {{"look": "", "voice": "", "body": ""}},
- "story": {{"title": "", "genre": "", "source": "book/text/event the story rests on", "hook": "", "text": "paragraphs separated by blank lines", "beats": [""], "takeaway": ""}},
+ "story": {{"title": "", "hook": "", "text": "paragraphs separated by blank lines", "beats": [""], "takeaway": ""}},
  "steps": [{{"step": "", "how": ""}}],
  "script": ["", "", ""],
  "avoid": "", "reflect": ""}}
@@ -1650,6 +1595,57 @@ def fetch_derivatives():
 
 
 # ---------------------------------------------------------------- main
+# ---------------------------------------------------------------- WBCS GK: fortnightly current affairs (Sundays)
+CA_FORTNIGHT = 14      # scan on a Sunday when at least this many days have passed since the last scan
+
+
+def ca_scan(since):
+    ISO_TODAY = NOW.strftime("%Y-%m-%d")
+    prompt = f"""Today is {ISO_TODAY}. Use web search to collect WBCS / state PSC exam-relevant current affairs from {since} to {ISO_TODAY}
+(India, West Bengal, world, economy, science and tech, defence, environment, sports, awards, appointments, important days).
+Aim for 40 facts that exam setters pick: who / what / where / when / which number. West Bengal items first (about 8).
+Use only facts your search results show. Paraphrase in your own words, one or two short sentences per fact.
+Give a short memory hook (a few words) when one is natural, else "".
+
+{JSON_ONLY} Schema:
+{{"items": [{{"cat": "West Bengal" | "Polity & Law" | "Economy" | "World" | "Science & Tech" | "Defence" | "Environment" | "Sports" | "Awards & Honours" | "Appointments" | "Important Days",
+   "date": "YYYY-MM-DD", "headline": "...", "fact": "...", "hook": "...", "src": "https://source-url"}}]}}"""
+    text, _ = claude(prompt, SEARCH_MODEL, 9000, search=True, max_uses=8)
+    d = parse_json(text)
+    return [x for x in (d.get("items") or []) if isinstance(x, dict) and x.get("headline") and x.get("fact")]
+
+
+def gk_update(prev_gk, read_ids):
+    """Unread items stay until you mark them read; a new batch is added on the first Sunday 14+ days after the last one."""
+    ca = dict((prev_gk or {}).get("ca") or {})
+    read = set(read_ids or [])
+    items = [i for i in ca.get("items", []) if i.get("id") not in read]
+    batches = ca.get("batches", [])
+    last = ca.get("last_scan") or ""
+    iso = NOW.strftime("%Y-%m-%d")
+    gap = _days_since(last) if last else None
+    due = NOW.weekday() == 6 and (not last or gap is None or gap >= CA_FORTNIGHT)
+    if due:
+        try:
+            since = last or (NOW - timedelta(days=14)).strftime("%Y-%m-%d")
+            new = ca_scan(since)
+            if new:
+                for n, it in enumerate(new, 1):
+                    it["id"] = f"{iso}-{n:02d}"; it["batch"] = iso
+                items += new
+                batches.append({"batch": iso, "period": f"{since} to {iso}", "generated": iso})
+                last = iso
+                log(f"[info] current affairs: {len(new)} new items scanned for {since} to {iso}")
+            else:
+                log("[warn] current affairs: scan returned nothing, will retry next run")
+        except Exception as ex:
+            log(f"[error] current affairs scan: {ex}")
+    else:
+        log("[info] current affairs: not a scan Sunday, unread items kept")
+    return {"ca": {"batches": batches[-6:], "items": items, "last_scan": last}}
+
+
+
 KEPT = []          # sections that kept the last good result this run (shown on the page)
 
 
@@ -1888,6 +1884,7 @@ def main():
         else:
             log("[warn] BRIEF_PASSPHRASE not set: private sections NOT published (the page is public)")
 
+    out["gk"] = step("WBCS current affairs", gk_update, prev.get("gk"), (P_EARLY or {}).get("ca_read"), default=prev.get("gk") or {})
     if prev.get("btst"):
         out["btst"] = prev["btst"]          # the 3:30 PM BTST / STBT check stays until the next afternoon run
     out["kept"] = KEPT
