@@ -1646,6 +1646,21 @@ def gk_update(prev_gk, read_ids):
 
 
 
+def gk_lock_bank():
+    """One-time: encrypt the uploaded mnemonic bank with the page passphrase, then delete the plain copies."""
+    plain = "tools/gk_mnemonics.plain.json"
+    if not (PASSPHRASE and os.path.exists(plain)):
+        return
+    with open(plain, encoding="utf-8") as f:
+        bank = json.load(f)
+    with open("assets/gk_mnemonics.enc.json", "w") as f:
+        json.dump(encrypt(bank, PASSPHRASE), f)
+    os.remove(plain)
+    if os.path.exists("tools/ca_seed.json"):
+        os.remove("tools/ca_seed.json")
+    log("[info] WBCS mnemonics encrypted; the plain copy was removed")
+
+
 KEPT = []          # sections that kept the last good result this run (shown on the page)
 
 
@@ -1879,12 +1894,18 @@ def main():
         digest["watch"] = stocks
         digest["pis"] = keep("PI grants", p.get("pis"), prev_priv.get("pis"))   # PI_Grants + Gov_Funds tabs
         digest["journal"] = {"url": GAS_URL, "key": p.get("journalKey", "")}
+        digest["gk"] = GK_NEW
         if PASSPHRASE:
             out["private"] = encrypt(digest, PASSPHRASE)
         else:
             log("[warn] BRIEF_PASSPHRASE not set: private sections NOT published (the page is public)")
 
-    out["gk"] = step("WBCS current affairs", gk_update, prev.get("gk"), (P_EARLY or {}).get("ca_read"), default=prev.get("gk") or {})
+    # WBCS current affairs live only inside the encrypted private section (older runs kept them in the open: migrate)
+    old_gk = prev_priv.get("gk") or prev.get("gk") or {}
+    if not old_gk and os.path.exists("tools/ca_seed.json"):
+        old_gk = json.load(open("tools/ca_seed.json", encoding="utf-8")); log("[info] current affairs: starting from the 27 Dec seed batch")
+    gk_lock_bank()
+    GK_NEW = step("WBCS current affairs", gk_update, old_gk, (P_EARLY or {}).get("ca_read"), default=old_gk)
     if prev.get("btst"):
         out["btst"] = prev["btst"]          # the 3:30 PM BTST / STBT check stays until the next afternoon run
     out["kept"] = KEPT

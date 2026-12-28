@@ -288,12 +288,12 @@
   .lockbox button,.btnsm{background:var(--amber); border:none; color:#181205; font-weight:600; padding:7px 14px; border-radius:4px; cursor:pointer; font-size:12px;}
   .empty{color:var(--faint); font-size:13px;}
   /* Knowledge & tools is locked until the passphrase is entered */
-  body.kn-locked [data-page="knowledge"]:not(#knLock){display:none !important;}
-  #knLock{grid-column:1/-1; width:100%; max-width:520px; margin:40px auto; text-align:center; background:var(--card,#161b22); border:1px solid var(--border); border-radius:12px; padding:28px 22px;}
-  #knLock h2{margin:0 0 8px; font-size:20px;} #knLock p{color:var(--muted); margin:0 0 16px; font-size:14px;}
-  #knLock input{background:var(--bg); border:1px solid var(--border); color:var(--ink); padding:8px 12px; border-radius:4px; width:220px; max-width:100%;}
-  #knLock button{background:var(--amber); border:none; color:#181205; font-weight:600; padding:9px 16px; border-radius:4px; cursor:pointer; margin-left:6px;}
-  body:not(.kn-locked) #knLock{display:none;}
+  body.kn-locked :is([data-page="knowledge"],[data-page="myday"],[data-page="grow"],[data-page="wbcs"]):not(.pglock){display:none !important;}
+  #knLock,.pglock{grid-column:1/-1; width:100%; max-width:520px; margin:40px auto; text-align:center; background:var(--card,#161b22); border:1px solid var(--border); border-radius:12px; padding:28px 22px;}
+  .pglock h2{margin:0 0 8px; font-size:20px;} .pglock p{color:var(--muted); margin:0 0 16px; font-size:14px;}
+  .pglock input{background:var(--bg); border:1px solid var(--border); color:var(--ink); padding:8px 12px; border-radius:4px; width:220px; max-width:100%;}
+  .pglock button{background:var(--amber); border:none; color:#181205; font-weight:600; padding:9px 16px; border-radius:4px; cursor:pointer; margin-left:6px;}
+  body:not(.kn-locked) .pglock{display:none;}
   .unlockbar{gap:10px; flex-wrap:wrap;}
   .unlockbar input[type=password]{background:var(--bg); border:1px solid var(--border); color:var(--ink); padding:6px 10px; border-radius:4px; width:200px;}
   .unlockbar button{background:var(--amber); border:none; color:#181205; font-weight:600; padding:7px 14px; border-radius:4px; cursor:pointer; font-size:12px;}
@@ -494,7 +494,7 @@
 </header>
 
 <div class="keybar unlockbar" id="lockbox">
-  <span>🔒 Watchlist, trade journal, writing, projects, PI list, emails and Knowledge &amp; tools are locked. Passphrase:</span>
+  <span>🔒 Watchlist, trade journal, writing, projects, PI list, emails, My day, Grow, WBCS GK and Knowledge &amp; tools are locked. Passphrase:</span>
   <input type="password" id="pp" autocomplete="current-password">
   <label><input type="checkbox" id="ppKeep" checked> remember on this device</label>
   <button onclick="unlock()">Unlock</button><span id="ppMsg"></span>
@@ -1074,7 +1074,7 @@
     <div id="gkCa"></div>
   </section>
   <div class="band span12" id="grp-know" style="background-image:url(assets/band-science.svg)"><h3>Knowledge &amp; tools</h3><p>Physical constants, formula books, mind maps, YouTube channels and calculators</p></div>
-  <div id="knLock" data-page="knowledge">
+  <div id="knLock" class="pglock" data-page="knowledge">
     <h2>🔒 Knowledge &amp; tools is locked</h2>
     <p>Enter your passphrase to open the constants, formula books, mind maps, YouTube channels and calculators.</p>
     <input type="password" id="knpp" autocomplete="current-password" placeholder="Passphrase" onkeydown="if(event.key==='Enter')knUnlock()">
@@ -1357,7 +1357,7 @@ function renderPrivate(p){
   document.getElementById('lockbox').style.display='none';
   document.body.classList.remove('kn-locked');
   renderWatch(p.watch||[]);
-  JR=p.journal||{}; loadJournal();
+  JR=p.journal||{}; loadJournal(); if(window.gkOpen) gkOpen(p.gk);
   PIS=p.pis||null; drawPis(); drawGov();
   fill('mailList', p.emails, m=>`<li><span class="pill amb">${esc(m.action)}</span>${link(m.link, m.subject||'(no subject)')}
     <div class="m">${esc(m.from)}</div><div class="w">${esc(m.why)}</div></li>`, 'No important emails in the last 24 hours.');
@@ -1367,7 +1367,8 @@ async function unlock(saved){
   const pass = saved || document.getElementById('pp').value;
   if(!pass) return;
   try{
-    renderPrivate(await decryptPrivate(BRIEF.private, pass));
+    const priv = await decryptPrivate(BRIEF.private, pass); window.GKPASS = pass;
+    renderPrivate(priv);
     try{ if(!saved && document.getElementById('ppKeep').checked) localStorage.setItem('brief_pp', pass); }catch(e){}
     return true;
   }catch(e){
@@ -1390,7 +1391,7 @@ async function loadExtras(){
     const res = await fetch('data/briefing.json', {cache:'no-store'});
     if(!res.ok) return;
     BRIEF = await res.json();
-    renderPublic(BRIEF); if(window.gkBrief) gkBrief(BRIEF);
+    renderPublic(BRIEF);
     let saved=null; try{ saved=localStorage.getItem('brief_pp'); }catch(e){}
     if(saved && BRIEF.private) unlock(saved);
   }catch(e){ console.warn('extras', e); }
@@ -1556,6 +1557,21 @@ if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.s
 const PAGES={home:'Home',markets:'Markets',global:'Global markets',trading:'Trading & money',science:'Career & research',studio:'Create & share',grow:'Grow',myday:'My day',wbcs:'WBCS GK',knowledge:'Knowledge & tools'};
 const BAND2PAGE={'grp-markets':'markets','grp-trading':'trading','grp-global':'global','grp-science':'science','grp-studio':'studio','grp-grow':'grow','grp-day':'myday','grp-wbcs':'wbcs','grp-know':'knowledge'};
 let CURPAGE='';
+// ---------- lock cards for My day, Grow and WBCS GK (same passphrase as Knowledge & tools) ----------
+function pgUnlock(btn){
+  const box=btn.closest('.pglock'), v=box.querySelector('input').value, m=box.querySelector('.pgmsg');
+  if(!v){ m.textContent='Type the passphrase first.'; return; }
+  if(!BRIEF||!BRIEF.private){ m.textContent='Locked sections are not set up yet.'; return; }
+  document.getElementById('pp').value=v; m.textContent='Checking…';
+  unlock().then(ok=>{ m.textContent=ok?'':'Wrong passphrase.'; });
+}
+[['grp-day','My day','your tasks, habits, health, journal and next-chapter plan'],['grp-grow','Grow','your writing, videos and learning plans'],['grp-wbcs','WBCS GK','your daily mnemonics and current affairs']].forEach(([id,name,what])=>{
+  const band=document.getElementById(id); if(!band) return;
+  const d=document.createElement('div'); d.className='pglock'; d.dataset.page=BAND2PAGE[id];
+  d.innerHTML=`<h2>🔒 ${name} is locked</h2><p>Enter your passphrase to open ${what}.</p><input type="password" autocomplete="current-password" placeholder="Passphrase" onkeydown="if(event.key==='Enter')pgUnlock(this)"><button type="button" onclick="pgUnlock(this)">Unlock</button><p class="pgmsg" style="margin:10px 0 0"></p>`;
+  band.after(d);
+});
+
 function pageSetup(){
   let cur='markets';
   [...document.querySelector('main').children].forEach(el=>{ if(BAND2PAGE[el.id]) cur=BAND2PAGE[el.id]; if(!el.dataset.page) el.dataset.page=cur; });
@@ -1636,7 +1652,13 @@ function drawMn(){
 function mnRead(ids){ const st=mnState(); st.pend=st.pend.filter(i=>!ids.includes(i)); gkSave('mn',st); drawMn(); }
 document.getElementById('gkMn').addEventListener('click',e=>{ const b=e.target.closest('[data-mn]'); if(b) mnRead([b.dataset.mn]); });
 document.getElementById('gkMnAll').onclick=()=>{ const n=mnState().pend.length; if(n&&confirm(`Mark all ${n} as read?`)) mnRead(mnState().pend.slice()); };
-fetch('assets/gk_mnemonics.json').then(r=>r.json()).then(j=>{ j.byId={}; j.sections.forEach(s=>s.items.forEach(i=>j.byId[i.id]=i)); GK.bank=j; mnTopUp(); drawMn(); }).catch(()=>{ document.getElementById('gkMn').innerHTML='<div class="gkempty">Mnemonic bank could not be loaded.</div>'; });
+window.gkOpen=async function(gk){
+  GK.ca=((gk||{}).ca||{}).items||[]; drawCa();
+  try{
+    const blob=await (await fetch('assets/gk_mnemonics.enc.json')).json(), j=await decryptPrivate(blob, window.GKPASS);
+    j.byId={}; j.sections.forEach(s=>s.items.forEach(i=>j.byId[i.id]=i)); GK.bank=j; mnTopUp(); drawMn();
+  }catch(e){ document.getElementById('gkMn').innerHTML='<div class="gkempty">Mnemonic bank is not locked/uploaded yet: run tools/encrypt_gk.py once (see README note).</div>'; }
+};
 
 // --- current affairs
 function caQueue(){ return lsGet('gk_caq',[]); }
@@ -1665,7 +1687,6 @@ function updChips(){
   const m=(GK.mn&&GK.mn.pend||[]).length, c=caVisible().length;
   document.getElementById('gkChips').innerHTML=`<a href="#sec-gkmaps">Maps &amp; diagrams</a><a href="#sec-gkmn">Mnemonics <b>${m}</b></a><a href="#sec-gkca">Current affairs <b>${c}</b></a>`;
 }
-window.gkBrief=function(B){ GK.ca=((B.gk||{}).ca||{}).items||[]; drawCa(); };
 window.gkSync=function(d){
   if(Array.isArray(d.ca_read)){ d.ca_read.forEach(i=>GK.caRead.add(i)); }
   const S=d.gkstate||{};
