@@ -278,41 +278,35 @@ POST_ME = ("Dr. Bipul Kumar Mahato, experimental physicist (Ph.D., S. N. Bose Na
 NO_REPEAT_DAYS = 30   # a paper, news story, topic or quote is not used again within this many days
 QUANTUM_WORDS = ("quantum", "qubit", "entangl", "coheren", "magnon-photon", "cavity", "superconduct", "topolog",
                  "nv cent", "spin qubit", "quantum sens", "quantum comput", "quantum magnon")
-# Facebook (in Bengali): one short original Bengali poem a day, inspired by one of the 100 great films.
-FB_ISSUES = [
-    "The Godfather (1972)", "The Shawshank Redemption (1994)", "Citizen Kane (1941)", "Casablanca (1942)",
-    "Pather Panchali (1955)", "Apur Sansar (1959)", "Aparajito (1956)", "Charulata (1964)", "Jalsaghar (1958)",
-    "Meghe Dhaka Tara (1960)", "Nayak (1966)", "Sholay (1975)", "Mother India (1957)", "Pyaasa (1957)",
-    "Mughal-e-Azam (1960)", "Do Bigha Zamin (1953)", "Awaara (1951)", "Guide (1965)", "Lagaan (2001)",
-    "3 Idiots (2009)", "Dilwale Dulhania Le Jayenge (1995)", "Taare Zameen Par (2007)", "Dangal (2016)",
-    "Schindler's List (1993)", "12 Angry Men (1957)", "Vertigo (1958)", "Psycho (1960)", "Rear Window (1954)",
-    "Sunset Boulevard (1950)", "Singin' in the Rain (1952)", "It's a Wonderful Life (1946)",
-    "Gone with the Wind (1939)", "The Wizard of Oz (1939)", "Modern Times (1936)", "City Lights (1931)",
-    "The Great Dictator (1940)", "Metropolis (1927)", "Battleship Potemkin (1925)", "Seven Samurai (1954)",
-    "Rashomon (1950)", "Ikiru (1952)", "Tokyo Story (1953)", "Spirited Away (2001)", "My Neighbor Totoro (1988)",
-    "Grave of the Fireflies (1988)", "Bicycle Thieves (1948)", "La Dolce Vita (1960)", "8½ (1963)",
-    "Cinema Paradiso (1988)", "Life Is Beautiful (1997)", "The Seventh Seal (1957)", "Wild Strawberries (1957)",
-    "The 400 Blows (1959)", "Breathless (1960)", "Amélie (2001)", "Children of Paradise (1945)",
-    "La Grande Illusion (1937)", "Pan's Labyrinth (2006)", "Parasite (2019)", "Oldboy (2003)",
-    "In the Mood for Love (2000)", "Crouching Tiger, Hidden Dragon (2000)", "Yi Yi (2000)", "A Separation (2011)",
-    "Children of Heaven (1997)", "Taste of Cherry (1997)", "Central Station (1998)", "City of God (2002)",
-    "Roma (2018)", "The Godfather Part II (1974)", "Apocalypse Now (1979)", "Taxi Driver (1976)",
-    "Raging Bull (1980)", "Goodfellas (1990)", "Pulp Fiction (1994)", "Forrest Gump (1994)",
-    "The Silence of the Lambs (1991)", "Star Wars (1977)", "The Empire Strikes Back (1980)", "Jaws (1975)",
-    "E.T. the Extra-Terrestrial (1982)", "Raiders of the Lost Ark (1981)", "Blade Runner (1982)",
-    "2001: A Space Odyssey (1968)", "A Clockwork Orange (1971)", "One Flew Over the Cuckoo's Nest (1975)",
-    "Lawrence of Arabia (1962)", "Ben-Hur (1959)", "The Bridge on the River Kwai (1957)",
-    "Dr. Strangelove (1964)", "To Kill a Mockingbird (1962)", "On the Waterfront (1954)",
-    "Some Like It Hot (1959)", "Roman Holiday (1953)", "The Lord of the Rings: The Return of the King (2003)",
-    "Titanic (1997)", "The Dark Knight (2008)", "Inception (2010)", "Interstellar (2014)", "Gladiator (2000)",
-]
-FB_SEASON = {}     # months when these issues are in season
-FB_FLAIR = ("চার লাইনের ছড়া", "দোহা (২ লাইন)", "মুক্তছন্দ কবিতা")      # rotates: a short quote, an original shayari, or a song to add on Facebook
+# Facebook (in Bengali): one inspirational "struggle behind the success" story a day, plus 3 words from the vocabulary book.
+FB_KINDS = (
+    "a Nobel Prize winner (science, peace, literature or economics) and the struggle before the prize",
+    "a famous documentary film and the real struggle it shows (or the struggle of making it)",
+    "an Indian scientist, teacher or inventor who rose from hardship",
+    "an organisation or institution (e.g. ISRO, Amul, Grameen Bank, a school, a lab) and its hard beginning",
+    "a mathematician (Abel Prize / Fields Medal winner or a self-taught genius) and the struggle behind the result",
+    "a state or region of India and how it overcame famine, flood, poverty or neglect",
+    "a country that rebuilt itself after war, famine or collapse (e.g. Japan, Singapore, South Korea, Rwanda)",
+    "a woman who succeeded against heavy odds (science, sport, business, education or social work)",
+    "a sportsperson who came back from failure, poverty or injury",
+    "an entrepreneur or artist who failed many times before breaking through",
+)
+FB_VOCAB_DAYS = 1
 _key = lambda x: re.sub(r"[^\w\u0980-\u09FF]+", " ", str(x or "").lower()).strip()[:90]
 
 
+def vocab_of_day(n=3):
+    """n words from the 1000-word vocabulary book (assets/vocab.json), a different set each day."""
+    try:
+        words = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "vocab.json"), encoding="utf8"))["words"]
+    except Exception:
+        return []
+    start = (NOW.toordinal() * n) % len(words)
+    return [words[(start + i) % len(words)] for i in range(n)]
+
+
 def social_posts(papers, headlines, cands=None, history=None):
-    """Daily drafts: one LinkedIn post (quantum-leaning) and one Bengali film poem for Facebook,
+    """Daily drafts: one LinkedIn post (quantum-leaning) and one Bengali struggle-to-success story for Facebook,
     with nothing repeated from the last NO_REPEAT_DAYS days."""
     since = (NOW - timedelta(days=NO_REPEAT_DAYS)).strftime("%Y-%m-%d")
     hist = [h for h in (history or []) if h.get("date", "") >= since]
@@ -331,16 +325,11 @@ def social_posts(papers, headlines, cands=None, history=None):
     pblock = "\n".join(f"[{i}] {'(QUANTUM) ' if isq(p) else ''}{p.get('title')} :: {p.get('source')} :: {p.get('why')}"
                        for i, p in enumerate(pool)) or "(no unused papers)"
 
-    # film of the day: skip films used in the last NO_REPEAT_DAYS days, then rotate
-    flair = FB_FLAIR[(NOW.toordinal() // 3) % len(FB_FLAIR)]
-    used_movies = {h.get("fb_issue", "") for h in hist}
-    left = [m for m in FB_ISSUES if m not in used_movies] or FB_ISSUES
-    movie = left[NOW.toordinal() % len(left)]
-    flair_rule = {
-        "চার লাইনের ছড়া": "A 4-line rhymed chhora in simple Bengali (AABB or ABAB rhyme).",
-        "দোহা (২ লাইন)": "A 2-line doha-style couplet in Bengali, the two lines rhyming.",
-        "মুক্তছন্দ কবিতা": "A 6-8 line free-verse Bengali kobita, no rhyme needed.",
-    }[flair]
+    # story of the day: a kind of subject rotates daily; the subject itself must not repeat within NO_REPEAT_DAYS
+    kind = FB_KINDS[NOW.toordinal() % len(FB_KINDS)]
+    recent_fb = "; ".join(h.get("fb_topic", "") for h in hist if h.get("fb_topic")) or "none"
+    vw = vocab_of_day(3)
+    vblock = "\n".join(f"- {w[1]} = {w[2]}" for w in vw) or "(none)"
     recent_li = "; ".join(h.get("li_topic", "") for h in hist if h.get("li_topic")) or "none"
 
     prompt = f"""Today is {TODAY}. Write two social-media drafts for {POST_ME}.
@@ -356,14 +345,21 @@ numbers or claims the summary does not give. If the list is empty, write on a qu
 results. End with 4-6 hashtags.
 Do NOT repeat these topics from the last month: {recent_li}
 
-2) FACEBOOK post: a short ORIGINAL POEM WRITTEN ENTIRELY IN BENGALI (Bengali script, simple emotional everyday
-Bengali), inspired by the classic film "{movie}".
-Form: {flair}. {flair_rule}
+2) FACEBOOK post: an INSPIRATIONAL TRUE STORY ABOUT THE STRUGGLE BEHIND SUCCESS, written in simple warm
+Bengali (Bengali script) for a general Bengali audience. Subject kind today: {kind}.
+Choose ONE real, well-documented subject of that kind. Do NOT use any of these recent subjects: {recent_fb}.
 Rules:
-  a) capture the film's central feeling or theme; no spoilers of the ending;
-  b) write your own words: do NOT copy any song lyrics, dialogue or lines from the film or from any poet;
-  c) the post text = a one-line Bengali title, the poem, then the last line "🎬 {movie}", then 3-5 hashtags
-     (Bengali or English, e.g. #বাংলা_কবিতা #ক্লাসিক_সিনেমা), with 1-2 emojis in all.
+  a) first line = a hook that makes people stop scrolling (a striking fact or question, not a cliche), with 1 emoji;
+  b) then the story in 6-9 short lines/paragraphs: who they were, the hardest years (rejections, poverty,
+     failures, doubts), the turning point, and the success. Show the struggle in concrete scenes, not slogans;
+  c) FACTS MUST BE ACCURATE: use only well-known, verifiable facts; give years and names only where you are sure;
+     NEVER invent quotes, dialogue, numbers or details; if unsure, leave it out. No copied text from books,
+     articles or films: tell it in your own words;
+  d) end with one line of lesson (not preachy) and one question that invites comments ("তোমার জীবনে ...?");
+  e) then a short block "📚 আজকের ৩টি ইংরেজি শব্দ" listing these three words, each as "word = Bengali meaning"
+     (give a short simple Bengali meaning for each; keep the English word as it is):
+{vblock}
+  f) then 3-5 hashtags (Bengali or English), 3-5 emojis in all. Total 170-260 words.
 Also give a PICTURE idea (one line, in English) and 2-4 English search words to find a free photo.
 
 Papers (not used in the last month):
@@ -371,10 +367,10 @@ Papers (not used in the last month):
 
 {JSON_ONLY} Schema:
 {{"linkedin": {{"paper": <paper number or null>, "topic": "short topic", "text": "the full post with hashtags"}},
-  "facebook": {{"news": null, "topic": "{movie}",
-               "flair": {{"type": "{flair}", "text": "the poem only", "by": "original"}},
+  "facebook": {{"news": null, "topic": "the subject: person / film / organisation / place in English, a few words",
+               "kind": "{kind}",
                "picture": "one-line picture idea", "photo_words": "2-4 words",
-               "text": "the full post: title, poem, film line and hashtags"}}}}"""
+               "text": "the full post: hook, story, lesson, question, 3 words and hashtags"}}}}"""
 
     tries = []
     def _ok(x):
@@ -388,7 +384,8 @@ Papers (not used in the last month):
     i = li.get("paper")
     if isinstance(i, int) and 0 <= i < len(pool):
         li["source"], li["link"], li["paper_title"] = pool[i].get("source", ""), pool[i].get("link", ""), pool[i].get("title", "")
-    fb["scope"], fb["issue"], fb["topic"] = "Film poem", movie, movie     # fb_issue / fb_topic feed the no-repeat history
+    fb["scope"], fb["issue"] = "Struggle story", fb.get("topic", "")      # fb_topic feeds the no-repeat history
+    fb["vocab"] = [w[1] for w in vw]
     for x in (li, fb):
         x["date"] = NOW.strftime("%Y-%m-%d")
     return {"linkedin": li if li.get("text") else None, "facebook": fb if fb.get("text") else None}
@@ -807,6 +804,10 @@ who is also building skills in AI / machine learning and quantum computing. Find
   3. Industry / company R&D jobs matching these fields: magnetic memory (MRAM), spintronic sensors, hard disk /
      storage, semiconductor and thin-film R&D, quantum computing hardware or software, AI/ML research or engineering
      roles open to physicists.
+LinkedIn: also run searches aimed at public LinkedIn job pages (for example "site:linkedin.com/jobs assistant professor physics India",
+"site:linkedin.com/jobs postdoctoral spintronics", "site:linkedin.com/jobs quantum computing physicist", "site:linkedin.com/jobs magnetic materials R&D").
+Include up to 6 of the best open LinkedIn posts among the 15, using the linkedin.com/jobs page URL you actually found. Skip any LinkedIn
+result that is closed, expired or asks for a login to see the title. Do not invent LinkedIn posts.
 Pay rule: in India at least INR 1,00,000 per month (or 7th CPC Academic Level 10 or higher; say "about ₹1 L with
 DA/HRA" for Level 10); abroad at least INR 5,00,000 per month equivalent (about USD 6,000 / EUR 5,500 / GBP 4,700 /
 SGD 8,000 / JPY 900,000 per month). Give the advertised pay with an INR per-month estimate. Skip posts that clearly
@@ -1787,6 +1788,34 @@ def watch_main(recheck=False):
     log("[info] wrote data/briefing.json (watchlist only)")
 
 
+def linkedin_alert_jobs(p):
+    """Reads the LinkedIn job-alert e-mails (sent to your Gmail) that the Apps Script collected, and turns them into job rows."""
+    mails = [m for m in ((p or {}).get("jobmails") or []) if m.get("body")]
+    if not mails:
+        return []
+    ok_links = {l for m in mails for l in (m.get("links") or [])}
+    if not ok_links:
+        log("[info] linkedin alerts: e-mails found but no job links in them"); return []
+    block = "\n\n".join(f"=== E-MAIL {i}: {m.get('subject', '')} ({str(m.get('date', ''))[:10]}) ===\n{m['body']}" for i, m in enumerate(mails))
+    prompt = f"""Below are LinkedIn job-alert e-mails. Each listed job shows a title, a company, a location and a link
+(https://www.linkedin.com/jobs/view/<number>). List every distinct job, using the link that belongs to that job.
+Do not invent anything. If the pay, deadline or location is not given, write "see advert" / "not stated".
+type: "Faculty" if it is a college/university teaching post, "Postdoc" for postdoc / research fellow / scientist roles in a lab or university, otherwise "Industry".
+region: "India" if the location is in India, else "Abroad".
+
+{block}
+
+{JSON_ONLY} Schema: {{"jobs": [{{"type": "", "region": "", "post": "", "institution": "", "location": "", "pay": "not stated", "deadline": "see advert", "url": ""}}]}}"""
+    text, _ = claude(prompt, MODEL, 4000)
+    out = []
+    for j in parse_json(text).get("jobs", []):
+        if j.get("url") in ok_links and j.get("post"):               # only links that really came from the e-mails
+            j["source"] = "LinkedIn alert"
+            out.append(j)
+    log(f"[info] linkedin alerts: {len(mails)} e-mails, {len(out)} jobs")
+    return out
+
+
 def main():
     if not API_KEY:
         log("[error] ANTHROPIC_API_KEY is not set"); sys.exit(1)
@@ -1897,7 +1926,8 @@ def main():
         log("[info] jobs/events: reusing the last search (searched on Mon, Wed and Fri)")
         je = {}
     man_gov, man_jobs = manual_jobs()
-    out["jobs"] = merge_jobs(list(je.get("jobs") or []) + man_jobs, prev.get("jobs", []))
+    li_jobs = step("LinkedIn alert e-mails", linkedin_alert_jobs, P_EARLY, default=[]) or []
+    out["jobs"] = merge_jobs(list(je.get("jobs") or []) + li_jobs + man_jobs, prev.get("jobs", []))
     log(f"[info] jobs: {len(je.get('jobs') or [])} new, {len(out['jobs'])} on the page")
     out["events"] = keep("events", je.get("events"), prev.get("events"))
 

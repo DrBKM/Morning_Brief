@@ -83,6 +83,7 @@ function doGet(e) {
     const res = { ok: true, tz: Session.getScriptTimeZone(), journalKey: journalKey_() };
     try { res.tasks = readTasks_(); } catch (err) { res.tasks = { error: String(err) }; }
     try { res.emails = readEmails_(); } catch (err) { res.emails = []; res.mailError = String(err); }
+    try { res.jobmails = readJobMails_(); } catch (err) { res.jobmails = []; res.jobmailError = String(err); }
     try { res.watch = readWatch_(); } catch (err) { res.watch = { error: String(err) }; }
     try { res.pis = readPis_(); } catch (err) { res.pis = { error: String(err) }; }
     try { res.applied = readApplied_(); } catch (err) { res.applied = []; }
@@ -112,6 +113,8 @@ function doGet(e) {
     try { out.charmDone = readCharmDone_(); } catch (err) { out.charmError = String(err.message || err); }
     try { out.ca_read = readCaIds_(); } catch (err) { out.caError = String(err.message || err); }
     try { out.gkstate = readState_(); } catch (err) { out.stateError = String(err.message || err); }
+    try { out.vocab = readVocab_(); } catch (err) { out.vocabError = String(err.message || err); }
+    try { out.practice = readPractice_(); } catch (err) { out.practiceError = String(err.message || err); }
     try { out.weekly = readWeekly_(12); } catch (err) { out.weeklyError = String(err.message || err); }
     return json_(out);
   }
@@ -153,6 +156,8 @@ function doPost(e) {
     if (b.action === 'grammar') return json_(markGrammar_(b));
     if (b.action === 'ca_read') return json_(caRead_(b));
     if (b.action === 'state') return json_(saveState_(b));
+    if (b.action === 'practice') return json_(savePractice_(b));
+    if (b.action === 'vocab') return json_(saveVocab_(b));
     if (b.action === 'weekly') return json_(saveWeekly_(b));
     if (b.action === 'charmdone') return json_(charmDone_(b));
     return json_({ ok: false, error: 'unknown action' });
@@ -185,6 +190,25 @@ function readTasks_() {
   const rows = v.slice(1).filter(r => r.some(c => String(c).trim() !== ''));
   return { sheet: sh.getName(), header: v[0], rows: rows.slice(-MAX_ROWS) };
 }
+/* ---------------- LinkedIn job-alert e-mails ---------------- */
+// In LinkedIn: Jobs > search > "Set alert" (daily, e-mail), one alert per role type. The morning run reads those alert
+// e-mails (nothing else) and adds the posts to the jobs list.
+const JOBMAIL_QUERY = '(from:jobalerts-noreply@linkedin.com OR from:jobs-noreply@linkedin.com OR from:jobs-listings@linkedin.com OR from:jobalerts@linkedin.com) newer_than:4d';
+function readJobMails_() {
+  const canon = u => 'https://www.linkedin.com/jobs/view/' + u;
+  return GmailApp.search(JOBMAIL_QUERY, 0, 15).map(t => {
+    const m = t.getMessages().pop();
+    const raw = m.getPlainBody() + ' ' + m.getBody();
+    const ids = {}; let x; const re = /linkedin\.com\/(?:comm\/)?jobs\/view\/(?:[^\s"'<>?\/]*-)?(\d{6,})/g;
+    while ((x = re.exec(raw)) !== null) ids[x[1]] = 1;
+    const body = m.getPlainBody()
+      .replace(/https?:\/\/[^\s]*linkedin\.com\/(?:comm\/)?jobs\/view\/(?:[^\s?\/]*-)?(\d{6,})[^\s]*/g, (a, id) => canon(id))
+      .replace(/https?:\/\/(?!www\.linkedin\.com\/jobs\/view\/)\S+/g, '')                          // drop every other tracking link
+      .replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').slice(0, 6000);
+    return { subject: m.getSubject(), date: m.getDate().toISOString(), body: body, links: Object.keys(ids).map(canon) };
+  });
+}
+
 function readEmails_() {
   return GmailApp.search(MAIL_QUERY, 0, 25).map(t => {
     const m = t.getMessages().pop();
@@ -1585,6 +1609,52 @@ function saveState_(b) {                 // merges top-level keys: {action:'stat
   props_().setProperty('GK_STATE', str);
   return { ok: true };
 }
+/* ---------------- Practice tracker (one JSON cell in the Practice_Data tab) ---------------- */
+function practiceSheet_() {
+  const ss = ss_(); let sh = ss.getSheetByName('Practice_Data');
+  if (sh) return sh;
+  sh = ss.insertSheet('Practice_Data');
+  sh.getRange('A1').setNumberFormat('@');
+  sh.getRange('B1').setValue('Do not edit A1: it holds the Practice page data as JSON. Saved by the Morning Brief page.');
+  return sh;
+}
+function readPractice_() {
+  const v = practiceSheet_().getRange('A1').getValue();
+  if (!v) return null;
+  try { return JSON.parse(String(v)); } catch (e) { return null; }
+}
+function savePractice_(b) {
+  const d = b.data;
+  if (!d || !Array.isArray(d.s) || !Array.isArray(d.g) || typeof d.r !== 'object') return { ok: false, error: 'bad data' };
+  const str = JSON.stringify(d);
+  if (str.length > 45000) return { ok: false, error: 'too large: download a backup and restore a trimmed copy' };
+  const lock = LockService.getScriptLock(); lock.waitLock(15000);
+  try { practiceSheet_().getRange('A1').setValue(str); } finally { lock.releaseLock(); }
+  return { ok: true };
+}
+
+function vocabSheet_() {
+  const ss = ss_(); let sh = ss.getSheetByName('Vocab_Data');
+  if (sh) return sh;
+  sh = ss.insertSheet('Vocab_Data');
+  sh.getRange('A1').setNumberFormat('@');
+  sh.getRange('B1').setValue('Do not edit A1: it holds the ids of vocabulary words marked read, as JSON.');
+  return sh;
+}
+function readVocab_() {
+  const v = vocabSheet_().getRange('A1').getValue();
+  if (!v) return null;
+  try { return JSON.parse(String(v)); } catch (e) { return null; }
+}
+function saveVocab_(b) {
+  const d = b.data;
+  if (!d || !Array.isArray(d.read)) return { ok: false, error: 'bad data' };
+  const ids = d.read.map(Number).filter(n => n >= 1 && n <= 1000);
+  const lock = LockService.getScriptLock(); lock.waitLock(15000);
+  try { vocabSheet_().getRange('A1').setValue(JSON.stringify({ upd: Number(d.upd) || Date.now(), read: ids })); } finally { lock.releaseLock(); }
+  return { ok: true };
+}
+
 const WK_HEAD = ['Week ending (Sun)', 'Day of 90', 'Went well', 'Stuck / avoided', 'Next week: one focus', 'Saved at'];
 function weeklySheet_() {
   const ss = ss_(); let sh = ss.getSheetByName(WK_TAB);
