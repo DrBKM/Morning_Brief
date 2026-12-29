@@ -11,10 +11,10 @@ on:
   workflow_dispatch:      # "Run workflow" button in the Actions tab
     inputs:
       mode:
-        description: 'full = morning brief, btst = 3:30 PM BTST / STBT check only'
+        description: "full = morning brief | btst = BTST/STBT only | watchlist = refresh only the T1 watchlist | watchlist-recheck = watchlist plus re-check all fundamentals now"
         default: 'full'
         type: choice
-        options: [full, btst]
+        options: [full, btst, watchlist, watchlist-recheck]
 
 permissions:
   contents: write
@@ -46,7 +46,7 @@ jobs:
           BRIEF_LOCAL_AREA: ${{ vars.BRIEF_LOCAL_AREA }}
           BRIEF_MODEL: ${{ vars.BRIEF_MODEL }}
           BRIEF_SEARCH_MODEL: ${{ vars.BRIEF_SEARCH_MODEL }}
-          BRIEF_MODE: ${{ (github.event.schedule == '40 9 * * 1-5' || github.event.inputs.mode == 'btst') && 'btst' || 'full' }}
+          BRIEF_MODE: ${{ github.event.schedule == '40 9 * * 1-5' && 'btst' || github.event.inputs.mode || 'full' }}
         run: python scripts/generate_briefing.py
 
       - name: Commit updated briefing.json
