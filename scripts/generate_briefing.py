@@ -1745,6 +1745,48 @@ def btst_main():
     log("[info] wrote data/briefing.json (BTST / STBT only)")
 
 
+def watch_main(recheck=False):
+    """Manual run: refresh ONLY the watchlist (prices, news, lean, fundamentals). Everything else is kept as it is.
+    recheck=True also re-checks every stock's fundamentals now, not only the new or 15-day-old ones."""
+    global FUND_DAYS, STALE_MAX
+    if not PASSPHRASE:
+        log("[error] BRIEF_PASSPHRASE is not set: the watchlist lives in the private section"); sys.exit(1)
+    try:
+        with open("data/briefing.json") as f:
+            out = json.load(f)
+    except Exception:
+        log("[error] data/briefing.json not found: run the full briefing once first"); sys.exit(1)
+    if not out.get("private"):
+        log("[error] no private section in briefing.json: run the full briefing once first"); sys.exit(1)
+    try:
+        priv = decrypt(out["private"], PASSPHRASE)
+    except Exception as ex:
+        log(f"[error] could not open the private section (wrong passphrase?): {ex}"); sys.exit(1)
+    p = fetch_private()
+    if not p or not (p.get("watch") or {}).get("rows"):
+        log("[error] could not read the watchlist from the Google Sheet: " + str(((p or {}).get("watch") or {}).get("error", "no rows")))
+        sys.exit(1)
+    stocks = step("watchlist", watchlist_update, p.get("watch"), default=[]) or []
+    log(f"[info] watchlist: {len(stocks)} stocks updated")
+    if not stocks:
+        log("[error] nothing came back from the watchlist update; the page is left unchanged"); sys.exit(1)
+    if recheck:
+        FUND_DAYS, STALE_MAX = 0, 200
+        for s in stocks:
+            if s.get("fund", "").strip():
+                s["checked"] = "2000-01-01"       # treat every stock as due
+        log("[info] fundamentals: re-checking every stock now")
+    step("fundamentals", fundamentals_update, stocks)
+    write_watch_back(stocks)
+    priv["watch"] = keep("watchlist", stocks, priv.get("watch"))
+    out["private"] = encrypt(priv, PASSPHRASE)
+    out["watch_updated"] = datetime.now(timezone.utc).isoformat()
+    out["kept"] = KEPT
+    with open("data/briefing.json", "w") as f:
+        json.dump(out, f, indent=1, ensure_ascii=False)
+    log("[info] wrote data/briefing.json (watchlist only)")
+
+
 def main():
     if not API_KEY:
         log("[error] ANTHROPIC_API_KEY is not set"); sys.exit(1)
@@ -1917,9 +1959,13 @@ def main():
 
 
 if __name__ == "__main__":
-    if (os.environ.get("BRIEF_MODE") or "").lower() == "btst":
+    _mode = (os.environ.get("BRIEF_MODE") or "").lower()
+    if _mode in ("btst", "watchlist", "watchlist-recheck"):
         if not API_KEY:
             log("[error] ANTHROPIC_API_KEY is not set"); sys.exit(1)
-        btst_main()
+        if _mode == "btst":
+            btst_main()
+        else:
+            watch_main(recheck=(_mode == "watchlist-recheck"))
     else:
         main()

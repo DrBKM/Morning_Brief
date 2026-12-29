@@ -299,6 +299,12 @@
   .unlockbar button{background:var(--amber); border:none; color:#181205; font-weight:600; padding:7px 14px; border-radius:4px; cursor:pointer; font-size:12px;}
   .tv{height:190px; margin-top:10px;}
   .tblwrap{overflow-x:auto;}
+  .wtools{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:8px 0 10px; font-size:12.5px; color:var(--muted);}
+  .wtools input,.wtools select,.wtools button{background:var(--bg); border:1px solid var(--border); color:var(--ink); padding:6px 9px; border-radius:6px; font:inherit;}
+  .wtools button{cursor:pointer;} .wtools button:hover{border-color:var(--amber); color:var(--amber);}
+  .wtools input{min-width:190px;} .wtools label{display:flex; gap:5px; align-items:center;}
+  .wtbl th[data-k]{cursor:pointer; user-select:none; white-space:nowrap;} .wtbl th[data-k]:hover{color:var(--amber);}
+  .wtbl th.srt{color:var(--amber);}
   .wtbl{width:100%; border-collapse:collapse; font-size:13px;}
   .wtbl th{text-align:left; color:var(--muted); font-weight:600; font-size:11.5px; text-transform:uppercase; letter-spacing:.04em;
     padding:8px 8px; border-bottom:1px solid var(--border); white-space:nowrap;}
@@ -685,8 +691,17 @@
     <h2>T1 · My Watchlist — FFA_TIE <span class="tag manual" id="tagWatch">private</span></h2>
     <p class="sub">From your Google Sheet. Fundamentals come from Screener.in and are re-checked every 15 days (new stocks the next morning). Prices are last close; news is from the last 3 days, summarised by Claude.
       The lean is a news-based note, not advice. It is also written into the sheet's News and Action columns (only in empty cells or old 🤖 notes).</p>
+    <div class="wtools" id="wTools">
+      <input id="wQ" type="search" placeholder="Search stock or note…" aria-label="Search the watchlist">
+      <label>Sort <select id="wSort" aria-label="Sort by">
+        <option value="sheet">Sheet order</option><option value="name">Stock name</option><option value="why">ROE / ROCE (Why)</option><option value="fund">Fundamentals verdict</option>
+        <option value="pe">P/E</option><option value="close">Last close</option><option value="pct">Day change %</option><option value="tone">News tone</option><option value="lean">Lean</option></select></label>
+      <button type="button" id="wDir" title="Switch between high-to-low and low-to-high">High → Low ▼</button>
+      <label>Show <select id="wFil" aria-label="Filter"><option value="">All</option><option value="3">Strong fundamentals</option><option value="2">Good, caution</option><option value="1">Weak</option><option value="up">Up today</option><option value="down">Down today</option><option value="good">Good news</option><option value="bad">Bad news</option></select></label>
+      <button type="button" id="wReset">Reset</button><span class="m" id="wCount"></span>
+    </div>
     <div class="tblwrap"><table class="wtbl" id="watchTbl">
-      <thead><tr><th>Stock</th><th>Why</th><th>Fundamentals</th><th>Last close</th><th>News</th><th>Lean</th></tr></thead>
+      <thead><tr><th data-k="name">Stock</th><th data-k="why">Why</th><th data-k="fund">Fundamentals</th><th data-k="close">Last close</th><th data-k="tone">News</th><th data-k="lean">Lean</th></tr></thead>
       <tbody><tr><td colspan="6" class="empty">Unlock with your passphrase (bar at the top).</td></tr></tbody>
     </table></div>
   </section>
@@ -1438,13 +1453,40 @@ function candles(box,id,q){              // 3-month daily candlesticks (green: c
     <div class="spark-lbl"><span>${esc(q.dates[0])}</span><span>low ${fmt(lo)} · high ${fmt(hi)}</span><span>${esc(q.dates[n-1])}</span></div>`;
 }
 
-// ---------- watchlist table ----------
-function renderWatch(list){
-  const tb=document.querySelector('#watchTbl tbody');
-  document.getElementById('tagWatch').textContent='unlocked · '+list.length+' stocks';
-  if(!list.length){ tb.innerHTML='<tr><td colspan="6" class="empty">No watchlist data in this morning\'s run (check the FFA_TIE tab name).</td></tr>'; return; }
+// ---------- watchlist table (sortable, filterable) ----------
+let WL=[], WSORT=(()=>{ try{ return JSON.parse(localStorage.getItem('wlSort'))||{}; }catch(e){ return {}; } })();
+WSORT=Object.assign({k:'sheet',desc:true,fil:'',q:''},WSORT);
+const WNUM=t=>{ const m=String(t||'').replace(/,/g,'').match(/-?\d+(\.\d+)?/); return m?parseFloat(m[0]):null; };
+const WKEY={
+  sheet:s=>s._i, name:s=>String(s.stock||'').toLowerCase(),
+  why:s=>WNUM(s.why_sheet),
+  fund:s=>{ const f=String(s.fund||''); return f.startsWith('✅')?3:f.startsWith('🟡')?2:f.startsWith('🔴')?1:null; },
+  pe:s=>{ const m=String(s.fund||'').match(/P\/E\s*(-?\d+(\.\d+)?)/i); return m?parseFloat(m[1]):null; },
+  close:s=>s.quote?Number(s.quote.close):null, pct:s=>s.quote?Number(s.quote.pct):null,
+  tone:s=>({good:3,mixed:2,bad:1})[s.tone]||null,
+  lean:s=>{ const l=String(s.lean||'').toLowerCase(); return l.startsWith('buy')?5:l.startsWith('hold')?4:l.startsWith('watch')?3:l.startsWith('reduce')?2:l.startsWith('avoid')?1:null; }
+};
+const WTEXT={name:1};                       // text columns sort A–Z when "ascending"
+function wSave(){ try{ localStorage.setItem('wlSort',JSON.stringify(WSORT)); }catch(e){} }
+function drawWatch(){
+  const tb=document.querySelector('#watchTbl tbody'), f=WSORT.fil, q=WSORT.q.trim().toLowerCase(), k=WSORT.k;
+  let L=WL.filter(s=>{
+    if(q && !(`${s.stock} ${s.nse} ${s.why_sheet} ${s.fund} ${s.news} ${s.lean} ${s.lean_why}`.toLowerCase().includes(q))) return false;
+    if(f==='3'||f==='2'||f==='1') return WKEY.fund(s)===+f;
+    if(f==='up') return s.quote && s.quote.pct>0; if(f==='down') return s.quote && s.quote.pct<0;
+    if(f==='good'||f==='bad') return s.tone===f;
+    return true; });
+  const get=WKEY[k]||WKEY.sheet, dir=(k==='sheet')?1:(WSORT.desc?-1:1);
+  L=L.slice().sort((a,b)=>{ const x=get(a), y=get(b);
+    if(x==null&&y==null) return a._i-b._i; if(x==null) return 1; if(y==null) return -1;   // blanks always last
+    const c=typeof x==='string'?x.localeCompare(y):x-y; return c? c*dir : a._i-b._i; });
+  document.getElementById('wCount').textContent=`${L.length} of ${WL.length} shown`;
+  document.getElementById('wSort').value=k; document.getElementById('wFil').value=f; document.getElementById('wQ').value=WSORT.q;
+  const d=document.getElementById('wDir'); d.textContent=WTEXT[k]?(WSORT.desc?'Z → A ▼':'A → Z ▲'):(WSORT.desc?'High → Low ▼':'Low → High ▲'); d.disabled=k==='sheet';
+  document.querySelectorAll('#watchTbl th[data-k]').forEach(th=>{ const on=th.dataset.k===k; th.classList.toggle('srt',on); th.dataset.arrow=''; th.textContent=th.textContent.replace(/ [▲▼]$/,'')+(on?(WSORT.desc?' ▼':' ▲'):''); });
+  if(!L.length){ tb.innerHTML='<tr><td colspan="6" class="empty">No stock matches this filter.</td></tr>'; return; }
   const tone={good:'go',bad:'hot',mixed:'amb'};
-  tb.innerHTML=list.map(s=>{
+  tb.innerHTML=L.map(s=>{
     const q=s.quote, tv=s.nse?'https://www.tradingview.com/chart/?symbol=NSE%3A'+encodeURIComponent(s.nse):'';
     const px=q?`${Number(q.close).toLocaleString('en-IN')}<br><span class="${q.chg>=0?'up':'down'}">${q.pct>=0?'+':''}${q.pct}%</span>`:'—';
     return `<tr><td>${tv?`<a href="${tv}" target="_blank" rel="noopener"><b>${esc(s.stock)}</b></a>`:`<b>${esc(s.stock)}</b>`}<div class="m">${esc(s.nse)}</div></td>
@@ -1453,6 +1495,25 @@ function renderWatch(list){
       <td><b>${esc(s.lean)}</b><div class="m">${esc(s.lean_why)}</div></td></tr>`;
   }).join('');
 }
+function renderWatch(list){
+  const tb=document.querySelector('#watchTbl tbody');
+  document.getElementById('tagWatch').textContent='unlocked · '+list.length+' stocks';
+  if(!list.length){ tb.innerHTML='<tr><td colspan="6" class="empty">No watchlist data in this morning\'s run (check the FFA_TIE tab name).</td></tr>'; return; }
+  WL=list.map((s,i)=>Object.assign({_i:i},s)); drawWatch();
+}
+document.getElementById('wTools').addEventListener('input',e=>{ if(e.target.id==='wQ'){ WSORT.q=e.target.value; wSave(); if(WL.length) drawWatch(); } });
+document.getElementById('wTools').addEventListener('change',e=>{
+  if(e.target.id==='wSort'){ WSORT.k=e.target.value; WSORT.desc=!WTEXT[WSORT.k]; }
+  if(e.target.id==='wFil') WSORT.fil=e.target.value;
+  wSave(); if(WL.length) drawWatch(); });
+document.getElementById('wTools').addEventListener('click',e=>{
+  if(e.target.id==='wDir'){ WSORT.desc=!WSORT.desc; }
+  else if(e.target.id==='wReset'){ WSORT={k:'sheet',desc:true,fil:'',q:''}; }
+  else return; wSave(); if(WL.length) drawWatch(); });
+document.querySelector('#watchTbl thead').addEventListener('click',e=>{
+  const th=e.target.closest('th[data-k]'); if(!th||!WL.length) return;
+  if(WSORT.k===th.dataset.k) WSORT.desc=!WSORT.desc; else { WSORT.k=th.dataset.k; WSORT.desc=!WTEXT[WSORT.k]; }
+  wSave(); drawWatch(); });
 
 // ---------- trade journal (Google Sheet via Apps Script) ----------
 let JR={}, JROWS=[], TCK=[0,0,0,0,0,0];
