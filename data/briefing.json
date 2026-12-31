@@ -3394,34 +3394,32 @@
   "verdict": {
    "nifty": "No trade / stay flat",
    "banknifty": "No trade / stay flat",
-   "confidence": "Low",
-   "why": "The script's index levels conflict with the latest reported closes, the dollar and US rate-hike pricing are hawkish, FIIs were net sellers, and no clear overnight trigger was found, so a conservative stay-flat call is the safer read."
+   "confidence": "Medium",
+   "why": "Nifty closed up 0.92% at 25309.90, but Wall Street fell, the Fed minutes were hawkish, crude is swinging on Iran headlines, and the close figures and Gift Nifty indication do not reconcile, so the overnight gap is unclear."
   },
   "macro": [
-   "Dollar near a 22-month high and on track for its biggest annual gain since 2015, with markets pricing at least two more US rate hikes next year (Reuters via Sana/BDNews).",
-   "ET headlines report US stocks fell over 1% on Fed minutes that signalled more rate hikes, and CNBC reports core US inflation at a three-year high, so the overnight US tone is a headwind.",
-   "Brent was about 88.6 and US crude about 78.5 in the Asian session, and softer oil supported Indian equities, but crude also has Hormuz shipping risk and a large US inventory build behind it (Reuters/Yahoo Finance). The script's crude figure of 84.39 does not match these sources, so treat it as unverified.",
-   "The rupee was near a one-month low around 93.65 per the dollar, and India's 10-year bond rallied as oil retreated, a mixed signal for the currency and rates.",
-   "Cash-market flows on 30-Dec-2026: DIIs net bought about 2,479 cr while FPIs net sold about 369 cr, so domestic money is cushioning the index without a clear FII reversal."
+   "Wall Street closed lower on AI-growth doubts and rising yields, and Dow, S&P 500 and Nasdaq all fell about 1% on Wednesday; US futures were also reported slightly lower in the Thursday pre-open.",
+   "Fed minutes were hawkish: a solid majority of officials saw a need for further rate hikes in 2027, and core inflation reached a three-year high, so rate-sensitive risk stays exposed.",
+   "Crude is volatile: WTI fell about 3% to 76.36 on Wednesday after a US inventory build, then jumped roughly 5.6% early Thursday on reports of possible US strikes on Iran. The script's crude print (89.99, +3.4%) does not match these reported levels, so treat oil as unresolved.",
+   "The dollar index was near 107 and the yen was near 162 per dollar, which keeps imported-inflation and FX pressure on India. Indian bonds had their worst year since 2022 on the oil shock and rate hikes.",
+   "Flows were supportive: FII/FPI net bought 1492.62 cr and DII net bought 1282.5 cr on 31-Dec, a mildly constructive signal that does not offset the global risk-off tone."
   ],
   "micro": [
-   "Reported 30-Dec closes (Univest recaps): Nifty 25,078.65 (-0.78%), Bank Nifty 62,653.45 (-0.31%), Sensex 81,546.42 (-0.77%). The script shows Nifty 25,274.85 and Sensex 82,181.98, which look like earlier sessions. The script's Nifty options spot (25,078.65) matches the reported close, so the feed looks inconsistent and should be checked before any trade.",
-   "Bank Nifty's script close of 62,849.75 (-0.86%) matches the 29-Dec session per Multibagg, so its move is from an earlier day. Financials were weak on 30 Dec: Nifty Financial Services -1.46%, HDFC Bank -2.23%, ICICI Bank -1.83%, SBI -1.23%.",
-   "Expiry calendar: Sensex weekly expires today (31 Dec); the Nifty weekly and Bank Nifty monthly expired on 29 Dec, and the next Nifty weekly is 5 Jan. Fresh series with thinner positions can add intraday noise.",
-   "Nifty options (script): PCR 0.53 with call OI added far more than put OI, call wall 25,500, max pain 25,250, put wall 24,000. Bank Nifty PCR 0.89, call wall 65,000, put wall 63,000. Both show overhead resistance and a bearish-leaning tilt.",
-   "Stock-specific weakness dominated: Suzlon hit a 52-week low, Zee fell 6.57%, Voltas fell 3.22%, and TCS fell 1.55%. ONGC rose 1.64%, but it is exposed to the same softer-oil trend that is hurting the index."
+   "Nifty closed at 25309.90 (+0.92%) and Sensex at 82249.19 (+0.86%), with midcaps up 0.6% and smallcaps up 0.2%, so breadth was positive but the rally was led by heavyweights, metals, autos and financials.",
+   "Nifty and Sensex both finished 2026 with their first annual loss in 11 years, so the year-end bounce is a relief rally rather than a trend confirmation.",
+   "Nifty options: PCR 0.77, max pain 25250 (below spot), call wall 26500, put wall 24000, and a large put OI addition (+544647) against a call OI reduction (-205693). The put build supports the downside, but the spot sits above max pain, which gives no clear pin signal for tomorrow.",
+   "Bank Nifty options: PCR 0.89, max pain 63500 (above spot 62959.55), call wall 65000, put wall 63000. Spot is near the put wall and below max pain, so the setup is balanced rather than directional.",
+   "Tomorrow, 1 January 2027, is a normal NSE/BSE trading day, but US markets are closed for New Year's Day, so an overnight position would be exposed to a single Indian session of gap risk without US cash-market confirmation."
   ],
   "stocks": [],
   "risks": [
-   "Source conflict: the script's index, Bank Nifty and commodity figures do not match the reported 30-Dec closes, and the gold and silver values look like unit or feed errors, so the signal itself is unreliable.",
-   "Timing gap: at 02:16 AM IST the Thursday session has not yet happened, and I could not verify any afternoon 31-Dec news or a GIFT Nifty level. Overnight gap risk is high without that.",
-   "Hawkish US backdrop: Fed-minutes rate-hike signals, a strong dollar, and US stock weakness could push Asia lower at the open.",
-   "Oil whipsaw: Hormuz tanker attacks and a surprise US inventory build can reverse crude sharply, which hits India through the rupee and bond yields.",
-   "Persistent FPI selling and a weak rupee near 93.65 could keep pressure on large-cap financials, while DII buying may only partly offset it.",
-   "Thin holiday liquidity and the Sensex expiry can produce sharp intraday swings and false breakouts near the 25,500 call wall and the 25,000 area.",
-   "Cyberattacks on tech and AI-linked stocks, plus the Yes Bank SMBC deal headline, are event risks for IT and private banks that could gap either way."
+   "Iran and oil headlines: a US strike on Iran could spike crude and hit India's rate and currency outlook at the open.",
+   "Hawkish Fed and rising US yields: the AI-led sell-off could resume when US trading restarts on Monday, 4 January, with a possible gap at the Indian open.",
+   "Data conflicts: the script's crude and Bank Nifty figures, and the Gift Nifty indication (its cited prior close of 25204.50 does not match the 25078.65 close), could not be fully reconciled, so the overnight direction is uncertain.",
+   "Thin New Year liquidity: the session is open but global markets are closed, so price moves can be sharper on low volume and option pinning around the 25000 level may fail.",
+   "Policy and event risk: the SEBI and new-year regulatory changes and any Indian bond-yield moves could shift sentiment at the open."
   ],
-  "time": "2026-12-31 02:16"
+  "time": "2026-12-31 22:58"
  },
  "kept": [
   "events",
