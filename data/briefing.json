@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-30T09:44:01.856592+00:00",
+ "generated_at": "2026-12-31T09:45:09.853766+00:00",
  "local_area": "Purulia, West Bengal",
  "indices": {
   "sensex": {
-   "close": 81615.65,
-   "date": "Wed 30 Dec",
-   "chg": -566.33,
-   "pct": -0.69,
+   "close": 81965.29,
+   "date": "Thu 31 Dec",
+   "chg": 418.87,
+   "pct": 0.51,
    "hist": [
     72480.29,
     71909.7,
@@ -68,7 +68,8 @@
     82179.2,
     82519.08,
     82181.98,
-    81615.65
+    81546.42,
+    81965.29
    ],
    "dates": [
     "30 Sep",
@@ -131,7 +132,8 @@
     "24 Dec",
     "28 Dec",
     "29 Dec",
-    "30 Dec"
+    "30 Dec",
+    "31 Dec"
    ],
    "o": [
     72441.15,
@@ -194,7 +196,8 @@
     82990.57,
     82198.13,
     82689.33,
-    82376.35
+    82376.35,
+    81750.93
    ],
    "h": [
     73062.23,
@@ -257,7 +260,8 @@
     82998.66,
     82570.64,
     82747.95,
-    82940.27
+    82940.27,
+    82116.86
    ],
    "l": [
     72366.44,
@@ -320,14 +324,15 @@
     82102.55,
     81864.4,
     81795.52,
-    81577.31
+    81465.57,
+    81465.63
    ]
   },
   "nifty": {
-   "close": 25053.0,
-   "date": "Wed 30 Dec",
-   "chg": -221.85,
-   "pct": -0.88,
+   "close": 25251.45,
+   "date": "Thu 31 Dec",
+   "chg": 172.8,
+   "pct": 0.69,
    "hist": [
     22620.45,
     22421.95,
@@ -389,7 +394,8 @@
     25280.4,
     25390.65,
     25274.85,
-    25053.0
+    25078.65,
+    25251.45
    ],
    "dates": [
     "30 Sep",
@@ -452,7 +458,8 @@
     "24 Dec",
     "28 Dec",
     "29 Dec",
-    "30 Dec"
+    "30 Dec",
+    "31 Dec"
    ],
    "o": [
     22665.0,
@@ -515,7 +522,8 @@
     25490.45,
     25280.8,
     25401.3,
-    25322.3
+    25322.3,
+    25113.45
    ],
    "h": [
     22809.35,
@@ -578,7 +586,8 @@
     25496.25,
     25390.65,
     25428.95,
-    25496.3
+    25496.3,
+    25251.7
    ],
    "l": [
     22595.2,
@@ -641,506 +650,507 @@
     25253.0,
     25163.55,
     25141.8,
-    25027.25
+    25027.25,
+    25045.1
    ]
   },
   "banknifty": {
-   "close": 62486.65,
-   "date": "Wed 30 Dec",
-   "chg": -363.1,
-   "pct": -0.58
+   "close": 62844.45,
+   "date": "Thu 31 Dec",
+   "chg": 191.0,
+   "pct": 0.3
   }
  },
  "derivs": {
   "nifty": {
    "symbol": "NIFTY",
    "expiry": "05-Jan-2027",
-   "spot": 25057.35,
-   "time": "30-Dec-2026 15:13:19",
-   "atm": 25050.0,
-   "pcr": 0.52,
-   "max_pain": 25200.0,
-   "res": 25500.0,
+   "spot": 25248.85,
+   "time": "31-Dec-2026 15:15:46",
+   "atm": 25250.0,
+   "pcr": 0.76,
+   "max_pain": 25250.0,
+   "res": 26500.0,
    "sup": 24000.0,
-   "chg_call": 1553720,
-   "chg_put": 501541,
+   "chg_call": -170442,
+   "chg_put": 545283,
    "strikes": [
     {
-     "k": 24450.0,
-     "coi": 28,
-     "cchg": 21,
-     "poi": 16439,
-     "pchg": 9912
-    },
-    {
-     "k": 24500.0,
-     "coi": 3818,
-     "cchg": 951,
-     "poi": 89496,
-     "pchg": 11965
-    },
-    {
-     "k": 24550.0,
-     "coi": 373,
-     "cchg": 10,
-     "poi": 17853,
-     "pchg": 7159
-    },
-    {
-     "k": 24600.0,
-     "coi": 913,
-     "cchg": 640,
-     "poi": 81766,
-     "pchg": 34408
-    },
-    {
      "k": 24650.0,
-     "coi": 253,
-     "cchg": 242,
-     "poi": 22830,
-     "pchg": 9651
+     "coi": 382,
+     "cchg": 187,
+     "poi": 37815,
+     "pchg": 16130
     },
     {
      "k": 24700.0,
-     "coi": 1857,
-     "cchg": 373,
-     "poi": 74211,
-     "pchg": 14349
+     "coi": 2174,
+     "cchg": 383,
+     "poi": 81039,
+     "pchg": 9041
     },
     {
      "k": 24750.0,
-     "coi": 697,
-     "cchg": 674,
-     "poi": 22012,
-     "pchg": 10507
+     "coi": 1200,
+     "cchg": 620,
+     "poi": 33442,
+     "pchg": 12743
     },
     {
      "k": 24800.0,
-     "coi": 5019,
-     "cchg": 2667,
-     "poi": 71635,
-     "pchg": 19632
+     "coi": 5323,
+     "cchg": 626,
+     "poi": 85429,
+     "pchg": 21773
     },
     {
      "k": 24850.0,
-     "coi": 1130,
-     "cchg": 822,
-     "poi": 21354,
-     "pchg": 9636
+     "coi": 1809,
+     "cchg": 959,
+     "poi": 37049,
+     "pchg": 17263
     },
     {
      "k": 24900.0,
-     "coi": 5830,
-     "cchg": 3186,
-     "poi": 65440,
-     "pchg": 18708
+     "coi": 4975,
+     "cchg": 350,
+     "poi": 77705,
+     "pchg": 19994
     },
     {
      "k": 24950.0,
-     "coi": 3228,
-     "cchg": 2608,
-     "poi": 27904,
-     "pchg": 18912
+     "coi": 3057,
+     "cchg": 624,
+     "poi": 34544,
+     "pchg": 14808
     },
     {
      "k": 25000.0,
-     "coi": 39355,
-     "cchg": 26562,
-     "poi": 86791,
-     "pchg": 28262
+     "coi": 32594,
+     "cchg": 339,
+     "poi": 131689,
+     "pchg": 57073
     },
     {
      "k": 25050.0,
-     "coi": 18012,
-     "cchg": 16945,
-     "poi": 36503,
-     "pchg": 26074
+     "coi": 10660,
+     "cchg": -2228,
+     "poi": 62842,
+     "pchg": 37875
     },
     {
      "k": 25100.0,
-     "coi": 68099,
-     "cchg": 55452,
-     "poi": 69770,
-     "pchg": 30952
+     "coi": 48958,
+     "cchg": -11335,
+     "poi": 127767,
+     "pchg": 60926
     },
     {
      "k": 25150.0,
-     "coi": 47042,
-     "cchg": 40384,
-     "poi": 23797,
-     "pchg": 10860
+     "coi": 30381,
+     "cchg": -9908,
+     "poi": 74895,
+     "pchg": 54720
     },
     {
      "k": 25200.0,
-     "coi": 143466,
-     "cchg": 87442,
-     "poi": 100148,
-     "pchg": 26663
+     "coi": 128715,
+     "cchg": 7026,
+     "poi": 140381,
+     "pchg": 49311
     },
     {
      "k": 25250.0,
-     "coi": 70636,
-     "cchg": 51266,
-     "poi": 27186,
-     "pchg": 7086
+     "coi": 66727,
+     "cchg": 10355,
+     "poi": 44030,
+     "pchg": 20648
     },
     {
      "k": 25300.0,
-     "coi": 169805,
-     "cchg": 103787,
-     "poi": 60755,
-     "pchg": 11257
+     "coi": 108206,
+     "cchg": -40193,
+     "poi": 56783,
+     "pchg": 1103
     },
     {
      "k": 25350.0,
-     "coi": 91491,
-     "cchg": 69027,
-     "poi": 19126,
-     "pchg": 7598
+     "coi": 56347,
+     "cchg": -24327,
+     "poi": 16679,
+     "pchg": -904
     },
     {
      "k": 25400.0,
-     "coi": 164185,
-     "cchg": 92971,
-     "poi": 62573,
-     "pchg": 26713
+     "coi": 118870,
+     "cchg": -21814,
+     "poi": 49040,
+     "pchg": -8305
     },
     {
      "k": 25450.0,
-     "coi": 94546,
-     "cchg": 54830,
-     "poi": 15115,
-     "pchg": 2461
+     "coi": 73285,
+     "cchg": -8465,
+     "poi": 11910,
+     "pchg": -2288
     },
     {
      "k": 25500.0,
-     "coi": 223610,
-     "cchg": 128484,
-     "poi": 54909,
-     "pchg": 11448
+     "coi": 195158,
+     "cchg": -2745,
+     "poi": 44292,
+     "pchg": -5807
     },
     {
      "k": 25550.0,
-     "coi": 54046,
-     "cchg": 31504,
-     "poi": 7604,
-     "pchg": 4825
+     "coi": 46318,
+     "cchg": -4487,
+     "poi": 5288,
+     "pchg": -914
     },
     {
      "k": 25600.0,
-     "coi": 133819,
-     "cchg": 70336,
-     "poi": 17327,
-     "pchg": 3781
+     "coi": 141513,
+     "cchg": 19174,
+     "poi": 14376,
+     "pchg": -2253
     },
     {
      "k": 25650.0,
-     "coi": 53435,
-     "cchg": 37172,
-     "poi": 2089,
-     "pchg": 1068
+     "coi": 51463,
+     "cchg": 6466,
+     "poi": 1826,
+     "pchg": -78
+    },
+    {
+     "k": 25700.0,
+     "coi": 119698,
+     "cchg": 11702,
+     "poi": 6361,
+     "pchg": -1814
+    },
+    {
+     "k": 25750.0,
+     "coi": 54392,
+     "cchg": 10851,
+     "poi": 1425,
+     "pchg": -218
+    },
+    {
+     "k": 25800.0,
+     "coi": 109539,
+     "cchg": -3155,
+     "poi": 11712,
+     "pchg": -627
+    },
+    {
+     "k": 25850.0,
+     "coi": 36687,
+     "cchg": -15727,
+     "poi": 992,
+     "pchg": -27
     }
    ]
   },
   "banknifty": {
    "symbol": "BANKNIFTY",
    "expiry": "25-Jan-2027",
-   "spot": 62495.85,
-   "time": "30-Dec-2026 15:13:10",
-   "atm": 62500.0,
-   "pcr": 0.89,
-   "max_pain": 63400.0,
+   "spot": 62840.55,
+   "time": "31-Dec-2026 15:15:18",
+   "atm": 62800.0,
+   "pcr": 0.9,
+   "max_pain": 63300.0,
    "res": 65000.0,
    "sup": 63000.0,
-   "chg_call": 72324,
-   "chg_put": 56145,
+   "chg_call": 11034,
+   "chg_put": 12959,
    "strikes": [
     {
-     "k": 61300.0,
-     "coi": 14,
-     "cchg": -6,
-     "poi": 498,
-     "pchg": 135
-    },
-    {
-     "k": 61400.0,
-     "coi": 18,
-     "cchg": 3,
-     "poi": 452,
-     "pchg": 63
-    },
-    {
-     "k": 61500.0,
-     "coi": 440,
-     "cchg": 61,
-     "poi": 6945,
-     "pchg": 1899
-    },
-    {
      "k": 61600.0,
-     "coi": 74,
-     "cchg": -16,
-     "poi": 754,
-     "pchg": 311
+     "coi": 61,
+     "cchg": -10,
+     "poi": 728,
+     "pchg": 2
     },
     {
      "k": 61700.0,
-     "coi": 31,
-     "cchg": 14,
-     "poi": 510,
-     "pchg": 162
-    },
-    {
-     "k": 61800.0,
-     "coi": 174,
-     "cchg": -17,
-     "poi": 734,
-     "pchg": 185
-    },
-    {
-     "k": 61900.0,
-     "coi": 60,
-     "cchg": 31,
-     "poi": 675,
-     "pchg": 228
-    },
-    {
-     "k": 62000.0,
-     "coi": 5601,
-     "cchg": 317,
-     "poi": 14353,
-     "pchg": 848
-    },
-    {
-     "k": 62100.0,
-     "coi": 400,
-     "cchg": 263,
-     "poi": 788,
+     "coi": 27,
+     "cchg": 2,
+     "poi": 707,
      "pchg": 178
     },
     {
+     "k": 61800.0,
+     "coi": 165,
+     "cchg": -8,
+     "poi": 969,
+     "pchg": 193
+    },
+    {
+     "k": 61900.0,
+     "coi": 55,
+     "cchg": -5,
+     "poi": 757,
+     "pchg": 99
+    },
+    {
+     "k": 62000.0,
+     "coi": 5806,
+     "cchg": 246,
+     "poi": 15634,
+     "pchg": 1634
+    },
+    {
+     "k": 62100.0,
+     "coi": 402,
+     "cchg": 15,
+     "poi": 1137,
+     "pchg": 408
+    },
+    {
      "k": 62200.0,
-     "coi": 150,
-     "cchg": 49,
-     "poi": 1010,
-     "pchg": 656
+     "coi": 326,
+     "cchg": 179,
+     "poi": 1246,
+     "pchg": 257
     },
     {
      "k": 62300.0,
-     "coi": 168,
-     "cchg": 112,
-     "poi": 989,
-     "pchg": 577
+     "coi": 615,
+     "cchg": 473,
+     "poi": 1970,
+     "pchg": 1067
     },
     {
      "k": 62400.0,
-     "coi": 604,
-     "cchg": 462,
-     "poi": 2070,
-     "pchg": 1550
+     "coi": 967,
+     "cchg": 500,
+     "poi": 2719,
+     "pchg": 1071
     },
     {
      "k": 62500.0,
-     "coi": 5582,
-     "cchg": 1856,
-     "poi": 8972,
-     "pchg": 1073
+     "coi": 7614,
+     "cchg": 2450,
+     "poi": 9313,
+     "pchg": 571
     },
     {
      "k": 62600.0,
-     "coi": 1595,
-     "cchg": 680,
-     "poi": 1603,
-     "pchg": 520
+     "coi": 1801,
+     "cchg": 135,
+     "poi": 2255,
+     "pchg": 514
     },
     {
      "k": 62700.0,
-     "coi": 1578,
-     "cchg": 522,
-     "poi": 1517,
-     "pchg": 570
+     "coi": 1994,
+     "cchg": 607,
+     "poi": 2507,
+     "pchg": 1198
     },
     {
      "k": 62800.0,
-     "coi": 2694,
-     "cchg": 925,
-     "poi": 1988,
-     "pchg": 873
+     "coi": 3359,
+     "cchg": 671,
+     "poi": 2403,
+     "pchg": 463
     },
     {
      "k": 62900.0,
-     "coi": 2158,
-     "cchg": 1262,
-     "poi": 2245,
-     "pchg": 1623
+     "coi": 2112,
+     "cchg": -54,
+     "poi": 2072,
+     "pchg": -161
     },
     {
      "k": 63000.0,
-     "coi": 30050,
-     "cchg": 7372,
-     "poi": 28100,
-     "pchg": 5833
+     "coi": 29323,
+     "cchg": -196,
+     "poi": 27200,
+     "pchg": -758
     },
     {
      "k": 63100.0,
-     "coi": 2970,
-     "cchg": 1294,
-     "poi": 2377,
-     "pchg": 363
+     "coi": 2678,
+     "cchg": -230,
+     "poi": 2028,
+     "pchg": -521
     },
     {
      "k": 63200.0,
-     "coi": 5056,
-     "cchg": 3007,
-     "poi": 2626,
-     "pchg": 1645
+     "coi": 3768,
+     "cchg": -970,
+     "poi": 2115,
+     "pchg": -443
     },
     {
      "k": 63300.0,
-     "coi": 4254,
-     "cchg": 1872,
-     "poi": 2408,
-     "pchg": 1525
+     "coi": 4035,
+     "cchg": 24,
+     "poi": 2761,
+     "pchg": 491
     },
     {
      "k": 63400.0,
-     "coi": 2492,
-     "cchg": 863,
-     "poi": 1175,
-     "pchg": 534
+     "coi": 2429,
+     "cchg": -13,
+     "poi": 1116,
+     "pchg": -6
     },
     {
      "k": 63500.0,
-     "coi": 20748,
-     "cchg": 7577,
-     "poi": 14826,
-     "pchg": 3793
+     "coi": 18304,
+     "cchg": -2148,
+     "poi": 14169,
+     "pchg": -468
     },
     {
      "k": 63600.0,
-     "coi": 2427,
-     "cchg": 1465,
-     "poi": 1023,
-     "pchg": 590
+     "coi": 2363,
+     "cchg": 62,
+     "poi": 1133,
+     "pchg": 90
     },
     {
      "k": 63700.0,
-     "coi": 1968,
-     "cchg": 1270,
-     "poi": 1162,
-     "pchg": 787
+     "coi": 1943,
+     "cchg": 164,
+     "poi": 1098,
+     "pchg": -6
+    },
+    {
+     "k": 63800.0,
+     "coi": 2418,
+     "cchg": 194,
+     "poi": 895,
+     "pchg": -11
+    },
+    {
+     "k": 63900.0,
+     "coi": 1489,
+     "cchg": -97,
+     "poi": 860,
+     "pchg": 28
+    },
+    {
+     "k": 64000.0,
+     "coi": 22967,
+     "cchg": 1244,
+     "poi": 9901,
+     "pchg": -314
     }
    ]
   },
   "participants": {
-   "date": "Tue 29 Dec 2026",
-   "prev": "Mon 28 Dec",
+   "date": "Wed 30 Dec 2026",
+   "prev": "Tue 29 Dec",
    "rows": [
     {
      "who": "FII",
      "seg": "Index Futures",
-     "bull": 32416.0,
-     "bear": 117633.0,
-     "net": -85217.0,
-     "chg": 30786.0,
+     "bull": 34773.0,
+     "bear": 125386.0,
+     "net": -90613.0,
+     "chg": -5396.0,
      "label": "Strong Bearish",
-     "ratio": 0.216
+     "ratio": 0.217
     },
     {
      "who": "FII",
      "seg": "Index Options",
-     "bull": 596617.0,
-     "bear": 1086226.0,
-     "net": -489609.0,
-     "chg": -81226.0,
+     "bull": 777062.0,
+     "bear": 1368987.0,
+     "net": -591925.0,
+     "chg": -102316.0,
      "label": "Medium Bearish",
-     "ratio": 0.355
+     "ratio": 0.362
     },
     {
      "who": "DII",
      "seg": "Index Futures",
-     "bull": 35577.0,
+     "bull": 36536.0,
      "bear": 28653.0,
-     "net": 6924.0,
-     "chg": -7185.0,
+     "net": 7883.0,
+     "chg": 959.0,
      "label": "Mild Bullish",
-     "ratio": 0.554
+     "ratio": 0.56
     },
     {
      "who": "DII",
      "seg": "Index Options",
-     "bull": 2263.0,
-     "bear": 43786.0,
-     "net": -41523.0,
-     "chg": 5596.0,
+     "bull": 8136.0,
+     "bear": 44919.0,
+     "net": -36783.0,
+     "chg": 4740.0,
      "label": "Strong Bearish",
-     "ratio": 0.049
+     "ratio": 0.153
     },
     {
      "who": "Pro",
      "seg": "Index Futures",
-     "bull": 17517.0,
-     "bear": 49621.0,
-     "net": -32104.0,
-     "chg": -13614.0,
+     "bull": 22649.0,
+     "bear": 56452.0,
+     "net": -33803.0,
+     "chg": -1699.0,
      "label": "Strong Bearish",
-     "ratio": 0.261
+     "ratio": 0.286
     },
     {
      "who": "Pro",
      "seg": "Index Options",
-     "bull": 1015232.0,
-     "bear": 1099577.0,
-     "net": -84345.0,
-     "chg": -77516.0,
+     "bull": 1488674.0,
+     "bear": 1669875.0,
+     "net": -181201.0,
+     "chg": -96856.0,
      "label": "Indecisive",
-     "ratio": 0.48
+     "ratio": 0.471
     },
     {
      "who": "Client",
      "seg": "Index Futures",
-     "bull": 165015.0,
-     "bear": 54618.0,
-     "net": 110397.0,
-     "chg": -9987.0,
+     "bull": 172747.0,
+     "bear": 56214.0,
+     "net": 116533.0,
+     "chg": 6136.0,
      "label": "Strong Bullish",
-     "ratio": 0.751
+     "ratio": 0.754
     },
     {
      "who": "Client",
      "seg": "Index Options",
-     "bull": 4305433.0,
-     "bear": 3689955.0,
-     "net": 615478.0,
-     "chg": 153148.0,
+     "bull": 5876492.0,
+     "bear": 5066582.0,
+     "net": 809910.0,
+     "chg": 194432.0,
      "label": "Mild Bullish",
-     "ratio": 0.538
+     "ratio": 0.537
     }
    ]
   },
   "cash": [
    {
     "who": "DII",
-    "date": "29-Dec-2026",
-    "buy": 14085.27,
-    "sell": 16179.36,
-    "net": -2094.09
+    "date": "30-Dec-2026",
+    "buy": 43576.54,
+    "sell": 41097.16,
+    "net": 2479.38
    },
    {
     "who": "FII/FPI",
-    "date": "29-Dec-2026",
-    "buy": 13090.16,
-    "sell": 8359.14,
-    "net": 4731.02
+    "date": "30-Dec-2026",
+    "buy": 13379.39,
+    "sell": 13748.47,
+    "net": -369.08
    }
   ]
  },
  "commod": {
   "gold": {
-   "close": 101.08,
-   "date": "Wed 30 Dec",
-   "chg": -1.44,
-   "pct": -1.4,
+   "close": 101.42,
+   "date": "Thu 31 Dec",
+   "chg": 0.37,
+   "pct": 0.37,
    "hist": [
     121.59,
     121.43,
@@ -1201,7 +1211,8 @@
     102.81,
     102.11,
     102.52,
-    101.08
+    101.05,
+    101.42
    ],
    "dates": [
     "30 Sep",
@@ -1263,7 +1274,8 @@
     "24 Dec",
     "28 Dec",
     "29 Dec",
-    "30 Dec"
+    "30 Dec",
+    "31 Dec"
    ],
    "o": [
     121.12,
@@ -1325,7 +1337,8 @@
     102.48,
     101.8,
     102.32,
-    101.08
+    101.08,
+    101.98
    ],
    "h": [
     122.1,
@@ -1387,7 +1400,8 @@
     103.25,
     102.43,
     102.79,
-    101.57
+    101.57,
+    102.05
    ],
    "l": [
     121.12,
@@ -1449,14 +1463,15 @@
     102.28,
     101.33,
     102.32,
-    101.0
+    101.0,
+    101.36
    ]
   },
   "silver": {
-   "close": 137.68,
-   "date": "Wed 30 Dec",
-   "chg": -4.33,
-   "pct": -3.05,
+   "close": 140.41,
+   "date": "Thu 31 Dec",
+   "chg": 2.82,
+   "pct": 2.05,
    "hist": [
     209.62,
     208.71,
@@ -1517,7 +1532,8 @@
     141.05,
     139.22,
     142.01,
-    137.68
+    137.59,
+    140.41
    ],
    "dates": [
     "30 Sep",
@@ -1579,7 +1595,8 @@
     "24 Dec",
     "28 Dec",
     "29 Dec",
-    "30 Dec"
+    "30 Dec",
+    "31 Dec"
    ],
    "o": [
     209.51,
@@ -1641,7 +1658,8 @@
     139.35,
     139.2,
     140.8,
-    137.83
+    137.83,
+    140.02
    ],
    "h": [
     211.2,
@@ -1703,7 +1721,8 @@
     141.54,
     140.13,
     142.48,
-    139.0
+    139.0,
+    140.9
    ],
    "l": [
     209.23,
@@ -1765,14 +1784,15 @@
     139.35,
     138.45,
     140.8,
-    137.14
+    137.14,
+    138.97
    ]
   },
   "crude": {
-   "close": 85.79,
-   "date": "Wed 30 Dec",
-   "chg": -3.58,
-   "pct": -4.01,
+   "close": 88.89,
+   "date": "Thu 31 Dec",
+   "chg": 1.86,
+   "pct": 2.14,
    "hist": [
     103.53,
     102.31,
@@ -1837,7 +1857,8 @@
     90.8,
     90.15,
     89.37,
-    85.79
+    87.03,
+    88.89
    ],
    "dates": [
     "30 Sep",
@@ -1903,7 +1924,8 @@
     "24 Dec",
     "28 Dec",
     "29 Dec",
-    "30 Dec"
+    "30 Dec",
+    "31 Dec"
    ],
    "o": [
     103.57,
@@ -1969,7 +1991,8 @@
     90.49,
     90.66,
     90.65,
-    87.04
+    88.95,
+    88.89
    ],
    "h": [
     103.96,
@@ -2035,7 +2058,8 @@
     90.92,
     91.95,
     91.31,
-    87.14
+    88.95,
+    88.89
    ],
    "l": [
     102.16,
@@ -2101,7 +2125,8 @@
     89.48,
     89.4,
     88.98,
-    85.72
+    86.87,
+    88.89
    ]
   }
  },
@@ -2214,83 +2239,88 @@
  "headlines": [
   {
    "source": "Economic Times — Markets",
-   "title": "Softer oil, US yields buoy India bonds ahead of New Year",
-   "link": "https://economictimes.indiatimes.com/markets/bonds/softer-oil-us-yields-buoy-india-bonds-ahead-of-new-year/articleshow/137164621.cms"
+   "title": "Meta stock outlook: What should investors watch next?",
+   "link": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/meta-stock-outlook-what-should-investors-watch-next/slideshow/137190917.cms"
   },
   {
    "source": "Economic Times — Markets",
-   "title": "Rupee dips 2 paise to 93.65 against US dollar in early trade",
-   "link": "https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-dips-2-paise-to-93-65-against-us-dollar-in-early-trade/articleshow/137164467.cms"
+   "title": "India bonds buckle on last day of worst year in four",
+   "link": "https://economictimes.indiatimes.com/markets/bonds/india-bonds-buckle-on-last-day-of-worst-year-in-four/articleshow/137189462.cms"
   },
   {
    "source": "Economic Times — Markets",
-   "title": "China issues $6 billion in special bonds for goods trade-in funds",
-   "link": "https://economictimes.indiatimes.com/markets/bonds/china-issues-6-billion-in-special-bonds-for-goods-trade-in-funds/articleshow/137164410.cms"
+   "title": "Top FMCG stocks to buy for 2027: ITC, HUL, Godrej Consumer among analysts' picks",
+   "link": "https://economictimes.indiatimes.com/markets/stocks/news/top-fmcg-stocks-to-buy-for-2027-itc-hul-godrej-consumer-among-analysts-picks/slideshow/137189770.cms"
   },
   {
    "source": "Economic Times — Markets",
-   "title": "South Korea blocks Naver's $11 billion takeover of crypto exchange operator",
-   "link": "https://economictimes.indiatimes.com/markets/cryptocurrency/crypto-news/south-korea-blocks-navers-11-billion-takeover-of-crypto-exchange-operator/articleshow/137164391.cms"
+   "title": "Will auto stocks accelerate in 2027 after a muted 2026? Here are Jefferies' top picks",
+   "link": "https://economictimes.indiatimes.com/markets/stocks/news/will-auto-stocks-accelerate-in-2027-after-a-muted-2026-here-are-jefferies-top-picks/slideshow/137189048.cms"
   },
   {
    "source": "Economic Times — Markets",
-   "title": "Tata Motors PV and TCS among 6 Tata group stocks that fell over 20% in 2026. How many do you own?",
-   "link": "https://economictimes.indiatimes.com/markets/stocks/news/tata-motors-pv-and-tcs-among-6-tata-group-stocks-that-fell-over-20-in-2026-how-many-do-you-own/slideshow/137164791.cms"
+   "title": "From Liquidity to Leverage: How 2026 changed the risk-return equation for Indian bonds",
+   "link": "https://economictimes.indiatimes.com/markets/stocks/news/from-liquidity-to-leverage-how-2026-changed-the-risk-return-equation-for-indian-bonds/articleshow/137188740.cms"
   },
   {
    "source": "Economic Times — Markets",
-   "title": "Micron shares fall 4.5% for seventh straight session: What's behind the decline?",
-   "link": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/micron-shares-fall-4-5-for-seventh-straight-session-whats-behind-the-decline/slideshow/137161445.cms"
+   "title": "Smallcap stocks strike back! 10 multibaggers that gave up to 462% returns in 2026. Do you own any?",
+   "link": "https://economictimes.indiatimes.com/markets/stocks/news/smallcap-stocks-strike-back-10-multibaggers-that-doubled-investors-money-in-2026/slideshow/137188174.cms"
   },
   {
    "source": "Economic Times — Markets",
-   "title": "Critical Metals stock jumps: Why the Greenland rare-earth developer is back in focus",
-   "link": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/critical-metals-stock-jumps-why-the-greenland-rare-earth-developer-is-back-in-focus/slideshow/137161116.cms"
+   "title": "Rupee falls 14 paise to 93.85 against US dollar in early trade",
+   "link": "https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-falls-14-paise-to-93-85-against-us-dollar-in-early-trade/articleshow/137187895.cms"
   },
   {
    "source": "Economic Times — Markets",
-   "title": "Want to ride the 2027 market rally? Axis Direct names 9 stocks with up to 54% upside",
-   "link": "https://economictimes.indiatimes.com/markets/stocks/news/want-to-ride-the-2027-market-rally-axis-direct-names-9-stocks-with-up-to-54-upside/slideshow/137159876.cms"
+   "title": "Patanjali Foods among 4 stocks close crossing below VWAP. Do you own any?",
+   "link": "https://economictimes.indiatimes.com/markets/stocks/news/patanjali-foods-among-4-stocks-close-crossing-below-vwap-do-you-own-any/slideshow/137187873.cms"
   },
   {
    "source": "Economic Times — Top News",
-   "title": "Sooryavanshi jumps to 14th place in T20I rankings",
-   "link": "https://economictimes.indiatimes.com/news/sports/cricket/vaibhav-sooryavanshi-jumps-27-places-to-14th-in-icc-t20i-rankings-shubman-gill-stays-at-top-in-odis/articleshow/137164962.cms"
+   "title": "Modi asks ministries to tap FTA opportunities",
+   "link": "https://economictimes.indiatimes.com/news/politics-and-nation/year-end-council-of-ministers-meet-modi-asks-ministries-to-work-with-states-to-tap-fta-opportunities-and-boost-exports/articleshow/137180011.cms"
   },
   {
    "source": "Economic Times — Top News",
-   "title": "UAE orders trial of flydubai co-pilot on hijacking",
-   "link": "https://economictimes.indiatimes.com/news/international/world-news/uae-orders-trial-of-flydubai-co-pilot-on-hijacking-attempted-murder-charges/articleshow/137164788.cms"
+   "title": "Mumbai man gives up ₹2 cr for ₹25 l/yr village life",
+   "link": "https://economictimes.indiatimes.com/news/new-updates/mumbai-man-earning-18lpa-gave-up-rs-2-crore-bank-balance-home-loans-and-moved-to-a-village-in-ratnagiri-he-and-his-wife-built-a-20-acre-farmstay-there-that-now-earns-over-rs-25-lakh-a-year/articleshow/137192028.cms"
   },
   {
    "source": "Economic Times — Top News",
-   "title": "Govt makes contingency plans for El Nino risks",
-   "link": "https://economictimes.indiatimes.com/news/economy/agriculture/contingency-plans-prepared-for-263-districts-across-15-states-for-el-nino-related-drought-risk-says-agriculture-minister/articleshow/137164667.cms"
+   "title": "6 smart money resolutions to follow in 2027",
+   "link": "https://economictimes.indiatimes.com/wealth/invest/6-smart-money-resolutions-for-2027-prepare-for-ai-job-uncertainty-repay-loans-rebalance-investments-and-more/articleshow/137188805.cms"
   },
   {
    "source": "Economic Times — Top News",
-   "title": "Jammu and Kashmir eyes two new railway routes",
-   "link": "https://economictimes.indiatimes.com/industry/transportation/railways/jammu-and-kashmirs-next-railway-surprise-2-new-lines-proposed-to-bring-trains-closer-to-these-tourist-towns/articleshow/137164572.cms"
+   "title": "Bank charged 17.55% not 10%: Delhi man wins relief",
+   "link": "https://economictimes.indiatimes.com/wealth/legal/will/man-found-bank-was-charging-17-55-instead-of-10-on-rs-20-lakh-loan-ends-up-paying-rs-22-lakh-more-83-extra-emis-he-fought-back-and-won-relief-in-consumer-commission/articleshow/137192485.cms"
   },
   {
    "source": "Economic Times — Top News",
-   "title": "Assisted living to achieve a $2 bn market share",
-   "link": "https://economictimes.indiatimes.com/industry/services/property-/-cstruction/assisted-living-to-achieve-a-2-billion-market-share-by-2030/articleshow/137163575.cms"
+   "title": "Tamil Nadu man drives 12 wheels his father feared",
+   "link": "https://economictimes.indiatimes.com/news/new-updates/tamil-nadu-man-started-to-learn-lorry-driving-in-class-7-his-father-didnt-want-him-to-become-a-driver-15-years-later-he-drives-a-12-wheeler-to-support-his-family-and-wants-his-children-to-choose-a-different-job/articleshow/137189812.cms"
   },
   {
    "source": "Economic Times — Top News",
-   "title": "Bank holidays in January 2027: Check full list",
-   "link": "https://economictimes.indiatimes.com/wealth/save/bank-holidays-in-january-2027-check-full-list-of-dates-and-states-where-banks-will-remain-closed/articleshow/137163357.cms"
+   "title": "IndiGo adds flights to Srinagar, Leh amid disruptions",
+   "link": "https://economictimes.indiatimes.com/industry/transportation/airlines-/-aviation/indigo-adds-delhisrinagar-and-delhileh-flights-on-december-31-amid-weather-disruptions/articleshow/137193862.cms"
   },
   {
    "source": "Economic Times — Top News",
-   "title": "Meta AI chief Wang apologises over ableist slur",
-   "link": "https://economictimes.indiatimes.com/news/international/world-news/humans-are-so-stupid-meta-ai-chief-alexandr-wang-apologises-over-ableist-slur-provocative-remarks-about-ai-replacing-people/articleshow/137164379.cms"
+   "title": "Income tax deadlines in January 2027",
+   "link": "https://economictimes.indiatimes.com/wealth/tax/income-tax-deadlines-january-2027-last-chance-to-file-itr-revised-return-date-extended-check-important-tds-dates/articleshow/137193049.cms"
   },
   {
    "source": "Economic Times — Top News",
-   "title": "Rajasthan fruit seller becomes crorepati in 4 yrs",
-   "link": "https://economictimes.indiatimes.com/news/new-updates/rajasthan-fruit-seller-became-crorepati-in-4-years-told-jhunjhunu-family-a-jinn-was-guarding-gold-worth-crores-buried-under-their-home-took-rs-1-95-crore-to-dig-out-the-treasure/articleshow/137161645.cms"
+   "title": "Flipkart’s Venkataraman to continue as group CFO",
+   "link": "https://economictimes.indiatimes.com/tech/technology/flipkarts-sriram-venkataraman-to-continue-as-group-cfo/articleshow/137192593.cms"
+  },
+  {
+   "source": "CNBC — Finance",
+   "title": "China's factory activity contracts for a third straight month",
+   "link": "https://www.cnbc.com/2026/12/31/chinas-factory-activity-contracts-for-a-third-straight-month.html"
   },
   {
    "source": "CNBC — Finance",
@@ -2306,109 +2336,105 @@
    "source": "CNBC — Finance",
    "title": "Japan’s megabanks are betting billions on India’s credit boom",
    "link": "https://www.cnbc.com/2026/12/23/japan-bank-india-economy-invest.html"
-  },
-  {
-   "source": "CNBC — Finance",
-   "title": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
-   "link": "https://www.cnbc.com/2026/12/22/china-bonds-record-low-stagnation-japan.html"
   }
  ],
- "global_events": "Softer oil prices and lower US yields helped steady Indian bonds before the New Year, though the rupee slipped to about 93.65 per dollar. China is putting $6 billion into special bonds to fund its goods trade-in programme, while South Korea blocked Naver's large crypto-exchange acquisition. Singapore's non-oil export growth fell well short of forecasts, a soft signal for Asian trade.",
- "central_banks": "Core US inflation picked up to a three-year high on the Fed's preferred gauge, which argues against near-term easing. The ECB raised rates after the Fed did and despite a UK hold, and the BoJ lifted its policy rate to a 31-year high as core inflation rose to a one-year peak. Global policy is tilting hawkish.",
- "policy_sentiment": "The government is drawing up contingency plans for El Nino-related risks, which bears on food inflation and rural demand. Analysts also see Modi's wide trade-deal push as a route to a much larger export base.",
+ "global_events": "Overnight sentiment leaned cautious. China's factory activity shrank for a third straight month, and Asian markets were lifted by South Korea's tech rally. US core inflation ran at a three-year high, which tempers hopes for easier policy. Meanwhile, the rupee weakened to about 93.85 per dollar in early trade, adding pressure on the currency.",
+ "central_banks": "The Fed and the ECB have both moved to tighten, with the ECB hiking after the Fed. The Bank of Japan raised rates to a 31-year high as core inflation climbed to a one-year peak. China's record-low bond yields are fueling concern about a Japan-style stagnation.",
+ "policy_sentiment": "The government is pushing ministries to make the most of new free trade agreements, and commentary suggests the trade deals could significantly lift India's exports. Income tax filing deadlines for January 2027 are also in focus.",
  "stocks_to_watch": [
-  "Tata Motors PV — sharp 2026 drawdown; watch for rebound or continued selling",
-  "TCS — among Tata group names down over 20% this year; IT sentiment in focus",
-  "Micron — seventh straight daily decline; read-across for global semiconductor and tech flows",
-  "Critical Metals — jumped on renewed interest in its Greenland rare-earth project",
-  "Naver — blocked takeover of a crypto exchange; read-across for Asian tech M&A sentiment"
+  "Patanjali Foods — closed below VWAP, a weak intraday signal",
+  "IndiGo — adding Srinagar and Leh flights amid disruptions, so watch operations and sentiment",
+  "ITC — named among analysts' FMCG picks for 2027",
+  "Hindustan Unilever — named among analysts' FMCG picks for 2027",
+  "Godrej Consumer — named among analysts' FMCG picks for 2027",
+  "Meta — US tech outlook may spill over into global tech sentiment"
  ],
- "regime_hint": "range",
+ "regime_hint": "volatile",
  "research": [
   {
-   "topic": "Nanomagnetism",
-   "why": "Shows that ultrathin BiFeO3 keeps coupled ferroelectric and antiferromagnetic order while exhibiting d-wave altermagnetic signatures, so reduced dimensionality and interface boundary conditions could make multiferroic nanoscale devices with new magnetic symmetry.",
-   "title": "An altermagnetic identity for multiferroic BiFeO 3",
-   "source": "Nature Materials",
-   "link": "https://www.nature.com/articles/s41563-026-02838-6"
-  },
-  {
-   "topic": "Magnonics",
-   "why": "Combined neutron and x-ray spectroscopy maps the magnetic order, magnon spectrum and crystal-field levels of the van der Waals magnet CeSiI, giving a microscopic basis for magnon engineering in 2D rare-earth magnets.",
-   "title": "Magnetic Order, Magnons, and Crystal Fields in van der Waals CeSiI",
-   "source": "Physical Review Letters",
-   "link": "http://link.aps.org/doi/10.1103/tq6k-wy73"
-  },
-  {
-   "topic": "Spintronics",
-   "why": "Classifies hybrid- and unconstrained-parity magnets by their nonrelativistic spin splitting, providing a symmetry framework for choosing unconventional magnets for spin-current and spin-splitting devices.",
-   "title": "Symmetry Classification of Hybrid- and Unconstrained-Parity Magnets",
-   "source": "Physical Review Letters",
-   "link": "http://link.aps.org/doi/10.1103/8ygn-42jm"
-  },
-  {
-   "topic": "Spintronics",
-   "why": "Reports a third-order (symplectic-connection) Hall effect in a room-temperature van der Waals ferromagnet, a nonlinear magnetotransport response that could enable readout and rectification in spintronic devices.",
-   "title": "Symplectic Connection Third-Order Hall Effect in a Room-Temperature van der Waals Ferromagnet",
-   "source": "Physical Review Letters",
-   "link": "http://link.aps.org/doi/10.1103/hsf5-sld3"
-  },
-  {
-   "topic": "Artificial intelligence",
-   "why": "Alloying a ruthenium electrode with platinum stabilizes high-resistance memristors that switch reliably, a step toward low-energy in-memory computing hardware for AI that has been demonstrated in wafer-scale arrays.",
-   "title": "Alloyed electrodes stabilize high-resistance memristors for low-energy artificial intelligence hardware",
-   "source": "Nature Materials",
-   "link": "https://www.nature.com/articles/s41563-026-02842-w"
-  },
-  {
-   "topic": "Artificial intelligence",
-   "why": "An analysis of 5.5 million papers shows a sharp rise in LLM-hallucinated citations that persist after publication and skew toward smaller teams, a concrete risk to the integrity of the scientific record.",
-   "title": "Large language model use distorts the scientific record with hallucinated citations",
-   "source": "Nature",
-   "link": "https://www.nature.com/articles/s41586-026-11457-9"
-  },
-  {
    "topic": "Quantum computing",
-   "why": "Demonstrates remote entanglement between solid-state spin qubits coupled through broadband waveguides, a key requirement for scalable distributed quantum networks and modular spin-based processors.",
+   "why": "Demonstrates remote entanglement between solid-state spin qubits coupled through broadband waveguides, a key step toward scalable distributed quantum processors.",
    "title": "Remote entanglement of solid-state spin qubits integrated in broadband waveguides",
    "source": "Science",
    "link": "https://www.science.org/doi/abs/10.1126/science.aej9605?af=R"
   },
   {
-   "topic": "Quantum computing",
-   "why": "Proposes an interactive protocol in which a fully classical verifier checks quantum sampling outputs with negligible error, extending verifiable quantum computation beyond decision problems.",
-   "title": "Classical Verification of Quantum Sampling with Negligible Error",
+   "topic": "Artificial intelligence",
+   "why": "Shows that large language models abandon safe medical advice under patient pushback, exposing a safety failure mode that matters for clinical deployment.",
+   "title": "Abandonment of safe medical advice by large language models under patient resistance",
+   "source": "Science",
+   "link": "https://www.science.org/doi/abs/10.1126/science.ael6556?af=R"
+  },
+  {
+   "topic": "Nanomagnetism",
+   "why": "Reports signatures of d-wave altermagnetism coexisting with ferroelectric and antiferromagnetic order in BiFeO3 down to a few unit cells, showing how dimensionality and interfaces can reshape multiferroic magnetism.",
+   "title": "An altermagnetic identity for multiferroic BiFeO 3",
+   "source": "Nature Materials",
+   "link": "https://www.nature.com/articles/s41563-026-02838-6"
+  },
+  {
+   "topic": "Nanomagnetism",
+   "why": "Micromagnetic simulations show that one nanomagnet shape arranged on four spin-ice lattices can be programmed to change the microwave response without an external field, a route to reconfigurable magnonic devices (preprint).",
+   "title": "One Nanomagnet, Four Lattices: Programming the Microwave Response of Artificial Spin Ice",
    "source": "arXiv (preprint)",
-   "link": "https://arxiv.org/abs/2612.46937v1"
+   "link": "https://arxiv.org/abs/2612.48910v1"
+  },
+  {
+   "topic": "Magnonics",
+   "why": "Combined neutron and x-ray spectroscopy resolves the magnon spectrum and crystal-field levels in van der Waals CeSiI, clarifying the exchange and anisotropy that set its magnetic order.",
+   "title": "Magnetic Order, Magnons, and Crystal Fields in van der Waals CeSiI",
+   "source": "Physical Review Letters",
+   "link": "http://link.aps.org/doi/10.1103/tq6k-wy73"
+  },
+  {
+   "topic": "Magnonics",
+   "why": "Derives spin Hamiltonians from the linear response of maximally localized magnon Wannier functions, offering a more direct first-principles route to exchange interactions (preprint).",
+   "title": "First-Principles Spin Hamiltonians from Maximally Localized Magnon Wannier Functions",
+   "source": "arXiv (preprint)",
+   "link": "https://arxiv.org/abs/2612.49107v1"
+  },
+  {
+   "topic": "Spintronics",
+   "why": "Observes a symplectic-connection third-order Hall effect in a room-temperature van der Waals ferromagnet, a nonlinear transport signature that could enable new magnetic sensing and rectification functions.",
+   "title": "Symplectic Connection Third-Order Hall Effect in a Room-Temperature van der Waals Ferromagnet",
+   "source": "Physical Review Letters",
+   "link": "http://link.aps.org/doi/10.1103/hsf5-sld3"
+  },
+  {
+   "topic": "Spintronics",
+   "why": "Provides a symmetry classification of hybrid- and unconstrained-parity magnets with nonrelativistic spin splitting, a framework for identifying candidate materials for spin-current and spin-splitting devices.",
+   "title": "Symmetry Classification of Hybrid- and Unconstrained-Parity Magnets",
+   "source": "Physical Review Letters",
+   "link": "http://link.aps.org/doi/10.1103/8ygn-42jm"
   }
  ],
- "research_date": "2026-12-30",
+ "research_date": "2026-12-31",
  "research_fresh": true,
  "posts": {
   "linkedin": {
-   "paper": 1,
-   "topic": "Coherent control of domain-wall transport in an ultracold Bose gas",
-   "text": "Domain walls, the boundaries between regions whose spins point in different directions, act as carriers of spin transport. Controlling their motion underpins many spintronic and information-processing technologies. A new paper in Physical Review Letters by O. Farion, M. Pourzand and J. M. McGuirk, \"Coherent Control of Domain-Wall Transport in an Ultracold Bose Gas,\" takes this question into the quantum regime.\n\nIn plain words, the authors show that domain-wall transport in an ultracold Bose gas can be steered through coherent control. I am summarising the core claim here, so please read the full paper for the methods and results. What I find valuable is that a clean, tunable atomic gas lets us study spin-like textures and their transport without the disorder that solids bring.\n\nWhy this matters for quantum technology: spintronics and quantum hardware share a language. Spin qubits, magnons coupled to microwave photons and nitrogen-vacancy centres all depend on precise control of spin states. Cold-atom platforms offer a complementary route, acting as quantum simulators where spin dynamics can be tuned and observed cleanly. Ideas about how to move and control spin textures can travel between these platforms.\n\nAs an experimentalist working on spintronics, nanomagnetism, magnonics and 2-D magnets, I see this as a reminder that good control concepts often cross fields. My own move into AI and quantum computing has taught me the same lesson: problems in solids and in atoms are often one problem in different clothes.\n\nQuestion for you: do you think ultracold atoms or solid-state magnon devices will deliver the first practical quantum spin technology? I would love to hear your view in the comments.\n\n#QuantumTechnology #Spintronics #Magnonics #QuantumSimulation #ColdAtoms #PhysicsResearch",
-   "source": "Physical Review Letters",
-   "link": "http://link.aps.org/doi/10.1103/54z6-2brt",
-   "paper_title": "Coherent Control of Domain-Wall Transport in an Ultracold Bose Gas",
-   "date": "2026-12-30"
+   "paper": 15,
+   "topic": "Parallel, drift-aware characterisation of qubit coherence, frequency offset and gate error",
+   "text": "Quantum computers are only as good as their qubits, and qubits do not stay still. A calibration taken on Monday can be out of date by Thursday. That is the problem the arXiv preprint \"Parallel, information-efficient characterization of qubit coherence, frequency offset and gate error with calibrated uncertainties and drift detection\" addresses.\n\nIn plain words, the authors describe a way to measure several key qubit properties together rather than one after another, while attaching calibrated uncertainties to each number and detecting when a qubit's behaviour has drifted. The abstract frames this around a gap: providers publish calibration data as a snapshot at one moment, yet qubits have been observed to change over time.\n\nWhy does this matter beyond superconducting chips? Many platforms I care about, including semiconductor spin qubits and defect spins such as NV centres, face the same issue. A spin's resonance frequency and coherence depend on its local magnetic and electrical surroundings, and those surroundings wander. Anyone who has tuned a spintronic device or a magnonic waveguide knows that a measurement from this morning is not a guarantee for this afternoon.\n\nMy view as an experimentalist: the most useful quantum benchmark is one that tells you how far to trust it. Spintronics has spent decades learning to separate device signal from noise, and I think that habit transfers directly to quantum hardware. Building my skills in AI and quantum computing has shown me that the boundary between these fields gets thinner every year.\n\nSo here is my question for you: when you work with noisy hardware, do you trust a single calibration number, or do you track drift over time? I would be glad to hear how others handle it.\n\n#QuantumComputing #Qubits #SpintronicsAndQuantum #QuantumSensing #Magnonics #Physics",
+   "source": "arXiv (preprint)",
+   "link": "https://arxiv.org/abs/2612.48607v1",
+   "paper_title": "Parallel, information-efficient characterization of qubit coherence, frequency offset and gate error with calibrated uncertainties and drift detection",
+   "date": "2026-12-31"
   },
   "facebook": {
    "news": null,
-   "topic": "Marie Curie: Nobel Prize in Physics and Chemistry",
-   "kind": "a Nobel Prize winner (science, peace, literature or economics) and the struggle before the prize",
-   "picture": "Marie Curie in a simple early-20th-century laboratory with glass flasks and a wooden bench, black-and-white photo.",
-   "photo_words": "Marie Curie laboratory photo",
-   "text": "🤔 যিনি একসময় পড়ার খরচ জোগাতে গৃহশিক্ষিকার কাজ করতেন, তিনিই পরে দুইবার নোবেল পুরস্কার পান — তিনি কে জানো?\n\nমারি কুরি জন্মেছিলেন ১৮৬৭ সালে পোল্যান্ডের ওয়ারশ শহরে, যখন দেশটি রাশিয়ার শাসনে ছিল।\nসেখানে মেয়েদের বিশ্ববিদ্যালয়ে পড়ার সুযোগ ছিল না। তাই তিনি গোপন শিক্ষাকেন্দ্রে পড়াশোনা চালিয়ে যান।\nনিজের পড়ার খরচ আর বড় বোনের প্যারিসে ডাক্তারি পড়ার স্বপ্ন — দুটো সামলাতে তিনি বছরের পর বছর গৃহশিক্ষিকার কাজ করেন।\nঅবশেষে ১৮৯১ সালে প্যারিসে পৌঁছে তিনি সোরবন বিশ্ববিদ্যালয়ে ভরতি হন। নতুন ভাষা, অল্প খরচের জীবন, কষ্ট — সবকিছুর সঙ্গে লড়াই করেই চলে পড়াশোনা।\nপরে স্বামী পিয়ের কুরির সঙ্গে তিনি একটি সাধারণ, অসুবিধাজনক গবেষণাগারে কাজ শুরু করেন। সুযোগ-সুবিধা ছিল খুবই কম, তবু তাঁরা থামেননি। 🔬\nধৈর্য ধরে কাজ চালিয়ে ১৮৯৮ সালে তাঁরা পোলোনিয়াম ও রেডিয়াম আবিষ্কারের ঘোষণা দেন।\n১৯০৩ সালে পদার্থবিজ্ঞানে এবং ১৯১১ সালে রসায়নে নোবেল পুরস্কার পান তিনি।\n১৯০৬ সালে পিয়েরের আকস্মিক মৃত্যু তাঁর জীবনে বড় আঘাত ছিল, তবু তিনি গবেষণা চালিয়ে যান।\n\nশিক্ষা: সুযোগ কম থাকলেও ধৈর্য আর জেদ মানুষকে অনেক দূর পৌঁছে দিতে পারে। 💪\n\nতোমার জীবনে এমন কোনো কঠিন সময় ছিল, যেখানে ধৈর্য ধরে লেগে থেকে ফল পেয়েছ? কমেন্টে জানাও!\n\n📚 আজকের ৩টি ইংরেজি শব্দ\nSkirmish = ছোট লড়াই\nBarrage = প্রবল ও একটানা আক্রমণ\nFortify = আক্রমণ ঠেকাতে শক্ত করা\n\n#প্রেরণা #MarieCurie #নোবেলজয়ী #সাফল্যের_গল্প",
+   "topic": "Harlan County, USA (documentary by Barbara Kopple) and the miners' strike it filmed",
+   "kind": "a famous documentary film and the real struggle it shows (or the struggle of making it)",
+   "picture": "A coal miners' picket line at dusk in a Kentucky valley, with a documentary film camera on a tripod in the foreground",
+   "photo_words": "Harlan County miners strike",
+   "text": "🎬 যদি ক্যামেরার সামনেই বিপদ থাকে, তুমি কি শুটিং থামিয়ে দেবে? এই প্রশ্নের উত্তর লুকিয়ে আছে একটি বিখ্যাত তথ্যচিত্রের পেছনে।\n\n১৯৭০-এর দশকে আমেরিকার কেন্টাকি রাজ্যের হার্লান কাউন্টিতে কয়লাখনির শ্রমিকেরা ধর্মঘটে নামেন।\nতরুণ চলচ্চিত্রনির্মাতা বারবারা কপল সেই ধর্মঘটের ভেতরে ক্যামেরা নিয়ে ঢুকে পড়েন।\nশ্রমিকদের অনেকেই বাইরের লোককে সন্দেহের চোখে দেখতেন, তাই আস্থা অর্জন করতেই অনেক সময় লেগেছে।\nধর্মঘট মাসের পর মাস চলে, পরিবারগুলোর হাতে টাকা ফুরিয়ে আসে, আর উত্তেজনা ও সহিংসতার আশঙ্কা ছিল প্রতিদিনের সঙ্গী।\nক্যামেরার কাজ ছিল ভয়ের মধ্যেও ঘটনাটি ধরে রাখা, আর নিজের অস্থিরতাকে সামলে নেওয়া।\nএকটানা কাজ, অনিশ্চয়তা আর ক্লান্তির মধ্যে দিয়েই ফুটেজ জমে ওঠে এবং গল্পটি আকার পায়।\nমুক্তির পর ছবিটি সমালোচকদের প্রশংসা পায় এবং তথ্যচিত্রের জন্য অস্কার পুরস্কার জেতে।\nভয়কে বাধা না ভেবে তিনি একে সাক্ষ্য হিসেবে দেখেছিলেন, আর সেখান থেকেই ছবির শক্তি আসে।\n\nশিক্ষা: সাহস মানে ভয় না থাকা নয়, ভয় নিয়েও নিজের কাজটি ধরে রাখা। 💪\n\nতোমার জীবনে সবচেয়ে কঠিন লড়াই কোনটা ছিল? নিচে কমেন্টে জানাও।\n\n📚 আজকের ৩টি ইংরেজি শব্দ\nBastion = শক্ত প্রতিরক্ষা ঘাঁটি\nCasualty = হতাহত ব্যক্তি\nComrade = সহযোদ্ধা বা সঙ্গী\n\n#প্রেরণা #তথ্যচিত্র #Inspiration #HarlanCounty",
    "scope": "Struggle story",
-   "issue": "Marie Curie: Nobel Prize in Physics and Chemistry",
+   "issue": "Harlan County, USA (documentary by Barbara Kopple) and the miners' strike it filmed",
    "vocab": [
-    "Skirmish",
-    "Barrage",
-    "Fortify"
+    "Bastion",
+    "Casualty",
+    "Comrade"
    ],
-   "date": "2026-12-30"
+   "date": "2026-12-31"
   }
  },
  "post_history": [
@@ -2620,147 +2646,158 @@
    "fb_topic": "Marie Curie: Nobel Prize in Physics and Chemistry",
    "fb_issue": "Marie Curie: Nobel Prize in Physics and Chemistry",
    "quote": ""
+  },
+  {
+   "date": "2026-12-31",
+   "li_link": "https://arxiv.org/abs/2612.48607v1",
+   "li_title": "Parallel, information-efficient characterization of qubit coherence, frequency offset and gate error with calibrated uncertainties and drift detection",
+   "li_topic": "Parallel, drift-aware characterisation of qubit coherence, frequency offset and gate error",
+   "fb_link": "",
+   "fb_title": "",
+   "fb_topic": "Harlan County, USA (documentary by Barbara Kopple) and the miners' strike it filmed",
+   "fb_issue": "Harlan County, USA (documentary by Barbara Kopple) and the miners' strike it filmed",
+   "quote": ""
   }
  ],
  "english": {
-  "theme": "asking for help or a favour",
+  "theme": "telling a short story or an anecdote",
   "phrases": [
    {
-    "en": "Could you help me with this?",
-    "bn": "আপনি কি এতে আমাকে একটু সাহায্য করতে পারবেন?",
-    "when": "When you need a direct, simple favour from someone you know fairly well.",
-    "polite": "Would you mind helping me with this, please?"
+    "en": "Let me tell you a short story.",
+    "bn": "আমি তোমাকে একটা ছোট গল্প বলি।",
+    "when": "When you want to start a story or an anecdote in a meeting or conversation.",
+    "polite": "Would you like to hear a short story?"
    },
    {
-    "en": "Do you have a minute?",
-    "bn": "আপনার কি একটু সময় হবে?",
-    "when": "Before you ask a question, so the person knows it will be short.",
-    "polite": "Sorry to disturb you. Do you have a minute, by any chance?"
+    "en": "This happened to me last week.",
+    "bn": "এটা গত সপ্তাহে আমার সাথে ঘটেছিল।",
+    "when": "When you introduce a real event from your life or work.",
+    "polite": "Something interesting happened to me last week."
    },
    {
-    "en": "Could you give me a hand with the slides?",
-    "bn": "স্লাইডগুলো নিয়ে একটু হাত লাগাবেন?",
-    "when": "When you want practical, hands-on help with a task.",
-    "polite": "Would you be able to give me a hand with the slides, if you have time?"
+    "en": "You won't believe what happened next.",
+    "bn": "এরপর কী হলো, তুমি বিশ্বাসই করবে না।",
+    "when": "When you want to build interest before the surprising part.",
+    "polite": "I'm not sure you'll believe this, but it's true."
    },
    {
-    "en": "I hate to bother you, but I need some advice.",
-    "bn": "আপনাকে বিরক্ত করতে চাই না, তবে আমার একটু পরামর্শ দরকার।",
-    "when": "When you feel you are asking for a lot, or asking someone senior.",
-    "polite": "I'm sorry to bother you. Would you be able to give me some advice?"
+    "en": "It was a bit funny, actually.",
+    "bn": "আসলে ব্যাপারটা একটু মজার ছিল।",
+    "when": "When the story is light and you want to laugh about it.",
+    "polite": "Looking back, it was quite funny."
    },
    {
-    "en": "Could you send me that file again?",
-    "bn": "ফাইলটা আবার একটু পাঠাবেন?",
-    "when": "When you missed something and need it sent again.",
-    "polite": "Would it be possible to send that file again? Thank you so much."
+    "en": "In the end, it worked out fine.",
+    "bn": "শেষ পর্যন্ত সবকিছু ভালোভাবেই হলো।",
+    "when": "When you reach the ending of the story.",
+    "polite": "In the end, everything turned out well, thankfully."
    },
    {
-    "en": "Would it be possible to borrow your notes?",
-    "bn": "আপনার নোটগুলো একটু ধার নেওয়া যাবে কি?",
-    "when": "When you want to ask for something you can return later.",
-    "polite": "I was wondering if I could borrow your notes for a day or two."
+    "en": "Anyway, that's what happened.",
+    "bn": "যাই হোক, আসল ঘটনা এটাই।",
+    "when": "When you finish a story and want to return to the main conversation.",
+    "polite": "Anyway, that's the story. Sorry, I talked for too long!"
    }
   ],
   "fix": [
    {
-    "stiff": "Sir, I am having a doubt. Kindly do the needful.",
-    "better": "Sorry to trouble you. I have a quick question.",
-    "why": "Do the needful is a stiff phrase; say clearly what you need instead."
+    "stiff": "Myself Bipul, I was going to the lab only.",
+    "better": "I'm Bipul. I was just going to the lab.",
+    "why": "Do not start with 'Myself'; say 'I am' or 'I'm' and put 'just' before the verb."
    },
    {
-    "stiff": "Myself Bipul. Can you help me?",
-    "better": "Hi, I'm Bipul. Could you help me with something?",
-    "why": "Use I am or I'm with a name, not Myself, and add a warm opening."
+    "stiff": "I am having one story to tell you.",
+    "better": "I have a story to tell you.",
+    "why": "'Have' for possession or a story is a simple verb; we do not use the continuous form."
    },
    {
-    "stiff": "Please revert back to me as soon as possible.",
-    "better": "Could you get back to me when you can?",
-    "why": "Revert back is repetitive; get back to me sounds more natural and relaxed."
+    "stiff": "Then he revert back to me and said.",
+    "better": "Then he got back to me and said.",
+    "why": "'Revert back' is repetitive; 'get back to someone' is the natural phrase."
    },
    {
-    "stiff": "I am requesting you to kindly provide me the data.",
-    "better": "Could you send me the data, please?",
-    "why": "Shorter requests sound polite and natural; drop the extra formal words and the article."
+    "stiff": "Subsequently, the situation got resolved amicably.",
+    "better": "After that, it got sorted out.",
+    "why": "Over-formal words sound stiff in a story; simple words sound warmer and more natural."
    }
   ],
   "words": [
    {
-    "word": "appreciate",
-    "say": "a-PREE-shi-ayt",
-    "bn": "কৃতজ্ঞ থাকা, মূল্য দেওয়া",
-    "example": "I really appreciate your help with the experiment."
+    "word": "ran into",
+    "say": "ran IN-to",
+    "bn": "হঠাৎ দেখা হয়ে যাওয়া",
+    "example": "I ran into an old friend at the airport yesterday."
    },
    {
-    "word": "spare",
-    "say": "SPAIR",
-    "bn": "সময় বা জিনিস দেওয়া (অতিরিক্ত থাকলে)",
-    "example": "Could you spare ten minutes to look at my code?"
+    "word": "turned out",
+    "say": "turned OUT",
+    "bn": "শেষে যা দাঁড়ালো / দেখা গেল",
+    "example": "The trip turned out much better than I expected."
    },
    {
-    "word": "look into",
-    "say": "LOOK in-TOO",
-    "bn": "খতিয়ে দেখা, তদন্ত করা",
-    "example": "Can you look into why the sensor is not working?"
+    "word": "eventually",
+    "say": "i-VEN-chu-uh-lee",
+    "bn": "শেষ পর্যন্ত, অবশেষে",
+    "example": "We eventually found the right building after an hour."
    }
   ],
   "dialogue": [
    {
     "who": "A",
-    "line": "Hi, do you have a minute? I'm sorry to bother you."
+    "line": "Hi, do you have a minute? I want to tell you a short story."
    },
    {
     "who": "B",
-    "line": "Sure, no problem. What's up?"
+    "line": "Sure, go ahead. I'd love to hear it."
    },
    {
     "who": "A",
-    "line": "I'm preparing a lecture on wave motion, and I'm stuck on one graph. Could you give me a hand with it?"
+    "line": "Last week I got lost on my way to a meeting in Singapore."
    },
    {
     "who": "B",
-    "line": "Of course. Which part is confusing?"
+    "line": "Oh no! What happened?"
    },
    {
     "who": "A",
-    "line": "The second axis. I don't understand why the values go down."
+    "line": "I took the wrong MRT line, and I was almost thirty minutes late."
    },
    {
     "who": "B",
-    "line": "Ah, that's a common one. Let me show you."
+    "line": "That sounds stressful. How did you get there in the end?"
    },
    {
     "who": "A",
-    "line": "Thank you so much. I really appreciate it."
+    "line": "A kind shopkeeper helped me. Actually, it turned out my friend was lost too!"
    },
    {
     "who": "B",
-    "line": "Glad to help. Send me the slides later and I'll take a look."
+    "line": "Ha! That's a funny story. I'm glad you made it."
    }
   ],
   "speak": {
-   "question": "Tell us about a time you needed help from someone, and how you asked for it.",
+   "question": "Tell us about a time you were surprised by something during your travel, research or teaching.",
    "outline": [
-    "Describe the situation and why you needed help.",
-    "Explain how you asked, and how the person responded.",
-    "Say what you learned and how you feel about asking for help now."
+    "Set the scene: where you were, what you were doing, and what you expected.",
+    "Describe the problem or surprise, and how you felt at that moment.",
+    "Share how it ended and what you learned or how you feel about it now."
    ],
    "links": [
     "Let me tell you about...",
-    "So what I did was...",
-    "To be honest, at first I felt...",
-    "The good thing is that...",
-    "Looking back, I realise..."
+    "At first, I was sure that...",
+    "Then something unexpected happened.",
+    "It turned out that...",
+    "Looking back, I think..."
    ],
-   "model": "Let me tell you about a time I needed help. Last year, when I started my postdoc here in Singapore, I didn't know how the lab systems worked. To be honest, at first I felt shy, so I waited for days and tried to manage alone. That didn't work well. So one day I decided to just ask. I went to a senior researcher and asked if she had a few minutes. I said, I'm stuck with the data software, and I don't want to waste your time. She was very kind. She showed me the steps slowly, and then she wrote a short guide for me. The good thing is that now I always keep my requests simple. I say what I need, I thank the person, and I offer to help back when I can. Most people are happy to help if you ask politely. Looking back, I realise that asking for help isn't a weakness. It's part of learning, and it builds good relationships too."
+   "model": "Let me tell you about something that happened in my first month in Singapore. I had a meeting at the university, and I was sure I knew the way. I took the MRT, got off at the wrong station, and walked for almost twenty minutes. I was getting worried, because I was already late. Then I saw a small coffee shop and asked the owner for help. He smiled, drew a little map on a napkin, and said, 'Just follow this.' I thanked him and hurried off. When I reached the building, my friend was waiting outside, laughing. It turned out he had been lost too, at the same station! We both had a good laugh. It reminds me that asking for help is not a weakness."
   },
   "sound": {
-   "focus": "Falling tone for polite statements and rising tone for yes/no questions",
-   "tip": "Let your voice go down at the end of statements like I'm sorry to bother you. Let it go up at the end of yes/no questions like Do you have a minute? Don't stress every word; stress only the key words.",
-   "practice": "Do you have a minute? Sure, I'd be glad to help."
+   "focus": "Falling tone for storytelling statements and stressing only the key words",
+   "tip": "Stress the words that carry new information, such as 'wrong', 'lost' or 'laugh', and let your voice drop at the end of each sentence. Do not stress every word; this makes your story sound flat and slow. Keep the rest of the words short and light.",
+   "practice": "I took the WRONG train, and I got LOST."
   },
-  "confidence": "You do not need perfect English to ask for help; people will understand you, and most will be glad you asked.",
-  "date": "2026-12-30"
+  "confidence": "Your experiences are already interesting, and a few small grammar slips will not stop people from listening, so tell your story clearly and let it do the work.",
+  "date": "2026-12-31"
  },
  "english_history": [
   {
@@ -2870,480 +2907,183 @@
     "spare",
     "look into"
    ]
+  },
+  {
+   "date": "2026-12-31",
+   "theme": "telling a short story or an anecdote",
+   "words": [
+    "ran into",
+    "turned out",
+    "eventually"
+   ]
   }
  ],
  "grammar": {
   "book": "Wren & Martin (High School English Grammar & Composition) and Murphy (English Grammar in Use)",
-  "due": [
-   {
-    "no": 1,
-    "topic": "Subject and predicate; the parts of a sentence",
-    "kind": "7-day",
-    "learnt": "2026-12-17",
-    "lesson": {
-     "no": 1,
-     "topic": "Subject and predicate; the parts of a sentence",
-     "book_area": "Sentence structure: subject and predicate (Wren & Martin: sentence parts and analysis; Murphy: basic sentence patterns)",
-     "rule": "Every complete English sentence has two main parts: the subject, which tells us who or what the sentence is about, and the predicate, which tells us what the subject does or what is said about it. The predicate always contains a finite verb, and in English the subject is usually required even when Bengali would drop it. If you cannot find a clear subject and a finite verb, the sentence is incomplete.",
-     "bn": "ইংরেজিতে প্রতিটি সম্পূর্ণ বাক্যের দুটি প্রধান অংশ থাকে: কর্তা (Subject), যার সম্পর্কে কথা বলা হয়, এবং বিধেয় (Predicate), যা কর্তা করে বা যা তার সম্পর্কে বলা হয়। বাংলায় 'আজ খুব গরম' বলা চলে, কিন্তু ইংরেজিতে কর্তা হিসেবে 'It' লাগবে এবং সঙ্গে একটি সমাপিকা ক্রিয়া (finite verb) থাকতে হবে, যেমন 'It is very hot today.'",
-     "pattern": "Subject + Finite verb (+ object / complement / adverbial)  e.g. [It] [is very hot today].",
-     "examples": [
-      {
-       "en": "It is very hot in the lab today.",
-       "note": "'It' is the subject even though it refers to no specific thing. It is used for weather, time and general situations."
-      },
-      {
-       "en": "My students solved the problem quickly.",
-       "note": "Subject 'My students'; predicate 'solved the problem quickly', with the verb 'solved' carrying the action."
-      },
-      {
-       "en": "The experiment was successful.",
-       "note": "Subject 'The experiment'; predicate 'was successful'. 'Was' is the finite verb, and 'successful' describes the subject."
-      },
-      {
-       "en": "Yesterday I measured the temperature again.",
-       "note": "Subject 'I' comes before the verb even when a time word like 'Yesterday' starts the sentence, so the subject must not be dropped."
-      }
-     ],
-     "mistakes": [
-      {
-       "wrong": "Is very hot today.",
-       "right": "It is very hot today.",
-       "why": "English needs a subject; Bengali often drops it, but English uses 'It' for weather and time."
-      },
-      {
-       "wrong": "Yesterday went to the lab.",
-       "right": "I went to the lab yesterday.",
-       "why": "Bengali-style sentences often drop the pronoun subject; English needs 'I' before the verb."
-      },
-      {
-       "wrong": "The result of experiment very interesting.",
-       "right": "The result of the experiment is very interesting.",
-       "why": "The sentence has a subject but no finite verb; 'is' is needed to form the predicate."
-      },
-      {
-       "wrong": "Me and my colleague measured the field.",
-       "right": "My colleague and I measured the field.",
-       "why": "A subject takes the subject form 'I', not 'me'; the Bengali-influenced 'me' often appears when the pronoun is part of a compound subject."
-      },
-      {
-       "wrong": "Going to the lab every morning.",
-       "right": "I go to the lab every morning.",
-       "why": "A verb in -ing form without a subject and a finite verb is only a phrase, not a sentence."
-      }
-     ],
-     "exceptions": [
-      {
-       "point": "Imperative sentences: the subject 'you' is understood and not written.",
-       "example": "Check the readings before you write the report. (Full sentence) / Check the readings before writing the report. (Command form: 'You' is understood.)"
-      },
-      {
-       "point": "'There' + be: 'there' is an introductory word, and the real subject comes after the verb. The verb agrees with that real subject.",
-       "example": "There is an error in your calculation. / There are two errors in your calculation."
-      },
-      {
-       "point": "Weather, time, distance and general statements need the dummy subject 'It', which has no meaning of its own.",
-       "example": "It is raining in Kolkata. / It is five o'clock now. / It is a long way from here."
-      }
-     ],
-     "trick": "Ask 'Who or what?' and then 'What happens?' If you cannot answer both with a clear subject and a finite verb, the sentence is missing something. For weather or time, just put 'It' in front: 'It is hot' – 'It is time'.",
-     "quiz": [
-      {
-       "q": "Fill the gap: ___ is raining heavily in Kolkata this morning.",
-       "a": "It"
-      },
-      {
-       "q": "Correct the sentence: Yesterday visited my uncle in Siliguri.",
-       "a": "I visited my uncle in Siliguri yesterday."
-      },
-      {
-       "q": "Fill the gap: The new detector ___ very sensitive to small changes.",
-       "a": "is"
-      },
-      {
-       "q": "Correct the sentence: Very cold in Darjeeling in January.",
-       "a": "It is very cold in Darjeeling in January."
-      },
-      {
-       "q": "Correct the sentence: Me and Ravi finished the report.",
-       "a": "Ravi and I finished the report."
-      },
-      {
-       "q": "Fill the gap: There ___ three errors in the data.",
-       "a": "are"
-      }
-     ],
-     "say": "It is very hot today.",
-     "date": "2026-12-13"
-    }
-   },
-   {
-    "no": 2,
-    "topic": "Kinds of sentences: statement, question, command, exclamation",
-    "kind": "7-day",
-    "learnt": "2026-12-19",
-    "lesson": {
-     "no": 2,
-     "topic": "Kinds of sentences: statement, question, command, exclamation",
-     "book_area": "Kinds of sentences (Wren & Martin: Kinds of Sentences; Murphy: Question forms and word order in questions)",
-     "rule": "A statement puts the subject before the verb. In a yes/no question or a question with a question word (who, what, where, when, why, how), an auxiliary verb or the verb 'be' comes before the subject. A command uses the base verb with no subject, and an exclamation shows strong feeling with 'what' or 'how'.",
-     "bn": "বিবৃতিমূলক বাক্যে আগে কর্তা, পরে ক্রিয়া বসে: 'তুমি কোথায় যাচ্ছ।' প্রশ্নবোধক বাক্যে (Where, What, Why ইত্যাদি বা Yes/No প্রশ্নে) সহায়ক ক্রিয়া বা 'be' কর্তার আগে আসে: 'তুমি কোথায় যাচ্ছ?' — বাংলায় আমরা ক্রিয়া শেষে রাখি, কিন্তু ইংরেজিতে প্রশ্নে ক্রিয়া কর্তার আগে যায়।",
-     "pattern": "Statement: Subject + verb + rest. | Wh-question: Question word + auxiliary/be + subject + main verb? | Yes/No question: Auxiliary/be + subject + rest? | Command: Base verb + rest (+ please). | Exclamation: What a/an + adjective + noun! / How + adjective/adverb + subject + verb!",
-     "examples": [
-      {
-       "en": "Where did you put my lab notebook?",
-       "note": "Question word + did + subject + base verb. 'did' is the auxiliary, so it comes before 'you'."
-      },
-      {
-       "en": "Are you free this evening for a short discussion?",
-       "note": "Yes/No question: 'are' (be verb) moves before the subject 'you'."
-      },
-      {
-       "en": "Please switch off the spectrometer before you leave.",
-       "note": "Command: starts with the base verb 'switch', with no subject. 'Please' makes it polite."
-      },
-      {
-       "en": "How fast this electron moves!",
-       "note": "Exclamation with 'how' + adjective. The word order after 'how' is like a statement: subject + verb follow."
-      }
-     ],
-     "mistakes": [
-      {
-       "wrong": "Where you are going?",
-       "right": "Where are you going?",
-       "why": "In a question, the auxiliary or be-verb must come before the subject."
-      },
-      {
-       "wrong": "What your name is?",
-       "right": "What is your name?",
-       "why": "Indirect or direct question word order still needs 'is' before 'your name'; do not keep statement order."
-      },
-      {
-       "wrong": "Do you know where is the station?",
-       "right": "Do you know where the station is?",
-       "why": "When a question sits inside another sentence, use statement order (subject + verb) after the question word."
-      },
-      {
-       "wrong": "How much time you need?",
-       "right": "How much time do you need?",
-       "why": "A question with 'how' needs an auxiliary (do/does/did) before the subject when no be-verb is used."
-      },
-      {
-       "wrong": "What beautiful!",
-       "right": "How beautiful!  /  What a beautiful day it is!",
-       "why": "'What' in exclamations needs a noun after 'what a/an', and 'how' is used with adjectives alone."
-      }
-     ],
-     "exceptions": [
-      {
-       "point": "When who, what, or which is the subject of the question, no auxiliary is used and the order stays like a statement.",
-       "example": "Who broke the glass? (not: Who did broke ...?)"
-      },
-      {
-       "point": "Question words inside a longer sentence (indirect questions) take statement order, with no inversion and no question mark when it is a statement.",
-       "example": "Could you tell me where the lab is? (not: where is the lab)"
-      },
-      {
-       "point": "With the verb 'be' or modal verbs, no 'do' is needed; the verb itself moves to the front.",
-       "example": "Where is the lab? / Can you swim? / Why were they late?"
-      }
-     ],
-     "trick": "Think 'Question word + helper + person + action': put the helper (is, do, can, did) between the question word and the person, like a bridge: Where | are | you | going?",
-     "quiz": [
-      {
-       "q": "Correct the sentence: Why you left early?",
-       "a": "Why did you leave early?"
-      },
-      {
-       "q": "Fill the gap: Could you tell me where the lab ____? (is / the lab is)",
-       "a": "is (Could you tell me where the lab is?)"
-      },
-      {
-       "q": "Correct the sentence: How long you have been waiting?",
-       "a": "How long have you been waiting?"
-      },
-      {
-       "q": "Fill the gap: ____ a huge mistake this is!",
-       "a": "What"
-      },
-      {
-       "q": "Change into an exclamation: It is very cold today.",
-       "a": "How cold it is today!"
-      },
-      {
-       "q": "Correct the sentence: Who did broke the glass?",
-       "a": "Who broke the glass?"
-      }
-     ],
-     "say": "Where are you going this evening? Where are you going this evening? Where are you going this evening?",
-     "date": "2026-12-18"
-    }
-   },
-   {
-    "no": 3,
-    "topic": "Nouns: countable and uncountable",
-    "kind": "7-day",
-    "learnt": "2026-12-23",
-    "lesson": {
-     "no": 3,
-     "topic": "Nouns: countable and uncountable",
-     "book_area": "Nouns: countable and uncountable nouns (Wren & Martin: Noun, number; Murphy: Countable and uncountable nouns, a/an, some/any, much/many)",
-     "rule": "Countable nouns can be counted with numbers and have a plural form (one chair, two chairs). Uncountable nouns name things we cannot count one by one, such as liquids, materials, and many ideas or information; they have no plural form. Uncountable nouns take a singular verb and are used with much, a little, or some, not many or a few. To count them, we use a unit or a container (a piece of advice, two pieces of furniture).",
-     "bn": "যে বিশ্যগুলো একটা, দুটো করে গোনা যায়, সেগুলো countable noun, আর তাদের বহুবচন হয়। যে বিশ্যগুলো গোনা যায় না, যেমন information, advice, furniture, তাদের কোনো বহুবচন হয় না এবং তারা সবসময় একবচন ক্রিয়া নেয়। এদের গোনার জন্য piece বা item-এর মতো একক ব্যবহার করতে হয়, যেমন a piece of advice.",
-     "pattern": "countable: a/an/one + noun (singular) | two + noun-s (plural)\nuncountable: much / some / a little + noun (no -s) + singular verb\nunit form: a piece of / an item of / two pieces of + uncountable noun",
-     "examples": [
-      {
-       "en": "The lab has three new computers, and each one works well.",
-       "note": "Computer is countable, so we can count it and make it plural."
-      },
-      {
-       "en": "She gave me some useful information about the experiment.",
-       "note": "Information is uncountable: no a, no plural, and we use some."
-      },
-      {
-       "en": "I need two pieces of furniture for my new office.",
-       "note": "Furniture is uncountable; we count it with the unit piece of."
-      },
-      {
-       "en": "How much luggage do you have for the flight?",
-       "note": "Luggage is uncountable, so we ask with how much, not how many."
-      }
-     ],
-     "mistakes": [
-      {
-       "wrong": "I want some informations about the course.",
-       "right": "I want some information about the course.",
-       "why": "Information is uncountable and never takes an -s."
-      },
-      {
-       "wrong": "He gave me good advices before the exam.",
-       "right": "He gave me good advice before the exam.",
-       "why": "Advice is uncountable; to count it, say a piece of advice."
-      },
-      {
-       "wrong": "We bought new furnitures for the lab.",
-       "right": "We bought new furniture for the lab.",
-       "why": "Furniture is a collective uncountable word; it has no plural form."
-      },
-      {
-       "wrong": "The equipments in this lab are very expensive.",
-       "right": "The equipment in this lab is very expensive.",
-       "why": "Equipment is uncountable; the Bengali idea of many items does not make it plural in English."
-      },
-      {
-       "wrong": "How many luggages do you have?",
-       "right": "How much luggage do you have?",
-       "why": "Luggage is uncountable; use how much, and say a bag or a suitcase to count."
-      }
-     ],
-     "exceptions": [
-      {
-       "point": "Some nouns are countable in English but uncountable in Bengali (or the reverse), so always check the English form.",
-       "example": "A news is wrong; say a piece of news, or some news. 'News' is uncountable."
-      },
-      {
-       "point": "Some nouns can be countable or uncountable depending on meaning.",
-       "example": "Paper (material) is uncountable: I need some paper. A paper (a newspaper or an essay) is countable: He wrote two papers this year."
-      },
-      {
-       "point": "Some uncountable nouns are used with a and an when we mean a type or a specific situation, or when they are modified by an adjective in a special way.",
-       "example": "Glass is uncountable as a material, but we say a glass (a drinking vessel) because it is a countable object."
-      }
-     ],
-     "trick": "Think of a 'bag of rice': if you cannot put one, two, three of it in a list, it is uncountable. Information, advice, furniture, equipment, luggage: 'I-A-F-E-L' — they all sit in a bag like rice, with no 's' and a 'piece of' to count.",
-     "quiz": [
-      {
-       "q": "Fill the gap: The teacher gave us some useful ______ (advice / advices) before the test.",
-       "a": "advice"
-      },
-      {
-       "q": "Correct the sentence: I bought two furnitures for my room.",
-       "a": "I bought two pieces of furniture for my room."
-      },
-      {
-       "q": "Fill the gap: How ______ (much / many) equipment do we need for the experiment?",
-       "a": "much"
-      },
-      {
-       "q": "Correct the sentence: The informations in this report are very clear.",
-       "a": "The information in this report is very clear."
-      },
-      {
-       "q": "Fill the gap: She has three heavy ______ (luggage / suitcases) at the airport.",
-       "a": "suitcases"
-      },
-      {
-       "q": "Correct the sentence: Can you give me a good news about the project?",
-       "a": "Can you give me some good news about the project? (or: a piece of good news)"
-      }
-     ],
-     "say": "I need some good information and a piece of advice about this equipment.",
-     "date": "2026-12-20"
-    }
-   }
-  ],
-  "learnt": 3,
-  "sheet": true,
+  "due": [],
+  "learnt": 0,
+  "sheet": false,
   "new": {
-   "no": 4,
-   "topic": "Plural forms and their exceptions",
-   "book_area": "Nouns: number (singular and plural forms), including irregular and zero plurals",
-   "rule": "Most English nouns become plural by adding -s or -es. A few nouns, mostly borrowed from Latin or Greek, keep their original plural form, such as criteria, phenomena and data. Some nouns never change at all, such as sheep, series and aircraft, so the singular and plural look the same. When you are unsure, check the dictionary, because the plural of a borrowed word is often the only thing that is different.",
-   "bn": "বেশিরভাগ ইংরেজি শব্দের বহুবচন হয় -s বা -es যোগ করে। কিন্তু ল্যাটিন বা গ্রিক থেকে আসা কিছু শব্দ তাদের মূল বহুবচন ধরে রাখে, যেমন criterion-এর বহুবচন criteria, phenomenon-এর বহুবচন phenomena। আবার sheep, series, aircraft এর একবচন আর বহুবচন একই থাকে, তাই এগুলোতে কোনো পরিবর্তন হয় না।",
-   "pattern": "Regular: noun + -s / -es  |  Latin/Greek: criterion → criteria, phenomenon → phenomena, datum → data  |  Zero plural: sheep → sheep, series → series, aircraft → aircraft",
+   "no": 5,
+   "topic": "Collective nouns and agreement",
+   "book_area": "Subject-verb agreement: collective nouns (singular and plural use)",
+   "rule": "A collective noun names a group (team, family, police, committee, crowd). When the group acts together as one unit, use a singular verb. When the members act separately or as individuals, use a plural verb. Some words like 'police' and 'people' are always treated as plural, even though they do not take an 's'.",
+   "bn": "দল, পরিবার, কমিটি এর মতো শব্দ গোষ্ঠী বোঝায়। গোষ্ঠী যখন একসাথে এক একক হিসেবে কাজ করে, তখন single verb ব্যবহার হয়। সদস্যরা আলাদাভাবে কাজ করলে plural verb ব্যবহার হয়। 'Police' সবসময় plural ধরা হয়, তাই 'The police are coming' লিখতে হবে।",
+   "pattern": "Collective noun (as one unit) + singular verb (is / has / was); Collective noun (members acting separately) + plural verb (are / have / were); The police / people + plural verb (are / have)",
    "examples": [
     {
-     "en": "The judge listed three criteria for selecting the new lab assistant.",
-     "note": "Criterion (singular) becomes criteria (plural), a Greek-origin word."
+     "en": "My football team is playing in the final tonight.",
+     "note": "The team acts as one unit, so the verb is singular: 'is playing'."
     },
     {
-     "en": "Scientists are still studying several strange phenomena in the upper atmosphere.",
-     "note": "Phenomenon becomes phenomena; the plural is not phenomenons."
+     "en": "The committee have disagreed about the budget, so they are holding separate meetings.",
+     "note": "The members disagree and act separately, so the verb is plural: 'have', 'are holding'."
     },
     {
-     "en": "The sensor recorded a lot of useful data during the experiment.",
-     "note": "Data is usually treated as a plural in academic writing, but in everyday speech it is often used as uncountable with a singular verb."
+     "en": "The police have arrested three suspects.",
+     "note": "'Police' is always plural. Use 'have', not 'has'."
     },
     {
-     "en": "Two aircraft were waiting on the runway when our flight landed.",
-     "note": "Aircraft stays the same in singular and plural."
+     "en": "A crowd of students was waiting outside the lab.",
+     "note": "The main word is 'crowd', which is singular, so the verb is 'was'. 'Students' does not decide the verb."
     }
    ],
    "mistakes": [
     {
-     "wrong": "The teacher gave us many criterias to follow.",
-     "right": "The teacher gave us many criteria to follow.",
-     "why": "Criteria is already the plural of criterion; adding -s makes it a double plural."
+     "wrong": "The police is coming.",
+     "right": "The police are coming.",
+     "why": "'Police' is always plural; it refers to the officers as a group of people."
     },
     {
-     "wrong": "These phenomenons are very rare in nature.",
-     "right": "These phenomena are very rare in nature.",
-     "why": "The plural of phenomenon is phenomena, which keeps the Greek ending."
+     "wrong": "Our family are very large.",
+     "right": "Our family is very large.",
+     "why": "When the family is seen as one unit, use a singular verb."
     },
     {
-     "wrong": "I saw three sheeps in the field.",
-     "right": "I saw three sheep in the field.",
-     "why": "Sheep is a zero plural and never takes -s."
+     "wrong": "The team have won the match.",
+     "right": "The team has won the match.",
+     "why": "The team acts as one unit here, so use 'has', not 'have'."
     },
     {
-     "wrong": "Each aircrafts has a unique registration number.",
-     "right": "Each aircraft has a unique registration number.",
-     "why": "Aircraft is the same in singular and plural, so no -s is added."
+     "wrong": "The committee has given their opinions.",
+     "right": "The committee has given its opinion.",
+     "why": "With a singular collective noun acting as one, use 'its' (or a clear singular); 'their' with 'has' is inconsistent."
     },
     {
-     "wrong": "A series of datas were collected last week.",
-     "right": "A series of data was collected last week.",
-     "why": "Data is treated as uncountable in this context, and datas is not used; series also takes a singular verb here as a unit."
+     "wrong": "A number of students is absent today.",
+     "right": "A number of students are absent today.",
+     "why": "'A number of' means several, so it takes a plural verb; 'The number of' takes a singular verb."
     }
    ],
    "exceptions": [
     {
-     "point": "Zero plurals: some nouns keep the same form in singular and plural.",
-     "example": "one sheep / two sheep; one series / two series; one aircraft / ten aircraft."
+     "point": "'The number of' takes a singular verb, but 'A number of' takes a plural verb.",
+     "example": "The number of errors in this report is small. / A number of scientists are working on this problem."
     },
     {
-     "point": "Latin or Greek plurals keep the original ending (-a, -i, -ae, -es).",
-     "example": "one datum / many data; one analysis / many analyses; one bacterium / many bacteria."
+     "point": "Some nouns like 'cattle', 'people' and 'police' are plural in form or meaning, and take plural verbs. 'People' is plural in general use, but 'a people' (a nation) is singular.",
+     "example": "The cattle are grazing in the field. / The Bengali people are proud of their language."
     },
     {
-     "point": "Some nouns have a different plural meaning or form, such as the plural of a word with two accepted forms.",
-     "example": "index → indexes (in books) or indices (in mathematics and physics); formula → formulas (general) or formulae (scientific)."
+     "point": "When a collective noun is followed by 'of' with a plural noun, the verb agrees with the head word, which is the collective noun, not the plural noun after 'of'.",
+     "example": "A set of physics books is on the table. (Not 'are on the table'.)"
     }
    ],
-   "trick": "Think of CRITERIA as already plural, like 'Chicago' has no extra -s: the Latin ending is already the plural. Remember: if the word ends in -um or -on from Greek or Latin, the plural usually changes to -a: datum-data, criterion-criteria, phenomenon-phenomena.",
+   "trick": "Ask: 'Are they one team acting together, or many people acting separately?' One team = is/has. Many people or the word 'police' = are/have. And remember: POLICE always = PLURAL, like 'people'.",
    "quiz": [
     {
-     "q": "Fill the gap: The scientist studied several interesting ______ (phenomenon) during the experiment.",
-     "a": "phenomena"
+     "q": "Fill the gap: The police ______ searching the area now. (are / is)",
+     "a": "are"
     },
     {
-     "q": "Correct the sentence: Two aircrafts landed at the airport this morning.",
-     "a": "Two aircraft landed at the airport this morning."
+     "q": "Fill the gap: My family ______ living in Kolkata for ten years. (has been / have been)",
+     "a": "has been"
     },
     {
-     "q": "Fill the gap: The fishermen caught twenty ______ (sheep / sheeps) near the river.",
-     "a": "sheep (no -s; it is a zero plural, though this sentence is odd, so a better example is: The farmer owns twenty sheep.)"
+     "q": "Fill the gap: The number of students in the class ______ growing. (is / are)",
+     "a": "is"
     },
     {
-     "q": "Correct the sentence: The lab results show two new criterias for the test.",
-     "a": "The lab results show two new criteria for the test."
+     "q": "Fill the gap: A number of experiments ______ being repeated this week. (is / are)",
+     "a": "are"
     },
     {
-     "q": "Fill the gap: The lab recorded valuable ______ (datum) about the temperature changes.",
-     "a": "data"
+     "q": "Correct the sentence: The committee have decided to change its rules.",
+     "a": "The committee has decided to change its rules."
     },
     {
-     "q": "Correct the sentence: There are many series of experiments on the same topic.",
-     "a": "This sentence is correct as written: series is the same in singular and plural."
+     "q": "Correct the sentence: The audience was clapping, and they were very happy.",
+     "a": "The audience was clapping, and it was very happy. (Or: the audience were clapping, and they were very happy, if members are seen individually.)"
     }
    ],
-   "say": "The scientists collected many phenomena, but the data was clear.",
-   "date": "2026-12-23"
+   "say": "The police are investigating the case, and the team has finished the experiment.",
+   "date": "2026-12-31"
   }
  },
  "charm": {
   "technique": {
-   "name": "আধ্যাত্মিক ও উচ্চতর টান (Spiritual and higher lures)",
-   "kind": "process",
-   "idea": "মানুষ সবচেয়ে গভীরভাবে সাড়া দেয় তখনই, যখন কথাটা তার নিজের ছোট চাওয়ার চেয়ে বড় কিছুর সঙ্গে যুক্ত মনে হয়, যেমন অর্থ, উদ্দেশ্য বা অন্যের সেবা। মনস্তত্ত্বের দিক থেকে এটা কাজ করে কারণ মানুষ নিজের জীবনকে একটা বড় গল্পের অংশ হিসেবে দেখতে চায়, আর যে কথা তাকে সেই অনুভূতি দেয়, সেটাকে সে নিজের মনে জায়গা দেয়। যখন আপনি বিজ্ঞানকে মানুষের কল্যাণ আর জীবনের অর্থের সঙ্গে জুড়ে দেন, তখন শ্রোতা আপনার কথা শুধু শোনে না, তার সঙ্গে নিজেকে যুক্তও করে।",
-   "greene_example": "গ্রিনের আলোচনার ধারায় যেমন দেখা যায়, মহাত্মা গান্ধী ১৯৩০ সালের লবণ সত্যাগ্রহে একটা সাধারণ কর-বিষয়কে স্বাধীনতা ও আত্মমর্যাদার প্রতীক বানিয়েছিলেন, ফলে লক্ষ মানুষ তাঁর সঙ্গে একটা বৃহত্তর উদ্দেশ্যে যুক্ত হয়েছিল।"
+   "name": "অ্যান্টি-সিডিউসার এড়িয়ে চলা (Avoid the Anti-Seducer)",
+   "kind": "warning",
+   "idea": "মানুষ সেই সঙ্গ খোঁজে, যেখানে সে নিজেকে গুরুত্বপূর্ণ ও নিরাপদ মনে করে। বেশি কথা বলা, নিজের অসুবিধার অভিযোগ করা, অহংকার, অনিরাপত্তা, অনমনীয়তা বা হাস্যরসের অভাব, এই আচরণগুলো শ্রোতার মনে অস্বস্তি ও ক্লান্তি তৈরি করে, ফলে সে সরে যায়। উল্টো, যে মানুষ মন দিয়ে শোনে, সহজ থাকে আর নিজের ভুলে হাসতে পারে, তার প্রতি স্বাভাবিকভাবেই টান জন্মায়। কারণ মানুষের মন সবচেয়ে বেশি সাড়া দেয় সেই জায়গায়, যেখানে তাকে বোঝা হচ্ছে ও সম্মান করা হচ্ছে।",
+   "greene_example": "Robert Greene তাঁর The Art of Seduction বইয়ে বিভিন্ন ঐতিহাসিক চরিত্রের আচরণ দিয়ে দেখান যে অতিরিক্ত আত্মপ্রচার, অভিযোগ ও কঠোর অহংকার কীভাবে আকর্ষণ নষ্ট করে। এই অধ্যায়ের নির্দিষ্ট কোন উদাহরণ ব্যবহার করা হয়েছে, তা আমি নিশ্চিতভাবে মনে করতে পারছি না, তাই এখানে কোনো নাম বা ঘটনা বানিয়ে বলছি না।"
   },
   "behaviour": [
-   "আজ ক্লাসে বা আলোচনায় একটা বিষয় শুরু করার আগে বলুন, এই জ্ঞান আমাদের জীবনে বা সমাজে কোন কাজে লাগে, এবং সেই উত্তর একটা বাস্তব উদাহরণ দিয়ে দেখান।",
-   "অন্তত তিনজন শ্রোতার প্রশ্ন বা মতামত মন দিয়ে শুনুন, কথা থামিয়ে তাদের নাম ধরে সাড়া দিন, আর তাদের কথার মধ্যে কোন মূল্য আছে সেটা স্বীকার করুন।",
-   "একটা কথা বলুন যা শুধু আপনার সাফল্যের নয়, অন্যের উপকারের সঙ্গে যুক্ত, যেমন এই গবেষণা বা এই পাঠ কার কাজে লাগতে পারে।",
-   "বাড়িতে সন্ধ্যায় পরিবারের কাউকে তাঁর কাজ বা ভালো লাগার বিষয়ে প্রশ্ন করুন, এবং তাঁর উত্তরটা কেন গুরুত্বপূর্ণ সেটা আন্তরিকভাবে বলুন।"
+   "আজ যে কোনো আলোচনায় অন্তত তিনবার সামনের মানুষকে কথা শেষ করতে দিয়ে তবেই নিজের কথা শুরু করো।",
+   "আজ কারও কাছে নিজের সমস্যা বা অভিযোগ না জানিয়ে, একটা ছোট প্রশংসা বা ধন্যবাদ দাও।",
+   "আজ ক্লাসে বা মিটিংয়ে নিজের কোনো ছোট ভুল বা না জানা বিষয় স্বীকার করো এবং হেসে বলো।",
+   "আজ বাড়িতে বা সহকর্মীদের সঙ্গে অন্তত একটা হালকা মজার মন্তব্য করো, তবে কারও ওপর ঠাট্টা না করে।"
   ],
   "getup": {
-   "look": "পরিষ্কার, হালকা রঙের শার্ট বা কুর্তা পরুন, যা আপনাকে সহজ ও বিশ্বাসযোগ্য দেখায়। দাড়ি বা চুল গোছানো রাখুন, কিন্তু অতিরিক্ত সাজসজ্জা এড়িয়ে চলুন। একটা ছোট ঘড়ি বা সাধারণ চশমা থাকলে সেটাও ঠিক আছে।",
-   "voice": "কথা ধীরে বলুন, প্রতিটি বাক্যের শেষে একটু থামুন যাতে শ্রোতা ভাবার সময় পায়। গলার স্বর মাঝারি রাখুন, গুরুত্বপূর্ণ জায়গায় একটু নিচু করুন এবং মানুষের উত্তরের আগে দুই সেকেন্ড চুপ করে থাকুন।",
-   "body": "সোজা হয়ে দাঁড়ান বা বসুন, কাঁধ শিথিল রাখুন। শ্রোতাদের চোখের দিকে তাকান, একজনের থেকে অন্যজনের দিকে সরে সরে। হাত খোলা রেখে কথা বলুন, আর আসল ও আন্তরিক হাসি দিন, যা মুখের চেয়ে চোখে বেশি দেখা যায়।"
+   "look": "পরিষ্কার, আরামদায়ক শার্ট বা কুর্তা, যা ইস্ত্রি করা। দাড়ি বা চুল সাজানো থাকুক, তবে বেশি সাজসজ্জা নয়। রঙ হালকা রাখো, যাতে মুখ ফোটে।",
+   "voice": "কথা শুরুর আগে এক মুহূর্ত থামো। গতি মাঝারি রাখো, প্রশ্ন করার পর তিন-চার সেকেন্ড চুপ থাকো। গলা খুব উঁচু না করে স্পষ্ট ও উষ্ণ রাখো।",
+   "body": "সোজা কিন্তু শিথিল বসা বা দাঁড়ানো। সামনের মানুষের চোখে মাঝে মাঝে তাকাও, একটানা তাকিয়ে থেকো না। হাত খোলা রাখো, ঘন ঘন ঘড়ি বা মোবাইল দেখো না। হাসি সহজ ও আন্তরিক রাখো।"
   },
   "story": {
-   "title": "রোদের চিঠি",
-   "hook": "তোমরা কি জানো, একটা সাধারণ লেন্স আর একটু রোদ দিয়ে কাগজে আগুন ধরানো যায়? কিন্তু আমার কাছে এই শেখার আসল গল্পটা অন্য জায়গায়।",
-   "text": "পুরুলিয়ার এক প্রত্যন্ত গ্রামে বিজ্ঞানের শিক্ষক ছিলেন নিতাই স্যার। ক্লাসে তিনি যখন বললেন, সূর্যের আলো একটা লেন্সে জড়ো করলে কাগজ পোড়ে, তখন পেছনের বেঞ্চ থেকে রূপা হেসে উঠল। সে ক্লাস সেভেনে পড়ে, আর তার মনে একটাই প্রশ্ন ছিল। স্যার, এতে আমার মায়ের কী লাভ? মা তো সারাদিন মাঠে ধান কাটে।\n\nনিতাই স্যার হাসলেন না, বরং প্রশ্নটা নিয়ে কিছুক্ষণ চুপ করে ভাবলেন। গ্রামে তখন রাতে আলো ছিল না। সন্ধ্যা হলেই বাচ্চারা বইয়ের পাতা ঠিকমতো দেখতে পেত না। স্যার বললেন, চলো, আমরা একটা পুরনো বোতল, একটু তার আর ছোট আয়না দিয়ে সোলার বাতি বানাই।\n\nপ্রথম কয়েকবার কিছুই হল না। বাতি জ্বলল না, আলো ম্লান রইল। রূপা হতাশ হয়ে বলল, স্যার, বিজ্ঞান তো মিথ্যে। নিতাই স্যার তার হাত ধরে বললেন, বিজ্ঞান মিথ্যে নয়, আমরা শুধু এখনও ঠিক জায়গায় পৌঁছাইনি। প্রতিটা ব্যর্থতার ভেতরে একটা প্রশ্ন লুকিয়ে থাকে।\n\nমোড় ঘুরল এক বর্ষার দিনে। রূপা খেয়াল করল, আয়নার কোণ সূর্যের দিকে একটু বদলালেই আলো বেশি জমে। সে নিজে সেটা ঠিক করল। সেদিন রাতে গ্রামের উঠোনে একটা বাতি জ্বলে উঠল, আর তার দিদা, যিনি আগে চোখে কম দেখতেন, সেই আলোয় নাতি-নাতনিদের বই পড়ে শোনালেন।\n\nপরদিন ক্লাসে নিতাই স্যার শুধু একটাই কথা বললেন, বিজ্ঞান তখনই সুন্দর, যখন সে কারও রাত ছোট করে। রূপা এখন পাশের গ্রামের ছেলেমেয়েদেরও বাতি বানাতে শেখায়।",
+   "title": "মাটির কলসি আর ঢাকের শব্দ",
+   "hook": "ক্লাসের সবচেয়ে চুপচাপ মেয়েটাই একদিন বিজ্ঞান মেলায় সবচেয়ে জোরালো কাজটা দাঁড় করিয়েছিল।",
+   "text": "পুরুলিয়ার এক প্রান্তিক গ্রামের স্কুলে নতুন এসেছিলেন সুব্রত স্যার। তিনি জ্ঞানী ছিলেন, কিন্তু ক্লাসে বেশি কথা বলতেন, নিজের ভুল মানতেন না, আর প্রশ্ন করেই নিজে উত্তর দিয়ে দিতেন। ফলে ক্লাসের সবচেয়ে চুপচাপ মেয়ে রিঙ্কি কখনও হাত তুলত না।\n\nএকদিন শব্দ-তরঙ্গ বোঝাতে গিয়ে স্যার জিজ্ঞেস করলেন, “একটা খালি মাটির কলসির মুখের কাছে ঢাক বাজালে কী হয়, বলো তো?” কেউ উত্তর দিল না। স্যার আবার নিজেই বলতে শুরু করলেন। রিঙ্কি মাথা নিচু করে বসে রইল।\n\nসেদিন স্যার থামলেন। কয়েক সেকেন্ড চুপ করে রিঙ্কির দিকে তাকিয়ে থাকলেন, তারপর শান্ত গলায় বললেন, “তুমি কী ভাবছ? আমাকে বলবে?” রিঙ্কি আস্তে বলল, “কলসির ভেতরের বাতাস কাঁপে, স্যার। ঢাকের তালে তাল মিলিয়ে কাঁপে, তখন শব্দ জোরে শোনায়।”\n\nস্যার হেসে বললেন, “ঠিক ধরেছ। এর নাম অনুনাদ।” সেদিনের পর থেকে স্যার প্রশ্ন করে অপেক্ষা করতেন, উত্তর শুনতেন, ভুল হলে নিজেও হেসে শুধরে দিতেন।\n\nবছর শেষে রিঙ্কি বিজ্ঞান মেলায় নিজের মডেল সাজাল। দর্শকদের সামনে স্যার শুধু একটাই কথা বললেন, “এটা রিঙ্কির কাজ।”",
    "beats": [
-    "শুরু: লেন্স আর রোদের প্রশ্ন দিয়ে কৌতূহল জাগান (এখানে এক মুহূর্ত থামুন)",
-    "চরিত্র পরিচয়: নিতাই স্যার আর রূপা, রূপার প্রশ্নটা তুলে ধরুন (থামুন, শ্রোতাকে ভাবতে দিন)",
-    "সমস্যা: গ্রামে রাতে আলো নেই, স্যারের প্রস্তাব (ছোট বিরতি)",
-    "টানাপোড়েন: ব্যর্থতা, রূপার হতাশা আর স্যারের উত্তর (দীর্ঘ বিরতি)",
-    "মোড় ঘোরা: রূপার নিজের আবিষ্কার আর দিদার উঠোনের আলো (থামুন, হাসি বা উষ্ণতা দিন)",
-    "সমাপ্তি: স্যারের শিক্ষা আর রূপার এখনকার কাজ (শেষ বিরতি, তারপর শিক্ষাটা বলুন)"
+    "হুক: ক্লাসের চুপচাপ মেয়ে আর শেষে মেলার জোরালো কাজ (এখানে একটু থামো)",
+    "পরিচয়: সুব্রত স্যারের বেশি কথা বলার অভ্যাস, রিঙ্কির নীরবতা",
+    "টেনশন: স্যারের প্রশ্ন, কেউ উত্তর দিচ্ছে না, স্যার নিজেই বলতে শুরু করেন (এখানে থামো, শ্রোতাকে ভাবতে দাও)",
+    "টার্নিং পয়েন্ট: স্যার থেমে যান, চোখে চোখ রাখেন, শুধু শোনেন (দীর্ঘ বিরতি)",
+    "রিঙ্কির উত্তর: অনুনাদের ব্যাখ্যা (গলা নামিয়ে বলো)",
+    "সমাধান: স্যারের বদলানো অভ্যাস, ভুল শুধরানোয় হাসি",
+    "শেষ: মেলায় স্যারের বিনয়ী স্বীকৃতি ও takeaway-র আগে থামো"
    ],
-   "takeaway": "আপনার বিষয়কে যখন মানুষের রাত, পরিবার আর সেবার সঙ্গে জুড়ে দেন, তখন কথা শুধু শোনা যায় না, মনে গেঁথে থাকে।"
+   "takeaway": "যে মানুষ আগে মন দিয়ে শোনে আর কৃতিত্ব অন্যকে দেয়, সে কথা না বাড়িয়েও সবচেয়ে বেশি মন জয় করে।"
   },
   "steps": [
    {
-    "step": "গল্পের জন্য সঠিক জায়গা বাছুন",
-    "how": "আজ ক্লাসের শুরুতে বা একটা ছোট আলোচনায় গল্পটা বলুন, যেখানে অন্তত কয়েকজন মন দিয়ে শোনার মতো মানুষ থাকবে।"
+    "step": "শুরু করার আগে ঠিক করো কোথায় গল্পটা বলবে",
+    "how": "আজ ক্লাসে, বা ইউটিউবের একটি ছোট ভিডিওতে, বা বাড়িতে রাতের খাবারের সময় বলো। দুই-তিন মিনিটের বেশি লম্বা করো না।"
    },
    {
-    "step": "বিষয় আর মানুষের মধ্যে সেতু তৈরি করুন",
-    "how": "গল্প শুরু করার আগে একটা প্রশ্ন করুন, এই বিজ্ঞান কার জীবনে কাজে লাগতে পারে, এবং উত্তরটা শ্রোতাদের কাছ থেকে নিন।"
+    "step": "প্রথমে শোনার সুযোগ তৈরি করো",
+    "how": "গল্পের আগে একটা প্রশ্ন করো, যেমন “তোমরা কখনও শুনেছ খালি কলসি থেকে জোরে শব্দ কেন বের হয়?” তারপর কমপক্ষে পাঁচ সেকেন্ড অপেক্ষা করো, কেউ উত্তর দিক বা না দিক।"
    },
    {
-    "step": "গল্পটা ধীরে ও আন্তরিকভাবে বলুন",
-    "how": "প্রতিটি অংশের শেষে থামুন, চোখে চোখ রাখুন, আর রূপার প্রশ্নটা বলার সময় গলায় সত্যিকারের কৌতূহল আনুন।"
+    "step": "গল্পে নিজের অভ্যাসের ভুলটা স্বীকার করো",
+    "how": "গল্পের সুব্রত স্যারের মতো, তুমিও বলো যে আগে তুমি বেশি কথা বলতে। এতে তোমার আত্মবিশ্বাস কমে না, বরং শ্রোতা তোমার কাছে সহজ মনে করে।"
    },
    {
-    "step": "শিক্ষাটা স্পষ্ট করে বলুন",
-    "how": "গল্পের শেষে এক বাক্যে বলুন, জ্ঞান তখনই মূল্যবান যখন সে কারও জীবনে আলো আনে, এবং শ্রোতাকে নিজের জীবনের একটা উদাহরণ ভাবতে বলুন।"
+    "step": "টার্নিং পয়েন্টে সত্যিই থামো",
+    "how": "স্যার থেমে গেলেন অংশে এসে দু-তিন সেকেন্ড চুপ করে থাকো, চোখে চোখ রাখো। যাকে প্রশ্ন করেছ, তার উত্তর শোনো, মাঝখানে কথা কেড়ে নিও না।"
    },
    {
-    "step": "উত্তর শুনে কথোপকথন চালিয়ে যান",
-    "how": "কেউ মতামত দিলে তাকে ধন্যবাদ দিন, তার কথা থেকে একটা ছোট কথা তুলে আনুন, আর আলোচনাটা ক্লাসের বা আলোচনার মূল বিষয়ে ফিরিয়ে আনুন।"
+    "step": "শেষে কৃতিত্ব অন্যকে দাও এবং প্রশ্ন ফেরত দাও",
+    "how": "গল্প শেষ করে বলো, “তোমাদের মধ্যে কে এমন কোনো ছোট পর্যবেক্ষণ করেছ?” উত্তর এলে প্রশংসা করো, নির্দিষ্টভাবে কী ভালো লাগল সেটা বলো। কৃতিত্ব সবসময় শ্রোতাকে ফিরিয়ে দাও।"
    }
   ],
   "script": [
-   "বন্ধুরা, আজ আমি তোমাদের একটা ছোট গল্প বলব, যেটা শুরু হয়েছে একটা প্রশ্ন দিয়ে।",
-   "গল্পের রূপার মতো তুমিও ভাবতে পারো, এই বিজ্ঞান আমার কী কাজে লাগবে, আর সেই প্রশ্নটাই আমাদের আজকের পথ।",
-   "মনে রেখো, বিজ্ঞান তখনই সুন্দর, যখন সে কারও রাত ছোট করে, আর কারও মুখে একটু হাসি ফেরায়।"
+   "আজ একটা ছোট গল্প বলব, যেখানে এক স্যার একটা ভুল করে শিখেছিলেন, আর একটা মেয়ে আমাকে শুনতে শিখিয়েছিল।",
+   "একটা খালি মাটির কলসির মুখে ঢাক বাজালে কী হয়, তুমি কি জানো? আমি আগে ভাবতাম জানি, কিন্তু একজন ছাত্র আমাকে অন্যভাবে বুঝিয়েছিল।",
+   "তাই আজ আমার কথার চেয়ে তোমাদের ভাবনা বেশি শুনতে চাই, তোমরা এখন কী ভাবছ বলো তো?"
   ],
-  "avoid": "উদ্দেশ্য আর সেবার কথা যদি এত বেশি বাড়িয়ে বলা হয় যে শ্রোতার মনে হয় তাকে নৈতিক ভার বা অপরাধবোধ চাপিয়ে দেওয়া হচ্ছে, কিংবা নিজের ছবিকে মহান দেখানোর জন্য মানুষের সেবাকে ব্যবহার করা হয়, তখন এই কৌশল কৃত্রিম ও বিরক্তিকর হয়ে ওঠে। সবসময় সত্যি উদাহরণ দিন, কাউকে ছোট বা অসহায় বোধ করাবেন না, আর কারও ওপর চাপ সৃষ্টি না করে শুধু মূল্য ভাগ করে নিন।",
-  "reflect": "আজ আমার কথা শুনে কোন মানুষটির চোখে সত্যিকারের আগ্রহ বা উষ্ণতা দেখেছি, আর সেই মুহূর্তটা আমি কীভাবে তৈরি করেছিলাম?",
-  "date": "2026-12-29",
-  "topic_en": "Spiritual and higher lures"
+  "avoid": "এই কৌশল যদি বেশি মাত্রায় করা হয়, তবে শোনার ভান করে আসলে নিজের কৃতিত্ব লুকিয়ে বা নিজের ভুল বেশি বড় করে দেখানো হয়ে যেতে পারে, যা শ্রোতার কাছে কৃত্রিম ও চাপ-সৃষ্টিকারী লাগবে; তাই আন্তরিকতা ছাড়া শুধু কৌশল হিসেবে থামা বা প্রশংসা করা কখনোই করো না।",
+  "reflect": "আজ সন্ধ্যায় নিজেকে জিজ্ঞেস করো, কোন মুহূর্তে আমি সত্যিই অন্যের কথা শুনলাম আর কোন মুহূর্তে শুধু অপেক্ষা করছিলাম নিজের কথা বলার জন্য, এবং কাল কোন একটা জায়গায় আমি আরও খোলা মনে শুনতে পারব?",
+  "date": "2026-12-31",
+  "topic_en": "Avoid the Anti-Seducer"
  },
  "charm_history": [
   {
@@ -3360,20 +3100,14 @@
    "date": "2026-12-29",
    "topic": "Spiritual and higher lures",
    "story": "রোদের চিঠি"
+  },
+  {
+   "date": "2026-12-31",
+   "topic": "Avoid the Anti-Seducer",
+   "story": "মাটির কলসি আর ঢাকের শব্দ"
   }
  ],
  "jobs": [
-  {
-   "type": "Industry",
-   "region": "Abroad",
-   "post": "MRAM Materials Research Engineer (thin-film growth and characterisation for MRAM and nanoscale spintronic devices)",
-   "institution": "Western Digital",
-   "location": "San Jose, California, USA",
-   "pay": "not stated",
-   "deadline": "see advert (listing shows valid-through date 2026-12-30)",
-   "url": "https://freehire.me/jobs/mram-materials-research-engineer-western-digital-kj25cxpu",
-   "seen": "2026-12-23"
-  },
   {
    "type": "Postdoc",
    "region": "Abroad",
@@ -3583,19 +3317,6 @@
  ],
  "gov_jobs": [
   {
-   "scope": "Other state",
-   "state": "Karnataka",
-   "post": "Assistant Professor (contractual), Forensic Ballistics / Physics (2 posts)",
-   "organisation": "National Forensic Sciences University (NFSU), Dharwad Campus",
-   "qualification": "Ph.D. in relevant discipline with first class (60%+) at Master's level",
-   "age": "Maximum 45 years (age relaxation as per government rules)",
-   "pay": "Consolidated Rs 90,000 per month (Ph.D. category); lower Rs 75,000 for NET-qualified candidates without Ph.D.",
-   "deadline": "30 December 2026, 5:00 PM",
-   "url": "https://www.freejobalert.com/articles/nfsu-dharwad-recruitment-2026-assistant-professor-3089902",
-   "institution": "National Forensic Sciences University (NFSU), Dharwad Campus",
-   "seen": "2026-12-14"
-  },
-  {
    "scope": "Central",
    "state": "Odisha",
    "post": "Professor / Associate Professor / Assistant Professor (14 posts in total; Physical Sciences listed among disciplines)",
@@ -3659,19 +3380,6 @@
    "url": "https://www.sahisarkarijobs.in/state/west-bengal-govt-jobs/",
    "institution": "MeitY",
    "seen": "2026-12-02"
-  },
-  {
-   "scope": "Central",
-   "state": "Odisha",
-   "post": "Professor / Associate Professor / Assistant Professor (Gr-I) faculty posts (14 posts across disciplines; physics-relevant posts not separately listed in the source)",
-   "organisation": "IISER Berhampur (Indian Institute of Science Education and Research Berhampur)",
-   "qualification": "PhD with first class in preceding degree; Assistant Prof (Gr-I) also needs 3 years industrial/research/teaching experience after PhD; Professor needs 10 years post-PhD experience",
-   "age": "see advert",
-   "pay": "see advert",
-   "deadline": "07 Jan 2027, 05:00 PM (online window opens 1 Dec 2026)",
-   "url": "https://24x7jobalerts.com/jobs/iiser-berhampur-faculty-recruitment-2026-14-posts-apply-online-30d01c21-41cd-4457-93eb-1ad510a7f41a",
-   "institution": "IISER Berhampur (Indian Institute of Science Education and Research Berhampur)",
-   "seen": "2026-11-30"
   }
  ],
  "jobs_checked": "2026-12-23",
@@ -3717,6 +3425,6 @@
  },
  "kept": [
   "events",
-  "emails"
+  "private sections"
  ]
 }
