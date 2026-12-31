@@ -288,7 +288,7 @@
   .lockbox button,.btnsm{background:var(--amber); border:none; color:#181205; font-weight:600; padding:7px 14px; border-radius:4px; cursor:pointer; font-size:12px;}
   .empty{color:var(--faint); font-size:13px;}
   /* Knowledge & tools is locked until the passphrase is entered */
-  body.kn-locked :is([data-page="knowledge"],[data-page="myday"],[data-page="grow"],[data-page="wbcs"],[data-page="practice"]):not(.pglock){display:none !important;}
+  body.kn-locked :is([data-page="knowledge"],[data-page="myday"],[data-page="grow"],[data-page="wbcs"],[data-page="practice"],[data-page="keycoding"]):not(.pglock){display:none !important;}
   #knLock,.pglock{grid-column:1/-1; width:100%; max-width:520px; margin:40px auto; text-align:center; background:var(--card,#161b22); border:1px solid var(--border); border-radius:12px; padding:28px 22px;}
   .pglock h2{margin:0 0 8px; font-size:20px;} .pglock p{color:var(--muted); margin:0 0 16px; font-size:14px;}
   .pglock input{background:var(--bg); border:1px solid var(--border); color:var(--ink); padding:8px 12px; border-radius:4px; width:220px; max-width:100%;}
@@ -302,6 +302,13 @@
   #sec-vocab input{background:var(--bg); border:1px solid var(--border); color:var(--ink); padding:7px 10px; border-radius:6px; font:inherit; font-size:14px;}
   .vb-w{font-size:1.25rem; font-weight:700;} .vb-m{color:var(--green); font-weight:600;} .vb-s{margin:6px 0; line-height:1.5;} .vb-s mark{background:rgba(255,193,7,.25); color:inherit; border-radius:3px; padding:0 2px; font-weight:700;}
   .vb-h{font-size:13px; color:var(--muted);} .vb-st{font-size:11.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em;}
+  #sec-kc textarea.kc-ed{width:100%; min-height:230px; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:13.5px; line-height:1.45; tab-size:4; white-space:pre; overflow:auto; resize:vertical; background:var(--bg); border:1px solid var(--border); color:var(--ink); padding:10px; border-radius:6px;}
+  .kc-pre{white-space:pre-wrap; background:var(--bg); border:1px solid var(--border); border-radius:6px; padding:9px 11px; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:13px; margin:8px 0; max-height:320px; overflow:auto;}
+  .kc-pre.ok{border-color:var(--green);} .kc-pre.bad{border-color:#e5534b;}
+  .kc-q{margin:0 0 12px;} .kc-o{display:block; width:100%; text-align:left; margin:4px 0;} .kc-o.right{border-color:var(--green); background:rgba(46,160,67,.18);} .kc-o.wrong{border-color:#e5534b; background:rgba(229,83,75,.15);}
+  .kc-tag{display:inline-block; font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; padding:2px 8px; border-radius:10px; background:var(--panel2); border:1px solid var(--border); color:var(--muted);}
+  #sec-kc ul{margin:6px 0 10px 18px; padding:0;} #sec-kc li{margin:3px 0;}
+  .kc-grid{display:flex; flex-wrap:wrap; gap:4px; margin:8px 0;} .kc-grid i{width:26px; height:26px; border-radius:5px; border:1px solid var(--border); font-style:normal; font-size:11px; display:flex; align-items:center; justify-content:center; color:var(--muted);} .kc-grid i.a{background:var(--green); color:#07210f; border-color:var(--green);} .kc-grid i.h{background:var(--amber); color:#14181f; border-color:var(--amber);}
   .pr-bar{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:10px 0 14px; font-size:13px; color:var(--muted);}
   .pr-bar input,.pr-bar select,#sec-prac input,#sec-prac select,#sec-prac textarea{background:var(--bg); border:1px solid var(--border); color:var(--ink); padding:7px 10px; border-radius:6px; font:inherit; font-size:14px;}
   #sec-prac textarea{width:100%; resize:vertical;} #sec-prac .pr-row input{flex:1 1 150px; min-width:0;}
@@ -517,12 +524,12 @@
     <div class="item"><span class="lbl">BRIEF PREPARED</span><span class="val" id="briefTime">--</span></div>
   </div>
   <nav class="pagenav" id="pageNav" aria-label="Pages">
-    <a href="#home">Home</a><a href="#markets">Markets</a><a href="#global">Global</a><a href="#trading">Trading &amp; money</a><a href="#science">Career</a><a href="#studio">Create</a><a href="#grow">Grow</a><a href="#myday">My day</a><a href="#wbcs">WBCS GK</a><a href="#practice">Practice</a><a href="#knowledge">Knowledge</a>
+    <a href="#home">Home</a><a href="#markets">Markets</a><a href="#global">Global</a><a href="#trading">Trading &amp; money</a><a href="#science">Career</a><a href="#studio">Create</a><a href="#grow">Grow</a><a href="#myday">My day</a><a href="#wbcs">WBCS GK</a><a href="#practice">Practice</a><a href="#keycoding">KeyCoding</a><a href="#knowledge">Knowledge</a>
   </nav>
 </header>
 
 <div class="keybar unlockbar" id="lockbox">
-  <span>🔒 Watchlist, trade journal, writing, projects, PI list, emails, My day, Grow, WBCS GK, Practice and Knowledge &amp; tools are locked. Passphrase:</span>
+  <span>🔒 Watchlist, trade journal, writing, projects, PI list, emails, My day, Grow, WBCS GK, Practice, KeyCoding and Knowledge &amp; tools are locked. Passphrase:</span>
   <input type="password" id="pp" autocomplete="current-password">
   <label><input type="checkbox" id="ppKeep" checked> remember on this device</label>
   <button onclick="unlock()">Unlock</button><span id="ppMsg"></span>
@@ -1122,6 +1129,15 @@
     <div class="gkbar"><span id="gkCaCount"></span><button type="button" class="gkbtn" id="gkCaAll">✓ Mark all read</button></div>
     <div id="gkCa"></div>
   </section>
+    <div class="band span12" id="grp-kc" style="background-image:url(assets/band-science.svg)"><h3>KeyCoding</h3><p>One Python problem and one AI or cyber-security concept every day, with a test and a quiz</p></div>
+  <section class="card span12" id="sec-kc">
+    <h2>K1 · Daily coding and AI practice <span class="tag manual" id="kcTag">saved on this device</span></h2>
+    <div class="pr-bar"><button class="pr-b" id="kcPrev">‹</button><b id="kcDay">Day 1 of 30</b><button class="pr-b" id="kcNext">›</button><button class="pr-b" id="kcToday">Today</button>
+      <span id="kcStreak" style="margin-left:auto"></span></div>
+    <div class="pr-bar"><button class="pr-b on" data-kt="code">1 · Code</button><button class="pr-b" data-kt="concept">2 · Concept</button><button class="pr-b" data-kt="quiz">3 · Quiz</button><button class="pr-b" data-kt="prog">Progress</button></div>
+    <div id="kcBody"><p class="empty">Loading today's lesson…</p></div>
+    <p class="sub" style="margin-top:8px">30-day cycle (then it repeats with fresh eyes). Python problems follow <i>Think Python</i> (A. Downey) for days 1-14 and classic exercises after. Your code runs in this browser with Pyodide (first run downloads about 10 MB). Code is kept on this device; your daily progress is saved to your sheet.</p>
+  </section>
   <div class="band span12" id="grp-practice" style="background-image:url(assets/band-day.svg)"><h3>Practice</h3><p>Daily sentence practice, goals and a weekly view, saved to your Google Sheet</p></div>
 <section class="card span12" id="sec-prac">
     <h2>P1 · Daily practice tracker <span class="tag manual" id="prSync">saved on this device</span></h2>
@@ -1612,7 +1628,7 @@ async function loadJournal(){
     if(Array.isArray(d.grammar)){ GRAM_ST=d.grammar; drawGrammar(GRAM); }
     if(Array.isArray(d.charmDone)){ CHARM_DONE=d.charmDone; charmDoneBar(); }
     if(window.gkSync) gkSync(d);
-    if(window.pracSync) pracSync(d); if(window.vocabSync) vocabSync(d);
+    if(window.pracSync) pracSync(d); if(window.vocabSync) vocabSync(d); if(window.kcSync) kcSync(d);
   }catch(e){ tb.innerHTML='<tr><td colspan="6" class="empty">Could not reach the Google Sheet ('+esc(e.message)+').</td></tr>'; }
 }
 function drawJournal(){
@@ -1674,8 +1690,8 @@ if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.s
   window.addEventListener('appinstalled',()=>{ bar.hidden=true; });
 })();
 // ---------- pages: #home #markets #trading #global #science #myday ----------
-const PAGES={home:'Home',markets:'Markets',global:'Global markets',trading:'Trading & money',science:'Career & research',studio:'Create & share',grow:'Grow',myday:'My day',wbcs:'WBCS GK',practice:'Practice',knowledge:'Knowledge & tools'};
-const BAND2PAGE={'grp-markets':'markets','grp-trading':'trading','grp-global':'global','grp-science':'science','grp-studio':'studio','grp-grow':'grow','grp-day':'myday','grp-wbcs':'wbcs','grp-practice':'practice','grp-know':'knowledge'};
+const PAGES={home:'Home',markets:'Markets',global:'Global markets',trading:'Trading & money',science:'Career & research',studio:'Create & share',grow:'Grow',myday:'My day',wbcs:'WBCS GK',practice:'Practice',keycoding:'KeyCoding',knowledge:'Knowledge & tools'};
+const BAND2PAGE={'grp-markets':'markets','grp-trading':'trading','grp-global':'global','grp-science':'science','grp-studio':'studio','grp-grow':'grow','grp-day':'myday','grp-wbcs':'wbcs','grp-practice':'practice','grp-kc':'keycoding','grp-know':'knowledge'};
 let CURPAGE='';
 // ---------- lock cards for My day, Grow and WBCS GK (same passphrase as Knowledge & tools) ----------
 function pgUnlock(btn){
@@ -1685,7 +1701,7 @@ function pgUnlock(btn){
   document.getElementById('pp').value=v; m.textContent='Checking…';
   unlock().then(ok=>{ m.textContent=ok?'':'Wrong passphrase.'; });
 }
-[['grp-day','My day','your tasks, habits, health, journal and next-chapter plan'],['grp-grow','Grow','your writing, videos and learning plans'],['grp-wbcs','WBCS GK','your daily mnemonics and current affairs'],['grp-practice','Practice','your daily practice tracker']].forEach(([id,name,what])=>{
+[['grp-day','My day','your tasks, habits, health, journal and next-chapter plan'],['grp-grow','Grow','your writing, videos and learning plans'],['grp-wbcs','WBCS GK','your daily mnemonics and current affairs'],['grp-practice','Practice','your daily practice tracker'],['grp-kc','KeyCoding','your daily Python and AI practice']].forEach(([id,name,what])=>{
   const band=document.getElementById(id); if(!band) return;
   const d=document.createElement('div'); d.className='pglock'; d.dataset.page=BAND2PAGE[id];
   d.innerHTML=`<h2>🔒 ${name} is locked</h2><p>Enter your passphrase to open ${what}.</p><input type="password" autocomplete="current-password" placeholder="Passphrase" onkeydown="if(event.key==='Enter')pgUnlock(this)"><button type="button" onclick="pgUnlock(this)">Unlock</button><p class="pgmsg" style="margin:10px 0 0"></p>`;
@@ -3087,6 +3103,147 @@ document.getElementById('ocMode').addEventListener('click',e=>{ const b=e.target
   fetch('assets/vocab.json').then(r=>r.json()).then(j=>{ V=j; draw(); }).catch(()=>{ $('vbNew').innerHTML='<p class="empty">Could not load the word list.</p>'; });
 })();
 </script>
+<script>
+(function(){
+  const KEY='kc_v1', $=id=>document.getElementById(id), N=30, PYV='0.26.4';
+  const day0=()=>istDay();
+  let S=lsGet(KEY,null); if(!S||typeof S!=='object'||!S.log){ S={v:1,upd:0,start:day0(),log:{}}; }
+  let D=null, cur=1, tab='code', hintOn=false, solOn=false, lastRes=null, qstate={};
+  const dnum=iso=>Math.floor(Date.UTC(...iso.split('-').map((x,i)=>i==1?x-1:+x))/86400000);
+  const todayNo=()=>((dnum(day0())-dnum(S.start))%N+N)%N+1;
+  const cycle=()=>Math.floor((dnum(day0())-dnum(S.start))/N)+1;
+  const lk=n=>day0()+'|'+n, ent=n=>S.log[lk(n)]||{};
+  const save=()=>{ S.upd=Date.now(); const ks=Object.keys(S.log).sort(); while(ks.length>500) delete S.log[ks.shift()]; lsSet(KEY,S); push(); tag(); };
+  function push(){ clearTimeout(push.t); push.t=setTimeout(async()=>{ if(!(JR&&JR.url&&JR.key)) return;
+    try{ const r=await jcall({action:'keycoding',data:S}); if(r&&r.ok) tag(true); }catch(e){} },1200); }
+  function tag(ok){ $('kcTag').textContent=(JR&&JR.url&&JR.key)?(ok?'saved to sheet ✓':'saving to sheet…'):'saved on this device'; }
+  function setEnt(n,patch){ const k=lk(n); S.log[k]=Object.assign({},S.log[k]||{},patch); save(); }
+  function streak(){ const days=new Set(Object.keys(S.log).filter(k=>{ const e=S.log[k]; return e.c||e.r||e.q!=null; }).map(k=>k.split('|')[0])); let n=0, d=new Date(day0()+'T00:00:00Z');
+    if(!days.has(d.toISOString().slice(0,10))) d.setUTCDate(d.getUTCDate()-1);
+    while(days.has(d.toISOString().slice(0,10))){ n++; d.setUTCDate(d.getUTCDate()-1); } return n; }
+  const codeKey=n=>'kc_code_'+n;
+  const getCode=n=>{ try{ const v=localStorage.getItem(codeKey(n)); return v==null?D.days[n-1].py.starter:v; }catch(e){ return D.days[n-1].py.starter; } };
+  const setCode=(n,v)=>{ try{ localStorage.setItem(codeKey(n),v); }catch(e){} };
+  const esc2=s=>esc(s);
+
+  // ---- Python runner in a Web Worker (killed after 10 s so loops cannot freeze the page)
+  let worker=null, ready=null, jobs={}, jid=0;
+  const WSRC=`importScripts('https://cdn.jsdelivr.net/pyodide/v${PYV}/full/pyodide.js');
+let py=null;
+const RUN=\`
+import json, io, contextlib, traceback
+def _kc_run(code, tests):
+    out = io.StringIO(); ns = {'__name__': '__main__'}
+    with contextlib.redirect_stdout(out):
+        try:
+            exec(compile(code, 'your_code', 'exec'), ns)
+        except BaseException:
+            return json.dumps({'stage': 'code', 'msg': traceback.format_exc(limit=4), 'out': out.getvalue()})
+        try:
+            exec(compile(tests, 'tests', 'exec'), ns)
+        except AssertionError as e:
+            tb = e.__traceback__; line = ''
+            while tb:
+                if tb.tb_frame.f_code.co_filename == 'tests':
+                    line = tests.splitlines()[tb.tb_lineno - 1].strip()
+                tb = tb.tb_next
+            return json.dumps({'stage': 'test', 'msg': str(e), 'line': line, 'out': out.getvalue()})
+        except SystemExit as e:
+            return json.dumps({'stage': 'test', 'msg': str(e), 'line': '', 'out': out.getvalue()})
+        except BaseException:
+            return json.dumps({'stage': 'code', 'msg': traceback.format_exc(limit=4), 'out': out.getvalue()})
+    return json.dumps({'stage': 'pass', 'out': out.getvalue()})
+\`;
+onmessage=async e=>{
+  const m=e.data;
+  try{
+    if(!py){ py=await loadPyodide(); py.runPython(RUN); postMessage({ready:true}); }
+    if(m.code!==undefined){ const f=py.globals.get('_kc_run'); const r=f(m.code,m.tests); postMessage({id:m.id,res:JSON.parse(r)}); }
+  }catch(err){ postMessage({id:m.id,res:{stage:'code',msg:String(err),out:''}}); }
+};`;
+  function startWorker(){
+    const w=new Worker(URL.createObjectURL(new Blob([WSRC],{type:'text/javascript'})));
+    ready=new Promise((res,rej)=>{ w.onmessage=e=>{ if(e.data.ready) res(); else if(e.data.id&&jobs[e.data.id]){ jobs[e.data.id](e.data.res); delete jobs[e.data.id]; } }; w.onerror=ev=>rej(new Error('Could not load Python. Check your internet connection.')); });
+    w.postMessage({warm:1}); worker=w; return w; }
+  function runPy(code,tests){
+    if(!worker) startWorker();
+    return new Promise(async resolve=>{
+      const id=++jid; let timer;
+      jobs[id]=r=>{ clearTimeout(timer); resolve(r); };
+      try{ await Promise.race([ready,new Promise((_,rej)=>setTimeout(()=>rej(new Error('Python is taking too long to load. Check your internet and try again.')),90000))]); }
+      catch(e){ worker&&worker.terminate(); worker=null; delete jobs[id]; return resolve({stage:'code',msg:e.message,out:''}); }
+      timer=setTimeout(()=>{ worker.terminate(); worker=null; delete jobs[id]; resolve({stage:'code',msg:'Stopped: your code ran for more than 10 seconds (infinite loop?).',out:''}); },10000);
+      worker.postMessage({id,code,tests}); }); }
+
+  // ---- drawing
+  function head(){ const t=todayNo(); $('kcDay').textContent=`Day ${cur} of ${N}`+(cur===t?' · today':'')+(cycle()>1?` · round ${cycle()}`:'');
+    $('kcStreak').textContent=streak()?`🔥 ${streak()}-day streak`:'solve one today to start a streak';
+    document.querySelectorAll('[data-kt]').forEach(b=>b.classList.toggle('on',b.dataset.kt===tab)); }
+  function draw(){ if(!D) return; head();
+    const d=D.days[cur-1], e=ent(cur), B=$('kcBody');
+    if(tab==='code'){ const p=d.py;
+      B.innerHTML=`<div class="pr-row"><span class="kc-tag">Python</span><b>${esc(p.title)}</b>${e.c?'<span class="vb-m">✓ solved</span>':''}</div>
+        <div class="vb-h">${esc(p.ref)}</div><div class="kc-pre" style="max-height:none">${esc(p.problem)}</div>
+        <textarea class="kc-ed" id="kcEd" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+        <div class="pr-row"><button class="pr-b g" id="kcRun">▶ Run &amp; test</button><button class="pr-b" id="kcHint">💡 Hint</button><button class="pr-b" id="kcSol">Show solution</button><button class="pr-b" id="kcReset">Reset</button></div>
+        <div id="kcOut"></div>${hintOn?`<div class="kc-pre">Hint: ${esc(p.hint)}</div>`:''}${solOn?`<div class="vb-h">Solution (compare with yours, then retype it from memory tomorrow):</div><div class="kc-pre">${esc(p.solution)}</div>`:''}`;
+      const ed=$('kcEd'); ed.value=getCode(cur); ed.oninput=()=>setCode(cur,ed.value);
+      ed.onkeydown=ev=>{ if(ev.key==='Tab'){ ev.preventDefault(); const s=ed.selectionStart; ed.value=ed.value.slice(0,s)+'    '+ed.value.slice(ed.selectionEnd); ed.selectionStart=ed.selectionEnd=s+4; setCode(cur,ed.value); } };
+      if(lastRes&&lastRes.n===cur) showRes(lastRes.r);
+    } else if(tab==='concept'){ const a=d.ai;
+      B.innerHTML=`<div class="pr-row"><span class="kc-tag">${esc(a.area)}</span><b style="font-size:1.1rem">${esc(a.title)}</b>${e.r?'<span class="vb-m">✓ read</span>':''}</div>
+        <div class="pr-card"><div class="pr-h">Definition</div>${esc(a.d)}</div>
+        <div class="pr-h">Key points</div><ul>${a.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+        <div class="pr-card ok"><div class="pr-h">Example</div>${esc(a.ex)}</div>
+        <div class="pr-row"><button class="pr-b g" id="kcRead">✓ I have read and understood this</button><button class="pr-b" data-kt="quiz">Take the quiz →</button></div>`;
+    } else if(tab==='quiz'){ const qa=d.ai.qa; qstate[cur]=qstate[cur]||{ord:qa.map(q=>shuffle([0,1,2,3])),ans:{}};
+      const st=qstate[cur];
+      B.innerHTML=`<div class="vb-h">${esc(d.ai.title)} · 3 questions ${e.q!=null?`· best today: ${e.q}/3`:''}</div>`+qa.map((q,i)=>`<div class="kc-q"><b>${i+1}. ${esc(q.q)}</b>`+st.ord[i].map(j=>{ const a=st.ans[i], cls=a==null?'':(j===q.a?' right':(a===j?' wrong':''));
+          return `<button class="pr-b kc-o${cls}" data-q="${i}" data-o="${j}"${a!=null?' disabled':''}>${esc(q.o[j])}</button>`; }).join('')+
+        (st.ans[i]!=null?`<div class="vb-h">${st.ans[i]===q.a?'✓ Correct. ':'✗ Not quite. '}${esc(q.w)}</div>`:'')+`</div>`).join('')+
+        `<div id="kcScore" class="pr-row"></div>`;
+      const n=Object.keys(st.ans).length; if(n===qa.length){ const sc=qa.reduce((s,q,i)=>s+(st.ans[i]===q.a?1:0),0); $('kcScore').innerHTML=`<b>Score: ${sc}/3</b><button class="pr-b" id="kcRetry">Try again</button>`; }
+    } else { progress(B); } }
+  function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+  function progress(B){
+    const solved=new Set(), seen=new Set(); Object.keys(S.log).forEach(k=>{ const [dt,n]=k.split('|'), e=S.log[k]; if(e.c) solved.add(+n); if(e.c||e.r||e.q!=null) seen.add(+n); });
+    let g=''; for(let n=1;n<=N;n++) g+=`<i class="${solved.has(n)?'a':seen.has(n)?'h':''}" data-go="${n}" title="Day ${n}: ${esc(D.days[n-1].py.title)}" style="cursor:pointer">${n}</i>`;
+    const keys=Object.keys(S.log).sort().reverse().slice(0,14);
+    B.innerHTML=`<div class="pr-row"><b>${solved.size}</b> of ${N} problems solved · <b>${Object.keys(S.log).filter(k=>S.log[k].q!=null).length}</b> quizzes · streak <b>${streak()}</b></div>
+      <div class="kc-grid">${g}</div><div class="vb-h">Green = solved, amber = started. Tap a number to open that day. Started on ${esc(S.start)}.</div>
+      <div class="pr-h" style="margin-top:12px">Recent activity</div>`+
+      (keys.length?`<table style="width:100%;font-size:13px;border-collapse:collapse"><tr style="text-align:left;color:var(--muted)"><th>Date</th><th>Day</th><th>Code</th><th>Read</th><th>Quiz</th></tr>`+keys.map(k=>{ const [dt,n]=k.split('|'), e=S.log[k]; return `<tr><td>${esc(dt)}</td><td>${n}</td><td>${e.c?'✓':'–'}</td><td>${e.r?'✓':'–'}</td><td>${e.q!=null?e.q+'/3':'–'}</td></tr>`; }).join('')+'</table>':'<p class="empty">Nothing yet. Solve today\'s problem!</p>')+
+      `<div class="pr-row" style="margin-top:12px"><label class="sub">Start date of day 1: <input type="date" id="kcStart" value="${esc(S.start)}"></label></div>`;
+  }
+  function showRes(r){ const o=$('kcOut'); if(!o) return;
+    if(r.stage==='pass'){ o.innerHTML=`<div class="kc-pre ok">✅ All tests passed!${r.out?'\n\nYour output:\n'+esc(r.out):''}</div>`; }
+    else if(r.stage==='test'){ o.innerHTML=`<div class="kc-pre bad">❌ A test failed.\n${r.line?'Test: '+esc(r.line)+'\n':''}${r.msg?esc(r.msg)+'\n':''}${r.out?'\nYour output:\n'+esc(r.out):''}</div>`; }
+    else { o.innerHTML=`<div class="kc-pre bad">⚠ ${esc(r.msg)}${r.out?'\n\nYour output:\n'+esc(r.out):''}</div>`; } }
+  document.addEventListener('click',async e=>{ const t=e.target.closest('#sec-kc button, #sec-kc i[data-go]'); if(!t||!D) return;
+    if(t.dataset.kt){ tab=t.dataset.kt; draw(); return; }
+    if(t.dataset.go){ cur=+t.dataset.go; tab='code'; hintOn=solOn=false; draw(); return; }
+    if(t.dataset.q!=null){ const st=qstate[cur], i=+t.dataset.q; st.ans[i]=+t.dataset.o; draw();
+      const qa=D.days[cur-1].ai.qa; if(Object.keys(st.ans).length===qa.length){ const sc=qa.reduce((s,q,k)=>s+(st.ans[k]===q.a?1:0),0); const b=ent(cur).q; setEnt(cur,{q:b==null?sc:Math.max(b,sc)}); head(); } return; }
+    switch(t.id){
+      case 'kcPrev': cur=cur<=1?N:cur-1; hintOn=solOn=false; draw(); break;
+      case 'kcNext': cur=cur>=N?1:cur+1; hintOn=solOn=false; draw(); break;
+      case 'kcToday': cur=todayNo(); hintOn=solOn=false; draw(); break;
+      case 'kcHint': hintOn=!hintOn; draw(); break;
+      case 'kcSol': if(!solOn&&!confirm('Try for a few more minutes first. Show the solution now?')) break; solOn=!solOn; draw(); break;
+      case 'kcReset': if(confirm('Replace your code with the starter?')){ setCode(cur,D.days[cur-1].py.starter); draw(); } break;
+      case 'kcRead': setEnt(cur,{r:1}); draw(); break;
+      case 'kcRetry': delete qstate[cur]; draw(); break;
+      case 'kcRun': { const o=$('kcOut'); t.disabled=true; o.innerHTML='<div class="kc-pre">Running… (the first run downloads Python, about 10 MB)</div>';
+        const p=D.days[cur-1].py, r=await runPy($('kcEd').value,p.tests); t.disabled=false; lastRes={n:cur,r}; showRes(r);
+        if(r.stage==='pass'){ setEnt(cur,{c:1}); head(); } break; }
+    } });
+  document.addEventListener('change',e=>{ if(e.target.id==='kcStart'&&e.target.value){ S.start=e.target.value; save(); cur=todayNo(); draw(); } });
+  window.kcSync=function(d){ const R=d&&d.keycoding;
+    if(R&&R.log&&(R.upd||0)>(S.upd||0)){ S=R; lsSet(KEY,S); if(D){ draw(); } }
+    else if(S.upd){ push(); } tag(); };
+  fetch('assets/keycoding.json').then(r=>r.json()).then(j=>{ D=j; cur=todayNo(); draw(); }).catch(()=>{ $('kcBody').innerHTML='<p class="empty">Could not load the lessons.</p>'; });
+})();
+</script>
 <nav class="tabbar" aria-label="Pages">
   <a href="#home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg>Home</a>
   <a href="#markets"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Markets</a>
@@ -3097,6 +3254,7 @@ document.getElementById('ocMode').addEventListener('click',e=>{ const b=e.target
   <a href="#grow"><svg viewBox="0 0 24 24"><path d="M12 21V11M12 11c0-4 3-7 8-7 0 4-3 7-8 7zM12 14c0-3-2-6-7-6 0 3 2 6 7 6z"/></svg>Grow</a>
   <a href="#myday"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>My day</a>
   <a href="#wbcs"><svg viewBox="0 0 24 24"><path d="M12 3l9 4-9 4-9-4zM7 9.5V14c0 1.5 2.2 3 5 3s5-1.500 5-3V9.5M21 7v6"/></svg>GK</a>
+  <a href="#keycoding"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>Code</a>
   <a href="#practice"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10M4 20h16"/></svg>Practice</a>
   <a href="#knowledge"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 5v16M8 7h7"/></svg>Learn</a>
 </nav>

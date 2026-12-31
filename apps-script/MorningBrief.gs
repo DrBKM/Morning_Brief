@@ -113,6 +113,7 @@ function doGet(e) {
     try { out.charmDone = readCharmDone_(); } catch (err) { out.charmError = String(err.message || err); }
     try { out.ca_read = readCaIds_(); } catch (err) { out.caError = String(err.message || err); }
     try { out.gkstate = readState_(); } catch (err) { out.stateError = String(err.message || err); }
+    try { out.keycoding = readKc_(); } catch (err) { out.kcError = String(err.message || err); }
     try { out.vocab = readVocab_(); } catch (err) { out.vocabError = String(err.message || err); }
     try { out.practice = readPractice_(); } catch (err) { out.practiceError = String(err.message || err); }
     try { out.weekly = readWeekly_(12); } catch (err) { out.weeklyError = String(err.message || err); }
@@ -158,6 +159,7 @@ function doPost(e) {
     if (b.action === 'state') return json_(saveState_(b));
     if (b.action === 'practice') return json_(savePractice_(b));
     if (b.action === 'vocab') return json_(saveVocab_(b));
+    if (b.action === 'keycoding') return json_(saveKc_(b));
     if (b.action === 'weekly') return json_(saveWeekly_(b));
     if (b.action === 'charmdone') return json_(charmDone_(b));
     return json_({ ok: false, error: 'unknown action' });
@@ -1652,6 +1654,29 @@ function saveVocab_(b) {
   const ids = d.read.map(Number).filter(n => n >= 1 && n <= 1000);
   const lock = LockService.getScriptLock(); lock.waitLock(15000);
   try { vocabSheet_().getRange('A1').setValue(JSON.stringify({ upd: Number(d.upd) || Date.now(), read: ids })); } finally { lock.releaseLock(); }
+  return { ok: true };
+}
+
+function kcSheet_() {
+  const ss = ss_(); let sh = ss.getSheetByName('KeyCoding_Data');
+  if (sh) return sh;
+  sh = ss.insertSheet('KeyCoding_Data');
+  sh.getRange('A1').setNumberFormat('@');
+  sh.getRange('B1').setValue('Do not edit A1: it holds the KeyCoding progress as JSON.');
+  return sh;
+}
+function readKc_() {
+  const v = kcSheet_().getRange('A1').getValue();
+  if (!v) return null;
+  try { return JSON.parse(String(v)); } catch (e) { return null; }
+}
+function saveKc_(b) {
+  const d = b.data;
+  if (!d || typeof d.log !== 'object' || !d.start) return { ok: false, error: 'bad data' };
+  const str = JSON.stringify({ v: 1, upd: Number(d.upd) || Date.now(), start: String(d.start), log: d.log });
+  if (str.length > 45000) return { ok: false, error: 'too large' };
+  const lock = LockService.getScriptLock(); lock.waitLock(15000);
+  try { kcSheet_().getRange('A1').setValue(str); } finally { lock.releaseLock(); }
   return { ok: true };
 }
 
