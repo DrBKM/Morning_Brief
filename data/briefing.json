@@ -3395,31 +3395,39 @@
    "nifty": "No trade / stay flat",
    "banknifty": "No trade / stay flat",
    "confidence": "Medium",
-   "why": "Nifty closed up 0.92% at 25309.90, but Wall Street fell, the Fed minutes were hawkish, crude is swinging on Iran headlines, and the close figures and Gift Nifty indication do not reconcile, so the overnight gap is unclear."
+   "why": "Brent spiked on West Asia tension, FII and DII both sold, spot sits below max pain, and the weekend gap to Monday 4 Jan adds event risk, so the signals conflict and a conservative stance fits."
   },
   "macro": [
-   "Wall Street closed lower on AI-growth doubts and rising yields, and Dow, S&P 500 and Nasdaq all fell about 1% on Wednesday; US futures were also reported slightly lower in the Thursday pre-open.",
-   "Fed minutes were hawkish: a solid majority of officials saw a need for further rate hikes in 2027, and core inflation reached a three-year high, so rate-sensitive risk stays exposed.",
-   "Crude is volatile: WTI fell about 3% to 76.36 on Wednesday after a US inventory build, then jumped roughly 5.6% early Thursday on reports of possible US strikes on Iran. The script's crude print (89.99, +3.4%) does not match these reported levels, so treat oil as unresolved.",
-   "The dollar index was near 107 and the yen was near 162 per dollar, which keeps imported-inflation and FX pressure on India. Indian bonds had their worst year since 2022 on the oil shock and rate hikes.",
-   "Flows were supportive: FII/FPI net bought 1492.62 cr and DII net bought 1282.5 cr on 31-Dec, a mildly constructive signal that does not offset the global risk-off tone."
+   "Brent rose about 7% to 90.33 on the day as West Asia tensions lifted crude, and the rupee started 2027 on the defensive on oil and dollar worries.",
+   "US markets and Asian exchanges were closed for New Year's Day, so the overnight cue is thin: the Dow fell about 0.9% on Thursday and Dow futures were indicated about 1% lower, and Asia reopens Monday 4 Jan.",
+   "GIFT Nifty was indicating a weak open earlier on 1 Jan (around 25,210 to 25,230), so the tone going into the weekend was cautious.",
+   "Bond stress: a US Treasury selloff dragged Indian bonds to a two-month low, and a CNBC headline reports core US inflation at a three-year high, which keeps rate-sensitive risk elevated.",
+   "Flows were negative on the day: FII/FPI net -683.65 cr and DII net -1215.61 cr, so neither domestic nor foreign institutions provided support."
   ],
   "micro": [
-   "Nifty closed at 25309.90 (+0.92%) and Sensex at 82249.19 (+0.86%), with midcaps up 0.6% and smallcaps up 0.2%, so breadth was positive but the rally was led by heavyweights, metals, autos and financials.",
-   "Nifty and Sensex both finished 2026 with their first annual loss in 11 years, so the year-end bounce is a relief rally rather than a trend confirmation.",
-   "Nifty options: PCR 0.77, max pain 25250 (below spot), call wall 26500, put wall 24000, and a large put OI addition (+544647) against a call OI reduction (-205693). The put build supports the downside, but the spot sits above max pain, which gives no clear pin signal for tomorrow.",
-   "Bank Nifty options: PCR 0.89, max pain 63500 (above spot 62959.55), call wall 65000, put wall 63000. Spot is near the put wall and below max pain, so the setup is balanced rather than directional.",
-   "Tomorrow, 1 January 2027, is a normal NSE/BSE trading day, but US markets are closed for New Year's Day, so an overnight position would be exposed to a single Indian session of gap risk without US cash-market confirmation."
+   "Nifty closed about 0.14% lower near 25,275.5 after an intraday recovery failed, and the Midcap 100 fell about 0.12%.",
+   "Sector tape was mixed: Auto and FMCG led gains while PSU banks, oil and gas declined, and realty, metal and IT dragged.",
+   "Nifty options (05-Jan expiry) show spot below max pain at 25,300, PCR 0.79, call OI change (460,477) above put OI change (430,802), with call wall 26,500 and put wall 25,000, which leans mildly bearish or range-bound.",
+   "Bank Nifty fell about 0.19% to 62,838, below its 63,000 put wall and 63,400 max pain; PCR 0.89 and a slightly larger call OI change point to a weak bias, not a clean setup.",
+   "Data conflict: the script's SENSEX close (82,228.83) differs from the 82,154.55 close reported by several sites, while the Nifty close (25,275.5) matches, so verify the Sensex figure before relying on it."
   ],
-  "stocks": [],
+  "stocks": [
+   {
+    "stock": "Eternal",
+    "call": "STBT",
+    "why": "Reported among five stocks hitting a 52-week low, having slipped up to 11% in a month, so trend is weak; treat as low-conviction given the weekend gap and oil-driven risk-off.",
+    "sl": "2%"
+   }
+  ],
   "risks": [
-   "Iran and oil headlines: a US strike on Iran could spike crude and hit India's rate and currency outlook at the open.",
-   "Hawkish Fed and rising US yields: the AI-led sell-off could resume when US trading restarts on Monday, 4 January, with a possible gap at the Indian open.",
-   "Data conflicts: the script's crude and Bank Nifty figures, and the Gift Nifty indication (its cited prior close of 25204.50 does not match the 25078.65 close), could not be fully reconciled, so the overnight direction is uncertain.",
-   "Thin New Year liquidity: the session is open but global markets are closed, so price moves can be sharper on low volume and option pinning around the 25000 level may fail.",
-   "Policy and event risk: the SEBI and new-year regulatory changes and any Indian bond-yield moves could shift sentiment at the open."
+   "Weekend gap: the next session is Monday 4 Jan, so any West Asia or oil escalation over the weekend will hit the open before you can exit.",
+   "Crude momentum: Brent's 7% jump could extend, which would pressure the rupee, bonds and oil-sensitive stocks.",
+   "Asian markets reopen Monday, so the first cue for Indian stocks comes from a session where global positioning is unknown.",
+   "Persistent institutional selling: FII and DII both net sellers leave little domestic cushion if selling continues.",
+   "Data quality: the Sensex figure in the script differs from reported closes, and some sources contradict each other on crude's move (script 3.79% vs reported 7%), so confirm before acting.",
+   "Expiry positioning: Nifty expiry on 5 Jan can cause sharp moves near the max pain and wall strikes, and thin holiday liquidity can widen price swings."
   ],
-  "time": "2026-12-31 22:58"
+  "time": "2027-01-01 23:11"
  },
  "kept": [],
  "watch_updated": "2027-01-01T02:20:31.369710+00:00"
