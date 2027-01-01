@@ -1232,6 +1232,15 @@
       <p class="fac">West Bengal standard: 1 decimal (shatak) = 435.6 sq ft = 1/100 acre; 1 katha = 720 sq ft = 16 chhatak; 1 bigha = 20 katha = 14,400 sq ft. Katha and bigha differ in other states (e.g. Bihar / Jharkhand): change the boxes above.</p>
     </div>
   </section>
+  <section class="card span12" id="sec-phy">
+    <h2>K5 · 365-day physics practice <span class="tag manual" id="phTag">saved on this device</span></h2>
+    <div class="pr-bar"><button class="pr-b" id="phPrev">‹</button><b id="phDay">Day 1 of 365</b><button class="pr-b" id="phNext">›</button><button class="pr-b" id="phToday">Today</button>
+      <span id="phStreak" style="margin-left:auto"></span></div>
+    <div class="vb-h" id="phFocus"></div>
+    <div class="pr-bar"><button class="pr-b on" data-pt="c">3 Concepts</button><button class="pr-b" data-pt="n">3 Calculations</button><button class="pr-b" data-pt="p">Progress &amp; revise</button></div>
+    <div id="phBody"><p class="empty">Loading…</p></div>
+    <p class="sub" style="margin-top:8px">CSIR-NET · GATE · SET · BARC · TIFR. The year follows 13 topic-weeks repeated four times. The bank has 468 concept questions (36 per topic); each comes back two or three times in the year for spaced revision. Every calculation is generated fresh with new numbers, and the answer is checked within 2%.</p>
+  </section>
 </main>
 
 <footer>
@@ -1628,7 +1637,7 @@ async function loadJournal(){
     if(Array.isArray(d.grammar)){ GRAM_ST=d.grammar; drawGrammar(GRAM); }
     if(Array.isArray(d.charmDone)){ CHARM_DONE=d.charmDone; charmDoneBar(); }
     if(window.gkSync) gkSync(d);
-    if(window.pracSync) pracSync(d); if(window.vocabSync) vocabSync(d); if(window.kcSync) kcSync(d);
+    if(window.pracSync) pracSync(d); if(window.vocabSync) vocabSync(d); if(window.kcSync) kcSync(d); if(window.phSync) phSync(d);
   }catch(e){ tb.innerHTML='<tr><td colspan="6" class="empty">Could not reach the Google Sheet ('+esc(e.message)+').</td></tr>'; }
 }
 function drawJournal(){
@@ -3242,6 +3251,65 @@ onmessage=async e=>{
     if(R&&R.log&&(R.upd||0)>(S.upd||0)){ S=R; lsSet(KEY,S); if(D){ draw(); } }
     else if(S.upd){ push(); } tag(); };
   fetch('assets/keycoding.json').then(r=>r.json()).then(j=>{ D=j; cur=todayNo(); draw(); }).catch(()=>{ $('kcBody').innerHTML='<p class="empty">Could not load the lessons.</p>'; });
+})();
+</script>
+<script>
+(function(){
+  const KEY='ph_v1', $=id=>document.getElementById(id), N=365;
+  let S=lsGet(KEY,null); if(!S||!S.log){ S={v:1,upd:0,start:istDay(),log:{},rev:{}}; } if(!S.rev) S.rev={};
+  let cur=1, tab='c', shown={}, msgs={};
+  const dnum=iso=>Math.floor(Date.UTC(...iso.split('-').map((x,i)=>i==1?x-1:+x))/86400000);
+  const todayNo=()=>((dnum(istDay())-dnum(S.start))%N+N)%N+1;
+  const lk=n=>istDay()+'|'+n, ent=n=>S.log[lk(n)]||{};
+  const save=()=>{ S.upd=Date.now(); const ks=Object.keys(S.log).sort(); while(ks.length>700) delete S.log[ks.shift()]; lsSet(KEY,S); push(); tag(); };
+  function push(){ clearTimeout(push.t); push.t=setTimeout(async()=>{ if(!(JR&&JR.url&&JR.key)) return; try{ const r=await jcall({action:'physics365',data:S}); if(r&&r.ok) tag(true); }catch(e){} },1500); }
+  function tag(ok){ $('phTag').textContent=(JR&&JR.url&&JR.key)?(ok?'saved to sheet ✓':'saving to sheet…'):'saved on this device'; }
+  function setEnt(n,f){ const k=lk(n), e=S.log[k]||(S.log[k]={c:0,n:0}); f(e); save(); }
+  // day -> content
+  function plan(d){ const w=Math.floor((d-1)/7), dw=(d-1)%7, dom=w%13, o=Math.floor(w/13), P=window.PH365;
+    const cl=P.CONCEPTS[dom], tl=P.TEMPLATES[dom], items=[], probs=[];
+    for(let j=0;j<3;j++){ const ci=(o*21+dw*3+j+o*5)%cl.length; items.push({key:dom+':'+ci,c:cl[ci]});
+      const ti=(o*21+dw*3+j+o*2)%tl.length; const p=tl[ti](P.RR(d*7+j+1)); probs.push(p); }
+    return {dom,o,items,probs,q:Math.floor((d-1)/91)+1}; }
+  function streak(){ const days=new Set(Object.keys(S.log).filter(k=>{const e=S.log[k]; return e.c||e.n;}).map(k=>k.split('|')[0])); let n=0, d=new Date(istDay()+'T00:00:00Z');
+    if(!days.has(d.toISOString().slice(0,10))) d.setUTCDate(d.getUTCDate()-1); while(days.has(d.toISOString().slice(0,10))){ n++; d.setUTCDate(d.getUTCDate()-1); } return n; }
+  const bits=m=>[1,2,4].filter(b=>m&b).length;
+  function draw(){ const P=window.PH365; if(!P) return; const pl=plan(cur), e=ent(cur), B=$('phBody'), D=P.DOMAINS[pl.dom];
+    $('phDay').textContent=`Day ${cur} of ${N}`+(cur===todayNo()?' · today':''); $('phStreak').textContent=streak()?`🔥 ${streak()}-day streak`:'do today\'s 6 to start a streak';
+    $('phFocus').textContent=`Quarter ${pl.q} · ${D.n}: ${D.f}`;
+    document.querySelectorAll('[data-pt]').forEach(b=>b.classList.toggle('on',b.dataset.pt===tab));
+    if(tab==='c'){ B.innerHTML=`<div class="vb-h">Think first, answer in your head or on paper, then reveal. ${bits(e.c||0)}/3 done today.</div>`+pl.items.map((it,i)=>{ const k=cur+'c'+i, open=shown[k], v=(e.c&(1<<i))?'✓ knew it':((S.rev[it.key])?'↻ marked for revision':'');
+        return `<div class="pr-card${e.c&(1<<i)?' ok':''}"><div class="pr-row" style="margin:0"><span class="kc-tag">${esc(it.c[0])}</span><span class="vb-m">${v}</span></div>
+          <div style="margin:6px 0;font-weight:600">${i+1}. ${esc(it.c[1])}</div>
+          ${open?`<div class="kc-pre" style="max-height:none">${esc(it.c[2])}</div><div class="pr-row"><button class="pr-b g" data-k="${i}" data-r="1">✓ I knew it</button><button class="pr-b" data-k="${i}" data-r="0">↻ Revise again</button></div>`:`<button class="pr-b" data-show="${k}">Show answer</button>`}</div>`; }).join('');
+    } else if(tab==='n'){ B.innerHTML=`<div class="vb-h">Work it out on paper. Enter a number (units as asked). ${bits(e.n||0)}/3 correct today.</div>`+pl.probs.map((p,i)=>{ const k=cur+'n'+i, ok=(e.n&(1<<i)), m=msgs[k]||'';
+        return `<div class="pr-card${ok?' ok':''}"><div class="pr-row" style="margin:0"><span class="kc-tag">${esc(p.tag)}</span>${ok?'<span class="vb-m">✓ correct</span>':''}</div>
+          <div style="margin:6px 0">${i+1}. ${esc(p.q)}</div>
+          <div class="pr-row"><input type="text" inputmode="decimal" id="phA${i}" placeholder="answer${p.unit?' ('+esc(p.unit)+')':''}" style="max-width:190px"><button class="pr-b g" data-chk="${i}">Check</button><button class="pr-b" data-show="${k}">Solution</button></div>
+          ${m?`<div class="vb-h">${m}</div>`:''}${shown[k]?`<div class="kc-pre" style="max-height:none">Answer: ${esc(window.PH365.fx(p.a))} ${esc(p.unit)}\n${esc(p.sol)}</div>`:''}</div>`; }).join('');
+    } else { const done=new Set(), part=new Set(); Object.keys(S.log).forEach(k=>{ const [dt,n]=k.split('|'), e=S.log[k]; if(bits(e.c||0)===3&&bits(e.n||0)>=2) done.add(+n); else if(e.c||e.n) part.add(+n); });
+      let g=''; for(let n=1;n<=N;n++) g+=`<i class="${done.has(n)?'a':part.has(n)?'h':''}" data-go="${n}" style="cursor:pointer;width:17px;height:17px;font-size:8px">${n%10===0||n===1?n:''}</i>`;
+      const rv=Object.keys(S.rev); const P2=window.PH365;
+      B.innerHTML=`<div class="pr-row"><b>${done.size}</b> of ${N} days completed (3 concepts + at least 2 calculations) · <b>${rv.length}</b> concepts to revise · streak <b>${streak()}</b></div>
+        <div class="kc-grid" style="gap:2px">${g}</div><div class="vb-h">Green = complete, amber = started. Tap a square to open that day. Day 1 started on ${esc(S.start)}.</div>
+        <div class="pr-h" style="margin-top:12px">Revise again (${rv.length})</div>`+
+        (rv.length?rv.map(k=>{ const [d,i]=k.split(':'), c=P2.CONCEPTS[+d][+i]; return `<details class="pr-card"><summary>${esc(c[1])}</summary><div style="margin-top:6px">${esc(c[2])}</div><div class="pr-row"><button class="pr-b g" data-rm="${k}">✓ Got it now</button></div></details>`; }).join(''):'<p class="empty">Nothing marked for revision.</p>')+
+        `<div class="pr-row" style="margin-top:12px"><label class="sub">Start date of day 1: <input type="date" id="phStart" value="${esc(S.start)}"></label></div>`; } }
+  const parse=s=>{ s=String(s).trim().replace(/×\s*10\^?/,'e').replace(/,/g,''); const v=Number(s); return isFinite(v)&&s!==''?v:NaN; };
+  document.addEventListener('click',e=>{ const t=e.target.closest('#sec-phy button, #sec-phy i[data-go]'); if(!t||!window.PH365) return;
+    if(t.dataset.pt){ tab=t.dataset.pt; draw(); return; }
+    if(t.dataset.go){ cur=+t.dataset.go; tab='c'; draw(); return; }
+    if(t.dataset.show){ shown[t.dataset.show]=!shown[t.dataset.show]; draw(); return; }
+    if(t.dataset.rm){ delete S.rev[t.dataset.rm]; save(); draw(); return; }
+    if(t.dataset.r!=null){ const i=+t.dataset.k, it=plan(cur).items[i]; setEnt(cur,x=>{ if(t.dataset.r==='1'){ x.c=(x.c||0)|(1<<i); delete S.rev[it.key]; } else { x.c=(x.c||0)&~(1<<i); S.rev[it.key]=1; } }); draw(); return; }
+    if(t.dataset.chk!=null){ const i=+t.dataset.chk, p=plan(cur).probs[i], k=cur+'n'+i, v=parse($('phA'+i).value);
+      if(isNaN(v)){ msgs[k]='Enter a number, for example 12.5 or 3e-4.'; }
+      else { const ok=Math.abs(v-p.a)<=0.02*Math.abs(p.a)+1e-12; msgs[k]=ok?'✓ Correct!':`✗ Not quite (${window.PH365.fx(v)}). Re-check the formula and units, or open the solution.`; if(ok) setEnt(cur,x=>{ x.n=(x.n||0)|(1<<i); }); }
+      draw(); return; }
+    switch(t.id){ case 'phPrev': cur=cur<=1?N:cur-1; draw(); break; case 'phNext': cur=cur>=N?1:cur+1; draw(); break; case 'phToday': cur=todayNo(); draw(); break; } });
+  document.addEventListener('change',e=>{ if(e.target.id==='phStart'&&e.target.value){ S.start=e.target.value; save(); cur=todayNo(); draw(); } });
+  window.phSync=function(d){ const R=d&&d.physics365; if(R&&R.log&&(R.upd||0)>(S.upd||0)){ S=R; if(!S.rev) S.rev={}; lsSet(KEY,S); if(window.PH365) draw(); } else if(S.upd){ push(); } tag(); };
+  const s=document.createElement('script'); s.src='assets/physics365.js'; s.onload=()=>{ cur=todayNo(); draw(); }; s.onerror=()=>{ $('phBody').innerHTML='<p class="empty">Could not load the question bank.</p>'; }; document.head.appendChild(s);
 })();
 </script>
 <nav class="tabbar" aria-label="Pages">
