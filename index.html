@@ -504,6 +504,14 @@
   .wtbl td.fund{font-size:12.5px; color:#C9D3DC; min-width:240px; max-width:360px;}
   .pts{white-space:pre-line; color:#C9D3DC; font-size:12.5px; max-width:420px;}
   @media (max-width:760px){ .jform{grid-template-columns:1fr 1fr;} }
+  .rt-tabs{display:flex; gap:6px; flex-wrap:wrap; margin:8px 0;}
+  .rt-tabs button{background:var(--panel2); border:1px solid var(--border); color:var(--muted); border-radius:4px; padding:5px 12px; font-size:12px; cursor:pointer;}
+  .rt-tabs button.on{background:var(--amber); border-color:var(--amber); color:#181205; font-weight:600;}
+  .rt-bar{height:8px; background:var(--panel2); border-radius:4px; overflow:hidden; margin:6px 0;} .rt-bar i{display:block; height:100%; background:var(--green); width:0;}
+  .rt-tbl{width:100%; border-collapse:collapse; font-size:13px;} .rt-tbl td{padding:6px 8px; border-top:1px solid var(--border); vertical-align:top;}
+  .rt-tbl td.t{white-space:nowrap; font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--muted);} .rt-tbl td.m{text-align:right; color:var(--muted); white-space:nowrap;}
+  .rt-tbl tr.rest td{color:var(--muted); font-style:italic;} .rt-tbl tr.now td{background:rgba(232,163,61,.14);} .rt-tbl tr.done td.k{text-decoration:line-through; color:var(--muted);}
+  .rt-tbl input{width:17px; height:17px; accent-color:var(--green);} .rt-tbl a{color:inherit; text-decoration:underline dotted;}
 </style>
 </head>
 <body class="kn-locked">
@@ -574,6 +582,14 @@
 
 <main>
 <div class="span12" id="homeExtra" data-page="home">
+    <section class="card span12" id="sec-routine">
+    <h2>Today's routine <span class="tag live" id="rtTag">10-hour plan</span></h2>
+    <div class="rt-tabs" id="rtTabs"></div>
+    <div class="rt-bar"><i id="rtBar"></i></div>
+    <p class="sub" id="rtSum"></p>
+    <div class="tblwrap"><table class="rt-tbl" id="rtTbl"></table></div>
+    <p class="sub" style="margin-top:8px">Wake 6:00 AM · bath 12:30 · lunch 1:00 PM · evening walk 5:30 to 7:00 PM · sleep 10:00 PM. Ticks are saved on this device. Other days are preview only. <button class="btnsm" id="rtReset" type="button">Clear today's ticks</button></p>
+  </section>
     <div class="homeflex"><div class="homeL">
     <section class="card" id="sec-quote">
       <h2>আজকের ভাবনা · Thought for the day <span class="tag live" id="tagQuote">স্বামী প্রণবানন্দ · স্বামী বিবেকানন্দ</span></h2>
@@ -3310,6 +3326,68 @@ onmessage=async e=>{
   document.addEventListener('change',e=>{ if(e.target.id==='phStart'&&e.target.value){ S.start=e.target.value; save(); cur=todayNo(); draw(); } });
   window.phSync=function(d){ const R=d&&d.physics365; if(R&&R.log&&(R.upd||0)>(S.upd||0)){ S=R; if(!S.rev) S.rev={}; lsSet(KEY,S); if(window.PH365) draw(); } else if(S.upd){ push(); } tag(); };
   const s=document.createElement('script'); s.src='assets/physics365.js'; s.onload=()=>{ cur=todayNo(); draw(); }; s.onerror=()=>{ $('phBody').innerHTML='<p class="empty">Could not load the question bank.</p>'; }; document.head.appendChild(s);
+})();
+</script>
+<script>
+(function(){
+  const KEY='rt_v1', DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const FAC={
+    Mon:['Condensed matter and magnetism: one chapter from your SSP notes','15 past NET/GATE questions, then log your errors'],
+    Tue:['Quantum mechanics and statistical mechanics: one chapter','15 problems, then a one-page concept summary. Also 15 min: WBCS/WBPSC notifications'],
+    Wed:['Electronics, atomic and nuclear physics: one chapter','Jobs: check alert emails, shortlist faculty and postdoc posts, tune the CV, write one cover letter'],
+    Thu:['Research talk: build or refine slides for one topic','Rehearse the 15-minute talk aloud, then answer 10 likely questions'],
+    Fri:['Teaching demo: prepare a 20-minute class on one topic','Deliver it aloud, timed. 30 min of it for the Expert Physics site'],
+    Sat:['Timed mock test, NET/GATE style (2 h)','Analyse the mistakes, then 5 mock-interview questions, recording your answers'],
+    Sun:['Write your research or teaching statement (about 1 page)','Weekly review of what was done and missed, then plan next week']};
+  const TRD=d=>(d==='Sat'||d==='Sun')?'Trading: weekly review and plan for next week (T)':'Trading plan, then execution in market hours (T)';
+  const top=[['06:00','06:15',"Morning Brief and the day's Gravity (G)",'#sec-markets',15],['06:15','06:25','Vocabulary: 5 words, tick Read','#sec-vocab',10],['06:25','06:45','Spoken English: 5 sentences aloud + one mock-interview answer (N)','#sec-eng',20]];
+  function plan(d){
+    const fa='Faculty Block A: '+FAC[d][0], fb='Faculty Block B: '+FAC[d][1];
+    const W=['Write 200 words about your day (W)','#sec-write',30];
+    if(d==='Sun') return top.concat([
+      ['06:45','07:00','Tea and get ready','',0],['07:00','08:30','Morning shopping','',0,1],['08:30','09:00','Breakfast','',0],
+      ['09:00','10:00','Physics 365: 3 concepts, then 3 calculations (Y)','#sec-phy',60],['10:00','12:00',fa,'',120],
+      ['12:00','12:15','Instruments revision (I)','#sec-habits',15],['12:15','12:30','Break','',0],['12:30','13:00','Bath','',0],['13:00','13:45','Lunch and rest','',0],
+      ['13:45','15:15',fb,'',90],['15:15','15:30','Break','',0],['15:30','16:15','KeyCoding: one problem, then the AI/cyber concept and quiz','#sec-kc',45],
+      ['16:15','17:15','Read a research article (R)','#sec-research',60],['17:15','17:30','Break','',0],['17:30','19:00','Evening walk (S)','#sec-habits',0,1],
+      ['19:00','20:00',TRD(d),'#sec-watch',60],['20:00','20:45','Dinner and family','',0],['20:45','21:15','Research writing','#sec-write',30],
+      ['21:15','21:45'].concat(W),['21:45','22:00','Wind down. Sleep at 10:00 PM','',0]]);
+    const a=top.concat([
+      ['06:45','07:30','Breakfast and get ready','',0],['07:30','08:30','Physics 365: 3 concepts, then 3 calculations (Y)','#sec-phy',60],
+      ['08:30','08:45','Instruments revision (I)','#sec-habits',15],['08:45','09:00','Break','',0],['09:00','10:00',TRD(d),'#sec-watch',60],
+      ['10:00','12:00',fa,'',120],['12:00','12:30','Read a research article, part 1 (R)','#sec-research',30],['12:30','13:00','Bath','',0],['13:00','13:45','Lunch and rest','',0],
+      ['13:45','15:15',fb,'',90],['15:15','15:30','Break','',0],['15:30','16:30','KeyCoding: one problem, then the AI/cyber concept and quiz','#sec-kc',60],
+      ['16:30','17:00','Read a research article, part 2 (R)','#sec-research',30],['17:00','17:30','Research writing, part 1','#sec-write',30],
+      ['17:30','19:00','Evening walk (S)','#sec-habits',0,1]]);
+    if(d==='Thu') return a.concat([['19:00','20:00','Thursday evening errand','',0,1],['20:00','20:30','Research writing, part 2','#sec-write',30],
+      ['20:30','21:15','Dinner and family','',0],['21:15','21:45'].concat(W),['21:45','22:00','Wind down. Sleep at 10:00 PM','',0]]);
+    return a.concat([['19:00','19:30','Research writing, part 2','#sec-write',30],['19:30','20:15','Dinner and family','',0],
+      ['20:15','20:45'].concat(W),['20:45','22:00','Free time and wind down. Sleep at 10:00 PM','',0]]);
+  }
+  const $=id=>document.getElementById(id); if(!$('rtTbl')) return;
+  const ist=()=>({day:new Date().toLocaleDateString('en-US',{timeZone:'Asia/Kolkata',weekday:'short'}), hm:new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})});
+  let S=lsGet(KEY,{}), sel=ist().day;
+  const save=()=>{ const keep=Object.keys(S).sort().slice(-60), o={}; keep.forEach(k=>o[k]=S[k]); S=o; lsSet(KEY,S); };
+  function draw(){
+    const now=ist(), isToday=sel===now.day, rows=plan(sel), date=istDay(), tk=(S[date]=S[date]||{});
+    $('rtTabs').innerHTML=DAYS.map(d=>`<button type="button" data-d="${d}" class="${d===sel?'on':''}">${d}${d===now.day?' (today)':''}</button>`).join('');
+    let tot=0, dn=0;
+    $('rtTbl').innerHTML=rows.map((r,i)=>{
+      const [s,e,t,l,m,flag]=r, tick=m>0||flag, live=isToday&&now.hm>=s&&now.hm<e;
+      if(m>0) tot+=m; if(isToday&&tk[i]&&m>0) dn+=m;
+      const box=tick?(isToday?`<input type="checkbox" data-i="${i}" ${tk[i]?'checked':''}>`:'<span style="opacity:.4">☐</span>'):'';
+      return `<tr class="${tick?'':'rest'}${live?' now':''}${isToday&&tk[i]?' done':''}"><td>${box}</td><td class="t">${s}–${e}</td><td class="k">${l?`<a href="${l}">${esc(t)}</a>`:esc(t)}</td><td class="m">${m?m+' min':''}</td></tr>`;
+    }).join('');
+    const pct=tot?Math.round(dn/tot*100):0; $('rtBar').style.width=(isToday?pct:0)+'%';
+    $('rtSum').textContent=isToday?`Study done: ${(dn/60).toFixed(1)} h of ${(tot/60).toFixed(1)} h (${pct}%)`:`${sel}: ${(tot/60).toFixed(1)} h of study planned (preview)`;
+    $('rtTag').textContent=(tot/60).toFixed(1).replace('.0','')+'-hour plan';
+  }
+  document.addEventListener('click',e=>{
+    const t=e.target; if(t.closest&&t.closest('#rtTabs')&&t.dataset.d){ sel=t.dataset.d; draw(); }
+    if(t.id==='rtReset'){ S[istDay()]={}; save(); draw(); }
+  });
+  document.addEventListener('change',e=>{ const t=e.target; if(t.dataset&&t.dataset.i!=null&&t.closest&&t.closest('#rtTbl')){ const d=istDay(); (S[d]=S[d]||{})[t.dataset.i]=t.checked; save(); draw(); } });
+  draw(); setInterval(()=>{ if(sel===ist().day) draw(); },60000);
 })();
 </script>
 <nav class="tabbar" aria-label="Pages">
