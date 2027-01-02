@@ -115,6 +115,7 @@ function doGet(e) {
     try { out.gkstate = readState_(); } catch (err) { out.stateError = String(err.message || err); }
     try { out.keycoding = readKc_(); } catch (err) { out.kcError = String(err.message || err); }
     try { out.vocab = readVocab_(); } catch (err) { out.vocabError = String(err.message || err); }
+    try { out.mnem = readMnem_(); } catch (err) { out.mnemError = String(err.message || err); }
     try { out.practice = readPractice_(); } catch (err) { out.practiceError = String(err.message || err); }
     try { out.weekly = readWeekly_(12); } catch (err) { out.weeklyError = String(err.message || err); }
     return json_(out);
@@ -159,6 +160,7 @@ function doPost(e) {
     if (b.action === 'state') return json_(saveState_(b));
     if (b.action === 'practice') return json_(savePractice_(b));
     if (b.action === 'vocab') return json_(saveVocab_(b));
+    if (b.action === 'mnem') return json_(saveMnem_(b));
     if (b.action === 'keycoding') return json_(saveKc_(b));
     if (b.action === 'weekly') return json_(saveWeekly_(b));
     if (b.action === 'charmdone') return json_(charmDone_(b));
@@ -1703,5 +1705,27 @@ function saveWeekly_(b) {                // one row per week: overwrite if same 
   let r = 0;
   if (last >= 2) { const w = sh.getRange(2, 1, last - 1, 1).getValues(); for (let i = 0; i < w.length; i++) if (String(w[i][0]) === wk) { r = i + 2; break; } }
   sh.getRange(r || last + 1, 1, 1, WK_HEAD.length).setValues([row]);
+  return { ok: true };
+}
+
+function mnemSheet_() {
+  const ss = ss_(); let sh = ss.getSheetByName('Mnemonics_Data');
+  if (sh) return sh;
+  sh = ss.insertSheet('Mnemonics_Data');
+  sh.getRange('A1').setNumberFormat('@');
+  sh.getRange('B1').setValue('Do not edit A1: it holds the ids of SI exam mnemonics marked read, as JSON.');
+  return sh;
+}
+function readMnem_() {
+  const v = mnemSheet_().getRange('A1').getValue();
+  if (!v) return null;
+  try { return JSON.parse(String(v)); } catch (e) { return null; }
+}
+function saveMnem_(b) {
+  const d = b.data;
+  if (!d || !Array.isArray(d.read)) return { ok: false, error: 'bad data' };
+  const ids = d.read.map(Number).filter(n => n >= 1 && n <= 500);
+  const lock = LockService.getScriptLock(); lock.waitLock(15000);
+  try { mnemSheet_().getRange('A1').setValue(JSON.stringify({ upd: Number(d.upd) || Date.now(), read: ids })); } finally { lock.releaseLock(); }
   return { ok: true };
 }

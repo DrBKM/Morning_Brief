@@ -1,8 +1,8 @@
 /* 8:30 Desk service worker: works offline with the last briefing, always tries the network first for fresh data. */
-const VERSION = 'desk-v48';                 // change this after editing the page so phones pick up the new version
+const VERSION = 'desk-v49';                 // change this after editing the page so phones pick up the new version
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'data/briefing.json', 'assets/logo.svg', 'assets/life-chart.webp', 'assets/banner.svg',
   'assets/band-markets.svg', 'assets/band-trading.svg', 'assets/band-global.svg', 'assets/band-science.svg',
-  'assets/band-day.svg', 'assets/icon-192.png', 'assets/icon-512.png', 'assets/pranabananda.json', 'assets/vocab.json', 'assets/keycoding.json', 'assets/physics365.js', 'assets/periodic_table_nist.png'];
+  'assets/band-day.svg', 'assets/icon-192.png', 'assets/icon-512.png', 'assets/pranabananda.json', 'assets/vocab.json', 'assets/si_cdp_mnemonics.json', 'assets/keycoding.json', 'assets/physics365.js', 'assets/periodic_table_nist.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

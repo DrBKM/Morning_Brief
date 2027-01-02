@@ -895,6 +895,15 @@
     </div>
     <p class="sub" style="margin-top:8px">1000 words from 38 short stories. Five words stay here, each in its story sentence, until you press <b>✓ Read</b>; then the next word comes in. Progress is kept in this browser and in your sheet.</p>
   </section>
+  <section class="card span12" id="sec-mnem">
+    <h2>SI exam mnemonics: Child Development and Pedagogy <span class="tag live" id="mnTag">5 a day</span></h2>
+    <div class="pr-bar"><button class="pr-b on" id="mnTabNew">To revise</button><button class="pr-b" id="mnTabDone">Revised <b id="mnDoneN">0</b></button>
+      <span id="mnProg" style="margin-left:auto"></span></div>
+    <div class="pr-meter"><i id="mnBar" style="width:0"></i></div>
+    <div id="mnNew"><p class="empty">Loading mnemonics…</p></div>
+    <div id="mnOld" hidden><div id="mnOldList"></div></div>
+    <p class="sub" style="margin-top:8px">From your SI_CDP notebook (West Bengal Sub-Inspector of Schools). Five mnemonics stay here until you press <b>✓ Read</b>; then the next one comes in. Revised ones can be reopened any time. Progress is kept in this browser and in your sheet.</p>
+  </section>
   <section class="card span12 charm" id="sec-charm">
     <h2>P1 · ব্যক্তিত্ব ও গল্প বলার জাদু · Charisma &amp; storytelling <span class="tag live" id="tagCharm">daily</span> <span class="tag manual" id="charmDone"></span></h2>
     <div id="charmBox"><p class="empty">The first lesson appears after the next morning run.</p></div>
@@ -1211,6 +1220,7 @@
       <a href="https://drive.google.com/file/d/1qAf3joEfXoIdyUdV44-33WygL9DZFCBq/view?usp=sharing" target="_blank" rel="noopener"><b>📗 Classical to Quantum Mechanics BKM</b><span>Google Drive · PDF</span></a>
       <a href="https://drive.google.com/file/d/11q8TwCBYsPKKfdHhn84Q-vSithty9zzY/view?usp=sharing" target="_blank" rel="noopener"><b>📗 Solid State Physics BKM</b><span>Google Drive · PDF</span></a>
       <a href="https://drive.google.com/file/d/1GjKY5OG0L7YW7vVtfWACePDVLDtqF2jg/view?usp=sharing" target="_blank" rel="noopener"><b>📗 Electronics BKM</b><span>Google Drive · PDF</span></a>
+
       <a href="https://drive.google.com/file/d/1zLGl3muf0MDAS2qf2ujCIJQrTTWflNEw/view?usp=sharing" target="_blank" rel="noopener"><b>📗 Atomic and Molecular Physics </b><span>Google Drive · PDF</span></a>
       <a href="https://drive.google.com/file/d/1BBz-H1d9lANdvk8Ej3csFjZeDS1T7eW8/view?usp=sharing" target="_blank" rel="noopener"><b>📗 Nuclear and Particle Physics</b><span>Google Drive · PDF</span></a>
       <a href="https://drive.google.com/file/d/1fKWGb3yBsd0ygV-uXXiMpL3eK_4syHXS/view?usp=sharing" target="_blank" rel="noopener"><b>📗 Thermal and Statistical Physics</b><span>Google Drive · PDF</span></a>
@@ -1658,7 +1668,7 @@ async function loadJournal(){
     if(Array.isArray(d.grammar)){ GRAM_ST=d.grammar; drawGrammar(GRAM); }
     if(Array.isArray(d.charmDone)){ CHARM_DONE=d.charmDone; charmDoneBar(); }
     if(window.gkSync) gkSync(d);
-    if(window.pracSync) pracSync(d); if(window.vocabSync) vocabSync(d); if(window.kcSync) kcSync(d); if(window.phSync) phSync(d);
+    if(window.pracSync) pracSync(d); if(window.vocabSync) vocabSync(d); if(window.kcSync) kcSync(d); if(window.phSync) phSync(d); if(window.mnSync) mnSync(d);
   }catch(e){ tb.innerHTML='<tr><td colspan="6" class="empty">Could not reach the Google Sheet ('+esc(e.message)+').</td></tr>'; }
 }
 function drawJournal(){
@@ -3131,6 +3141,42 @@ document.getElementById('ocMode').addEventListener('click',e=>{ const b=e.target
     if(R&&Array.isArray(R.read)&&(R.upd||0)>(S.upd||0)){ S={upd:R.upd,read:{}}; R.read.forEach(i=>S.read[i]=1); lsSet(KEY,S); draw(); }
     else if(S.upd){ push(); } };
   fetch('assets/vocab.json').then(r=>r.json()).then(j=>{ V=j; draw(); }).catch(()=>{ $('vbNew').innerHTML='<p class="empty">Could not load the word list.</p>'; });
+})();
+</script>
+<script>
+(function(){
+  const KEY='mn_v1', $=id=>document.getElementById(id);
+  let M=null, S=lsGet(KEY,{upd:0,read:{}}), tab='new';
+  if(!S.read||typeof S.read!=='object'||Array.isArray(S.read)) S={upd:0,read:{}};
+  const save=()=>{ S.upd=Date.now(); lsSet(KEY,S); push(); };
+  function push(){ clearTimeout(push.t); push.t=setTimeout(async()=>{ if(!(JR&&JR.url&&JR.key)) return;
+    try{ await jcall({action:'mnem',data:{upd:S.upd,read:Object.keys(S.read).map(Number)}}); }catch(e){} },1200); }
+  const isRead=id=>!!S.read[id];
+  function card(x,done){
+    return `<div class="pr-card${done?' ok':''}"><div class="vb-st">#${x.id} · ${esc(x.u)} · ${esc(x.t)}</div>
+      <div class="vb-m" style="margin:2px 0">${esc(x.k)}</div>
+      <div class="vb-w" style="font-size:18px;line-height:1.4">${esc(x.m)}</div>
+      ${x.d?`<div class="vb-h">Decoded: ${esc(x.d)}</div>`:''}
+      <div class="pr-row">${done?`<button class="pr-b" data-un="${x.id}">↩ Back to revise</button>`:`<button class="pr-b g" data-rd="${x.id}">✓ Read</button>`}</div></div>`; }
+  function draw(){
+    if(!M) return;
+    const n=M.filter(x=>isRead(x.id)).length, tot=M.length;
+    $('mnDoneN').textContent=n; $('mnProg').textContent=`${n} / ${tot} revised`; $('mnBar').style.width=(n/tot*100)+'%';
+    $('mnTabNew').classList.toggle('on',tab==='new'); $('mnTabDone').classList.toggle('on',tab==='done');
+    $('mnNew').hidden=tab!=='new'; $('mnOld').hidden=tab!=='done';
+    if(tab==='new'){ const L=M.filter(x=>!isRead(x.id)).slice(0,5);
+      $('mnNew').innerHTML=L.length?`<div class="pr-row"><button class="pr-b" id="mnAll">✓ Mark all ${L.length} read</button><span class="sub">${tot-n} left</span></div>`+L.map(x=>card(x,false)).join(''):'<p class="empty">All mnemonics are marked read. Open “Revised” to go through them again.</p>'; }
+    else { const L=M.filter(x=>isRead(x.id)); $('mnOldList').innerHTML=L.length?L.map(x=>card(x,true)).join(''):'<p class="empty">Nothing here yet.</p>'; }
+  }
+  $('mnTabNew').onclick=()=>{ tab='new'; draw(); }; $('mnTabDone').onclick=()=>{ tab='done'; draw(); };
+  $('sec-mnem').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.rd){ S.read[b.dataset.rd]=1; save(); draw(); }
+    else if(b.dataset.un){ delete S.read[b.dataset.un]; save(); draw(); }
+    else if(b.id==='mnAll'){ M.filter(x=>!isRead(x.id)).slice(0,5).forEach(x=>S.read[x.id]=1); save(); draw(); } });
+  window.mnSync=function(d){ const R=d&&d.mnem;
+    if(R&&Array.isArray(R.read)&&(R.upd||0)>(S.upd||0)){ S={upd:R.upd,read:{}}; R.read.forEach(i=>S.read[i]=1); lsSet(KEY,S); draw(); }
+    else if(S.upd){ push(); } };
+  fetch('assets/si_cdp_mnemonics.json').then(r=>r.json()).then(j=>{ M=j.items; draw(); }).catch(()=>{ $('mnNew').innerHTML='<p class="empty">Could not load the mnemonics.</p>'; });
 })();
 </script>
 <script>
